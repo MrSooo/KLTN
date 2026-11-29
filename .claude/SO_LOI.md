@@ -8,7 +8,7 @@ Agent ghi mọi lỗi quan sát được vào đây, **không sửa ngay**. Ch�
 
 | Mã | Ngày | Bước | Tầng | Triệu chứng | Bằng chứng | Trạng thái |
 |---|---|---|---|---|---|---|
-| L-001 | 2026-11-29 | 1.1 | parse | Đoạn không ký hiệu giữa hai điểm bị gắn lên khoản cha (D36.K1, D174.K1) | Báo cáo cũ | mo |
+| L-001 | 2026-11-29 | 1.1 | parse | Đoạn không ký hiệu giữa hai điểm bị gắn lên khoản cha (D36.K1, D174.K1) | `docs/decisions.md` A68 | da_sua (a6232f2) |
 | L-002 | 2026-11-29 | 1.2 | dan_chieu | Chưa nhận dẫn chiếu tới Chương hay Mục (1 ca trong BLLĐ) | Báo cáo cũ | mo |
 | L-003 | 2026-11-29 | biên dịch (hướng mới) | bien_dich | `ap_dung(x)` không mang biến tình huống và không có tiền tố văn bản | PIPELINE_REVIEW mục 2.5 | mo |
 | L-004 | 2026-11-29 | hỏi đáp (hướng mới) | dich_cau_hoi | Prompt dịch câu hỏi đưa danh sách đầu luật lệ của KB (rò rỉ, trái đặc tả) | PIPELINE_REVIEW mục 2.6 | mo |
