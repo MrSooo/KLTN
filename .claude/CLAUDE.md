@@ -11,4 +11,5 @@ Quy tắc cần giữ (chi tiết ở `CONTRIBUTING.md`):
 - Mọi đầu ra LLM phải qua cổng kiểm bằng máy; không dùng một LLM để kiểm LLM khác. Sửa chữ lời nhắc đã dùng để chạy là làm vỡ cache: phải nâng `PROMPT_VERSION`.
 - Khoá API chỉ nằm trong biến môi trường. Không đọc, không ghi nội dung hay đường dẫn của nhóm văn bản dùng để đo (heldout).
 - Đặt tên file và thư mục theo `CONTRIBUTING.md` mục 1. Không tạo thêm tài liệu trùng vai với các tài liệu hiện có.
+- Commit message và mô tả PR KHÔNG có dòng `Co-Authored-By` hay bất kỳ dòng ghi công nào (chủ đề tài dặn 30/11; lời dặn này thắng khuôn mặc định của công cụ).
 - Báo cáo trung thực: nói cái gì đã chạy, cái gì chưa kiểm; không ghi "xong" khi chưa chạy test.
