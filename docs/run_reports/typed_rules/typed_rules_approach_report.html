@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hướng luật lệ có kiểu: báo cáo cách tiếp cận</title>
+<style>
+:root{
+  --bg:#f6f5f1; --surface:#ffffff; --ink:#1d2127; --muted:#5b6370; --line:#d9d6cc;
+  --accent:#1f5f8b; --accent-soft:#e3eef6;
+  --good:#1e7a46; --good-soft:#e1f2e8;
+  --bad:#a63a2b; --bad-soft:#f8e4e0;
+  --warn:#8a6100; --warn-soft:#f9efd4;
+  --old:#8a8f98; --code-bg:#eeece5;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#15181c; --surface:#1d2127; --ink:#e6e8eb; --muted:#9aa3ae; --line:#363c45;
+    --accent:#6db3e0; --accent-soft:#1b2c3a;
+    --good:#58c283; --good-soft:#17301f;
+    --bad:#ee8a7a; --bad-soft:#3a1f1b;
+    --warn:#e3b64d; --warn-soft:#352b12;
+    --old:#7d848e; --code-bg:#262b32;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#15181c; --surface:#1d2127; --ink:#e6e8eb; --muted:#9aa3ae; --line:#363c45;
+  --accent:#6db3e0; --accent-soft:#1b2c3a;
+  --good:#58c283; --good-soft:#17301f;
+  --bad:#ee8a7a; --bad-soft:#3a1f1b;
+  --warn:#e3b64d; --warn-soft:#352b12;
+  --old:#7d848e; --code-bg:#262b32;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding:24px 16px 80px}
+h1{font-size:1.75rem;line-height:1.25;margin:.2em 0 .3em}
+h2{font-size:1.35rem;margin:2.2em 0 .5em;padding-top:.6em;border-top:1px solid var(--line);line-height:1.3}
+h3{font-size:1.08rem;margin:1.6em 0 .4em}
+p{margin:.7em 0}
+ul,ol{padding-left:1.3em;margin:.6em 0}
+li{margin:.3em 0}
+a{color:var(--accent)}
+code{font:.88em/1.4 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--code-bg);padding:.1em .35em;border-radius:4px;word-break:break-word}
+pre{background:var(--code-bg);padding:12px 14px;border-radius:8px;overflow-x:auto;font:.85rem/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;margin:.6em 0}
+pre code{background:none;padding:0}
+.meta{color:var(--muted);font-size:.92rem}
+.src{color:var(--muted);font-size:.78rem;white-space:normal}
+.src::before{content:"[";}
+.src::after{content:"]";}
+.toc{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 18px;margin:1.2em 0}
+.toc ol{margin:.2em 0;columns:1}
+.toc a{text-decoration:none}
+.callout{border-left:4px solid var(--accent);background:var(--accent-soft);padding:10px 14px;border-radius:0 8px 8px 0;margin:1em 0}
+.callout.warn{border-color:var(--warn);background:var(--warn-soft)}
+.callout.bad{border-color:var(--bad);background:var(--bad-soft)}
+.callout.good{border-color:var(--good);background:var(--good-soft)}
+.callout p:first-child{margin-top:0}.callout p:last-child{margin-bottom:0}
+.scroll{overflow-x:auto;margin:.8em 0;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:.88rem;line-height:1.45}
+th,td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:var(--code-bg);font-weight:600}
+tr:last-child td{border-bottom:0}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:1em 0}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.kpi b{display:block;font-size:1.45rem;line-height:1.2}
+.kpi span{font-size:.82rem;color:var(--muted)}
+/* bars */
+.bars{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:1em 0}
+.bars h4{margin:.1em 0 .6em;font-size:.95rem}
+.brow{margin:.7em 0}
+.blab{font-size:.84rem;margin-bottom:2px}
+.bl{display:flex;align-items:center;gap:8px;margin:2px 0}
+.bt{flex:1;height:16px;background:var(--code-bg);border-radius:4px;position:relative;overflow:hidden}
+.bf{height:100%;border-radius:4px}
+.bn{width:7em;font-size:.8rem;font-variant-numeric:tabular-nums;color:var(--ink);flex:none}
+.bn small{color:var(--muted)}
+.c-old{background:var(--old)}
+.c-new{background:var(--accent)}
+.c-gold{background:var(--good)}
+.c-bad{background:var(--bad)}
+.c-warn{background:var(--warn)}
+.legend{font-size:.8rem;color:var(--muted);margin-top:.6em}
+.sw{display:inline-block;width:10px;height:10px;border-radius:2px;margin:0 4px 0 10px;vertical-align:baseline}
+/* flows */
+.flow{margin:1em 0;padding:0;list-style:none;counter-reset:f}
+.flow li{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:9px 12px 9px 12px;margin:0 0 20px}
+.flow li::after{content:"\2193";position:absolute;left:50%;bottom:-22px;transform:translateX(-50%);color:var(--muted);font-size:1.1rem}
+.flow li:last-child{margin-bottom:0}
+.flow li:last-child::after{content:none}
+.flow b{display:block}
+.flow small{color:var(--muted)}
+.loop-back{border:2px dashed var(--bad);color:var(--bad);border-radius:10px;padding:8px 12px;margin-top:10px;font-size:.92rem;background:var(--bad-soft)}
+.gate{display:inline-block;font-size:.72rem;font-weight:600;padding:1px 7px;border-radius:99px;background:var(--accent-soft);color:var(--accent);margin:2px 2px 0 0;border:1px solid var(--accent)}
+.gate.no{background:var(--warn-soft);color:var(--warn);border-color:var(--warn)}
+.tag{display:inline-block;font-size:.72rem;font-weight:600;padding:1px 7px;border-radius:4px;margin-right:4px}
+.tag.ok{background:var(--good-soft);color:var(--good)}
+.tag.ko{background:var(--bad-soft);color:var(--bad)}
+.tag.wn{background:var(--warn-soft);color:var(--warn)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:640px){.two{grid-template-columns:1fr}h1{font-size:1.5rem}}
+.cmp{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:.6em 0}
+.cmp h4{margin:0 0 .3em;font-size:.9rem}
+.cmp.old{border-left:4px solid var(--bad)}
+.cmp.new{border-left:4px solid var(--good)}
+details{margin:.6em 0}
+summary{cursor:pointer;color:var(--accent)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<p class="meta">Báo cáo nội bộ cho chủ đề tài &middot; viết 29/11/2026 &middot; nhánh <code>typed_rules</code></p>
+<h1>Hướng &ldquo;luật lệ có kiểu&rdquo;: giải quyết gì, chưa giải được gì</h1>
+<p class="meta">Mọi con số lấy từ các file trong repo, tên file ghi cạnh số trong ngoặc vuông. Số nào không có trong nguồn thì ghi &ldquo;chưa đo&rdquo;.</p>
+
+<nav class="toc" aria-label="Mục lục">
+<strong>Mục lục</strong>
+<ol>
+<li><a href="#tom-tat">Tóm tắt một màn hình</a></li>
+<li><a href="#vong-lap">Vòng lặp cũ A50 đến A63 và chẩn đoán gốc</a></li>
+<li><a href="#co-che">Hướng mới cắt vòng lặp thế nào</a></li>
+<li><a href="#ket-qua">Kết quả trên lát 8 Điều (M1 đến M5)</a></li>
+<li><a href="#chua-giai">Chưa giải được và rủi ro</a></li>
+<li><a href="#anh-y">Phần lấy từ nhánh anh Ý</a></li>
+<li><a href="#ke-hoach">Kế hoạch chiều nay đề xuất</a></li>
+<li><a href="#nguon">Nguồn đã đọc</a></li>
+</ol>
+</nav>
+
+<!-- 1 -->
+<h2 id="tom-tat">1. Tóm tắt một màn hình</h2>
+<p><strong>Hướng mới là gì.</strong> Thay vị từ một ngôi do LLM đặt tên tự do (ví dụ <code>forbidden_unilaterally_terminate_employment_contract(X) :- employer(X)</code>) bằng luật lệ có <em>vai</em>, có <em>toán tử do máy cấp</em> (<code>duoc</code>, <code>phai</code>, <code>cam</code>), có <em>con số là giá trị</em> so bằng phép so, và có <em>ngoại lệ</em> là <code>not ap_dung(x)</code>. Bộ khái niệm là một sổ đóng, dùng chung cho lúc dựng KB và lúc dịch câu hỏi. Sáu cổng máy (G1 đến G6) kiểm cú pháp, số ngôi, trích nguyên văn, độ phủ chữ, con số và ngoại lệ. <span class="src">docs/design/typed_rules.md, mục 2, 3</span></p>
+
+<div class="kpis">
+<div class="kpi"><b>16/16</b><span>M1: luật lệ gold + dữ kiện gold <span class="src">slice_report mục 1</span></span></div>
+<div class="kpi"><b>14 / 15 / 13</b><span>M2: luật gold, LLM dịch câu hỏi, 3 lần <span class="src">m2_so_sanh.txt</span></span></div>
+<div class="kpi"><b>13/16</b><span>M4: cả hai tầng do LLM, <em>một</em> lần <span class="src">slice_report mục 1</span></span></div>
+<div class="kpi"><b>7 / 8 / 7</b><span>KB cũ <code>tach2</code> trên cùng 16 câu <span class="src">slice_report mục 1</span></span></div>
+</div>
+
+<div class="callout warn">
+<p><strong>Kết luận thận trọng: tín hiệu tốt, CHƯA chứng minh.</strong></p>
+<ul>
+<li>M4 mới chạy <strong>1 lần</strong> (lần 2 dừng vì tuyến trả 402, lần 3 chưa chạy) <span class="src">slice_report mục 1</span>.</li>
+<li>Khớp nghĩa gold ở tầng trích luật lệ chỉ <strong>34/69 đơn vị</strong> (49%); không cổng nào trong 6 cổng bắt được 18 đơn vị sai kết luận <span class="src">typed_rules_m3_lan1.txt</span>.</li>
+<li>Gold do LLM viết, một LLM khác duyệt; chưa có người luật duyệt <span class="src">typed_rules.md mục 5</span>. Và gold được viết khi đã thấy đáp án <span class="src">slice_report mục 2</span>.</li>
+<li>Chỉ <strong>16 câu</strong>, là bộ nhắm lỗi chứ không phải mẫu đại diện <span class="src">typed_rules.md mục 5</span>.</li>
+</ul>
+</div>
+
+<!-- 2 -->
+<h2 id="vong-lap">2. Vòng lặp cũ: &ldquo;sửa chỗ này, hỏng chỗ kia&rdquo;</h2>
+
+<h3>2.1 Dòng thời gian A50 đến A63</h3>
+<p>Mỗi vòng sửa một bước của chuỗi (lời nhắc 1.6A, cắt câu, đặt tên, ghép luật lệ). Bảng dưới dựng từ <code>docs/decisions.md</code> (tiêu đề và đoạn đầu mỗi mục) và <code>docs/status.md</code>. Cột cuối là điều chính văn bản ghi lại về hậu quả; đó không phải phân tích nhân quả đầy đủ.</p>
+<div class="scroll"><table>
+<thead><tr><th>Vòng</th><th>Sửa gì</th><th>Đo được gì</th><th>Hỏng gì kéo theo / còn hỏng</th></tr></thead>
+<tbody>
+<tr><td>A50<br><small>20/11</small></td><td>Lời nhắc 1.6A <code>menh-de-5</code>: phân biệt danh sách theo vai (D151.K1)</td><td>Chạy trên tập con 466 đơn vị</td><td>Sinh lỗi mới: A51 ghi &ldquo;sửa tác dụng phụ của A50&rdquo;</td></tr>
+<tr><td>A51<br><small>20/11</small></td><td><code>menh-de-6</code>: cấm thêm chữ &ldquo;là&rdquo; vào mệnh đề</td><td>Lỗi nhắm tới ở ckey2: 20/21 lỗi &ldquo;âm tiết không có trong trích&rdquo; do chữ &ldquo;là&rdquo;; 7 lỗi <code>chu_the</code> thiếu khoá <code>nguon</code></td><td>Sinh hai lỗi mới mà ckey, ckey2 không có, một lỗi im lặng làm mất quy tắc miễn giấy phép (nêu ở A52)</td></tr>
+<tr><td>A52<br><small>20/11</small></td><td><code>menh-de-7</code>: kết luận ở tiêu đề Điều (ND_219 D7)</td><td>Hỏi đáp dev 15 câu: 3/15, 3/15, 6/15 qua các lần chạy ckey đến ckey3; ckey4 không có điểm <span class="src">status.md mục 2</span></td><td>Phép đối chứng 2.7 trượt ở ckey4 (lỗ hổng A42 x A43)</td></tr>
+<tr><td>A54<br><small>21/11</small></td><td>Thôi chồng bản vá (lời nhắc 7,2k lên 13,5k ký tự); máy sửa phủ định kép (23/23 dòng)</td><td>Bộ dev 15 câu đã bị dùng để sửa lời nhắc nên không còn dùng để nhận hay bỏ bản sửa</td><td>Dựng bộ khó 19 lô; đo nhiễu ba lần trước khi so</td></tr>
+<tr><td>A55<br><small>21/11</small></td><td><code>menh-de-9</code>: bổ ngữ thành dòng <code>dieu_kien</code></td><td>Tỉ lệ dòng lỗi cổng 15,4 / 14,7 / 13,2% xuống 1,7 / 5,0 / 2,8% (bộ khó)</td><td>Dòng <code>dieu_kien</code> tăng từ 76-125 lên 187-246: nhiều điều kiện hơn, ghép luật lệ phải gánh</td></tr>
+<tr><td>A56<br><small>22/11</small></td><td><code>menh-de-10/11</code>: lời nhắc gọn hơn</td><td>Lời nhắc ngắn đi 42%, token ra 279.059 (<code>-9</code>: 219.340 đến 322.349)</td><td>Không giảm gộp ý; token ẩn không giảm <span class="src">status.md nợ 19</span></td></tr>
+<tr><td>A57<br><small>22/11</small></td><td><code>menh-de-12</code>: LLM ghi khoảng, máy dựng phần còn lại</td><td>Hết lỗi do LLM tự ghi <code>trich</code>/<code>nguon</code></td><td>Mệnh đề dài 40,8 / 41,6% so với 36,9 / 43,9%: không tách; gộp liên từ không giảm rõ</td></tr>
+<tr><td>A58<br><small>22/11</small></td><td>Lượt rút gọn dòng dài</td><td>36 dòng dài: nhận 5, giữ 28</td><td>Chỉ tách được một phần danh sách</td></tr>
+<tr><td>A59-A61<br><small>22-25/11</small></td><td>Đổi cách tiếp cận 1.6A-v2: máy cắt câu, lượt 1 gạch ranh giới, lượt 2 gán vai</td><td>Lượt 1: 984/993 qua máy kiểm; lượt 2: 850/881 qua cổng (0,965)</td><td>Mất kết luận câu dẫn cấp Điều (D154.K8, làm sai Q04); 2/5 câu mới sai ranh giới ở thử khả thi</td></tr>
+<tr><td>A62<br><small>25-26/11</small></td><td>Gói 5 bước: vị từ ghép, điều kiện dẫn chiếu, gộp tên cùng mặt chữ...</td><td>Cấu trúc tốt lên: dẫn chiếu nối được 39/158 lên 90/158. Nhưng 34 câu: <code>tach</code> gốc 7, bước 1-3 12, bước 5 10; DeepSeek 13</td><td>Bước 5 tụt 4 câu D34 vì D27.K1 (&ldquo;không đạt&rdquo; ghi thành &ldquo;đạt&rdquo; + phủ định). Bỏ <code>live_heads</code> khỏi từ vựng 1.9 và dịch lại: <code>tach</code> 10, DeepSeek 12 (trước 13)</td></tr>
+<tr><td>A63<br><small>26-27/11</small></td><td>Lượt 2 <code>vai-nhom-4</code>, 1.8 bỏ cả quy tắc có dòng lỗi, 1.6B <code>names-2.3</code>, 1.9 <code>hoi-dap-3</code></td><td><code>tach2</code> 13/17/14 (TB 14,7); <code>ckey</code> 15/18/13 (TB 15,3); <code>tach</code> 13/13/13</td><td>Luật giữ (<code>tach2</code> hơn <code>ckey</code>) <strong>không đạt</strong></td></tr>
+</tbody></table></div>
+<p class="src">Nguồn: docs/decisions.md A50-A63; docs/status.md mục 0, mục 2, mục 4 nợ 19; docs/run_reports_tach2/a63/bao_cao_a63.md mục 2</p>
+
+<div class="bars" aria-label="Điểm 34 câu theo vòng">
+<h4>Điểm trên bộ 34 câu: dao động, không đi lên rõ rệt</h4>
+<div class="brow"><div class="blab"><code>tach</code> gốc (A62)</div>
+<div class="bl"><div class="bt"><div class="bf c-old" style="width:20.6%"></div></div><div class="bn">7</div></div></div>
+<div class="brow"><div class="blab"><code>tach</code> bước 1-3 (A62)</div>
+<div class="bl"><div class="bt"><div class="bf c-old" style="width:35.3%"></div></div><div class="bn">12</div></div></div>
+<div class="brow"><div class="blab"><code>tach</code> bước 5 (A62)</div>
+<div class="bl"><div class="bt"><div class="bf c-old" style="width:29.4%"></div></div><div class="bn">10</div></div></div>
+<div class="brow"><div class="blab">DeepSeek <code>ckey</code> (A62, một lần)</div>
+<div class="bl"><div class="bt"><div class="bf c-old" style="width:38.2%"></div></div><div class="bn">13</div></div></div>
+<div class="brow"><div class="blab"><code>tach2</code> (A63, ba lần)</div>
+<div class="bl"><div class="bt"><div class="bf c-warn" style="width:38.2%"></div></div><div class="bn">13</div></div>
+<div class="bl"><div class="bt"><div class="bf c-warn" style="width:50%"></div></div><div class="bn">17</div></div>
+<div class="bl"><div class="bt"><div class="bf c-warn" style="width:41.2%"></div></div><div class="bn">14</div></div></div>
+<div class="brow"><div class="blab"><code>ckey</code> (A63, ba lần)</div>
+<div class="bl"><div class="bt"><div class="bf c-warn" style="width:44.1%"></div></div><div class="bn">15</div></div>
+<div class="bl"><div class="bt"><div class="bf c-warn" style="width:52.9%"></div></div><div class="bn">18</div></div>
+<div class="bl"><div class="bt"><div class="bf c-warn" style="width:38.2%"></div></div><div class="bn">13</div></div></div>
+<div class="brow"><div class="blab"><code>tach</code> (A63, ba lần)</div>
+<div class="bl"><div class="bt"><div class="bf c-warn" style="width:38.2%"></div></div><div class="bn">13</div></div>
+<div class="bl"><div class="bt"><div class="bf c-warn" style="width:38.2%"></div></div><div class="bn">13</div></div>
+<div class="bl"><div class="bt"><div class="bf c-warn" style="width:38.2%"></div></div><div class="bn">13</div></div></div>
+<p class="legend">Thang đầy = 34 câu. Cùng một <code>ckey</code> chạy lại đã dao động 13 đến 18 <span class="src">bao_cao_a63.md mục 2</span>. Điểm A62 mỗi KB chỉ dịch câu hỏi một lần và dùng mã khác nên không so thẳng với A63. <span class="src">decisions.md A62; diem_34_cau_sau_hoi_lai.txt</span></p>
+</div>
+
+<h3>2.2 Sơ đồ vòng lặp</h3>
+<ol class="flow">
+<li><b>Chấm bộ câu hỏi (34 câu), thấy một nhóm lỗi</b><small>ví dụ: danh sách bị nuốt, tên phân mảnh, sai vai, đuôi thời gian D137.K2</small></li>
+<li><b>Sửa ở MỘT bước của chuỗi</b><small>lời nhắc 1.6A, luật cắt câu, cách đặt tên 1.6B, cách ghép 1.8, từ vựng 1.9</small></li>
+<li><b>Tên và ranh giới câu xê dịch trên toàn KB</b><small>vì máy đòi khớp tên tuyệt đối giữa lúc dựng (1.6B) và lúc hỏi (1.9), mọi thay đổi ở phía trên đều đổi tập tên</small></li>
+<li><b>Điểm nằm trong nhiễu, hoặc câu khác sai</b><small>cùng KB chạy lại lệch 13 đến 18/34; một KB tốt lên về cấu trúc mà điểm không tăng (A62)</small></li>
+<li><b>Không biết lỗi ở luật lệ hay ở bước dịch câu hỏi</b><small>A63 chưa tách được hai thứ này <span class="src">bao_cao_a63.md mục 5</span></small></li>
+</ol>
+<div class="loop-back">Quay lại bước 1 với một nhóm lỗi khác. Qua các vòng A50 đến A63, luật giữ đặt trước vẫn không đạt.</div>
+
+<h3>2.3 Chẩn đoán gốc: lỗi không khoanh được</h3>
+<p>Ý chính: lỗi không nằm ở một khâu riêng, nên mỗi lần sửa một khâu chỉ dời lỗi đi chỗ khác. Các bằng chứng:</p>
+<ul>
+<li><strong>Vị từ một ngôi, tên tự do, LLM đặt tên hai lần mà máy đòi khớp tuyệt đối.</strong> 2.441 cụm chữ cho ra 2.111 tên; LLM chọn dùng lại tên cũ chỉ 12%; chỉ 269 tên dùng ở từ 2 Điều trở lên <span class="src">bao_cao_a63.md mục 3, bước 1.6B</span>. Ở lượt dựng <code>tach2</code>, 79 lượt đầu tái dùng 9,4% <span class="src">status.md mục 0b</span>.</li>
+<li><strong>Chủ thể, được/phải/cấm và con số chôn trong tên.</strong> 601/2.026 luật lệ (30%) chỉ còn chủ thể (<code>ckey</code>: 492). Máy không phân biệt được &ldquo;luật vốn viết vậy&rdquo; với &ldquo;điều kiện bị rơi&rdquo; <span class="src">bao_cao_a63.md mục 3, bước 1.8</span>.</li>
+<li><strong>Lỗi sai không có cổng nào bắt.</strong> D175.K1.b mất vế &ldquo;vì lý do&rdquo; thành &ldquo;cấm mọi công ty&rdquo;; cạnh ngoại lệ Điều 37 chặn Điều 36 mỗi khi suy ra &ldquo;cấm&rdquo;, nên cả Điều 36 bị chặn. B17 và B24 sai cả 3 lần chỉ vì vậy (bỏ cạnh thì đúng) <span class="src">bao_cao_a63.md mục 4, nguyên nhân 2</span>.</li>
+<li><strong>Phân bố lỗi của <code>tach2</code>:</strong> 58 lượt sai trên 102; &ldquo;không đủ căn cứ&rdquo; 18, &ldquo;không trả lời&rdquo; 14, &ldquo;bị chặn oan&rdquo; 13, &ldquo;lỗi tên&rdquo; 8, &ldquo;kết luận sai&rdquo; 5 <span class="src">bao_cao_a63.md mục 4</span>. Báo cáo ghi rõ: việc quy ba loại đầu (40 lượt) về lệch tên là <em>suy luận chưa kiểm từng câu</em>.</li>
+<li><strong>Sửa tên hoặc cắt câu làm xê dịch khớp trên toàn KB:</strong> A62 bước 5 tụt 4 câu D34 vì một đơn vị (D27.K1) ở xa; sau khi bỏ <code>live_heads</code> khỏi từ vựng 1.9 (không đổi KB), DeepSeek từ 13 xuống 12 và <code>tach</code> còn 10 <span class="src">decisions.md A62</span>.</li>
+<li><strong>Không tách được lỗi luật lệ khỏi lỗi dịch câu hỏi.</strong> Muốn tách phải viết tay sự việc đúng cho từng câu rồi chạy thẳng; A63 chưa làm <span class="src">bao_cao_a63.md mục 5</span>.</li>
+<li><strong>Chưa có bằng chứng giảm số bước LLM thì tốt hơn:</strong> <code>ckey</code> giao nhiều việc cho LLM hơn, ít cổng hơn, vẫn ngang <code>tach2</code> <span class="src">bao_cao_a63.md mục 4</span>.</li>
+</ul>
+
+<!-- 3 -->
+<h2 id="co-che">3. Hướng mới cắt vòng lặp thế nào</h2>
+<p>Nguyên tắc: mỗi cơ chế phải khoanh <em>một</em> lớp lỗi vào một chỗ nhìn thấy được, để một lần sửa không âm thầm đổi lớp lỗi khác.</p>
+
+<h3>3.1 Cơ chế và lớp lỗi nó khoanh</h3>
+<div class="scroll"><table>
+<thead><tr><th>Lớp lỗi cũ</th><th>Cơ chế mới</th><th>Bằng chứng đến nay</th></tr></thead>
+<tbody>
+<tr><td>Chủ thể rơi im lặng (601/2.026)</td><td>Vị từ nhiều ngôi có kiểu (<code>hop_dong(H, A, C)</code>); chủ thể nằm trong vị từ. G2 kiểm số ngôi</td><td>M3: <code>sai_vai</code> 1/69 đơn vị. Chưa có phép đếm &ldquo;luật lệ chỉ còn chủ thể&rdquo; trên KB mới: <strong>chưa đo</strong></td></tr>
+<tr><td>Được/phải/cấm chôn trong tên</td><td><code>duoc</code>, <code>phai</code>, <code>cam</code> do máy cấp, không khai trong bộ khái niệm</td><td>Hạn chế: LLM vẫn dùng sai toán tử, 18/69 đơn vị &ldquo;sai kết luận&rdquo; (xem 5)</td></tr>
+<tr><td>Con số chôn trong tên</td><td>Số là đối số kiểu <code>so</code>, so bằng <code>#&gt;=</code>; G5 đòi mọi số trong chữ xuất hiện như hằng</td><td>M3: <code>sai_so</code> 0/69. M1: B24 (4 ngày &lt; 5) và B25 (ngày 18 &gt; 14) đúng</td></tr>
+<tr><td>Ngoại lệ ghi rõ bị rơi; Điều 37 chặn oan Điều 36</td><td><code>not ap_dung(x)</code>; G6 đòi mọi cạnh <code>exception_of</code> trong lát có <code>not ap_dung</code>; &ldquo;cấm thắng được&rdquo;: máy thêm <code>not cam(A,X)</code> vào luật <code>duoc</code> đầu</td><td>M3: <code>sai_ngoai_le</code> 0/69. M1 đúng B06 (D37.K1 nhường D36.K1.b)</td></tr>
+<tr><td>Điều kiện bị rơi khi chép (D175.K1.b)</td><td>G3: mỗi <code>trich</code> là chuỗi con nguyên văn; G4: độ phủ chữ của đơn vị và của câu dẫn</td><td>M5: G4 bắt D175.K1.b và D162.K1, lọt D177.K4; báo nhầm nhiều (xem 4)</td></tr>
+<tr><td>Đặt tên hai lần, khớp tuyệt đối</td><td>Bộ khái niệm đóng, một nơi khai; LLM dịch câu hỏi thấy cả bộ</td><td>M2: 0 lỗi tên, 0 lỗi số trong 3 lần; cổng dữ kiện 0 lượt trượt. Giới hạn: bộ khái niệm gold sát với dữ kiện chuẩn (xem 4)</td></tr>
+<tr><td>Không tách được lỗi theo tầng</td><td>Đo tách tầng M1 (gold/gold), M2 (gold/LLM dịch), M3 (LLM trích, đo cổng), M4 (đầu cuối)</td><td>M2 cho thấy mọi câu sai ở tầng dịch là do <em>thiếu sự kiện</em>, không do tên <span class="src">m2_so_sanh.txt</span></td></tr>
+</tbody></table></div>
+<p class="src">Nguồn: docs/design/typed_rules.md mục 2, 3, 4; typed_rules_slice_report.md; typed_rules_m3_lan1.txt; typed_rules_m2_so_sanh.txt</p>
+
+<h3>3.2 Sơ đồ chuỗi T1 đến T6 và các cổng</h3>
+<ol class="flow">
+<li><b>T1 Bộ khái niệm đóng</b> (LLM đề xuất) <small>vai, đối tượng, hành vi, thuộc tính, quan hệ, số đo, kết luận; mỗi khái niệm có <code>trich</code> nguyên văn</small><br><span class="gate">id duy nhất</span><span class="gate">loai trong 7 giá trị</span><span class="gate">trich nguyên văn</span></li>
+<li><b>T2 Trích luật lệ theo Điều</b> (LLM thấy cả Điều) <small>mỗi đơn vị lá một hoặc nhiều luật lệ <code>dau :- than</code> kèm <code>trich</code>; đơn vị không có luật lệ vào <code>khong_quy_tac</code></small></li>
+<li><b>T3 Cổng G1 đến G6</b> (máy, lệnh <code>kiem</code>) <small>trượt thì cô lập đơn vị; hỏi lại tối đa 2 vòng với nguyên văn lỗi</small><br><span class="gate">G1 cú pháp</span><span class="gate">G2 khái niệm + số ngôi</span><span class="gate">G3 trích</span><span class="gate">G4 độ phủ</span><span class="gate">G5 con số</span><span class="gate">G6 ngoại lệ</span><span class="gate no">chưa có: cổng kiểm NGHĨA</span></li>
+<li><b>T4 Dịch sang s(CASP)</b> (máy) <small>thêm <code>not cam</code>, tiên đề <code>-duoc :- cam</code>, <code>ap_dung(x)</code> cho mọi tiền tố mã; bảng căn cứ theo nguồn</small></li>
+<li><b>T5 Ngoại lệ ngầm</b> <span class="tag wn">chưa thử ở lát này</span> <small>ghép cặp theo khái niệm chung có kiểu thay vì trùng tên tự do</small></li>
+<li><b>T6 Hỏi đáp theo ngày</b> (LLM dịch câu hỏi, máy suy luận) <small>LLM thấy toàn bộ bộ khái niệm, không thấy luật lệ; câu trượt cổng dịch thì <code>khong_tra_loi</code>, không đoán</small><br><span class="gate">vị từ có trong bộ</span><span class="gate">đúng số ngôi</span><span class="gate">trich sự kiện nguyên văn</span></li>
+</ol>
+<p class="src">Nguồn: docs/design/typed_rules.md mục 3 (T1-T6)</p>
+
+<h3>3.3 Bốn ca cụ thể</h3>
+<p>Tên khái niệm dưới đây là minh hoạ theo đặc tả; bộ gold chốt tên thật <span class="src">typed_rules.md mục 2.5</span>.</p>
+
+<h4>D175.K1.b (B17, B24): mất vế &ldquo;vì lý do&rdquo;</h4>
+<div class="two">
+<div class="cmp old"><h4>Trước (<code>tach2</code>)</h4>
+<pre><code>forbidden_unilaterally_terminate_
+  employment_contract(X) :- employer(X).
+% trich: 'đơn phương chấm dứt hợp đồng
+%   lao động', 'người sử dụng lao động'</code></pre>
+<p>Cấm mọi công ty; vế &ldquo;vì lý do hoạt động tổ chức đại diện&rdquo; ở câu dẫn không có mặt. Mọi cổng cũ đều qua <span class="src">typed_rules_m5_tach2.txt</span>.</p></div>
+<div class="cmp new"><h4>Sau (hướng mới, theo đặc tả)</h4>
+<pre><code>cam(C, don_phuong_cham_dut(H)) :-
+  hop_dong(H, A, C),
+  hoat_dong_to_chuc_dai_dien(A).</code></pre>
+<p>G4(b) buộc các âm tiết nội dung của câu dẫn (&ldquo;vì lý do ...&rdquo;) nằm trong <code>trich</code> của luật lệ điểm b. Luật lệ cũ trượt cổng này (M5 bắt được ca này) <span class="src">typed_rules.md mục 2.5; m5_tach2.txt</span>.</p></div>
+</div>
+
+<h4>D36.K1.e (B24, B25): con số</h4>
+<div class="two">
+<div class="cmp old"><h4>Trước</h4><p>Số ngày nằm trong tên vị từ; &ldquo;4 ngày&rdquo; và &ldquo;5 ngày&rdquo; chỉ khác nhau nếu hai lần đặt tên trùng nhau. Mô tả theo <span class="src">typed_rules.md mục 1</span>.</p></div>
+<div class="cmp new"><h4>Sau</h4>
+<pre><code>duoc(C, don_phuong_cham_dut(H)) :-
+  hop_dong(H, A, C),
+  tu_y_bo_viec(A, N), N #&gt;= 5,
+  not co_ly_do_chinh_dang(A).</code></pre>
+<p>Chủ thể và quyền lấy từ câu dẫn, điều kiện từ điểm e; G5 buộc số 5 xuất hiện. M1: B24 ra <code>chua_du_can_cu</code> đúng <span class="src">typed_rules.md mục 2.5; hoi_gold.txt</span>.</p></div>
+</div>
+
+<h4>D37.K1 chặn D36.K1.b (B06): ngoại lệ</h4>
+<div class="two">
+<div class="cmp old"><h4>Trước</h4><p>Ngoại lệ nằm ở một cạnh 1.7 giữa hai tên; nhóm &ldquo;ngoại lệ chéo&rdquo; của <code>tach2</code> đúng 0/3 ở cả ba lần <span class="src">diem_34_cau_sau_hoi_lai.txt</span>.</p></div>
+<div class="cmp new"><h4>Sau</h4>
+<pre><code>cam(C, don_phuong_cham_dut(H)) :-
+  ..., dang_dieu_tri(A),
+  not ap_dung(d36_k1_b).</code></pre>
+<p>Thân luật lệ D37.K1 có <code>not ap_dung(d36_k1_b)</code>; G6 đòi cạnh này. M1 đúng B06; M4 đúng B06 nhưng căn cứ thiếu D37.K1 <span class="src">typed_rules.md mục 2.5; hoi_llm_lan1.txt</span>.</p></div>
+</div>
+
+<h4>D34.K1 và D177.K4: nhường theo diện</h4>
+<div class="two">
+<div class="cmp old"><h4>Trước</h4>
+<pre><code>must_extend_rep_org_board_member_
+  contract_to_term_end(X) :- employer(X).</code></pre>
+<p>Điều kiện &ldquo;thành viên ban lãnh đạo ... đang trong nhiệm kỳ&rdquo; chỉ còn trong tên; G4 (kiểm chữ có được trích) lọt <span class="src">m5_tach2.txt</span>.</p></div>
+<div class="cmp new"><h4>Sau</h4>
+<pre><code>phai(C, gia_han_hop_dong(H)) :-
+  hop_dong(H,A,C), thanh_vien_ban_lanh_dao(A),
+  dang_trong_nhiem_ky(A), het_han(H).
+% D34.K1: ... not ap_dung(d177_k4)</code></pre>
+<p><code>ap_dung(d177_k4)</code> lấy thân của luật lệ này nên hết hạn mà đúng diện thì D34.K1 không áp dụng. D34.K1 và D177.K4 đều được xếp &ldquo;khớp&rdquo; ở M3 <span class="src">typed_rules.md mục 2.5; m3_lan1.txt</span>. G4 vẫn không bắt được kiểu lỗi này nếu LLM chép sai.</p></div>
+</div>
+
+<!-- 4 -->
+<h2 id="ket-qua">4. Kết quả trên lát 8 Điều</h2>
+<p>Lát: BLLĐ 45/2019, Điều 34, 35, 36, 37, 99, 154, 175, 177 (76 đơn vị). 16 câu của <code>blld_questions.json</code> nằm trọn trong lát, ngày hỏi 2024-06-01. Chi phí cả thử nghiệm: 260 VND, 40 lời gọi. <span class="src">slice_report mục đầu và mục 1</span></p>
+
+<div class="bars" aria-label="Điểm trên 16 câu">
+<h4>Điểm trên cùng 16 câu (đúng / 16; thang đầy = 16)</h4>
+<div class="brow"><div class="blab">Mốc <code>tach2</code> (KB cũ), 3 lần</div>
+<div class="bl"><div class="bt"><div class="bf c-old" style="width:43.75%"></div></div><div class="bn">7</div></div>
+<div class="bl"><div class="bt"><div class="bf c-old" style="width:50%"></div></div><div class="bn">8</div></div>
+<div class="bl"><div class="bt"><div class="bf c-old" style="width:43.75%"></div></div><div class="bn">7</div></div></div>
+<div class="brow"><div class="blab">Mốc <code>ckey</code> (KB cũ) &mdash; thiếu lô nên bị tính thấp</div>
+<div class="bl"><div class="bt"><div class="bf c-old" style="width:37.5%"></div></div><div class="bn">6</div></div>
+<div class="bl"><div class="bt"><div class="bf c-old" style="width:50%"></div></div><div class="bn">8</div></div>
+<div class="bl"><div class="bt"><div class="bf c-old" style="width:25%"></div></div><div class="bn">4</div></div></div>
+<div class="brow"><div class="blab">M1 mức trần (gold + gold)</div>
+<div class="bl"><div class="bt"><div class="bf c-gold" style="width:100%"></div></div><div class="bn">16 <small>(chặt 14)</small></div></div></div>
+<div class="brow"><div class="blab">M2 luật gold + LLM dịch câu hỏi, 3 lần</div>
+<div class="bl"><div class="bt"><div class="bf c-new" style="width:87.5%"></div></div><div class="bn">14 <small>(12)</small></div></div>
+<div class="bl"><div class="bt"><div class="bf c-new" style="width:93.75%"></div></div><div class="bn">15 <small>(14)</small></div></div>
+<div class="bl"><div class="bt"><div class="bf c-new" style="width:81.25%"></div></div><div class="bn">13 <small>(12)</small></div></div></div>
+<div class="brow"><div class="blab">M4 đầu cuối (LLM trích + LLM dịch), <strong>chỉ 1 lần</strong></div>
+<div class="bl"><div class="bt"><div class="bf c-new" style="width:81.25%"></div></div><div class="bn">13 <small>(11)</small></div></div></div>
+<p class="legend"><span class="sw c-old"></span>KB cũ <span class="sw c-gold"></span>gold <span class="sw c-new"></span>hướng mới. Số trong ngoặc: đúng chặt (căn cứ khớp chính xác mã đơn vị). <span class="src">typed_rules_slice_report.md mục 1</span></p>
+</div>
+
+<div class="callout">
+<p><strong>Cách đọc.</strong> M1 chỉ chứng minh biểu diễn đủ sức diễn đạt gold, không chứng minh gold đúng luật. M2 (khoảng 87%) là trần của tầng dịch <em>khi KB đúng</em>, và bộ khái niệm gold sát với dữ kiện chuẩn nên số này lạc quan. M4 là số so được với KB cũ, nhưng: một lần chạy; KB mới chỉ có 8 Điều nên ít khái niệm gây nhiễu hơn KB cũ trên cả bộ luật (đây là suy luận của người viết báo cáo, chưa đo). M4 sai 3 câu: B03 và B25 (<code>phi</code> null vì KB LLM không có khái niệm khớp), B13 (<code>chua_du_can_cu</code>, thiếu căn cứ) <span class="src">hoi_llm_lan1.txt</span>. B17 và B24, hai câu KB cũ sai cả 3 lần, đúng ở M1 và M4.</p>
+</div>
+
+<h3>4.1 M2: lỗi tầng dịch câu hỏi</h3>
+<p>13 câu đúng cả 3 lần. Mọi lần sai đều do <strong>thiếu sự kiện</strong> (4 lần thiếu <code>lam_viec_tai_viet_nam</code>, 2 lần thiếu <code>thuc_hien</code>, 1 lần thiếu <code>co_to_chuc_dai_dien_tai_co_so</code>) và 2 lần sai phủ định ở <code>phi</code> (B07, B08 lần 3). Không có tên sai hay số sai <span class="src">typed_rules_m2_so_sanh.txt</span>.</p>
+
+<div class="bars" aria-label="M3 phân loại 69 đơn vị">
+<h4>M3 lần 1: 69 đơn vị có chữ, so với gold</h4>
+<div class="bl"><div class="blab" style="width:9em;flex:none;font-size:.82rem">khớp nghĩa</div><div class="bt"><div class="bf c-gold" style="width:49.3%"></div></div><div class="bn">34 <small>49%</small></div></div>
+<div class="bl"><div class="blab" style="width:9em;flex:none;font-size:.82rem">sai kết luận</div><div class="bt"><div class="bf c-bad" style="width:26.1%"></div></div><div class="bn">18 <small>26%</small></div></div>
+<div class="bl"><div class="blab" style="width:9em;flex:none;font-size:.82rem">thiếu điều kiện</div><div class="bt"><div class="bf c-warn" style="width:17.4%"></div></div><div class="bn">12 <small>17%</small></div></div>
+<div class="bl"><div class="blab" style="width:9em;flex:none;font-size:.82rem">thiếu đơn vị</div><div class="bt"><div class="bf c-warn" style="width:2.9%"></div></div><div class="bn">2</div></div>
+<div class="bl"><div class="blab" style="width:9em;flex:none;font-size:.82rem">thừa đk / sai vai / gộp</div><div class="bt"><div class="bf c-warn" style="width:4.3%"></div></div><div class="bn">1 + 1 + 1</div></div>
+<p class="legend">Thang đầy = 69. Bỏ 15 đơn vị &ldquo;khái niệm béo&rdquo; (gói nhiều điều kiện vào một vị từ) thì khớp chặt còn 22/69 (32%). Phân loại do một LLM làm, <strong>chưa người duyệt</strong>. <span class="src">typed_rules_m3_lan1.txt</span></p>
+</div>
+<ul>
+<li><strong>18 sai kết luận:</strong> 11 ở D35, 4 ở D36, 3 ở D99. Dạng chính: lấy nội dung nghĩa vụ làm điều kiện (&ldquo;số ngày báo trước &gt;= 45&rdquo; thành điều kiện của <code>duoc</code> thay vì <code>phai(báo trước &gt;= 45 ngày)</code>, D35.K1.a-d; D36.K2); D35.K2.a-g mất vế &ldquo;không cần báo trước&rdquo; của câu dẫn; D99.K2, D99.K3 dùng <code>cam</code> thay cho &ldquo;không được trả lương&rdquo;.</li>
+<li><strong>12 thiếu điều kiện:</strong> 8 ở D154 do điều kiện nằm ở tiêu đề Điều; D34.K4 mất &ldquo;bản án có hiệu lực&rdquo;; D34.K9, K10 dùng <code>duoc(...)</code> làm điều kiện thay vì hành vi đã thực hiện.</li>
+<li>Ghi chú của chính phép phân loại: gold cũng có chỗ đáng ngờ (D34.K5, D154.K9 rỗng, D34.K4 đọc &ldquo;hoặc&rdquo; thành &ldquo;và&rdquo;, D177.K3 &ldquo;sau 30 ngày&rdquo;) <span class="src">slice_report mục 6</span>.</li>
+</ul>
+
+<div class="bars" aria-label="M5 cổng G4 trên luật lệ tach2">
+<h4>M5: cổng G4 chạy trên luật lệ cũ của <code>tach2</code> (không gọi API)</h4>
+<div class="bl"><div class="blab" style="width:11em;flex:none;font-size:.82rem">báo trên 759 đơn vị có luật lệ</div><div class="bt"><div class="bf c-warn" style="width:91.4%"></div></div><div class="bn">694 <small>91%</small></div></div>
+<div class="bl"><div class="blab" style="width:11em;flex:none;font-size:.82rem">mẫu 20 đọc tay: báo nhầm</div><div class="bt"><div class="bf c-bad" style="width:85%"></div></div><div class="bn">17/20</div></div>
+<div class="bl"><div class="blab" style="width:11em;flex:none;font-size:.82rem">bắt lỗi đã biết</div><div class="bt"><div class="bf c-gold" style="width:50%"></div></div><div class="bn">2/4</div></div>
+<p class="legend">Bắt D175.K1.b và D162.K1; lọt D177.K4 (chữ điều kiện có trong <code>trich</code> nhưng gắn vào kết luận, thân chỉ còn <code>employer</code>). D18.K2 có bị báo nhưng không đúng chỗ (luật lệ r0213 mất điều kiện mà trích của luật lệ khác cùng đơn vị che, vì G4 lấy hợp trích); tính cả D18.K2 thì 3/4, nhưng chỉ vì cổng báo gần như mọi đơn vị. Số báo nhầm đo trên trích rất ngắn của <code>tach2</code>, không phản ánh biểu diễn mới. Luật quyết định đặt trước (&ldquo;bắt cả 4 và báo nhầm thấp thì giữ G4 làm cổng chính&rdquo;) không đạt. <span class="src">typed_rules_m5_tach2.txt; typed_rules.md mục 4</span></p>
+</div>
+
+<h3>4.2 Tái dùng khái niệm</h3>
+<p>Khái niệm dùng ở &gt;= 2 Điều: gold 23/142 (16%), LLM lần 1 14/102 (14%) <span class="src">typed_rules_m3_lan1.txt, phần đếm máy</span>. Giả định &ldquo;bộ khái niệm nhỏ dùng chung&rdquo; chưa có số đỡ <span class="src">slice_report mục 2</span>.</p>
+
+<!-- 5 -->
+<h2 id="chua-giai">5. Chưa giải được và rủi ro</h2>
+<div class="callout bad">
+<p><strong>Hướng mới KHÔNG phải là lời giải đã chứng minh.</strong> Nó đổi cách lỗi hiện ra (từ im lặng sang có tầng đo), chưa chứng tỏ giảm lỗi tổng thể.</p>
+</div>
+<ol>
+<li><strong>Cổng chưa kiểm nghĩa.</strong> Cả 6 cổng không cô lập đơn vị nào của KB lần 1 (&ldquo;đơn vị bị cô lập (0)&rdquo;) mà 18 đơn vị sai kết luận và 12 thiếu điều kiện vẫn lọt <span class="src">typed_rules_kiem_llm_lan1.txt; m3_lan1.txt</span>. G4 chỉ kiểm &ldquo;chữ có được trích&rdquo;, không kiểm &ldquo;chữ được dùng đúng vai&rdquo; <span class="src">slice_report mục 2</span>.</li>
+<li><strong>Tái dùng khái niệm chỉ 14 đến 16%.</strong> Đây là nguyên nhân gốc của lỗi &ldquo;đặt tên hai lần&rdquo; trong thiết kế cũ (12% tái dùng). Hai số đo khác định nghĩa (tái dùng lúc dựng so với khái niệm dùng ở &gt;= 2 Điều) nên không kết luận là &ldquo;đã tốt hơn&rdquo;, và cũng chưa có số chứng tỏ bộ khái niệm chung thật sự dùng chung được.</li>
+<li><strong>&ldquo;Cấm thắng được&rdquo; khuếch đại lỗi.</strong> Một luật lệ <code>cam</code> mất điều kiện chặn mọi quyền cùng hành vi, đúng cơ chế đã làm hỏng B17/B24 <span class="src">typed_rules.md mục 5</span>. KB lần 1 có <code>cam</code> sai ở D99.K2, D99.K3; chưa đo mức chặn oan trong đầu cuối ngoài 16 câu.</li>
+<li><strong>Các sửa đề xuất tiếp lại là cổng hình dạng</strong> (gắn trích theo từng literal; số &ldquo;ít nhất N ngày&rdquo; phải nằm trong hạng hành vi của <code>phai</code>) <span class="src">slice_report mục 5</span>. Nguy cơ quay lại vòng lặp: thêm cổng, lỗi dời chỗ. <strong>Luật đề xuất:</strong> mỗi sửa phải đo M3 trước/sau trên cùng 69 đơn vị, và điểm câu hỏi (nhiều lần), mới được giữ.</li>
+<li><strong>T6 cho LLM thấy toàn bộ bộ khái niệm.</strong> Lát có 102 (LLM) đến 142 (gold) khái niệm cho 8 Điều. Lên cả bộ luật sẽ không vừa; chọn tập con lại đưa lỗi &ldquo;đặt tên hai lần&rdquo; trở về (chọn sai thì dịch câu hỏi không có khái niệm). Kích thước cả bộ luật: <strong>chưa đo</strong>.</li>
+<li><strong>Số liệu mỏng.</strong> M4 một lần (lần 2 dừng vì tuyến 402; lần 3 chưa chạy; trước đó lần 2 còn treo 7,5 tiếng và Điều 36 cụt <code>max_tokens</code> với 43.894 token) <span class="src">slice_report mục 1</span>. M3 một lần. 16 câu. Gold LLM viết, LLM khác duyệt, viết khi đã thấy đáp án. Điểm M4 13/16 cao hơn chất lượng thật của KB vì 16 câu chỉ chạm một phần KB <span class="src">slice_report mục 2</span>.</li>
+<li><strong>Điều dài, cụt.</strong> Điều 36 cụt <code>max_tokens</code>; G4 chặn thiếu chữ chứ không chặn gộp ý sai nghĩa <span class="src">typed_rules.md mục 5</span>.</li>
+<li><strong>Khoảng trống biểu diễn.</strong> Chưa có tiên đề phủ định cho <code>phai</code>, <code>cam</code>; &ldquo;cụ thể thắng chung&rdquo; giữa <code>phai</code> và <code>-phai</code> (D35.K1 và D35.K2) mã hoá riêng từng luật lệ; chờ chủ đề tài quyết. T5 (ngoại lệ ngầm) chưa thử vì lát không có Điều ngoài lát. <code>ap_dung(x)</code> không mang biến; hành vi khi đơn vị bị cô lập làm mất định nghĩa <code>ap_dung</code> chưa kiểm ngoài cảnh báo <span class="src">typed_rules.md mục 5; slice_report mục 6</span>.</li>
+<li><strong>Phụ thuộc ngôn ngữ:</strong> danh sách hư từ <code>HU_TU</code> và tách âm tiết của G4 phải thay khi sang ngôn ngữ khác <span class="src">typed_rules.md mục 5</span>.</li>
+<li><strong>Chưa so được cùng điều kiện với 34 câu.</strong> So với <code>tach2</code> 14,7/34 mới chỉ làm được trên 16 câu của lát; bộ 34 câu có nhóm lỗi nằm ngoài lát: <strong>chưa đo</strong>.</li>
+</ol>
+
+<!-- 6 -->
+<h2 id="anh-y">6. Phần lấy từ nhánh anh Ý (ngắn)</h2>
+<p>Đã chép vào <code>reference/teammate_y/</code> từ <code>origin/feat/neuro-symbolic-legal-cot</code> @ <code>0797626</code>, chưa tích hợp, chưa có test. <span class="src">reference/teammate_y/README.md</span></p>
+<h3>Đánh giá</h3>
+<ul>
+<li><strong>CoT trích chuỗi lúc hỏi bằng LLM</strong> (<code>cot_rule_extractor.py</code>) đặt việc suy luận vào LLM ở thời điểm hỏi, ngược nguyên tắc &ldquo;LLM chỉ đọc hiểu, máy suy luận&rdquo; của dự án.</li>
+<li><strong>Sổ khái niệm 6 Điều</strong> (<code>concept_book.json</code>: Điều 35, 36, 37, 39, 46, 169) gói số vào khái niệm: <code>CONCEPT_BOOK</code> trong <code>cot_rule_extractor.py</code> có các khái niệm &ldquo;báo trước 45 ngày&rdquo;, &ldquo;báo trước 30 ngày&rdquo;, &ldquo;báo trước 03 ngày làm việc&rdquo;; <code>concept_book.json</code> ghi số trong chú giải của <code>thoi_han_bao_truoc</code> (&ldquo;45/30/03 days&rdquo;). Đây đúng là lỗi con số chôn trong tên mà hướng mới bỏ.</li>
+<li><strong>Phần thưởng R_sym</strong> (<code>symbolic_legal_verifier.py</code>) dùng để huấn luyện; mình không fine-tune nên không dùng.</li>
+<li><strong>Vòng sửa</strong> (<code>scasp_feedback_loop.py</code>) trùng với vòng hỏi lại T2 đã có.</li>
+<li><strong>Suy luận</strong> chặn theo <code>has_exception/1</code> (<code>inference.py</code>) thô hơn <code>not ap_dung(x)</code>, vì cờ một ngôi không nói ngoại lệ nào, của đơn vị nào.</li>
+</ul>
+<h3>Ý đáng lấy</h3>
+<ul>
+<li><strong>Họ lỗi của <code>scan_errors</code></strong> làm cổng máy mới trên KB có kiểu. Mã nguồn liệt kê 5 họ: <code>dead_rule</code>, <code>duplicate</code>, <code>broken_link</code>, <code>blocking_cycle</code>, <code>contradiction</code> <span class="src">symbolic_legal_verifier.py, đầu file</span>. Nhắm đặc biệt: quét luật <code>cam</code> có thân là tập con chặt của thân một luật <code>duoc</code> cùng hành vi mà không có <code>ap_dung</code> (dạng lỗi D175.K1.b). Đo bằng M5 trước khi giữ.</li>
+<li><strong>CoT như kỹ thuật lời nhắc</strong> (thứ tự chủ thể, phương thức, hành vi, điều kiện, số) có thể nhắm 18 lỗi &ldquo;nghĩa vụ thành điều kiện&rdquo; của M3. Phải nâng <code>PROMPT_VERSION</code> và đo M3 trước/sau.</li>
+<li><strong>Luật tiếng Anh (Bộ luật Dân sự)</strong> để sau, dùng thử tính chuyển ngôn ngữ.</li>
+</ul>
+
+<!-- 7 -->
+<h2 id="ke-hoach">7. Kế hoạch chiều nay đề xuất</h2>
+<ol>
+<li><strong>Chạy M4 lần 2 và 3 trên lát</strong>, sau khi kiểm tuyến ckey hết lỗi 402 (cache giữ phần đã xong). Mục đích: biết dao động của 13/16.</li>
+<li><strong>Dựng lại KB trên hợp các Điều mà 34 câu <code>blld_questions.json</code> chạm tới</strong> (không phải cả bộ luật), để so được với <code>tach2</code> 14,7/34. Lý do hạn: mốc 8/12 đóng băng KB là chọn KB có điểm cao nhất trên 34 câu; mốc 6/12: bản 1.6A-v2 chưa hơn thì dùng KB tốt nhất đang có <span class="src">docs/paper_milestones.md</span>. Không có điểm 34 câu thì hướng mới không vào được vòng chọn.</li>
+<li><strong>Điều 36 chia theo Khoản ngay từ đầu</strong> để tránh cụt <code>max_tokens</code>.</li>
+<li><strong>Ghi thay đổi vào <code>docs/decisions.md</code></strong> (lệch so với tầng ngữ nghĩa cũ, cái giá, số đo trước/sau).</li>
+<li>Giữ luật: mỗi sửa tầng trích đo M3 trước/sau; chưa mở rộng ra cả bộ luật cho đến khi M3 và M4 có thêm lần chạy.</li>
+</ol>
+
+<!-- 8 -->
+<h2 id="nguon">8. Nguồn đã đọc</h2>
+<ul class="meta">
+<li><code>docs/design/typed_rules.md</code> (mục 1 đến 5)</li>
+<li><code>docs/run_reports/typed_rules/typed_rules_slice_report.md</code>, <code>typed_rules_m2_so_sanh.txt</code>, <code>typed_rules_m3_lan1.txt</code>, <code>typed_rules_m5_tach2.txt</code>, <code>typed_rules_hoi_*.txt</code>, <code>typed_rules_kiem_*.txt</code></li>
+<li><code>docs/run_reports_tach2/a63/bao_cao_a63.md</code>, <code>diem_34_cau.txt</code>, <code>diem_34_cau_sau_hoi_lai.txt</code></li>
+<li><code>docs/status.md</code> (mục 0, 0b, 2, 4), <code>docs/decisions.md</code> (A50 đến A63), <code>docs/paper_milestones.md</code></li>
+<li><code>reference/teammate_y/README.md</code> và mã nguồn trong thư mục đó (đọc qua nhánh <code>pick_cot_english_law</code>)</li>
+</ul>
+
+</div>
+</body>
+</html>
