@@ -395,12 +395,33 @@ class Parser:
             self.diem = self.add(Unit(f"{parent.id}.{diem_code(m[1])}", "diem", m[1], None, [m[2]] if m[2] else [], no, parent.id))
             self.last["diem"] = m[1]
             return self.diem
-        # đoạn chữ không nhãn: gạch đầu dòng vào đơn vị sâu nhất; còn lại vào Khoản (chưa có thì Điều)
-        target = (self.diem or self.khoan or self.dieu) if RE_DASH.match(line) else (self.khoan or self.dieu)
+        # đoạn chữ không nhãn: gạch đầu dòng vào đơn vị sâu nhất; đoạn nằm GIỮA hai Điểm là phần tiếp của Điểm đứng trước
+        # (A68: D36.K1.b "Khi sức khỏe ... bình phục thì ..." là câu của điểm b, không phải câu dẫn của khoản);
+        # còn lại (sau Điểm cuối, hay không có Điểm) vào Khoản (chưa có thì Điều): đặc tả chưa nói đoạn đuôi thuộc đâu nên giữ như cũ.
+        if RE_DASH.match(line):
+            target = self.diem or self.khoan or self.dieu
+        elif self.diem is not None and self.before_next_diem(i):
+            target = self.diem
+        else:
+            target = self.khoan or self.dieu
         if self.diem is not None and not RE_DASH.match(line):
             self.notes.append(f"{target.id}, dòng {no}: đoạn chữ ngay sau một Điểm, gắn vào {target.id}")
         target.parts.append(line)
         return target
+
+    def before_next_diem(self, i):
+        """True nếu dòng có nhãn kế tiếp sau dòng i là một Điểm (bỏ qua dòng trống và đoạn không nhãn), tức đoạn ở dòng i nằm giữa hai Điểm."""
+        j = self.next_nonblank(i)
+        while j is not None:
+            line = self.strip_fn(self.lines[j])[0]
+            if RE_DIEM.match(line):
+                return True
+            if RE_KHOAN.match(line) or RE_DIEU.match(line) or RE_CHUONG.match(line) or RE_MUC.match(line) or RE_PHAN_LA.match(line):
+                return False
+            if self.pl_start is not None and j >= self.pl_start:
+                return False
+            j = self.next_nonblank(j)
+        return False
 
     # ---- chú thích [n] ----
     def parse_footnotes(self, start):

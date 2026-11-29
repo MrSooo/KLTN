@@ -75,6 +75,15 @@ def test_para_after_diem_goes_to_khoan_with_note():
     assert k1.parts[-1] == "Trường hợp khác nữa." and p.notes
 
 
+def test_para_between_two_diem_goes_to_previous_diem():
+    # A68: đoạn không nhãn nằm giữa hai Điểm (như D36.K1.b, D174.K1.c của BLLĐ) là phần tiếp của Điểm trước, không gắn lên Khoản
+    p = run_parser("Điều 1. X\n\n1. Câu dẫn sau đây:\n\na) Điểm một;\n\nĐoạn tiếp của điểm a.\n\nb) Điểm hai.\n\nĐoạn đuôi.\n\nĐiều 2. Y\n")
+    u = ids(p)
+    assert u["DOC_X-2020.D1.K1.a"].parts == ["Điểm một;", "Đoạn tiếp của điểm a."], u["DOC_X-2020.D1.K1.a"].parts
+    assert u["DOC_X-2020.D1.K1"].parts == ["Câu dẫn sau đây:", "Đoạn đuôi."], "đoạn sau Điểm cuối vẫn vào Khoản như cũ"
+    assert not p.errors, p.errors
+
+
 def test_numbering_jump_is_reported():
     p = run_parser("Điều 1. X\n\n1. Một.\n\n3. Ba.\n\nĐiều 5. Y\n")
     reasons = [e.reason for e in p.errors]
