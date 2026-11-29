@@ -178,17 +178,40 @@ def run_case_scasp_probes(
     anchor: str,
     timeout: int = 30,
 ) -> dict[str, bool | None]:
-    """Run four verdict probes in one isolated ``swipl`` subprocess.
+    """Run four verdict probes in one isolated ``swipl`` + ``library(scasp)`` subprocess.
 
     Creates a temp ``.pl`` combining the base KB with per-case ``case_fact/1``
     assertions, then queries ``refuted/1``, ``insufficient_basis/1``, ``blocked/1``,
     and ``holds/1`` for the anchor.  Returns dict with keys ``refuted``,
     ``insufficient``, ``blocked``, ``holds`` -- each ``True``/``False``/``None``.
-    The temp file is always cleaned up via ``delete=False`` + explicit unlink.
+
+    Why per-case temp ``.pl`` isolation: each case gets its own ``case_fact/1``
+    assertion set.  Sharing a single ``swipl`` session across cases would leak
+    facts between them (Prolog ``assert/1`` is monotonic within a session),
+    causing cross-case state pollution.  A temp file per case guarantees
+    exactly the right facts are visible to the solver.
+
+    Why ``Path.as_posix()``: on Windows/WSL, ``tempfile`` returns backslash
+    paths (``C:\\Users\\...``).  When embedded in a Prolog goal string, ``\\U``
+    and ``\\T`` are parsed as invalid escape sequences.  ``as_posix()`` converts
+    to forward slashes that Prolog treats as plain path separators.
+
+    Why ``op(900, fy, not)`` instead of ``library(scasp)``: the .pl file uses
+    s(CASP) ``not`` as a prefix operator in rule bodies (``holds``, ``blocked``,
+    ``insufficient_basis``, conclusion rules).  Without an operator declaration,
+    the Prolog parser rejects ``not blocked(U)`` as a syntax error.  Loading
+    ``library(scasp)`` would also make ``not`` an operator, but it replaces
+    negation-as-failure with s(CASP) epistemic negation (stable-model semantics),
+    which causes ``holds/1`` to silently fail for unblocked units.  Declaring
+    ``op(900, fy, not)`` makes ``not`` a valid prefix operator that maps to
+    SWI-Prolog's built-in ``not/1`` (≡ ``\\+/1``), giving correct
+    negation-as-failure semantics for all four probes.
     """
     clauses = serialize_case_facts(case_facts)
     program_text = create_case_program(base_program_text, clauses)
     ea = inference.atom(anchor)
+    # All four probes batched in a single swipl invocation for performance:
+    # 47 cases × 1 subprocess each (not 4) keeps total wall-time manageable.
     goal = (
         f"(refuted({ea}) -> format('REFUTED: yes~n',[]);"
         f" format('REFUTED: no~n',[])),"
@@ -205,17 +228,36 @@ def run_case_scasp_probes(
     try:
         tmp.write(program_text)
         tmp.close()
+        # as_posix() is mandatory on Windows/WSL: backslash paths like
+        # C:\Users\... contain \U, \T etc. that Prolog parses as escape
+        # sequences, causing consult/1 to fail silently.
         p = Path(tmp.name).as_posix().replace("'", "\\'")
-        full_goal = f"consult('{p}'), {goal}"
+        full_goal = (
+            f"op(900, fy, not), consult('{p}'), {goal}"
+        )
         cp = subprocess.run(
             ["swipl", "-q", "-g", full_goal, "-t", "halt"],
             capture_output=True, text=True, timeout=timeout,
         )
-        out = (cp.stdout or "") + (cp.stderr or "")
+        stdout = cp.stdout or ""
+        stderr = cp.stderr or ""
+        out = stdout + stderr
+        # Surface actionable diagnostics when the solver fails silently:
+        # a non-zero exit with no probe output means consult/1 or the goal
+        # errored out (e.g. syntax error in .pl, missing library).
+        if cp.returncode != 0 and not any(
+            f"{lbl}:" in out for lbl in ("REFUTED", "INSUFFICIENT", "BLOCKED", "HOLDS")
+        ):
+            diag = stderr.strip() or stdout.strip() or f"exit={cp.returncode}"
+            print(f"[scasp_probe] anchor={anchor} FAILED: {diag[:300]}",
+                  file=sys.stderr)
     except subprocess.TimeoutExpired:
+        print(f"[scasp_probe] anchor={anchor} TIMEOUT after {timeout}s",
+              file=sys.stderr)
         return {"refuted": None, "insufficient": None,
                 "blocked": None, "holds": None}
-    except OSError:
+    except OSError as exc:
+        print(f"[scasp_probe] anchor={anchor} OSError: {exc}", file=sys.stderr)
         return {"refuted": None, "insufficient": None,
                 "blocked": None, "holds": None}
     finally:

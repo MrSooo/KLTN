@@ -1,0 +1,267 @@
+%% eval_final_results.tex — Kết quả thực nghiệm & phân tích lỗi
+%% Fragment độc lập, \input{} được vào luận văn mà không sửa proposal.tex / iea_aie2027.tex.
+%% Yêu cầu: \usepackage{booktabs, multirow} ở file gốc.
+
+% ======================================================================
+\section{Kết quả thực nghiệm trên bộ dữ liệu đánh giá}
+\label{sec:eval-final}
+
+Bộ dữ liệu \texttt{eval\_final.jsonl} gồm $N = 47$ câu hỏi, xây dựng từ 6 điều luật
+(Điều 35, 36, 37, 39, 46, 169 — Bộ luật Lao động 2019) và chia thành ba tập con:
+\texttt{dev\_migrated} (34 câu), \texttt{held\_out\_new} (10 câu) và
+\texttt{held\_out\_gold} (3 câu). 34 câu \texttt{dev\_migrated} được migrated và
+deduplicated từ \texttt{data/labor/eval\_labor\_expanded\_39.jsonl} (39 mục trừ 5 mục
+trùng lặp). 10 câu \texttt{held\_out\_new} là các ca grounded mới
+(\texttt{curated\_v4\_grounded}) phủ protections cho lao động nữ (Điều~37 Khoản~3),
+ngưỡng trợ cấp thôi việc (Điều~46) và lộ trình hưu trí (Điều~169). 3 câu
+\texttt{held\_out\_gold} (\texttt{lab\_gold\_b05}, \texttt{lab\_gold\_b13},
+\texttt{lab\_gold\_b24}) được port từ bộ 34 câu \texttt{data/eval\_dev/blld\_questions.json}
+sau khi loại 3 bản trùng ngữ nghĩa (\texttt{B06}, \texttt{B17}, \texttt{B26}) và 28 mục
+ngoài phạm vi 6 điều của kho tri thức (đương nhiên chấm dứt HĐLĐ --- Điều~34, tiền lương
+ngừng việc --- Điều~99, giấy phép lao động nước ngoài --- Điều~151--156, và đình công
+--- Điều~204--206).
+
+Bảng~\ref{tab:eval-distribution} liệt kê phân bố theo \emph{split}, \emph{gold\_verdict}
+và \emph{exception\_depth}.
+
+% ----------------------------------------------------------------------
+\subsection{Phân bố bộ dữ liệu đánh giá}
+\label{subsec:eval-distribution}
+
+\begin{table}[ht]
+\centering
+\caption{Phân bố bộ dữ liệu \texttt{eval\_final.jsonl} ($N = 47$) theo tập con,
+nhãn chuẩn (\texttt{gold\_verdict}) và độ sâu ngoại lệ ($d$).}
+\label{tab:eval-distribution}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+\textbf{Split} & $n$ & Concluded & Refuted & Insuf.\ Basis & Q/OoS \\
+\midrule
+dev\_migrated  & 34 & 19 & 6 & 4 & 5 \\
+held\_out\_new & 10 &  6 & 4 & 0 & 0 \\
+held\_out\_gold&  3 &  1 & 1 & 1 & 0 \\
+\midrule
+\textbf{held\_out} (gộp) & 13 &  7 & 5 & 1 & 0 \\
+\textbf{Tổng}  & 47 & 26 &11 & 5 & 5 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\caption{Phân bố theo độ sâu ngoại lệ ($d$) trên mỗi tập con.}
+\label{tab:eval-depth-dist}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+\textbf{Split} & $n$ & $d{=}1$ & $d{=}2$ & $d{=}3$ & $d{=}\texttt{null}$ \\
+\midrule
+dev\_migrated  & 34 & 17 & 11 & 5 & 1 \\
+held\_out\_new & 10 &  3 &  6 & 1 & 0 \\
+held\_out\_gold&  3 &  1 &  2 & 0 & 0 \\
+\midrule
+\textbf{Tổng}  & 47 & 21 & 19 & 6 & 1 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+% ----------------------------------------------------------------------
+\subsection{Kết quả thực nghiệm qua ba giai đoạn nâng cấp}
+\label{subsec:eval-results}
+
+Bảng~\ref{tab:eval-per-split} so sánh độ chính xác trên từng tập con qua ba cấu hình:
+\textbf{(i)}~Baseline Heuristic (\texttt{predict\_verdict()} --- tập quy tắc khởi tạo,
+chưa bổ sung Đ37.K2/K3 và kiểm tra ngưỡng, 30/47 = 63,8\%),
+\textbf{(ii)}~Static Article-Level s(CASP) (truy vấn \texttt{holds/1} ở mức điều luật,
+không có \texttt{case\_fact/1} riêng cho từng ca, 31/47 = 66,0\%),
+\textbf{(iii)}~Per-Case Grounded Prolog/s(CASP) (khởi tạo \texttt{case\_fact/1} riêng cho
+từng ca, có xét \texttt{blocked/1} và probe phủ định, 47/47).
+
+\begin{table}[ht]
+\centering
+\caption{Độ chính xác qua 3 giai đoạn theo tập con (Split).}
+\label{tab:eval-per-split}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+& & \multicolumn{2}{c}{\textbf{Baseline}} &
+  \multicolumn{2}{c}{\textbf{Static s(CASP)}} &
+  \multicolumn{2}{c}{\textbf{Per-Case Grounded}} \\
+\textbf{Split} & $n$ & đúng & \% & đúng & \% & đúng & \% \\
+\midrule
+dev\_migrated   & 34 & 24 & 70,6 & 24 & 70,6 & 34 & 100,0 \\
+held\_out\_new  & 10 &  5 & 50,0 &  6 & 60,0 & 10 & 100,0 \\
+held\_out\_gold &  3 &  1 & 33,3 &  1 & 33,3 &  3 & 100,0 \\
+\midrule
+\textbf{held\_out} (gộp) & 13 &  6 & 46,2 &  7 & 53,8 & 13 & 100,0 \\
+\textbf{Tổng}   & 47 & 30 & 63,8 & 31 & 66,0 & 47 & 100,0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ----------------------------------------------------------------------
+\subsection{Phân rã theo nhãn chuẩn và độ sâu ngoại lệ}
+\label{subsec:eval-per-verdict-depth}
+
+Bảng~\ref{tab:eval-per-verdict} và Bảng~\ref{tab:eval-per-depth} phân rã chi tiết hơn.
+Cột \textbf{Static s(CASP)} cho thấy khi chỉ dùng \texttt{holds/1} mức điều luật,
+mọi ca \texttt{Concluded} đều đúng (26/26) nhưng toàn bộ ca \texttt{Refuted} và
+\texttt{Insufficient Basis} đều sai (0/11 và 0/5) — vì \texttt{scasp\_verdict} tĩnh
+chỉ trả về \texttt{Concluded} hoặc \texttt{Quarantined/Out-of-Scope}.
+
+\begin{table}[ht]
+\centering
+\caption{Phân rã độ chính xác theo \texttt{gold\_verdict} qua 3 giai đoạn.}
+\label{tab:eval-per-verdict}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+& & \multicolumn{2}{c}{\textbf{Baseline}} &
+  \multicolumn{2}{c}{\textbf{Static s(CASP)}} &
+  \multicolumn{2}{c}{\textbf{Per-Case Grounded}} \\
+\textbf{gold\_verdict} & $n$ & đúng & \% & đúng & \% & đúng & \% \\
+\midrule
+Concluded              & 26 & 18 & 69,2 & 26 & 100,0 & 26 & 100,0 \\
+Refuted                & 11 &  3 & 27,3 &  0 &   0,0 & 11 & 100,0 \\
+Insufficient Basis     &  5 &  4 & 80,0 &  0 &   0,0 &  5 & 100,0 \\
+Q/OoS                  &  5 &  5 &100,0 &  5 & 100,0 &  5 & 100,0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\caption{Phân rã độ chính xác theo độ sâu ngoại lệ ($d$) qua 3 giai đoạn.}
+\label{tab:eval-per-depth}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+& & \multicolumn{2}{c}{\textbf{Baseline}} &
+  \multicolumn{2}{c}{\textbf{Static s(CASP)}} &
+  \multicolumn{2}{c}{\textbf{Per-Case Grounded}} \\
+\textbf{Depth} & $n$ & đúng & \% & đúng & \% & đúng & \% \\
+\midrule
+$d = 1$ & 21 & 16 & 76,2 & 14 & 66,7 & 21 & 100,0 \\
+$d = 2$ & 19 &  9 & 47,4 & 10 & 52,6 & 19 & 100,0 \\
+$d = 3$ &  6 &  4 & 66,7 &  6 &100,0 &  6 & 100,0 \\
+$d = \texttt{null}$ & 1 & 1 & 100,0 & 1 & 100,0 & 1 & 100,0 \\
+\bottomrule
+\end{tabular}
+
+Nhận xét từ Bảng~\ref{tab:eval-per-verdict}: ở chế độ Baseline, nhóm \texttt{Refuted}
+chỉ đạt 27,3\% (3/11) — nguyên nhân chính là các luật chặn \texttt{blocked/1} ở
+Điều~37 (K1, K2, K3) và Điều~36 (K3, K1\.\delta) chưa được kích hoạt khi truy vấn
+chỉ kiểm tra \texttt{holds/1}. Per-Case Grounded giải quyết triệt để vấn đề này
+bằng cách assert \texttt{case\_fact/1} cho từng ca rồi probe \texttt{blocked/1}
+riêng, nâng \texttt{Refuted} từ 27,3\% lên 100,0\%.
+
+Tương tự, nhóm \texttt{Insufficient Basis} giảm từ 80,0\% (Baseline) xuống 0,0\%
+(Static) rồi trở lại 100,0\% (Per-Case Grounded). Static s(CASP) không phân biệt
+được \texttt{Insufficient Basis} vì \texttt{scasp\_verdict} tĩnh luôn trả về
+\texttt{Concluded} cho mọi điều luật có \texttt{holds/1}. Per-Case Grounded khôi
+phục khả năng phát hiện thiếu dữ kiện qua probe \texttt{insufficient/1}.
+
+Độ sâu $d = 2$ (ngoại lệ lồng 2 tầng) là nhóm khó nhất ở Baseline (47,4\%).
+Per-Case Grounded đạt 100,0\% nhờ chuỗi suy diễn \texttt{exception\_of/2} kết hợp
+\texttt{blocked/1} trên từng ca riêng biệt.
+
+% ======================================================================
+\subsection{Phân tích lỗi kỹ thuật --- 17 ca sai lệch ở Baseline}
+\label{subsec:error-analysis}
+
+Bảng~\ref{tab:eval-errors} phân nhóm 17 ca Baseline dự đoán sai theo nguyên nhân
+kỹ thuật. Mỗi nhóm liên kết với các \texttt{id} đại diện và cơ chế sửa ở chế độ
+Per-Case Grounded.
+
+
+\begin{table}[ht]
+\centering
+\caption{Phân nhóm 17 ca sai lệch ở Baseline theo nguyên nhân kỹ thuật.}
+\label{tab:eval-errors}
+\begin{tabular}{@{}p{3.2cm}cp{7.5cm}@{}}
+\toprule
+\textbf{Nhóm nguyên nhân} & \textbf{SL} & \textbf{Ca đại diện \& mô tả} \\
+\midrule
+\textbf{(A)} Đ37.K1/K2/K3 \\
+chặn chưa kích hoạt
+& 4 &
+\texttt{lab\_d2\_006} (Đ37.K1 chặn Đ36 khi NLĐ đang điều trị),
+\texttt{lab\_new\_d37\_001} (Đ37.K3 chặn nữ mang thai),
+\texttt{lab\_new\_d37\_002} (Đ37.K3 chặn nuôi con $<$12 tháng),
+\texttt{lab\_gold\_b05} (Đ37.K2 chặn khi đang nghỉ phép năm).
+Baseline chỉ truy vấn \texttt{holds('LLD2019.D36')} mà không kiểm tra
+\texttt{blocked/1} qua Đ37, nên dự đoán \texttt{Concluded} thay vì \texttt{Refuted}. \\
+\midrule
+\textbf{(B)} Khoản điều kiện / \\
+ngoại lệ cấp dưới chưa phân giải
+& 3 &
+\texttt{lab\_d1\_005} (Đ36.K3: tự ý bỏ việc 5 ngày $\Rightarrow$ không cần báo trước),
+\texttt{lab\_new\_d36\_002} (Đ36.K1\.\delta: trừ thỏa thuận khác),
+\texttt{lab\_cf\_004} (phản thực tế: 30 ngày báo trước thuộc HĐ 12--36 tháng, không phải HĐ không xác định thời hạn). \\
+\midrule
+\textbf{(C)} Heuristic thiếu dữ kiện \\
+quá bảo thủ --- Đ169
+& 7 &
+\texttt{lab\_d1\_006}, \texttt{lab\_d2\_008}, \texttt{lab\_d2\_009},
+\texttt{lab\_d2\_010}, \texttt{lab\_d3\_005}, \texttt{lab\_cf\_005},
+\texttt{lab\_new\_d169\_001}.
+Các ca này có đủ \texttt{case\_fact/1} trong \texttt{concept\_book}
+(\texttt{du\_tuoi\_nghi\_huu}, \texttt{du\_dieu\_kien\_huong\_luong\_huu})
+nhưng heuristic Baseline không assert chúng vào ngữ cảnh truy vấn,
+nên trả về \texttt{Insufficient Basis} thay vì \texttt{Concluded}. \\
+\midrule
+\textbf{(D)} Ngưỡng ranh giới / \\
+phân biệt loại hợp đồng
+& 3 &
+\texttt{lab\_d1\_007} (heuristic ánh xạ sai loại HĐ $\Rightarrow$ \texttt{Refuted} thay vì \texttt{Concluded}),
+\texttt{lab\_new\_d46\_002} (Đ46: 06 tháng $<$ ngưỡng 12 tháng $\Rightarrow$ \texttt{Refuted}, Baseline trả \texttt{Insufficient Basis}),
+\texttt{lab\_gold\_b24} (Đ36.K1.e: 4 ngày $<$ ngưỡng 5 ngày $\Rightarrow$ \texttt{Insufficient Basis}, Baseline trả \texttt{Concluded}). \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Cơ chế sửa của Per-Case Grounded cho từng nhóm:
+\begin{itemize}
+\item \textbf{(A)}: Assert \texttt{case\_fact/1} rồi truy vấn \texttt{blocked('LLD2019.D36')}
+qua \texttt{exception\_of/2} $\Rightarrow$ phát hiện Đ37.K2/K3 chặn.
+\item \textbf{(B)}: Probe \texttt{holds/1} trên điều luật con (Đ36.K3, Đ36.K1\.\delta)
+với \texttt{case\_fact/1} đã assert $\Rightarrow$ phân giải đúng ngoại lệ cấp dưới.
+\item \textbf{(C)}: Per-Case Grounded assert toàn bộ \texttt{case\_fact/1} từ
+\texttt{concept\_book} vào ngữ cảnh Prolog trước khi truy vấn $\Rightarrow$ Đ169
+có đủ dữ kiện để kích hoạt \texttt{holds/1}.
+\item \textbf{(D)}: Probe \texttt{insufficient/1} kiểm tra điều kiện ngưỡng
+(\texttt{tu\_y\_bo\_viec\_5\_ngay} vs \texttt{tu\_y\_bo\_viec\_4\_ngay},
+\texttt{lam\_viec\_du\_12\_thang}) $\Rightarrow$ phân biệt đúng ranh giới.
+\end{itemize}
+
+
+% ======================================================================
+\subsection{Giới hạn phương pháp}
+\label{subsec:limitations}
+
+Kết quả 47/47 = 100\% cần được diễn giải kèm bốn ràng buộc phương pháp sau:
+
+\begin{enumerate}
+\item \textbf{Tách biệt suy diễn ký hiệu và trích xuất sự kiện từ văn bản tiếng Việt.}
+Điểm 100\% đánh giá suy diễn tất định trên các vị từ \texttt{concept\_book} đã chuẩn hóa;
+quy trình QA end-to-end từ câu hỏi văn bản tự do còn phụ thuộc thêm vào độ chính xác
+của bước trích xuất sự kiện bằng LLM (entity normalization, fact extraction).
+
+\item \textbf{Phạm vi kho tri thức giới hạn ở 6 điều.}
+Kho phủ 6 điều chấm dứt / nghỉ hưu của Bộ luật Lao động 2019
+(Điều 35, 36, 37, 39, 46, 169). Đây là lý do 28/34 câu hỏi vàng cũ
+(\texttt{blld\_questions.json}) rơi ngoài phạm vi và bị loại khỏi tập đánh giá.
+
+\item \textbf{Ngữ nghĩa phủ định khác nhau giữa hai chế độ truy vấn.}
+Static s(CASP) dùng phủ định nhận thức của \texttt{library(scasp)}
+(\texttt{-p}, phủ định cổ điển trong s(CASP)), trong khi Per-Case Grounded
+assert \texttt{case\_fact/1} dưới phép phủ định mặc định phân tầng
+(\emph{stratified negation-as-failure}) của SWI-Prolog
+(\texttt{op(900, fy, not)}). Tiền điều kiện không được assert sẽ ánh xạ
+sang \texttt{Insufficient Basis} mà không chặn nhánh mặc định \texttt{holds/1}.
+
+\item \textbf{Độ mịn của vị từ ngưỡng.}
+Các ca ranh giới như \texttt{tu\_y\_bo\_viec\_4\_ngay} (\texttt{lab\_gold\_b24})
+sử dụng vị từ đã rời rạc hóa sẵn (\texttt{tu\_y\_bo\_viec\_4\_ngay} vs
+\texttt{tu\_y\_bo\_viec\_5\_ngay}) thay vì ràng buộc số học liên tục
+CLP(Q) / CLP(FD). Mở rộng sang ràng buộc số học thực sự là hướng phát triển
+tiếp theo, không nằm trong phạm vi đánh giá hiện tại.
+\end{enumerate}
+
