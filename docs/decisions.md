@@ -6,7 +6,48 @@ Quy ước ghi: mỗi mục gồm **Quyết định**, **Lý do** và **Cái gi�
 
 Các mục A9, A10, A18, A19, A20, A28 là quy trình làm việc nội bộ giữa các phiên và không còn hiệu lực sau khi tài liệu được chuẩn hoá (A40); mã của chúng được giữ trống để các tham chiếu không đổi.
 
-Bố cục: **Phần I** quyết định về pipeline (A1 đến A53); **Phần II** quyết định ở mức từng bước nền (parse, refs, delegation và links, article_type, exceptions, versions, checks, graph, viewer); **Phần III** số đo và quan sát.
+**Cách đọc sổ này (A65).** Sổ là lịch sử và lý do, KHÔNG phải nguồn chân lý. Chân lý là mã, dữ liệu trên đĩa và Phần 0. Trước khi dựa vào một mục cũ phải kiểm lại trên mã hoặc đĩa; một quyết định cũ không tự đúng chỉ vì nó được ghi ở đây. Các mục về chuỗi trích 1.6A đến 1.9 (A38 đến A64) chịu QD-003 (đã bỏ cách trích cũ), nên chỉ còn là bối cảnh. Mục mới phải ghi ai quyết: `[CHỦ ĐỀ TÀI]` kèm lời trích hoặc ngày, hay `[ĐỀ XUẤT AGENT]` (chưa có hiệu lực). Chỉ mục `[CHỦ ĐỀ TÀI]` và Phần 0 ràng buộc.
+
+Bố cục: **Phần 0** quyết định hiện hành của chủ đề tài (mã QD); **Phần I** quyết định về pipeline (A1 đến A53); **Phần II** quyết định ở mức từng bước nền (parse, refs, delegation và links, article_type, exceptions, versions, checks, graph, viewer); **Phần III** số đo và quan sát.
+
+---
+
+# Phần 0. Quyết định hiện hành (chủ đề tài, 29/11/2026)
+
+Chép nguyên từ `.claude/QUYET_DINH.md` theo lời chủ đề tài 29/11 ("gom chung 1 sổ đi"); agent không thêm quyết định nào vào bảng. Phần này chỉ chủ đề tài ghi; agent nhắc khi gặp quyết định chưa ghi. Quyết định đã ghi chỉ được mở lại khi có bằng chứng mới, và lý do mở lại ghi ở cuối phần này.
+
+## Đã quyết
+| Mã | Quyết định | Lý do / bằng chứng |
+|---|---|---|
+| QD-001 | Luận văn gồm hai phần: (1) dựng KB gốc từ toàn bộ BLLĐ 2019; (2) update engine cập nhật KB theo văn bản hướng dẫn mới | Tôn chỉ luận văn |
+| QD-002 | LLM chỉ hỗ trợ trích ngữ nghĩa; kiến trúc không phụ thuộc một model cụ thể | Tôn chỉ luận văn |
+| QD-003 | Giữ cấu trúc hai phần của pipeline cũ; **bỏ** cách trích cũ (tách mệnh đề → đặt tên vị từ → quy tắc) | Gần 30 vòng sửa không tiến; `.claude/PIPELINE_REVIEW.md` mục 2 |
+| QD-004 | Phạm vi KB gốc: toàn bộ BLLĐ 2019 | |
+| QD-005 | Không dùng omni-prompt. Mỗi lời gọi LLM một tác vụ, đầu ra ít trường, trường nào cũng phải được dùng | Prompt cũ cồng kềnh, cụt, dễ ảo giác |
+| QD-006 | Lưu trace cho mọi lời gọi LLM | Để biết lỗi nằm ở đâu |
+| QD-007 | Hạn chế sửa prompt. Trước mốc báo cáo, mỗi bước sửa tối đa một vòng | Sửa lắt nhắt dẫn tới vòng lặp và tốn thời gian chạy lại |
+| QD-008 | Giữ các bước máy 1.1–1.5 và 2.2–2.4 | Tất định, có test |
+| QD-009 | Gold đánh giá giữ kín với agent; chủ đề tài tự chấm | Tránh chỉnh prompt cho khớp gold |
+| QD-010 | Chấp nhận kết quả xấu để báo cáo; ưu tiên số đo trung thực và biết lỗi nằm ở tầng nào | |
+
+## Chưa quyết
+| Mã | Câu hỏi | Phương án | Quyết định |
+|---|---|---|---|
+| QD-011 | Cách trích ở bước dựng KB gốc | (a) LLM chọn mẫu câu và khoảng chữ, máy lắp luật lệ; (b) luật lệ có kiểu, mỗi lời gọi một Khoản; (c) thử cả hai trên một Chương rồi chọn | |
+| QD-012 | Bộ khái niệm ở quy mô bộ luật | (a) một bộ toàn cục, chỉ thêm không sửa; (b) mỗi Chương một bộ, cộng bộ vai cơ bản dùng chung | |
+| QD-013 | "Cụ thể thắng chung" và ưu tiên giữa `phai`, `-phai`, `cam` | Tiên đề máy / mã hoá tay theo quy ước | |
+| QD-014 | Có giữ tiên đề "cấm thắng được" không, phạm vi ra sao | | |
+| QD-015 | Ngày mặc định cho câu hỏi không có ngày | | |
+| QD-016 | Chương dùng ở lần thử đầu | Đề xuất: Chương III (hợp đồng lao động) | |
+| QD-017 | Ngưỡng: tỉ lệ sai do người đánh dấu khi duyệt mẫu | ≤ ___ % | |
+| QD-018 | Ngưỡng: tỉ lệ trượt cổng | ≤ ___ % | |
+| QD-019 | Trần token vào/ra cho mỗi loại lời gọi; luật chia khi vượt trần | | |
+| QD-020 | Duyệt `.claude/QUY_UOC.md` lên v1 | | |
+
+[THÊM, agent, không phải lời chủ đề tài] QD-014: `docs/design/typed_rules.md` mục 2.4 và A64 ghi chủ đề tài duyệt "cấm thắng được" ngày 28/11 cho lần thử trên lát 8 Điều; QD-014 hỏi về phạm vi rộng hơn. Chưa rõ A64 vẫn đứng hay đang mở lại; chờ chủ đề tài.
+
+## Mở lại
+(chưa có)
 
 ---
 
@@ -798,3 +839,57 @@ Chờ ckey (27/11, user: "chờ 900s lâu quá"): lượt 072 của 1.6B treo 16
 **Kết quả** (`docs/run_reports/typed_rules/typed_rules_slice_report.md`). 16 câu trong lát; mốc `tach2` 7/8/7. M1 16/16. M2 (gold luật lệ, LLM dịch) 14/15/13. M3 lần 1: KB do LLM dựng khớp nghĩa gold 34/69 đơn vị (49%), 18 sai kết luận, cổng không bắt. M4 lần 1 13/16; lần 2 dừng vì tuyến trả 402 `billing_error`, lần 3 chưa chạy. M5: G4 trên luật lệ `tach2` báo 91% đơn vị, bắt 2/4 lỗi đã biết. Chi phí 260 VND.
 
 **Hệ quả.** Biểu diễn diễn đạt được cả 16 câu; dịch câu hỏi tốt khi KB đúng (M2 là trần, bộ khái niệm gold sát dữ kiện chuẩn), yếu hơn với bộ khái niệm do LLM dựng (B03, B25 phi null ở M4); tầng trích luật lệ là chỗ nghẽn và chưa có cổng máy kiểm nghĩa. Chưa áp cho toàn bộ luật. Chờ chủ đề tài quyết các điểm ở mục 4 của báo cáo.
+
+## A65. Nhận `.claude/AGENT_RULES.md` và `.claude/PIPELINE_REVIEW.md` làm luật làm việc (29/11, chủ đề tài: "cho thành luật và cách làm việc đi")
+
+**Lệch (đặt lên đầu).** (1) Lời chủ đề tài không chọn từng chỗ lệch a-g mà agent nêu trong chat; các chỗ a, c, e, g dưới đây là đề xuất mặc định của agent [THÊM], còn d và f là đảo vai trò hay quyết định cũ, ghi theo chữ của hai file; chủ đề tài chưa xác nhận riêng từng chỗ. (2) Hai file vẫn chưa commit (chưa được bảo).
+
+**Bối cảnh.** Hai file do phiên review ngoài soạn, nói nguyên nhân vòng lặp gần 30 vòng sửa (thước đo do LLM soạn, cổng hình dạng báo như kiểm đúng, quy ước mã hoá chưa tồn tại) và đặt luật cứng cùng khung pipeline A/B/C. Trước A65 không tài liệu nào của repo nhắc tới chúng.
+
+**Quyết định.**
+- Hai file có hiệu lực như luật làm việc, bổ sung cho `.claude/CLAUDE.md` và `CLAUDE.local.md`. Lệch giữa các nguồn thì `CLAUDE.local.md` thắng; lệch khác thì dừng và hỏi.
+- a) `QUYET_DINH.md` trong hai file nghĩa là Phần 0 của `docs/decisions.md`; chủ đề tài xác nhận 29/11 ("gom chung 1 sổ đi") sau khi tự tạo `.claude/QUYET_DINH.md`, nên nội dung đã chép vào Phần 0 và file kia không còn là nơi ghi (chờ chủ đề tài xoá, agent không xoá).
+- b) `QUY_UOC.md` và `SO_LOI.md` do chủ đề tài tạo ngày 29/11 ở `.claude/` (tên chữ hoa, trái `CONTRIBUTING.md` mục 1; giữ nguyên tên và vị trí, chưa quyết đổi). `traces/<buoc>/` chưa tạo. Còn mở: mã đọc `QUY_UOC.md` bằng cách nào (parse bảng markdown hay file dữ liệu riêng), và `QUY_UOC.md` trùng vai một phần với `docs/design/typed_rules.md` (khi lệch, `QUY_UOC.md` v1 thắng về mẫu câu).
+- c) Tên bước: giữ 1.x/2.x của repo. A0-A7, B, C của review là khung đề xuất; khi viết thẻ cho một bước thì ghi cả hai tên. Chữ A của bước không lẫn với mã quyết định `A<số>`.
+- d) Chữ prompt: từ nay agent chỉ soạn diff đề xuất, không tự sửa file prompt; mỗi thay đổi là một phiên bản mới (đã là luật `PROMPT_VERSION`).
+- e) Báo cáo: dùng nhãn `[ĐÃ CHẠY]/[ĐỌC MÃ]/[ĐỀ XUẤT]/[CHƯA ĐO]`, tối đa 1 trang, và mục "Phản biện" (quy tắc 8 của `CLAUDE.local.md`) có hai dòng con "Điều tôi không chắc", "Điều tôi không đồng ý với chủ đề tài".
+- f) Không dùng nữa để nhận hay bỏ một thay đổi: bộ 34 câu dev cũ, gold luật lệ lát 8 Điều, phân loại M3, lời nhắc dịch có danh sách đầu luật lệ, khoá chặn gộp. Điều này đảo dòng của `docs/status.md` mục A61 ("một bản sửa KB chỉ tính là tốt hơn khi điểm trên bộ này tăng"). File dữ liệu giữ nguyên, không xoá. Các số cũ (14,7/34, 34/69) chỉ còn là tham khảo, không phải bằng chứng.
+- g) Chạy LLM: vẫn không chạy `--llm live` khi chưa được bảo, kể cả khi luật đo lường đòi chạy 3 lần hay thử nhỏ 5 đầu vào.
+- Khung `PIPELINE_REVIEW.md` mục 6 và lộ trình mục 8 vẫn chỉ là đề xuất: chưa có thẻ đặc tả nào được duyệt, 5 câu M0 (mục 9) chưa quyết, nên chưa viết mã cho bước nào theo khung.
+
+**Cái mất.** (1) Bộ 34 câu từng là thước đo duy nhất; bỏ nó thì cho tới khi có gold kín do người viết, không có con số nào để nhận hay bỏ một thay đổi. (2) Chậm hơn: mỗi prompt cần diff được duyệt, mỗi bước có LLM phải chạy ít nhất 3 lần (tốn hạn mức, mỗi lần cần chủ đề tài bảo). (3) Luật nằm ở bốn nơi (`.claude/CLAUDE.md`, `CLAUDE.local.md`, hai file mới), dễ lệch nhau. (4) Hai file chưa commit nên máy khác chưa có.
+
+**Chưa kiểm / còn mở.** Bộ test trên nhánh `v4_final` chưa chạy lại (lần cuối 17/18 ngày 27/11, nhánh khác); `docs/status.md` còn ghi nhánh `v3_refactor`; số 41.030 token cụt và 260 VND trong review chưa tìm được nguồn. Chưa cập nhật `docs/status.md` (ngoài phạm vi bước này).
+
+## A66. Framework chung, lát đầu là trace của lớp gọi LLM, trace chỉ ghi tên model (29/11, `[CHỦ ĐỀ TÀI]`)
+
+**Lệch (đặt lên đầu).** Hai điều dưới đây lệch `AGENT_RULES.md` mục 4.7 (ghi tuyến gọi vào trace) và 4.8 (lưu raw response); chủ đề tài chọn lệch.
+
+**Lời chủ đề tài (trích nguyên).**
+- "framework chung chứ, BLLĐ là KB gốc": framework không gắn cứng BLLĐ; BLLĐ là KB gốc (khớp QD-004).
+- "trace (a)": ĐÃ BỎ ngày 30/11 (chủ đề tài: "lát cái gì đó ... thời gian đã gấp rồi còn vòng vo nữa?"); không làm việc bổ sung trace. Stream của nhánh ckey đã có sẵn (`llm_client.py:399-401`).
+- "lưu raw response không hợp lý" (khi dùng ckey) và "trace chỉ cần ghi lại deepseek là được không cần phải ghi cả họ ckey ra đâu": trace không lưu raw response, không lưu tuyến hay nhà cung cấp; chỉ ghi tên model.
+- "Luật chia nhỏ ok rồi. t đồng ý": chủ đề tài đồng ý luật trần token và chia nhỏ ở `AGENT_RULES.md` mục 4.4. Mục này chưa làm gì cho luật đó (mã hiện chưa có trần token vào).
+- "xoá đi": chủ đề tài bảo xoá `.claude/QUYET_DINH.md`. Agent đã so 20/20 dòng QD khớp với Phần 0 nhưng lệnh xoá bị hệ thống chặn quyền, nên file CHƯA bị xoá; chờ chủ đề tài tự xoá hoặc cấp quyền. File đó chưa từng được git theo dõi, nên xoá là không khôi phục được; Phần 0 là bản còn lại.
+- "chắc t sẽ đổi sang ... deepseek-v4.1-flash ... để tăng tốc": ý định, CHƯA chốt, chưa đổi cấu hình.
+
+**Cái mất.** [THÊM, agent] Không có raw response nên khi đầu ra không phải JSON thì không xem lại được chữ gốc (chỉ còn thông báo lỗi). Không ghi tuyến nên hai tuyến cùng tên model không phân biệt được ở trace (tên model do máy chủ trả về vẫn được lưu cạnh tên model đã yêu cầu).
+
+## A67. Ngưỡng chọn cách trích, mẫu câu mới, Q6/Q7 (30/11)
+
+- `[CHỦ ĐỀ TÀI]` "ok X = 80": dùng cách (a) (LLM chọn mẫu câu trong bảng và chỉ khoảng chữ, máy lắp luật lệ) nếu ít nhất 80% đơn vị biểu diễn đúng bằng bảng, đo bằng người đọc mẫu có seed; dưới 80% thì cách (b). Mẫu số và cỡ mẫu CHƯA chốt; `[ĐỀ XUẤT AGENT]`: chỉ tính đơn vị người đọc xác định là có quy tắc, cỡ mẫu ghi trước khi chạy.
+- `[CHỦ ĐỀ TÀI]` "nếu không phình thì cứ thêm mẫu": agent ghi 2 dòng chờ duyệt vào `.claude/QUY_UOC.md` mục 4 (sự kiện dẫn tới trạng thái; mức số thay Q3). Hoãn, để vào "khác": công thức tính, quy tắc chọn, "áp dụng như" (khoảng 16 đơn vị BLLĐ). Căn cứ: kiểm kê 30/11 (regex trên 871 đơn vị, rồi một người đọc Opus đọc tay 412 đơn vị chưa khớp; là đề xuất, không phải số đo).
+- `[ĐỀ XUẤT AGENT]`, chờ chủ đề tài (chủ đề tài 30/11: Q6 "giống phần phụ của 1 mẫu hơn ... không chắc"): Q6 và Q7 không nằm trong tập mã LLM chọn. Q6 lấy từ cạnh của bước 1.5 lúc biên dịch (BLLĐ: 43 đơn vị có cạnh, 2 đơn vị chưa có: D188.K1, D24.K3; chưa kiểm việc nối nút điều kiện tới đơn vị đích), Q7 lấy từ bước 1.3.
+- `[CHỦ ĐỀ TÀI]` 30/11 "bộ toàn cục": bộ khái niệm (QD-012) là một bộ toàn cục; mỗi lời gọi chỉ thấy tối đa khoảng 15 ứng viên do máy lấy (khớp cặp âm tiết với các dạng chữ đã gặp, cộng khái niệm của đơn vị nối qua cha, cùng Điều, `refers_to`, `exception_of`, `details`, lọc theo loại). Độ phủ của việc lấy ứng viên chưa đo.
+- `[CHỦ ĐỀ TÀI]` 30/11 "duyệt": 2 mẫu mới ở `QUY_UOC.md` mục 4 có hiệu lực.
+- `[CHỦ ĐỀ TÀI]` 30/11 "đồng ý chỉ tính đơn vị quy tắc": mẫu số của X là các đơn vị người đọc xác định là có quy tắc. `[ĐỀ XUẤT AGENT]` cỡ mẫu: rút ngẫu nhiên có seed trong Chương III (227 đơn vị) tới khi đủ 60 đơn vị có quy tắc; độ chính xác khoảng ±10 điểm phần trăm ở mức 80%.
+- `[CHỦ ĐỀ TÀI]` 30/11 "xác nhận các phần đóng băng này và cho phép bro sửa quy ước": đóng băng như dòng dưới; agent đã sửa `QUY_UOC.md` lên v1 (sửa ví dụ Q2, ghi tập mã). Cỡ mẫu 60 đơn vị có quy tắc theo đề xuất ở trên (chủ đề tài: "cỡ mẫu bro đề xuất đi").
+- (đề xuất cũ, nay đã được xác nhận) đóng băng bảng mẫu v1 (có quyền, phải, không cần, cấm gồm "chỉ được", định nghĩa, sự kiện dẫn tới trạng thái, mức số; cộng `khong_quy_tac`, `khac`), Q6/Q7 do máy; không thêm mẫu và không kiểm kê thêm cho tới khi có kết quả thử.
+
+## A68. Sửa bước 1.1: đoạn không ký hiệu giữa hai điểm thuộc điểm đứng trước (30/11, `[CHỦ ĐỀ TÀI]` "sửa ngay đi"); nằm ở nhánh riêng, CHƯA gộp
+
+**Lệch (đặt lên đầu).** Bản sửa làm hỏng 15 test của chuỗi trích cũ (`test_clause_roles.py`, `test_concepts_names.py`) vì cache và gold của chuỗi cũ khoá theo chữ đơn vị (D36.K1, D174.K1 đổi chữ, replay 1.6A còn 202/204 lô; `KeyError: 'BLLD_45-2019.D174.K1.e#2'`). Trên kết quả parse cũ, hai bộ test đó qua 0 lỗi. Chủ đề tài chọn: bản sửa commit ở nhánh `fix/parse-doan-giua-diem`; `v4_final` giữ parse cũ. Việc còn lại (gộp và gỡ test của chuỗi cũ, hay giữ) chưa quyết.
+
+**Quyết định.** Trong `parse.py`, đoạn không nhãn (không phải gạch đầu dòng) mà dòng có nhãn kế tiếp là một Điểm thì gắn vào Điểm đứng trước; đoạn sau Điểm cuối vẫn vào Khoản như cũ (đặc tả chưa nói đoạn đuôi thuộc đâu). Test mới `test_para_between_two_diem_goes_to_previous_diem`; `test_parse.py` 18/18.
+
+**Kết quả.** 41 đơn vị đổi chữ trên 18 văn bản (BLLĐ: D36.K1, D36.K1.b, D174.K1, D174.K1.c, .e, .g; còn lại ở ND 135, 145, 152, 219, TT 10, VBHN 125). Agent đọc tay các đoạn được chuyển ở văn bản ngoài BLLĐ: đều là phần tiếp của điểm trước (ND_145 D96.K1.a và D103.K1.a tự ghi "mức quy định tại điểm này"). Không chắc: TT_10 D3.K5.c2 (đoạn có thể thuộc điểm c chứ không thuộc c2).

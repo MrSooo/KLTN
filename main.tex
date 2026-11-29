@@ -1,0 +1,358 @@
+% LLNCS manuscript -- Section 3 drafted; other sections are placeholders.
+\documentclass[runningheads]{llncs}
+%
+\usepackage[T5,T1]{fontenc}   % T5 only for Vietnamese phrases (see \vi below); T1 stays the main encoding
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath}       % load before newtxmath
+\usepackage{newtxtext}
+\usepackage[varvw]{newtxmath}
+%
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+%
+% If you use the hyperref package, please uncomment the following lines
+% to display URLs in blue roman font according to Springer's eBook style:
+%\usepackage{color}
+%\renewcommand\UrlFont{\color{blue}\rmfamily}
+%\urlstyle{rm}
+
+% ---------------------------------------------------------------------
+% Vietnamese phrases: newtx has no T5 fonts, so switch to Times (ptm) in
+% T5 encoding, which is visually consistent with the main Times text.
+\newcommand{\vi}[1]{{\fontencoding{T5}\fontfamily{ptm}\selectfont #1}}
+
+% Placeholder for sections still to be written.
+\newcommand{\tbw}[1]{\noindent\textit{[To be written: #1]}}
+
+% ---------------------------------------------------------------------
+% Notation
+% KB components (sets)
+\newcommand{\KB}{\mathcal{K}}
+\newcommand{\Docs}{\mathcal{D}}
+\newcommand{\Units}{\mathcal{U}}
+\newcommand{\Vers}{\mathcal{V}}
+\newcommand{\Edges}{\mathcal{E}}
+\newcommand{\Preds}{\mathcal{P}}
+\newcommand{\Rules}{\mathcal{R}}
+\newcommand{\Quar}{\mathcal{Q}}
+\newcommand{\Deleg}{\Delta}
+\newcommand{\StatusSet}{\Sigma}
+% Document and version attributes
+\newcommand{\tiss}{t_{\mathrm{iss}}}
+\newcommand{\teff}{t_{\mathrm{eff}}}
+\newcommand{\tfrom}{t_{\mathrm{from}}}
+\newcommand{\tto}{t_{\mathrm{to}}}
+\newcommand{\attr}[1]{\mathit{#1}}
+% Operators
+\DeclareMathOperator{\src}{src}
+\DeclareMathOperator{\Update}{Update}
+% Statuses and relation types (sans-serif, usable in text and math)
+\newcommand{\st}[1]{\textsf{#1}}
+\newcommand{\rel}[1]{\textsf{#1}}
+\newcommand{\inforce}{\st{in\_force}}
+\newcommand{\notyet}{\st{not\_yet}}
+\newcommand{\pending}{\st{pending}}
+\newcommand{\suspended}{\st{suspended}}
+\newcommand{\expired}{\st{expired}}
+\newcommand{\refersto}{\rel{refers\_to}}
+\newcommand{\basedon}{\rel{based\_on}}
+\newcommand{\details}{\rel{details}}
+\newcommand{\exceptionof}{\rel{exception\_of}}
+\newcommand{\overrides}{\rel{overrides}}
+% ---------------------------------------------------------------------
+
+\begin{document}
+%
+\title{Contribution Title}
+%
+%\titlerunning{Abbreviated paper title}
+%
+\author{First Author\inst{1} \and
+Second Author\inst{2}}
+%
+\authorrunning{F. Author et al.}
+%
+\institute{Institution 1 \and Institution 2}
+%
+\maketitle
+%
+\begin{abstract}
+\tbw{abstract, 150--250 words.}
+
+\keywords{Keyword 1 \and Keyword 2 \and Keyword 3.}
+\end{abstract}
+
+% =====================================================================
+\section{Introduction}\label{sec:intro}
+\tbw{Introduction.}
+
+% =====================================================================
+\section{Related Work}\label{sec:related}
+\tbw{Related Work.}
+
+% =====================================================================
+\section{Proposed Framework}\label{sec:framework}
+
+% ---------------------------------------------------------------------
+\subsection{Problem Formulation and Knowledge Base Model}\label{sec:formulation}
+
+The system converts primary laws and their sub-law documents into a
+knowledge base (KB) that accounts for issuance and effective dates, in
+order to answer date-specific legal questions with supporting legal
+grounds. Each time a new sub-law document is ingested, only the affected
+knowledge is updated, without human review. For example, consider a
+foreign expert working in Vietnam for 45 days. Before 7 August 2025, the
+permit threshold under Decree No.~152/2020/NĐ-CP was under 30 days;
+after this date, the threshold is under 90 days under Decree
+No.~219/2025/NĐ-CP. The conclusion therefore depends on the date of the
+event; if this date is not specified, the system uses the query date by
+default.
+
+Each legal document is represented as a tuple
+\begin{equation}\label{eq:doc}
+  d = (\attr{id}, \attr{issuer}, \ell, \tiss, \teff),
+\end{equation}
+where $\attr{id}$ is the identifier, $\attr{issuer}$ is the issuing
+authority, $\ell$ is the rank in the hierarchy of legal effect, $\tiss$
+is the issuance date, and $\teff$ is the effective date. A document is
+decomposed into legal units $u$: Articles, Clauses, Points, or appendix
+rows. Each unit has a hierarchical code and a parent--child relation that
+preserves the document structure. Unit content is versioned as
+\begin{equation}\label{eq:version}
+  v = (u, \attr{text}, I_v, \sigma_v), \qquad I_v = [\tfrom, \tto),
+\end{equation}
+where $\attr{text}$ is the content, $I_v$ is the validity interval, and
+$\sigma_v \in \StatusSet$ is the legal status, with
+\begin{equation}\label{eq:status}
+  \StatusSet = \{\inforce, \notyet, \pending, \suspended, \expired\}.
+\end{equation}
+The upper bound $\tto$ may be $\infty$. When content changes, the old
+version's validity interval is closed rather than deleted, preserving
+history and enabling point-in-time retrieval.
+
+The KB state is represented as
+\begin{equation}\label{eq:kb}
+  \KB = (\Docs, \Units, \Vers, \Edges, \Deleg, \Preds, \Rules),
+\end{equation}
+where $\Docs$, $\Units$, and $\Vers$ are the sets of documents, legal
+units, and versions, respectively; $\Edges$ is the set of typed edges
+$(s, p, o)$ representing relations between components;
+$\Deleg \subseteq \Units$ contains the units of a law that delegate
+detailed regulation to subordinate authorities; $\Preds$ is the
+predicate registry; and $\Rules$ is the set of inference rules. Each
+rule $r \in \Rules$ is linked to exactly one source version $\src(r)$.
+Ingesting a document $d$ is an update event
+$\KB' = \Update(\KB, d)$, applied in order of effective date. By design,
+the inference program at time $\tau$ contains only rules whose source
+version is in force at $\tau$ and that are not quarantined:
+\begin{equation}\label{eq:program}
+  \Pi_\tau = \bigl\{\, r \in \Rules \;:\; \tau \in I_{\src(r)},\;
+    \sigma_{\src(r)} = \inforce,\; r \notin \Quar \,\bigr\},
+\end{equation}
+where $\Quar \subseteq \Rules$ denotes the set of quarantined rules.
+
+% ---------------------------------------------------------------------
+\subsection{Pipeline Overview}\label{sec:pipeline}
+
+The system has two layers: a deterministic structural layer and an
+LLM-based knowledge layer. The update engine sits between them,
+receiving new documents and their update directive sentences to adjust
+the KB versions. The processing flow is: new document $\rightarrow$
+structural layer $\rightarrow$ update engine $\rightarrow$ knowledge
+layer $\rightarrow$ inference program at time $\tau$, $\Pi_\tau$
+$\rightarrow$ question answering (Fig.~\ref{fig:pipeline}). The LLM is
+used only to support semantic understanding or cases outside the scope
+of the deterministic rules; however, every LLM output must pass an
+automated verification gate before entering the KB.
+
+\begin{figure}[t]
+  \centering
+  % TODO: replace the placeholder with \includegraphics[width=\textwidth]{fig1}
+  \fbox{\parbox[c][4cm][c]{0.9\textwidth}{\centering Fig.~1 placeholder: pipeline diagram}}
+  \caption{Diagram of the processing pipeline. Box colours distinguish
+  symbolic and LLM-based components; gate boxes check LLM outputs.}
+  \label{fig:pipeline}
+\end{figure}
+
+% ---------------------------------------------------------------------
+\subsection{Structural Layer}\label{sec:structural}
+
+The structural layer converts each ingested legal document into a graph
+of units and relations in $\Edges$. The document is segmented along the
+hierarchy Chapter--Section--Article--Clause--Point, and each unit is
+identified by its position in the document. The system checks numbering
+continuity at each level; a document with broken numbering is rejected
+rather than having missing parts guessed. For each reference phrase, the
+system produces exactly one outcome: a relation $(s, \refersto, o)$ when
+the target is identified; a pending-target relation when the referenced
+document is not yet in the KB; or an unresolved record with its reason.
+
+For sub-law documents, the system identifies $\Deleg$, the set of
+provisions delegating detailed regulation, via constructions such as
+``\vi{do Chính phủ quy định}'' (``as prescribed by the Government''). The
+$\basedon$ relation links a sub-law document to the documents or
+provisions cited in its legal basis for issuance; the $\details$
+relation links it to the Article containing the delegated provision.
+When the scope of regulation does not specify the target provision, the
+LLM may only select a provision in $\Deleg$ and cannot propose targets
+outside this set. A $\details$ relation is accepted only if an
+independent run with a different model selects the same Article and
+keywords from the scope of regulation appear in that Article. If either
+condition fails, the relation is quarantined.
+
+Each Article is assigned one of five types: content, definition,
+effect--transitional, procedural, or competence. Types are first
+identified by heading patterns; the LLM handles the remaining cases. A
+label that excludes an Article from rule extraction must be confirmed by
+a second model, to limit rules missed due to misclassification. Finally,
+exception clauses with references are represented as
+$(s, \exceptionof, o)$, where $s$ is the unit stating the exception and
+$o$ is the unit containing the excepted rule.
+
+% ---------------------------------------------------------------------
+\subsection{Update Engine}\label{sec:update}
+
+The update engine receives a new document and identifies the directives
+affecting the KB. Directives are extracted from the effect--transitional
+and content Articles of the amending document. Each directive sentence
+is first parsed with deterministic patterns into a triple of verbs,
+target unit set, and update content. The result is mapped to an
+operation group in Table~\ref{tab:update-ops}. For sentences matching no
+pattern, the LLM proposes an operation type from the defined set. If
+classification still fails, the sentence is marked undetermined and the
+related units are quarantined to prevent incorrect updates.
+
+Repeal and amendment operations do not delete old data; they close the
+current version at the time specified by the directive, by default the
+effective date $\teff$ of the new document. If replacement content
+exists, the system opens a corresponding version. When a directive
+declares that some content of an old document expires without
+specifying Article numbers, the system closes the Chapters whose
+headings match the topic; Chapters with generic headings are set to
+$\suspended$ because their scope is undetermined. This mechanism is
+applied to close the provisions on foreign workers in Decree
+No.~152/2020 from 7 August 2025, as described in
+Sect.~\ref{sec:formulation}.
+
+To bound processing, the system computes the affected set
+\begin{equation}\label{eq:affected}
+  A(d) = T(d) \cup N\bigl(T(d)\bigr),
+\end{equation}
+where $T(d)$ is the set of units directly targeted by the directives of
+document $d$, and $N(S)$ contains the units linked to a unit set $S$ via
+$\details$, $\refersto$, or $\exceptionof$, or via a shared concept
+(Sect.~\ref{sec:knowledge}). Propagation is limited to one hop. The
+system re-extracts concepts, implicit exceptions, and rules only within
+the affected set, then performs checking and repair for at most two
+rounds and quarantines failing cases. Full KB reconstruction serves as
+the reference; both modes must yield the same $\Pi_\tau$ for the same
+query time $\tau$.
+
+\begin{table}[t]
+  \caption{Update operation groups.}\label{tab:update-ops}
+  \centering
+  \small
+  \renewcommand{\arraystretch}{1.15}
+  \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.27\textwidth}
+                                   >{\raggedright\arraybackslash}X
+                                   >{\raggedright\arraybackslash}p{0.30\textwidth}@{}}
+    \toprule
+    \textbf{Operation group} & \textbf{Directive pattern} & \textbf{Effect on versions and status} \\
+    \midrule
+    Amendment, supplementation, phrase replacement
+      & ``\vi{Sửa đổi, bổ sung \ldots{} như sau}'' (``amend and supplement \ldots{} as follows''),
+        ``\vi{Thay cụm từ \ldots}'' (``replace the phrase \ldots'')
+      & close old version, open new version \\
+    Repeal or replacement of an entire document
+      & sentence stating that a document or unit expires from a given date
+      & $\tto$ set to that date; all versions of the object closed \\
+    Topic-based expiry
+      & sentence stating that some content expires, without Article numbers
+      & close Chapters matching the topic; generic Chapters set to $\suspended$ \\
+    Conditional effect
+      & sentence stating the event that conditions effect
+      & $\pending$ until the condition is triggered \\
+    Time-limited effect, substitute application
+      & sentence stating application in place of a provision until a given date
+      & bounded validity interval; $\overrides$ relation effective only within the interval \\
+    Transitional provisions
+      & sentence stating continued application of old provisions
+      & retained as a unit \\
+    Catalogue supplementation
+      & sentence adding rows to a catalogue
+      & add rows; old rows unchanged \\
+    Sub-law document filling $\Deleg$
+      & scope-of-regulation Article
+      & $\details$ relation \\
+    Other types (retroactivity, suspension, correction, renumbering)
+      & --
+      & described per type in the appendix \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+% ---------------------------------------------------------------------
+\subsection{Knowledge Layer}\label{sec:knowledge}
+
+The knowledge layer converts each version of content and definition
+Articles into inference rules in $\Rules$. The predicate registry
+$\Preds$ links rules across units. From each unit, the LLM extracts
+subject, condition, exception, and conclusion phrases; only phrases
+appearing verbatim in the unit are accepted. The result is checked by an
+independent extraction with a different model. A predicate
+$X \in \Preds$ is classified as a \emph{concept} if some unit defines
+the conditions under which $X$ holds; otherwise, $X$ is an
+\emph{input}, i.e., a fact supplied by the user. Two units are
+\emph{concept-linked} if they use the same concept or one defines a
+concept used by the other. Pairs of units using the same concept are
+implicit-exception candidates. For each pair, the LLM either proposes an
+$\exceptionof$ relation with a verbatim evidence sentence or determines
+that no such relation exists.
+
+The LLM generates s(CASP) rules for each unit version, using only
+predicates in $\Preds$ that belong to that unit and its concept-linked
+units. At query time, $\Pi_\tau$ selects the rules of the versions in
+force. Rules of an exception unit take precedence and block rules of the
+base unit via $\exceptionof$. For rule pairs with conflicting
+conclusions but no exception relation, the system applies the precedence
+order of Article~58 of Law No.~64/2025/QH15: the document with higher
+legal effect prevails under Clause~3; for the same issuing authority,
+the later-issued document prevails under Clause~4; document-specific
+precedence rules are declared in the configuration under Clause~6.
+Conflicts unresolvable by these criteria are quarantined.
+
+Rules producing errors during scanning are passed to the LLM for repair,
+for at most two rounds. A repair is accepted only if it compiles
+successfully and introduces no new errors; otherwise, the rule is
+quarantined, i.e., added to $\Quar$ and thus excluded from the rule set
+used for inference.
+
+% =====================================================================
+\section{Method Details}\label{sec:method}
+\tbw{detailed description of how each component is implemented.}
+
+% =====================================================================
+\section{Experiments}\label{sec:experiments}
+\tbw{Experiments.}
+
+% =====================================================================
+\section{Conclusion}\label{sec:conclusion}
+\tbw{Conclusion.}
+
+% =====================================================================
+\begin{credits}
+\subsubsection{\ackname}
+\tbw{acknowledgments.}
+
+\subsubsection{\discintname}
+\tbw{disclosure of interests.}
+\end{credits}
+
+% ---- Bibliography ----
+% \tbw{references.} Use BibTeX with the splncs04 style:
+% \bibliographystyle{splncs04}
+% \bibliography{references}
+
+\end{document}

@@ -2,6 +2,8 @@
 
 Dự án: cơ sở tri thức Bộ luật Lao động thích nghi theo ngày hiệu lực. Đọc trước khi làm việc: `README.md`, `CONTRIBUTING.md`, `docs/status.md`, rồi `docs/design/pipeline_design.md` và `docs/decisions.md` khi đụng tới một bước.
 
+Luật làm việc bổ sung (nhận ở A65, `docs/decisions.md`): đọc `.claude/AGENT_RULES.md` và `.claude/PIPELINE_REVIEW.md` trước khi làm việc; sổ quyết định chỉ có một, là `docs/decisions.md` (Phần 0 là quyết định hiện hành của chủ đề tài; các mục cũ chỉ là lịch sử, phải kiểm lại trên mã và đĩa trước khi dựa vào). `QUYET_DINH.md` nhắc trong các file đó nghĩa là Phần 0 (A65). Lệch với `CLAUDE.local.md` thì theo `CLAUDE.local.md`.
+
 Quy tắc cần giữ (chi tiết ở `CONTRIBUTING.md`):
 - Chỉ dùng thư viện chuẩn của Python. Chạy script bằng `python -I src/<module>.py`; chạy cả chuỗi và test bằng `python -I src/run_all.py --viewer --tests`, cả `--llm off` lẫn `--llm replay` (lần cuối là `replay`).
 - Không chạy `--llm live` (tốn hạn mức hoặc tiền), không commit hay đẩy lên remote, không xoá hoặc ghi đè file dữ liệu khi chưa được yêu cầu.

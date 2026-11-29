@@ -1,0 +1,382 @@
+\documentclass[runningheads]{llncs}
+%
+\usepackage[T5,T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath}
+\usepackage{newtxtext}
+\usepackage[varvw]{newtxmath}
+%
+\usepackage{graphicx}
+%
+% If you use the hyperref package, please uncomment the following lines
+% to display URLs in blue roman font according to Springer's eBook style:
+%\usepackage{color}
+%\renewcommand\UrlFont{\color{blue}\rmfamily}
+%\urlstyle{rm}
+
+% ---------------------------------------------------------------------
+% Vietnamese phrases: newtx has no T5 fonts, so switch to Times (ptm) in
+% T5 encoding, which matches the main Times text.
+\newcommand{\vi}[1]{{\fontencoding{T5}\fontfamily{ptm}\selectfont #1}}
+
+% Placeholder for parts still to be written.
+\newcommand{\tbw}[1]{\noindent\textit{[To be written: #1]}}
+
+% ---------------------------------------------------------------------
+% Notation
+% Sets (calligraphic)
+\newcommand{\KB}{\mathcal{K}}
+\newcommand{\Docs}{\mathcal{D}}
+\newcommand{\Units}{\mathcal{U}}
+\newcommand{\Vers}{\mathcal{V}}
+\newcommand{\Edges}{\mathcal{E}}
+\newcommand{\Preds}{\mathcal{P}}
+\newcommand{\Rules}{\mathcal{R}}
+\newcommand{\Quar}{\mathcal{Q}}
+\newcommand{\Deleg}{\Delta}
+\newcommand{\StatusSet}{\Sigma}
+% Dates (text subscripts in roman)
+\newcommand{\tiss}{t_{\mathrm{iss}}}
+\newcommand{\teff}{t_{\mathrm{eff}}}
+\newcommand{\tfrom}{t_{\mathrm{from}}}
+\newcommand{\tto}{t_{\mathrm{to}}}
+\newcommand{\attr}[1]{\mathit{#1}}
+% Operators and pipeline stages
+\DeclareMathOperator{\src}{src}
+\DeclareMathOperator{\flags}{flags}
+\DeclareMathOperator{\Update}{Update}
+\newcommand{\Sstr}{\mathcal{S}_{\mathrm{str}}}
+\newcommand{\Supd}{\mathcal{S}_{\mathrm{upd}}}
+\newcommand{\Sknow}{\mathcal{S}_{\mathrm{know}}}
+% States, statuses, flags and relation types (sans-serif)
+\newcommand{\st}[1]{\textsf{#1}}
+\newcommand{\rel}[1]{\textsf{#1}}
+\newcommand{\normal}{\st{normal}}
+\newcommand{\pending}{\st{pending}}
+\newcommand{\suspended}{\st{suspended}}
+\newcommand{\inforce}{\st{in\_force}}
+\newcommand{\notyet}{\st{not\_yet}}
+\newcommand{\expired}{\st{expired}}
+\newcommand{\isolated}{\st{isolated}}
+\newcommand{\concept}{\st{concept}}
+\newcommand{\inputkind}{\st{input}}
+\newcommand{\refersto}{\rel{refers\_to}}
+\newcommand{\basedon}{\rel{based\_on}}
+\newcommand{\details}{\rel{details}}
+\newcommand{\exceptionof}{\rel{exception\_of}}
+% ---------------------------------------------------------------------
+
+\begin{document}
+%
+\title{[To be written: title]}
+%
+%\titlerunning{Abbreviated paper title}
+%
+\author{[To be written: authors]}
+%
+\authorrunning{[To be written: running authors]}
+%
+\institute{[To be written: affiliations]}
+%
+\maketitle
+%
+\begin{abstract}
+\tbw{abstract, 150--250 words.}
+
+\keywords{[To be written: keywords].}
+\end{abstract}
+
+% =====================================================================
+\section{Introduction}\label{sec:intro}
+\tbw{Introduction.}
+
+% =====================================================================
+\section{Related Work}\label{sec:related}
+\tbw{Related Work.}
+
+% =====================================================================
+\section{Proposed Framework}\label{sec:framework}
+
+This section defines the objects on which the rest of the paper operates.
+Section~\ref{sec:problem} states the task,
+Section~\ref{sec:kbmodel} defines documents, versions, the knowledge base
+and the inference program at a given date, and
+Section~\ref{sec:pipeline} gives an overview of the processing pipeline,
+whose stages are detailed in Section~\ref{sec:method}.
+
+% ---------------------------------------------------------------------
+\subsection{Problem Formulation}\label{sec:problem}
+
+A law is detailed and amended by sub-law documents that take effect on
+different dates, so the same legal question can have different answers
+depending on the date of the facts.
+
+\begin{example}\label{ex:permit}
+A foreign expert enters Vietnam once and works there for 45 days.
+Clause~8 of Article~7 of Decree No.~152/2020/NĐ-CP exempts managers,
+executives, experts and technical workers from the work permit if they
+work in Vietnam for fewer than 30 days and at most three times a year.
+Decree No.~219/2025/NĐ-CP, effective 7 August 2025, declares that the
+content on foreign workers in Decree No.~152/2020/NĐ-CP expires
+(Clause~2 of Article~35) and grants the exemption for a total working
+time of fewer than 90 days a year (Point~a, Clause~13 of Article~7). For
+work on 1 June 2025 the 2020 provision applies and does not exempt the
+expert; for work on 1 October 2025 the 2025 provision applies and does.
+\end{example}
+
+\paragraph{Problem.} Given a base law $d_0$ and a sequence of sub-law
+documents $d_1, \dots, d_n$, each with an issuance date and an effective
+date, the task is to maintain a knowledge base $\KB_i$ after each
+document $d_i$ is ingested, and, for a question with a date of facts
+$\tau$, to return a legal conclusion together with its grounds, i.e.\
+the provisions in force at $\tau$ from which the conclusion is derived.
+If the question states no date, $\tau$ is the date of the query. A
+solution is correct if
+(C1)~every conclusion for date $\tau$ is derived only from provisions in
+force at $\tau$, and
+(C2)~ingesting $d_i$ re-processes only the knowledge affected by $d_i$
+and yields, for every $\tau$, the same inference program as rebuilding
+the knowledge base from $d_0, \dots, d_i$.
+No human reviews intermediate results: every output of the large
+language model (LLM) is accepted or rejected by automatic checks. In
+this paper $d_0$ is the Labour Code No.~45/2019/QH14 in its original
+text, and its sub-law documents are ingested afterwards, in the order in
+which they take effect.
+
+We assume
+(A1)~the effective date of each document is known; it is taken from the
+document metadata and checked against the document's own clause on its
+entry into force; and
+(A2)~every change that a document makes to an earlier one is stated in an
+explicit directive sentence, such as
+``\vi{Sửa đổi, bổ sung \ldots{} như sau}'' (``amend and supplement
+\ldots{} as follows''); a sentence matching no known directive type is
+reported and not applied.
+Assumption~(A2) fails when a new document replaces an earlier one
+without saying so; a pair of documents of the same type and with the
+same short title is flagged as a possible replacement, and the earlier
+document is not closed automatically.
+
+% ---------------------------------------------------------------------
+\subsection{Knowledge Base Model}\label{sec:kbmodel}
+
+\paragraph{Documents and units.} To answer date-dependent questions, the
+knowledge base must record when each document was issued, when it takes
+effect, and where it stands in the hierarchy of legal effect. A legal
+document is represented as
+\begin{equation}\label{eq:doc}
+  d = (\attr{id}, \attr{issuer}, \ell, \tiss, \teff),
+\end{equation}
+where $\attr{id}$ is the document number, $\attr{issuer}$ is the issuing
+authority, $\ell \in \{1, 2, 3\}$ is the rank in the hierarchy of legal
+effect (1 for codes and laws, 2 for Government decrees and resolutions,
+3 for ministerial circulars; a smaller value means a higher effect),
+$\tiss$ is the issuance date, and $\teff$ is the effective date. A
+document is decomposed into legal units~$u$: Chapters, Sections,
+Articles, Clauses, Points, and appendix rows. Each unit has a
+hierarchical identifier that records its position, e.g.\
+\texttt{ND\_152-2020.D7.K8} for Clause~8 of Article~7 of Decree
+No.~152/2020/NĐ-CP, and at most one parent unit.
+
+\paragraph{Versions and status.} The text of a unit changes over time,
+while the knowledge base must answer for any past date. A unit is
+therefore never overwritten; each change produces a new version
+\begin{equation}\label{eq:version}
+  v = (u, \attr{text}, I_v, \mu_v), \qquad I_v = [\tfrom, \tto),
+\end{equation}
+where $\attr{text}$ is the content of $u$, $I_v$ is the half-open
+validity interval, and $\mu_v \in \{\normal,\allowbreak \pending,\allowbreak \suspended\}$ is
+the state of the version: normal, waiting for an event on which its
+entry into force is conditioned, or suspended (including provisions
+whose scope under a directive cannot be determined). The upper bound
+$\tto$ is $\infty$ while no later document closes the version; a
+provision in force ``until the end of'' day $x$ gets $\tto = x + 1$. For
+a pending version, $\tfrom$ is set only when the event occurs. When a
+directive repeals or amends $u$, the current version is closed by
+setting $\tto$, and a new version is opened if replacement text exists.
+
+The legal status of a version at date $\tau$ follows from its interval
+and its state:
+\begin{equation}\label{eq:status}
+  \sigma_v(\tau) =
+  \begin{cases}
+    \notyet  & \text{if } \mu_v = \normal \text{ and } \tau < \tfrom,\\
+    \inforce & \text{if } \mu_v = \normal \text{ and } \tfrom \le \tau < \tto,\\
+    \expired & \text{if } \mu_v = \normal \text{ and } \tau \ge \tto,\\
+    \mu_v    & \text{otherwise,}
+  \end{cases}
+\end{equation}
+so that
+$\sigma_v(\tau) \in \StatusSet = \{\notyet,\allowbreak \inforce,\allowbreak
+\expired,\allowbreak \pending,\allowbreak \suspended\}$.
+Pending and suspended versions are never in force. Because the status is
+derived from the interval rather than stored, the same version serves
+every query date, and closing a version keeps its history available for
+point-in-time retrieval. In Example~\ref{ex:permit}, Clause~8 of
+Article~7 of Decree No.~152/2020/NĐ-CP has a single version with
+$I_v ={}$[15 February 2021, 7 August 2025), closed by Decree
+No.~219/2025/NĐ-CP; its status is $\inforce$ on 1 June 2025 and
+$\expired$ on 1 October 2025. Point~a, Clause~13 of Article~7 of Decree
+No.~219/2025/NĐ-CP has $I_v ={}$[7 August 2025, $\infty$).
+
+\paragraph{Knowledge base.} Besides versioned text, the knowledge base
+must link provisions within and across documents and hold the rules used
+for inference. Its state is
+\begin{equation}\label{eq:kb}
+  \KB = (\Docs, \Vers, \Edges, \Preds, \Rules),
+\end{equation}
+where
+\begin{itemize}
+  \item $\Docs$ is the set of documents (Eq.~\ref{eq:doc});
+  \item $\Vers$ is the set of versions (Eq.~\ref{eq:version}); the set
+    of units $\Units$ consists of the units that have at least one
+    version;
+  \item $\Edges$ is the set of typed edges $e = (s, p, o)$ between
+    documents, units, and condition nodes, the latter standing for
+    exception clauses without an explicit target, such as
+    ``\vi{trừ trường hợp các bên có thỏa thuận khác}'' (``unless the
+    parties agree otherwise''). The type $p$ is, among others,
+    $\refersto$ (cross-reference), $\exceptionof$ ($s$ states an
+    exception to the rule stated in $o$), $\basedon$ (a sub-law document
+    and the legal basis cited for its issuance), or $\details$ (a sub-law
+    document and the provision whose detailed regulation it provides).
+    Each edge carries its evidence, the verbatim text span that justifies
+    it, and a set of flags;
+  \item $\Preds$ is the predicate registry. Each predicate $X \in \Preds$
+    has a name, an arity, and a kind: $\concept$ if some unit states when
+    $X$ holds, and $\inputkind$ otherwise, i.e.\ a fact supplied by the user;
+  \item $\Rules$ is the set of inference rules, written only with
+    predicates of $\Preds$. Each rule $r \in \Rules$ is linked to exactly
+    one source version $\src(r) \in \Vers$ and carries a set of flags.
+\end{itemize}
+
+Two further sets are derived rather than stored. The delegation set
+$\Deleg \subseteq \Units$ contains the units of a law that delegate
+detailed regulation to a subordinate authority, recognised by phrases
+such as ``\vi{do Chính phủ quy định}'' (``as prescribed by the
+Government''). The isolated set
+$\Quar = \{x \in \Edges \cup \Rules : \isolated \in \flags(x)\}$
+contains the edges and rules proposed by the LLM that failed an
+automatic check; they are kept for traceability but are never used as
+grounds.
+
+The base knowledge base $\KB_0$ is built from $d_0$ alone. Ingesting a
+sub-law document $d_i$ is an update event
+$\KB_i = \Update(\KB_{i-1}, d_i)$. Events are processed in order of
+$\teff$, with ties broken by $\tiss$ and then by $\attr{id}$.
+
+\paragraph{Inference program at a date.} Rules are written in
+s(CASP)~\cite{scasp}, where \textsf{not} denotes negation as failure: a
+negated goal holds when the goal cannot be derived. An edge
+$(s, \exceptionof, o) \notin \Quar$ between two units is compiled into a
+rule, linked to the version of $s$, that blocks the rule of $o$ whenever the rule of $s$
+applies and is not itself blocked. Chains of exceptions are therefore
+followed to their end during inference. Exception edges that form a
+cycle are not used, so no blocking rule depends negatively on itself. To
+satisfy~(C1), the program used for date $\tau$ is
+\begin{equation}\label{eq:program}
+  \Pi_\tau = \bigl\{\, r \in \Rules \setminus \Quar \;:\;
+    \sigma_{\src(r)}(\tau) = \inforce \,\bigr\}.
+\end{equation}
+In other words, $\Pi_\tau$ is the law as it stood on $\tau$: a rule
+enters the program only if the version from which it was extracted is in
+force at $\tau$ (Eq.~\ref{eq:status}) and the rule has passed every check. Every conclusion for
+date $\tau$ is derived from $\Pi_\tau$, and its grounds are the source
+versions $\src(r)$ of the rules used in the derivation. In
+Example~\ref{ex:permit}, the rules of Clause~8 of Article~7 of Decree
+No.~152/2020/NĐ-CP belong to $\Pi_\tau$ for $\tau$ = 1 June 2025; for
+$\tau$ = 1 October 2025 they are replaced by those of Point~a, Clause~13
+of Article~7 of Decree No.~219/2025/NĐ-CP.
+
+\paragraph{Affected set.} Ingesting $d$ changes only part of $\KB$. Let
+$T(d)$ be the set of units that $d$ adds, or whose versions $d$ opens or
+closes. To satisfy~(C2), knowledge is re-extracted only for the affected
+set
+\begin{equation}\label{eq:affected}
+  A(d) = T(d) \cup N\bigl(T(d)\bigr),
+\end{equation}
+where $N(S)$ contains the units linked to a unit of $S$ by an edge of
+type $\details$, $\refersto$, or $\exceptionof$, or using a $\concept$
+predicate of $\Preds$ that a unit of $S$ also uses. For instance,
+Article~7 of Decree No.~152/2020/NĐ-CP is closed by Decree
+No.~219/2025/NĐ-CP and refers to Clauses~3--8 of Article~154 of the
+Labour Code, which therefore belong to $A(d)$. Propagation stops after
+one hop. Condition~(C2) is checked by rebuilding the knowledge base from
+$d_0, \dots, d_i$ and comparing $\Pi_\tau$ with the incremental result
+for the same $\tau$.
+
+% ---------------------------------------------------------------------
+\subsection{Pipeline Overview}\label{sec:pipeline}
+
+Figure~\ref{fig:pipeline} shows the pipeline that realises $\Update$ and
+question answering; note that the knowledge layer runs only on $A(d)$,
+and that question answering reads only $\Pi_\tau$. Each update event is
+the composition of three stages, each mapping a knowledge base
+(Eq.~\ref{eq:kb}) to a knowledge base:
+\begin{equation}\label{eq:pipeline}
+  \Update(\KB, d) = \bigl(\Sknow^{d} \circ \Supd^{d} \circ \Sstr^{d}\bigr)(\KB),
+\end{equation}
+where
+\begin{itemize}
+  \item $\Sstr^{d}$, the structural layer, adds $d$, its units and their
+    first versions to $\Docs$ and $\Vers$; adds the $\refersto$,
+    explicit $\exceptionof$, $\basedon$, and $\details$ edges to
+    $\Edges$; and, when $d$ is a law, computes $\Deleg$;
+  \item $\Supd^{d}$, the update engine, reads the directive sentences of
+    $d$ and opens or closes versions in $\Vers$;
+  \item $\Sknow^{d}$, the knowledge layer, extracts for the units in
+    $A(d)$ their propositions, the predicates of $\Preds$, implicit
+    $\exceptionof$ edges, and the rules of $\Rules$.
+\end{itemize}
+The base knowledge base $\KB_0$ is built by the structural and knowledge
+layers on all units of $d_0$; no directive is applied. Question answering
+maps a question and its date $\tau$ to a conclusion derived from
+$\Pi_\tau$ (Eq.~\ref{eq:program}). The LLM is used only where a step
+requires reading the text: selecting a $\details$ target within
+$\Deleg$ when a sub-law document does not name the provision it details,
+splitting provisions into propositions and naming predicates, proposing
+implicit exceptions and rules, and translating a question into
+$\inputkind$ facts. Each LLM output passes an automatic check before it
+enters $\KB$; an output that fails is isolated (it enters $\Quar$) or is
+replaced by a safe default.
+
+\begin{figure}[t]
+  \centering
+  % TODO: replace the placeholder with \includegraphics[width=\textwidth]{fig1}
+  \fbox{\parbox[c][4cm][c]{0.9\textwidth}{\centering Fig.~1 placeholder: pipeline diagram}}
+  \caption{Processing pipeline. Each ingested document $d$ passes through
+  the structural layer, the update engine, and the knowledge layer
+  (Eq.~\ref{eq:pipeline}); the knowledge layer runs only on the affected
+  set $A(d)$ (Eq.~\ref{eq:affected}). Shaded boxes call the LLM and are
+  followed by an automatic check. Question answering uses only
+  $\Pi_\tau$ (Eq.~\ref{eq:program}).}
+  \label{fig:pipeline}
+\end{figure}
+
+% =====================================================================
+\section{Method Details}\label{sec:method}
+\tbw{structural layer; update engine, with the operation groups of
+directive sentences; knowledge layer; date-aware question answering.}
+
+% =====================================================================
+\section{Experiments}\label{sec:experiments}
+\tbw{Experiments.}
+
+% =====================================================================
+\section{Conclusion}\label{sec:conclusion}
+\tbw{Conclusion.}
+
+% =====================================================================
+\begin{credits}
+\subsubsection{\ackname}
+\tbw{acknowledgments.}
+
+\subsubsection{\discintname}
+\tbw{disclosure of interests.}
+\end{credits}
+
+% ---- Bibliography ----
+% \bibliographystyle{splncs04}
+% \bibliography{references}
+
+\end{document}
