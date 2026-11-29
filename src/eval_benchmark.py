@@ -32,6 +32,7 @@ import argparse
 import json
 import subprocess
 import sys
+import tempfile
 from collections import Counter, defaultdict
 from pathlib import Path
 
@@ -118,12 +119,9 @@ def scasp_verdict(case, holds_res, blocked_res):
     """Coarse live verdict from the compiled program's structural probes.
 
     The generated .pl proves ``holds/1`` (unit in force and not blocked) and
-    ``blocked/1`` (unit has an exception) — not a fact-dependent claim.  This maps
+    ``blocked/1`` (unit has an exception) -- not a fact-dependent claim.  This maps
     the article-level structural status to a verdict so the live run is comparable
-    to the ceiling, but the mapping is deliberately coarse: a SAT ``holds`` only
-    means "the article's default rule is live", which overcalls Concluded on this
-    majority-skewed set.  Downstream analysis must read the per-row ``scasp`` /
-    ``scasp_blocked`` detail, never this shorthand in isolation.
+    to the ceiling, but the mapping is deliberately coarse.
     """
     if case.get("kind") in ("out_of_scope", "quarantined") or case.get("anchor") is None:
         return QUARANTINED
@@ -133,6 +131,132 @@ def scasp_verdict(case, holds_res, blocked_res):
         return REFUTED
     if (holds_res or {}).get("satisfiable") is True:
         return CONCLUDED
+    return INSUFFICIENT
+
+
+# ---------------------------------------------------------------------------
+# Per-case case_fact/1 grounding: live s(CASP) deduction over asserted facts
+# ---------------------------------------------------------------------------
+
+_KB_ACTIVE_FACTS: frozenset[str] = frozenset({
+    "om_dau_dang_dieu_tri", "dang_nghi_phep", "dang_nghi_thai_san",
+    "lao_dong_nu_mang_thai", "dang_nuoi_con_duoi_12_thang",
+    "du_tuoi_nghi_huu", "du_dieu_kien_huong_luong_huu",
+    "lam_viec_du_12_thang", "tu_y_bo_viec_5_ngay", "tu_y_bo_viec_4_ngay",
+    "hdld_khong_xac_dinh_thoi_han", "hdld_xac_dinh_thoi_han",
+    "nguoi_lao_dong", "nguoi_su_dung_lao_dong",
+    "bi_quay_roi_tinh_duc", "khong_hoan_thanh_cong_viec",
+})
+
+
+def serialize_case_facts(facts: list[str]) -> list[str]:
+    """Translate case facts into ``case_fact(...).`` Prolog clauses.
+
+    Each fact is escaped via ``inference.atom()`` to prevent Prolog syntax errors.
+    Facts not recognized by the KB are included verbatim -- the Prolog program
+    ignores unknown predicates, so over-assertion is harmless.
+    """
+    return [f"case_fact({inference.atom(f)})." for f in sorted(facts)]
+
+
+def create_case_program(base_text: str, case_facts_clauses: list[str]) -> str:
+    """Build a self-contained Prolog program for one isolated case evaluation.
+
+    Concatenates the base KB with per-case ``case_fact/1`` assertions.  This
+    avoids ``consult/1`` path issues and guarantees each subprocess sees exactly
+    its own case's facts -- no cross-case state pollution.
+    """
+    if not case_facts_clauses:
+        return base_text
+    header = "\n% --- Per-case case_fact/1 assertions (isolated solver session) ---\n"
+    return base_text + header + "\n".join(case_facts_clauses) + "\n"
+
+
+def run_case_scasp_probes(
+    base_program_text: str,
+    case_facts: list[str],
+    anchor: str,
+    timeout: int = 30,
+) -> dict[str, bool | None]:
+    """Run four verdict probes in one isolated ``swipl`` subprocess.
+
+    Creates a temp ``.pl`` combining the base KB with per-case ``case_fact/1``
+    assertions, then queries ``refuted/1``, ``insufficient_basis/1``, ``blocked/1``,
+    and ``holds/1`` for the anchor.  Returns dict with keys ``refuted``,
+    ``insufficient``, ``blocked``, ``holds`` -- each ``True``/``False``/``None``.
+    The temp file is always cleaned up via ``delete=False`` + explicit unlink.
+    """
+    clauses = serialize_case_facts(case_facts)
+    program_text = create_case_program(base_program_text, clauses)
+    ea = inference.atom(anchor)
+    goal = (
+        f"(refuted({ea}) -> format('REFUTED: yes~n',[]);"
+        f" format('REFUTED: no~n',[])),"
+        f"(insufficient_basis({ea}) -> format('INSUFFICIENT: yes~n',[]);"
+        f" format('INSUFFICIENT: no~n',[])),"
+        f"(blocked({ea}) -> format('BLOCKED: yes~n',[]);"
+        f" format('BLOCKED: no~n',[])),"
+        f"(holds({ea}) -> format('HOLDS: yes~n',[]);"
+        f" format('HOLDS: no~n',[])),halt."
+    )
+    tmp = tempfile.NamedTemporaryFile(
+        mode="w", suffix=".pl", delete=False, encoding="utf-8",
+    )
+    try:
+        tmp.write(program_text)
+        tmp.close()
+        p = Path(tmp.name).as_posix().replace("'", "\\'")
+        full_goal = f"consult('{p}'), {goal}"
+        cp = subprocess.run(
+            ["swipl", "-q", "-g", full_goal, "-t", "halt"],
+            capture_output=True, text=True, timeout=timeout,
+        )
+        out = (cp.stdout or "") + (cp.stderr or "")
+    except subprocess.TimeoutExpired:
+        return {"refuted": None, "insufficient": None,
+                "blocked": None, "holds": None}
+    except OSError:
+        return {"refuted": None, "insufficient": None,
+                "blocked": None, "holds": None}
+    finally:
+        Path(tmp.name).unlink(missing_ok=True)
+
+    def _parse(label: str) -> bool | None:
+        yes, no = f"{label}: yes" in out, f"{label}: no" in out
+        if yes and not no:
+            return True
+        if no and not yes:
+            return False
+        return None
+
+    return {"refuted": _parse("REFUTED"), "insufficient": _parse("INSUFFICIENT"),
+            "blocked": _parse("BLOCKED"), "holds": _parse("HOLDS")}
+
+
+def _live_verdict_from_probes(
+    case: dict, probes: dict[str, bool | None],
+) -> str:
+    """Map live s(CASP) probe results to one of the four verdicts.
+
+    Priority: refuted > insufficient > blocked > holds > default.
+    D37 is a protection article: holds(D37) means employer is blocked -> REFUTED.
+    """
+    kind = case.get("kind")
+    anchor = case.get("anchor")
+    if kind in ("out_of_scope", "quarantined") or anchor is None:
+        return QUARANTINED
+    r, i, b, h = (probes.get("refuted"), probes.get("insufficient"),
+                  probes.get("blocked"), probes.get("holds"))
+    if r is None and i is None and b is None and h is None:
+        return INSUFFICIENT
+    if r is True:
+        return REFUTED
+    if i is True:
+        return INSUFFICIENT
+    if b is True:
+        return REFUTED
+    if h is True:
+        return REFUTED if anchor == "LLD2019.D37" else CONCLUDED
     return INSUFFICIENT
 
 
@@ -259,7 +383,15 @@ def predict_verdict(case: dict) -> str:
 
 
 def evaluate(cases, program_path):
-    """Score every case; attach a live s(CASP) structural signal for in-scope anchors."""
+    """Score every case with both the Python ceiling and live s(CASP) deduction.
+
+    For in-scope cases, the live solver receives per-case ``case_fact/1`` assertions
+    in an isolated subprocess and derives ``scasp_verdict`` from genuine Prolog
+    deduction.  Legacy structural probes (without case facts) are preserved for
+    backward comparison.
+    """
+    program_path = Path(program_path)
+    base_text = program_path.read_text(encoding="utf-8") if program_path.exists() else ""
     rows = []
     for c in cases:
         pred = predict_verdict(c)
@@ -273,18 +405,23 @@ def evaluate(cases, program_path):
             "predicted": pred,
             "correct": pred == c["gold_verdict"],
         }
-        if c.get("kind") == "in_scope" and c.get("anchor"):
-            # holds/1 and blocked/1 are the two structural signals the .pl can
-            # prove against the anchor.  ``scasp`` keeps the legacy holds probe;
-            # ``scasp_blocked`` records whether the article is exception-blocked
-            # so the failure taxonomy can separate an unmodeled exception (holds
-            # SAT despite a Refuted gold) from solver abstention (timeout/error).
+        if c.get("kind") == "in_scope" and c.get("anchor") and base_text:
+            case_facts = c.get("facts") or []
+            anchor = c["anchor"]
+            try:
+                probes = run_case_scasp_probes(base_text, case_facts, anchor)
+            except Exception:
+                probes = {"refuted": None, "insufficient": None,
+                          "blocked": None, "holds": None}
+            row["live_probes"] = probes
+            row["scasp_verdict"] = _live_verdict_from_probes(c, probes)
+            # Legacy structural probes (no case facts) for backward comparison
             holds_res = None
             for rel, key in (("holds", "scasp"), ("blocked", "scasp_blocked")):
-                atom = "%s('%s')" % (rel, c["anchor"])
+                atom = "%s('%s')" % (rel, anchor)
                 try:
                     r = scasp_query(program_path, atom)
-                except Exception as e:  # a probe must never sink the benchmark
+                except Exception as e:
                     r = {"satisfiable": None, "timed_out": False, "error": str(e)}
                 row[key] = {"query": atom, "satisfiable": r["satisfiable"],
                             "timed_out": r["timed_out"]}
@@ -292,10 +429,9 @@ def evaluate(cases, program_path):
                     row[key]["error"] = r["error"]
                 if rel == "holds":
                     holds_res = r
-            row["scasp_verdict"] = scasp_verdict(c, holds_res, row.get("scasp_blocked"))
+            row["scasp_verdict_legacy"] = scasp_verdict(
+                c, holds_res, row.get("scasp_blocked"))
         else:
-            # out_of_scope / quarantined / null-anchor: a fixed, deterministic
-            # verdict (no solver probe is meaningful there).
             row["scasp_verdict"] = scasp_verdict(c, None, None)
         rows.append(row)
     return rows

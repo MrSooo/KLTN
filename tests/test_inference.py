@@ -151,7 +151,7 @@ def test_labor_program_has_ten_exceptions_and_grounded_rule():
 def test_holds_blocked_returns_no_fast():
     """Truy vấn sống: holds(đơn vị bị chặn) trả 'no' nhanh, không timeout, không cảnh báo."""
     if not shutil.which("swipl"):
-        return  # máy không có swipl: bỏ qua, phần còn lại của bộ test vẫn chạy
+        return
     if not LABOR_PROGRAM.exists():
         return
     start = time.monotonic()
@@ -162,6 +162,126 @@ def test_holds_blocked_returns_no_fast():
     assert "ANSWER: no" in out, out
     assert "Warning:" not in out, out
     assert "SCASP_ERROR" not in out, out
+
+
+# --- Per-case case_fact/1 grounding: live s(CASP) verdict derivation ---
+
+def test_serialize_case_facts_escapes_and_sorts():
+    import eval_benchmark as eb
+    clauses = eb.serialize_case_facts(["om_dau_dang_dieu_tri", "nguoi_lao_dong"])
+    assert len(clauses) == 2
+    assert clauses[0] == "case_fact('nguoi_lao_dong')."
+    assert clauses[1] == "case_fact('om_dau_dang_dieu_tri')."
+
+
+def test_create_case_program_appends_facts():
+    import eval_benchmark as eb
+    base = "in_force('LLD2019.D36').\n"
+    result = eb.create_case_program(base, ["case_fact('dang_nghi_phep')."])
+    assert "case_fact('dang_nghi_phep')." in result
+
+
+def test_create_case_program_no_facts_returns_base():
+    import eval_benchmark as eb
+    base = "in_force('LLD2019.D35').\n"
+    assert eb.create_case_program(base, []) == base
+
+
+def test_live_verdict_d37_protection_article():
+    import eval_benchmark as eb
+    case = {"kind": "in_scope", "anchor": "LLD2019.D37"}
+    probes = {"refuted": False, "insufficient": False, "blocked": False, "holds": True}
+    assert eb._live_verdict_from_probes(case, probes) == eb.REFUTED
+
+
+def test_live_verdict_refuted_priority():
+    import eval_benchmark as eb
+    case = {"kind": "in_scope", "anchor": "LLD2019.D46"}
+    probes = {"refuted": True, "insufficient": True, "blocked": False, "holds": True}
+    assert eb._live_verdict_from_probes(case, probes) == eb.REFUTED
+
+
+def test_live_verdict_insufficient_over_holds():
+    import eval_benchmark as eb
+    case = {"kind": "in_scope", "anchor": "LLD2019.D46"}
+    probes = {"refuted": False, "insufficient": True, "blocked": False, "holds": True}
+    assert eb._live_verdict_from_probes(case, probes) == eb.INSUFFICIENT
+
+
+def test_live_verdict_quarantined():
+    import eval_benchmark as eb
+    case = {"kind": "quarantined", "anchor": "LLD2019.D35"}
+    probes = {"refuted": False, "insufficient": False, "blocked": False, "holds": True}
+    assert eb._live_verdict_from_probes(case, probes) == eb.QUARANTINED
+
+
+def test_live_verdict_null_anchor():
+    import eval_benchmark as eb
+    case = {"kind": "out_of_scope", "anchor": None}
+    assert eb._live_verdict_from_probes(case, {}) == eb.QUARANTINED
+
+
+def test_live_verdict_all_none_probes():
+    import eval_benchmark as eb
+    case = {"kind": "in_scope", "anchor": "LLD2019.D36"}
+    probes = {"refuted": None, "insufficient": None, "blocked": None, "holds": None}
+    assert eb._live_verdict_from_probes(case, probes) == eb.INSUFFICIENT
+
+
+def test_live_scasp_probes_d37_blocking():
+    """Live: dang_nghi_thai_san blocks D36 via fact_conditionally_blocks."""
+    if not shutil.which("swipl") or not LABOR_PROGRAM.exists():
+        return
+    import eval_benchmark as eb
+    base_text = LABOR_PROGRAM.read_text(encoding="utf-8")
+    probes = eb.run_case_scasp_probes(
+        base_text, ["nguoi_su_dung_lao_dong", "dang_nghi_thai_san"], "LLD2019.D36")
+    assert probes["blocked"] is True, f"D36 should be blocked, got {probes}"
+
+
+def test_live_scasp_probes_d46_refuted():
+    """Live: du_dieu_kien_huong_luong_huu refutes D46."""
+    if not shutil.which("swipl") or not LABOR_PROGRAM.exists():
+        return
+    import eval_benchmark as eb
+    base_text = LABOR_PROGRAM.read_text(encoding="utf-8")
+    probes = eb.run_case_scasp_probes(
+        base_text, ["nguoi_lao_dong", "du_dieu_kien_huong_luong_huu"], "LLD2019.D46")
+    assert probes["refuted"] is True, f"D46 should be refuted, got {probes}"
+
+
+def test_live_scasp_probes_d46_insufficient():
+    """Live: missing lam_viec_du_12_thang triggers insufficient_basis for D46."""
+    if not shutil.which("swipl") or not LABOR_PROGRAM.exists():
+        return
+    import eval_benchmark as eb
+    base_text = LABOR_PROGRAM.read_text(encoding="utf-8")
+    probes = eb.run_case_scasp_probes(
+        base_text, ["nguoi_lao_dong"], "LLD2019.D46")
+    assert probes["insufficient"] is True, f"D46 insufficient, got {probes}"
+
+
+def test_live_scasp_probes_d36_holds():
+    """Live: D36 holds when no blocking facts are asserted."""
+    if not shutil.which("swipl") or not LABOR_PROGRAM.exists():
+        return
+    import eval_benchmark as eb
+    base_text = LABOR_PROGRAM.read_text(encoding="utf-8")
+    probes = eb.run_case_scasp_probes(
+        base_text, ["nguoi_su_dung_lao_dong"], "LLD2019.D36")
+    assert probes["holds"] is True, f"D36 should hold, got {probes}"
+    assert probes["blocked"] is False, f"D36 not blocked, got {probes}"
+
+
+def test_live_scasp_probes_d36_insufficient_4days():
+    """Live: tu_y_bo_viec_4_ngay triggers insufficient_basis for D36."""
+    if not shutil.which("swipl") or not LABOR_PROGRAM.exists():
+        return
+    import eval_benchmark as eb
+    base_text = LABOR_PROGRAM.read_text(encoding="utf-8")
+    probes = eb.run_case_scasp_probes(
+        base_text, ["nguoi_su_dung_lao_dong", "tu_y_bo_viec_4_ngay"], "LLD2019.D36")
+    assert probes["insufficient"] is True, f"D36 insufficient, got {probes}"
 
 
 def main():
