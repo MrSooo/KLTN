@@ -62,6 +62,41 @@ def scasp_query(program_path, goal_atom, timeout=60):
     return {"satisfiable": "ANSWER: yes" in out, "timed_out": False, "output": out.strip()}
 
 
+def _program_stats(program_text):
+    """Parse unit/exception/rule counts from a pre-rendered .pl (used with --no-render).
+
+    Facts are the only lines that start at column 0 with ``in_force(` `` /
+    ``exception_of(` ``; the conclusion rules embed ``in_force(...)`` inline, so
+    line-prefix counting avoids double-counting the rule bodies.
+    """
+    n_units = sum(1 for ln in program_text.splitlines() if ln.startswith("in_force("))
+    n_exc = sum(1 for ln in program_text.splitlines() if ln.startswith("exception_of("))
+    n_rules = sum(1 for ln in program_text.splitlines() if ln.startswith("% rule "))
+    return n_units, n_exc, n_rules
+
+
+def scasp_verdict(case, holds_res, blocked_res):
+    """Coarse live verdict from the compiled program's structural probes.
+
+    The generated .pl proves ``holds/1`` (unit in force and not blocked) and
+    ``blocked/1`` (unit has an exception) — not a fact-dependent claim.  This maps
+    the article-level structural status to a verdict so the live run is comparable
+    to the ceiling, but the mapping is deliberately coarse: a SAT ``holds`` only
+    means "the article's default rule is live", which overcalls Concluded on this
+    majority-skewed set.  Downstream analysis must read the per-row ``scasp`` /
+    ``scasp_blocked`` detail, never this shorthand in isolation.
+    """
+    if case.get("kind") in ("out_of_scope", "quarantined") or case.get("anchor") is None:
+        return QUARANTINED
+    if (holds_res or {}).get("timed_out") or (blocked_res or {}).get("timed_out"):
+        return INSUFFICIENT
+    if (holds_res or {}).get("satisfiable") is False:
+        return REFUTED
+    if (holds_res or {}).get("satisfiable") is True:
+        return CONCLUDED
+    return INSUFFICIENT
+
+
 def predict_verdict(case):
     """Map a case to one of the four verdicts (deterministic, LLM-free)."""
     kind = case.get("kind")
@@ -117,15 +152,29 @@ def evaluate(cases, program_path):
             "correct": pred == c["gold_verdict"],
         }
         if c.get("kind") == "in_scope" and c.get("anchor"):
-            q = "holds('%s')" % c["anchor"]
-            try:
-                res = scasp_query(program_path, q)
-                row["scasp"] = {"query": q, "satisfiable": res["satisfiable"],
-                                "timed_out": res["timed_out"]}
-                if res.get("error"):
-                    row["scasp"]["error"] = res["error"]
-            except Exception as e:  # never fail the whole benchmark on a probe
-                row["scasp"] = {"query": q, "satisfiable": None, "timed_out": False, "error": str(e)}
+            # holds/1 and blocked/1 are the two structural signals the .pl can
+            # prove against the anchor.  ``scasp`` keeps the legacy holds probe;
+            # ``scasp_blocked`` records whether the article is exception-blocked
+            # so the failure taxonomy can separate an unmodeled exception (holds
+            # SAT despite a Refuted gold) from solver abstention (timeout/error).
+            holds_res = None
+            for rel, key in (("holds", "scasp"), ("blocked", "scasp_blocked")):
+                atom = "%s('%s')" % (rel, c["anchor"])
+                try:
+                    r = scasp_query(program_path, atom)
+                except Exception as e:  # a probe must never sink the benchmark
+                    r = {"satisfiable": None, "timed_out": False, "error": str(e)}
+                row[key] = {"query": atom, "satisfiable": r["satisfiable"],
+                            "timed_out": r["timed_out"]}
+                if r.get("error"):
+                    row[key]["error"] = r["error"]
+                if rel == "holds":
+                    holds_res = r
+            row["scasp_verdict"] = scasp_verdict(c, holds_res, row.get("scasp_blocked"))
+        else:
+            # out_of_scope / quarantined / null-anchor: a fixed, deterministic
+            # verdict (no solver probe is meaningful there).
+            row["scasp_verdict"] = scasp_verdict(c, None, None)
         rows.append(row)
     return rows
 
@@ -295,11 +344,19 @@ def main(argv=None):
     ap.add_argument("--program", default=str(ROOT / "data/processed/a9_lld2019_labor.pl"))
     ap.add_argument("--out", default=str(ROOT / "results/labor_eval_report.json"))
     ap.add_argument("--md", default=str(ROOT / "docs/LABOR_EVAL_REPORT.md"))
+    ap.add_argument("--no-render", action="store_true",
+                    help="skip render_program; execute scasp against the existing --program file")
     args = ap.parse_args(argv)
 
-    # regenerate a fresh program (now includes a6 exception_of facts)
-    program, n_units, n_exc, n_rules = inference.render_program(Path(args.src), None, None, None)
-    Path(args.program).write_text(program, encoding="utf-8")
+    if args.no_render:
+        # Execute against the already-compiled program so the run is idempotent
+        # and reflects exactly --program (data/processed/a9_lld2019_labor.pl).
+        program_text = Path(args.program).read_text(encoding="utf-8")
+        n_units, n_exc, n_rules = _program_stats(program_text)
+    else:
+        # regenerate a fresh program (now includes a6 exception_of facts)
+        program, n_units, n_exc, n_rules = inference.render_program(Path(args.src), None, None, None)
+        Path(args.program).write_text(program, encoding="utf-8")
 
     cases = read_jsonl(args.eval)
     rows = evaluate(cases, Path(args.program))
