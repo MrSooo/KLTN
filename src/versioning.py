@@ -805,7 +805,9 @@ def read_jsonl(path):
 
 def load_base_edges(stem):
     """Cạnh gốc: contains/part_of (A2a), refers_to (A2b), exception_of (A3), chỉ đọc."""
-    paths = [IN_DIR / f"a2_edges_{stem}.jsonl", IN_DIR / f"a2_refs_{stem}.jsonl", IN_DIR / f"a3_exceptions_{stem}.jsonl"]
+    paths = [edges._resolve_read_path("a2", "a2_edges", stem),
+             edges._resolve_read_path("a2", "a2_refs", stem),
+             edges._resolve_read_path("a3", "a3_exceptions", stem)]
     rows = []
     for p in paths:
         if not p.exists():

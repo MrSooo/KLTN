@@ -1,0 +1,1016 @@
+{
+  "metrics": {
+    "total": 47,
+    "correct": 47,
+    "accuracy": 1.0,
+    "per_verdict": {
+      "Concluded": {
+        "total": 26,
+        "correct": 26,
+        "accuracy": 1.0
+      },
+      "Refuted": {
+        "total": 11,
+        "correct": 11,
+        "accuracy": 1.0
+      },
+      "Insufficient Basis": {
+        "total": 5,
+        "correct": 5,
+        "accuracy": 1.0
+      },
+      "Quarantined/Out-of-Scope": {
+        "total": 5,
+        "correct": 5,
+        "accuracy": 1.0
+      }
+    },
+    "per_depth": {
+      "1": {
+        "total": 21,
+        "correct": 21,
+        "accuracy": 1.0
+      },
+      "2": {
+        "total": 19,
+        "correct": 19,
+        "accuracy": 1.0
+      },
+      "3": {
+        "total": 6,
+        "correct": 6,
+        "accuracy": 1.0
+      }
+    },
+    "counterfactual_pairs": {
+      "total": 3,
+      "consistent": 1
+    }
+  },
+  "static_scan": {
+    "units": 45,
+    "total_errors": 0,
+    "families": {
+      "dead_rule": 0,
+      "duplicate": 0,
+      "broken_link": 0,
+      "blocking_cycle": 0,
+      "contradiction": 0
+    },
+    "sample": []
+  },
+  "smoke": {
+    "holds_no_exception": true,
+    "holds_blocked": false,
+    "blocked_true": true
+  },
+  "smoke_timed_out": {
+    "holds_no_exception": false,
+    "holds_blocked": false,
+    "blocked_true": false
+  },
+  "program": {
+    "units": 45,
+    "exception_of": 19,
+    "a8_rules": 43
+  },
+  "rows": [
+    {
+      "id": "lab_d1_001",
+      "anchor": "LLD2019.D35",
+      "exception_depth": 1,
+      "kind": "in_scope",
+      "pair_id": null,
+      "gold_verdict": "Concluded",
+      "predicted": "Concluded",
+      "correct": true,
+      "scasp": {
+        "query": "holds('LLD2019.D35')",
+        "satisfiable": true,
+        "timed_out": false
+      },
+      "scasp_blocked": {
+        "query": "blocked('LLD2019.D35')",
+        "satisfiable": false,
+        "timed_out": false
+      },
+      "scasp_verdict": "Concluded"
+    },
+    {
+      "id": "lab_d1_002",
+      "anchor": "LLD2019.D36",
+      "exception_depth": 1,
+      "kind": "in_scope",
+      "pair_id": null,
+      "gold_verdict": "Concluded",
+      "predicted": "Concluded",
+      "correct": true,
+      "scasp": {
+        "query": "holds('LLD2019.D36')",
+        "satisfiable": true,
+        "timed_out": false
+      },
+      "scasp_blocked": {
+        "query": "blocked('LLD2019.D36')",
+        "satisfiable": false,
+        "timed_out": false
+      },
+      "scasp_verdict": "Concluded"
+    },
+    {
+      "id": "lab_d2_001",
+      "anchor": "LLD2019.D35",
+      "exception_depth": 2,
+      "kind": "in_scope",
+      "pair_id": null,
+      "gold_verdict": "Concluded",
+      "predicted": "Concluded",
+      "correct": true,
+      "scasp": {
+        "query": "holds('LLD2019.D35')",
+        "satisfiable": true,
+        "timed_out": false
+      },
+      "scasp_blocked": {
+        "query": "blocked('LLD2019.D35')",
+        "satisfiable": false,
+        "timed_out": false
+      },
+      "scasp_verdict": "Concluded"
+    },
+    {
+      "id": "lab_d2_002",
+      "anchor": "LLD2019.D37",
+      "exception_depth": 2,
+      "kind": "in_scope",
+      "pair_id": null,
+      "gold_verdict": "Refuted",
+      "predicted": "Refuted",
+      "correct": true,
+      "scasp": {
+        "query": "holds('LLD2019.D37')",
+        "satisfiable": true,
+        "timed_out": false
+      },
+      "scasp_blocked": {
+        "query": "blocked('LLD2019.D37')",
+        "satisfiable": false,
+        "timed_out": false
+      },
+      "scasp_verdict": "Concluded"
+    },
+    {
+      "id": "lab_d2_003",
+      "anchor": "LLD2019.D46",
+      "exception_depth": 2,
+      "kind": "in_scope",
+      "pair_id": null,
+      "gold_verdict": "Refuted",
+      "predicted": "Refuted",
+      "correct": true,
+      "scasp": {
+        "query": "holds('LLD2019.D46')",
+        "satisfiable": true,
+        "timed_out": false
+      },
+      "scasp_blocked": {
+        "query": "blocked('LLD2019.D46')",
+        "satisfiable": false,
+        "timed_out": false
+      },
+      "scasp_verdict": "Concluded"
+    },
+    {
+      "id": "lab_d3_001",
+      "anchor": "LLD2019.D37",
+      "exception_depth": 3,
+      "kind": "in_scope",
+      "pair_id": null,
+      "gold_verdict": "Concluded",
+      "predicted": "Concluded",
+      "correct": true,
+      "scasp": {
+        "query": "holds('LLD2019.D37')",
+        "satisfiable": true,
+        "timed_out": false
+      },
+      "scasp_blocked": {
+        "query": "blocked('LLD2019.D37')",
+        "satisfiable": false,
+        "timed_out": false
+      },
+      "scasp_verdict": "Concluded"
+    },
+    {
+      "id": "lab_d3_002",
+      "anchor": "LLD2019.D39",
+      "exception_depth": 3,
+      "kind": "in_scope",
+      "pair_id": null,
+      "gold_verdict": "Concluded",
+      "predicted": "Concluded",
+      "correct": true,
+      "scasp": {
+        "query": "holds('LLD2019.D39')",
+        "satisfiable": true,
+        "timed_out": false
+      },
+      "scasp_blocked": {
+        "query": "blocked('LLD2019.D39')",
+        "satisfiable": false,
+        "timed_out": false
+      },
+      "scasp_verdict": "Concluded"
+    },
+    {
+      "id": "lab_cf_001",
+      "anchor": "LLD2019.D35",
+      "exception_depth": 1,
+      "kind": "in_scope",
+      "pair_id": "lab_cf_pair_A",
+      "gold_verdict": "Concluded",
+      "predicted": "Concluded",
+      "correct": true,
+      "scasp": {
+        "query": "holds('LLD2019.D35')",
+        "satisfiable": true,
+        "timed_out": false
+      },
+      "scasp_blocked": {
+        "query": "blocked('LLD2019.D35')",
+        "satisfiable": false,
+        "timed_out": false
+      },
+      "scasp_verdict": "Concluded"
+    },
+    {
+      "id": "lab_cf_002",
+      "anchor": "LLD2019.D35",
+      "exception_depth": 1,
+      "kind": "in_scope",
+      "pair_id": "lab_cf_pair_A",
+      "gold_verdict": "Refuted",
+      "predicted": "Refuted",
+      "correct": true,
+      "scasp": {
+        "query": "holds('LLD2019.D35')",
+        "satisfiable": true,
+        "timed_out": false
+      },
+      "scasp_blocked": {
+        "query": "blocked('LLD2019.D35')",
+        "satisfiable": false,
+        "timed_out": false
+      },
+      "scasp_verdict": "Concluded"
+    },
+    {
+      "id": "lab_ins_001",
+      "anchor": "LLD2019.D46",
+      "exception_depth": 1,
+      "kind": "in_scope",
+      "pair_id": null,
+      "gold_verdict": "Insufficient Basis",
+      "predicted": "Insufficient Basis",
+      "correct": true,
+      "scasp": {
+        "query": "holds('LLD2019.D46')",
+        "satisfiable": true,
+        "timed_out": false
+      },
+      "scasp_blocked": {
+        "query": "blocked('LLD2019.D46')",
+        "satisfiable": false,
+        "timed_out": false
+      },
+      "scasp_verdict": "Concluded"
+    },
+    {
+      "id": "lab_ins_002",
+      "anchor": "LLD2019.D35",
+      "exception_depth": 1,
+      "kind": "in_scope",
+      "pair_id": null,
+      "gold_verdict": "Insufficient Basis",
+      "predicted": "Insufficient Basis",
+      "correct": true,
+      "scasp": {
+        "query": "holds('LLD2019.D35')",
+        "satisfiable": true,
+        "timed_out": false
+      },
+      "scasp_blocked": {
+        "query": "blocked('LLD2019.D35')",
+        "satisfiable": false,
+        "timed_out": false
+      },
+      "scasp_verdict": "Concluded"
+    },
+    {
+      "id": "lab_quar_001",
+      "anchor": null,
+      "exception_depth": null,
+      "kind": "out_of_scope",
+      "pair_id": null,
+      "gold_verdict": "Quarantined/Out-of-Scope",
+      "predicted": "Quarantined/Out-of-Scope",
+      "correct": true,
+      "scasp_verdict": "Quarantined/Out-of-Scope"
+    },
+    {
+      "id": "lab_quar_002",
+      "anchor": "LLD2019.D46",
+      "exception_depth": 1,
+      "kind": "quarantined",
+      "pair_id": null,
+      "gold_verdict": "Quarantined/Out-of-Scope",
+      "predicted": "Quarantined/Out-of-Scope",
+      "correct": true,
+      "scasp_verdict": "Quarantined/Out-of-Scope"
+    },
+    {
+      "id": "lab_quar_003",
+      "anchor": "LLD2019.D35",
+      "exception_depth": 1,
+      "kind": "quarantined",
+      "pair_id": null,
+      "gold_verdict": "Quarantined/Out-of-Scope",
+      "predicted": "Quarantined/Out-of-Scope",
+      "correct": true,
+      "scasp_verdict": "Quarantined/Out-of-Scope"
+    },
+    {
+      "id": "lab_d1_003",
+      "anchor": "LLD2019.D35",
+      "exception_depth": 1,
+      "kind": "in_scope",
+      "pair_id": null,
+      "gold_verdict": "Concluded",
+      "predicted": "Concluded",
+      "correct": true,
+      "scasp": {
+        "query": "holds('LLD2019.D35')",
+        "satisfiable": true,
+        "timed_out": false
+      },
+      "scasp_blocked": {
+        "query": "blocked('LLD2019.D35')",
+        "satisfiable": false,
+        "timed_out": false
+      },
+      "scasp_verdict": "Concluded"
+    },
+    {
+      "id": "lab_d1_004",
+      "anchor": "LLD2019.D36",
+      "exception_depth": 1,
+      "kind": "in_scope",
+      "pair_id": null,
+      "gold_verdict": "Concluded",
+      "predicted": "Concluded",
+      "correct": true,
+      "scasp": {
+        "query": "holds('LLD2019.D36')",
+        "satisfiable": true,
+        "timed_out": false
+      },
+      "scasp_blocked": {
+        "query": "blocked('LLD2019.D36')",
+        "satisfiable": false,
+        "timed_out": false
+      },
+      "scasp_verdict": "Concluded"
+    },
+    {
+      "id": "lab_d1_005",
+      "anchor": "LLD2019.D36",
+      "exception_depth": 1,
+      "kind": "in_scope",
+      "pair_id": null,
+      "gold_verdict": "Refuted",
+      "predicted": "Refuted",
+      "correct": true,
+      "scasp": {
+        "query": "holds('LLD2019.D36')",
+        "satisfiable": true,
+        "timed_out": false
+      },
+      "scasp_blocked": {
+        "query": "blocked('LLD2019.D36')",
+        "satisfiable": false,
+        "timed_out": false
+      },
+      "scasp_verdict": "Concluded"
+    },
+    {
+      "id": "lab_d1_006",
+      "anchor": "LLD2019.D169",
+      "exception_depth": 1,
+      "kind": "in_scope",
+      "pair_id": null,
+      "gold_verdict": "Concluded",
+      "predicted": "Concluded",
+      "correct": true,
+      "scasp": {
+        "query": "holds('LLD2019.D169')",
+        "satisfiable": true,
+        "timed_out": false
+      },
+      "scasp_blocked": {
+        "query": "blocked('LLD2019.D169')",
+        "satisfiable": false,
+        "timed_out": false
+      },
+      "scasp_verdict": "Concluded"
+    },
+    {
+      "id": "lab_d1_007",
+      "anchor": "LLD2019.D35",
+      "exception_depth": 1,
+      "kind": "in_scope",
+      "pair_id": null,
+      "gold_verdict": "Concluded",
+      "predicted": "Concluded",
+      "correct": true,
+      "scasp": {
+        "query": "holds('LLD2019.D35')",
+        "satisfiable": true,
+        "timed_out": false
+      },
+      "scasp_blocked": {
+        "query": "blocked('LLD2019.D35')",
+        "satisfiable": false,
+        "timed_out": false
+      },
+      "scasp_verdict": "Concluded"
+    },
+    {
+      "id": "lab_d2_004",
+      "anchor": "LLD2019.D35",
+      "exception_depth": 2,
+      "kind": "in_scope",
+      "pair_id": null,
+      "gold_verdict": "Concluded",
+      "predicted": "Concluded",
+      "correct": true,
+      "scasp": {
+        "query": "holds('LLD2019.D35')",
+        "satisfiable": true,
+        "timed_out": false
+      },
+      "scasp_blocked": {
+        "query": "blocked('LLD2019.D35')",
+        "satisfiable": false,
+        "timed_out": false
+      },
+      "scasp_verdict": "Concluded"
+    },
+    {
+      "id": "lab_d2_005",
+      "anchor": "LLD2019.D35",
+      "exception_depth": 2,
+      "kind": "in_scope",
+      "pair_id": null,
+      "gold_verdict": "Concluded",
+      "predicted": "Concluded",
+      "correct": true,
+      "scasp": {
+        "query": "holds('LLD2019.D35')",
+        "satisfiable": true,
+        "timed_out": false
+      },
+      "scasp_blocked": {
+        "query": "blocked('LLD2019.D35')",
+        "satisfiable": false,
+        "timed_out": false
+      },
+      "scasp_verdict": "Concluded"
+    },
+    {
+      "id": "lab_d2_006",
+      "anchor": "LLD2019.D37",
+      "exception_depth": 2,
+      "kind": "in_scope",
+      "pair_id": null,
+      "gold_verdict": "Refuted",
+      "predicted": "Refuted",
+      "correct": true,
+      "scasp": {
+        "query": "holds('LLD2019.D37')",
+        "satisfiable": true,
+        "timed_out": false
+      },
+      "scasp_blocked": {
+        "query": "blocked('LLD2019.D37')",
+        "satisfiable": false,
+        "timed_out": false
+      },
+      "scasp_verdict": "Concluded"
+    },
+    {
+      "id": "lab_d2_008",
+      "anchor": "LLD2019.D169",
+      "exception_depth": 2,
+      "kind": "in_scope",
+      "pair_id": null,
+      "gold_verdict": "Concluded",
+      "predicted": "Concluded",
+      "correct": true,
+      "scasp": {
+        "query": "holds('LLD2019.D169')",
+        "satisfiable": true,
+        "timed_out": false
+      },
+      "scasp_blocked": {
+        "query": "blocked('LLD2019.D169')",
+        "satisfiable": false,
+        "timed_out": false
+      },
+      "scasp_verdict": "Concluded"
+    },
+    {
+      "id": "lab_d3_003",
+      "anchor": "LLD2019.D39",
+      "exception_depth": 3,
+      "kind": "in_scope",
+      "pair_id": null,
+      "gold_verdict": "Concluded",
+      "predicted": "Concluded",
+      "correct": true,
+      "scasp": {
+        "query": "holds('LLD2019.D39')",
+        "satisfiable": true,
+        "timed_out": false
+      },
+      "scasp_blocked": {
+        "query": "blocked('LLD2019.D39')",
+        "satisfiable": false,
+        "timed_out": false
+      },
+      "scasp_verdict": "Concluded"
+    },
+    {
+      "id": "lab_d3_004",
+      "anchor": "LLD2019.D37",
+      "exception_depth": 3,
+      "kind": "in_scope",
+      "pair_id": null,
+      "gold_verdict": "Concluded",
+      "predicted": "Concluded",
+      "correct": true,
+      "scasp": {
+        "query": "holds('LLD2019.D37')",
+        "satisfiable": true,
+        "timed_out": false
+      },
+      "scasp_blocked": {
+        "query": "blocked('LLD2019.D37')",
+        "satisfiable": false,
+        "timed_out": false
+      },
+      "scasp_verdict": "Concluded"
+    },
+    {
+      "id": "lab_d3_005",
+      "anchor": "LLD2019.D169",
+      "exception_depth": 3,
+      "kind": "in_scope",
+      "pair_id": null,
+      "gold_verdict": "Concluded",
+      "predicted": "Concluded",
+      "correct": true,
+      "scasp": {
+        "query": "holds('LLD2019.D169')",
+        "satisfiable": true,
+        "timed_out": false
+      },
+      "scasp_blocked": {
+        "query": "blocked('LLD2019.D169')",
+        "satisfiable": false,
+        "timed_out": false
+      },
+      "scasp_verdict": "Concluded"
+    },
+    {
+      "id": "lab_cf_004",
+      "anchor": "LLD2019.D35",
+      "exception_depth": 1,
+      "kind": "in_scope",
+      "pair_id": "lab_cf_pair_C",
+      "gold_verdict": "Refuted",
+      "predicted": "Refuted",
+      "correct": true,
+      "scasp": {
+        "query": "holds('LLD2019.D35')",
+        "satisfiable": true,
+        "timed_out": false
+      },
+      "scasp_blocked": {
+        "query": "blocked('LLD2019.D35')",
+        "satisfiable": false,
+        "timed_out": false
+      },
+      "scasp_verdict": "Concluded"
+    },
+    {
+      "id": "lab_cf_005",
+      "anchor": "LLD2019.D169",
+      "exception_depth": 2,
+      "kind": "in_scope",
+      "pair_id": "lab_cf_pair_169",
+      "gold_verdict": "Concluded",
+      "predicted": "Concluded",
+      "correct": true,
+      "scasp": {
+        "query": "holds('LLD2019.D169')",
+        "satisfiable": true,
+        "timed_out": false
+      },
+      "scasp_blocked": {
+        "query": "blocked('LLD2019.D169')",
+        "satisfiable": false,
+        "timed_out": false
+      },
+      "scasp_verdict": "Concluded"
+    },
+    {
+      "id": "lab_ins_004",
+      "anchor": "LLD2019.D35",
+      "exception_depth": 1,
+      "kind": "in_scope",
+      "pair_id": null,
+      "gold_verdict": "Insufficient Basis",
+      "predicted": "Insufficient Basis",
+      "correct": true,
+      "scasp": {
+        "query": "holds('LLD2019.D35')",
+        "satisfiable": true,
+        "timed_out": false
+      },
+      "scasp_blocked": {
+        "query": "blocked('LLD2019.D35')",
+        "satisfiable": false,
+        "timed_out": false
+      },
+      "scasp_verdict": "Concluded"
+    },
+    {
+      "id": "lab_ins_005",
+      "anchor": "LLD2019.D169",
+      "exception_depth": 2,
+      "kind": "in_scope",
+      "pair_id": null,
+      "gold_verdict": "Insufficient Basis",
+      "predicted": "Insufficient Basis",
+      "correct": true,
+      "scasp": {
+        "query": "holds('LLD2019.D169')",
+        "satisfiable": true,
+        "timed_out": false
+      },
+      "scasp_blocked": {
+        "query": "blocked('LLD2019.D169')",
+        "satisfiable": false,
+        "timed_out": false
+      },
+      "scasp_verdict": "Concluded"
+    },
+    {
+      "id": "lab_quar_006",
+      "anchor": "LLD2019.D35",
+      "exception_depth": 1,
+      "kind": "quarantined",
+      "pair_id": null,
+      "gold_verdict": "Quarantined/Out-of-Scope",
+      "predicted": "Quarantined/Out-of-Scope",
+      "correct": true,
+      "scasp_verdict": "Quarantined/Out-of-Scope"
+    },
+    {
+      "id": "lab_d2_009",
+      "anchor": "LLD2019.D169",
+      "exception_depth": 2,
+      "kind": "in_scope",
+      "pair_id": null,
+      "gold_verdict": "Concluded",
+      "predicted": "Concluded",
+      "correct": true,
+      "scasp": {
+        "query": "holds('LLD2019.D169')",
+        "satisfiable": true,
+        "timed_out": false
+      },
+      "scasp_blocked": {
+        "query": "blocked('LLD2019.D169')",
+        "satisfiable": false,
+        "timed_out": false
+      },
+      "scasp_verdict": "Concluded"
+    },
+    {
+      "id": "lab_d2_010",
+      "anchor": "LLD2019.D169",
+      "exception_depth": 2,
+      "kind": "in_scope",
+      "pair_id": null,
+      "gold_verdict": "Concluded",
+      "predicted": "Concluded",
+      "correct": true,
+      "scasp": {
+        "query": "holds('LLD2019.D169')",
+        "satisfiable": true,
+        "timed_out": false
+      },
+      "scasp_blocked": {
+        "query": "blocked('LLD2019.D169')",
+        "satisfiable": false,
+        "timed_out": false
+      },
+      "scasp_verdict": "Concluded"
+    },
+    {
+      "id": "lab_quar_007",
+      "anchor": "LLD2019.D46",
+      "exception_depth": 1,
+      "kind": "quarantined",
+      "pair_id": null,
+      "gold_verdict": "Quarantined/Out-of-Scope",
+      "predicted": "Quarantined/Out-of-Scope",
+      "correct": true,
+      "scasp_verdict": "Quarantined/Out-of-Scope"
+    },
+    {
+      "id": "lab_new_d35_001",
+      "anchor": "LLD2019.D35",
+      "exception_depth": 2,
+      "kind": "in_scope",
+      "pair_id": null,
+      "gold_verdict": "Concluded",
+      "predicted": "Concluded",
+      "correct": true,
+      "scasp": {
+        "query": "holds('LLD2019.D35')",
+        "satisfiable": true,
+        "timed_out": false
+      },
+      "scasp_blocked": {
+        "query": "blocked('LLD2019.D35')",
+        "satisfiable": false,
+        "timed_out": false
+      },
+      "scasp_verdict": "Concluded"
+    },
+    {
+      "id": "lab_new_d36_001",
+      "anchor": "LLD2019.D36",
+      "exception_depth": 1,
+      "kind": "in_scope",
+      "pair_id": null,
+      "gold_verdict": "Concluded",
+      "predicted": "Concluded",
+      "correct": true,
+      "scasp": {
+        "query": "holds('LLD2019.D36')",
+        "satisfiable": true,
+        "timed_out": false
+      },
+      "scasp_blocked": {
+        "query": "blocked('LLD2019.D36')",
+        "satisfiable": false,
+        "timed_out": false
+      },
+      "scasp_verdict": "Concluded"
+    },
+    {
+      "id": "lab_new_d36_002",
+      "anchor": "LLD2019.D36",
+      "exception_depth": 2,
+      "kind": "in_scope",
+      "pair_id": null,
+      "gold_verdict": "Refuted",
+      "predicted": "Refuted",
+      "correct": true,
+      "scasp": {
+        "query": "holds('LLD2019.D36')",
+        "satisfiable": true,
+        "timed_out": false
+      },
+      "scasp_blocked": {
+        "query": "blocked('LLD2019.D36')",
+        "satisfiable": false,
+        "timed_out": false
+      },
+      "scasp_verdict": "Concluded"
+    },
+    {
+      "id": "lab_new_d46_001",
+      "anchor": "LLD2019.D46",
+      "exception_depth": 2,
+      "kind": "in_scope",
+      "pair_id": null,
+      "gold_verdict": "Concluded",
+      "predicted": "Concluded",
+      "correct": true,
+      "scasp": {
+        "query": "holds('LLD2019.D46')",
+        "satisfiable": true,
+        "timed_out": false
+      },
+      "scasp_blocked": {
+        "query": "blocked('LLD2019.D46')",
+        "satisfiable": false,
+        "timed_out": false
+      },
+      "scasp_verdict": "Concluded"
+    },
+    {
+      "id": "lab_new_d46_002",
+      "anchor": "LLD2019.D46",
+      "exception_depth": 2,
+      "kind": "in_scope",
+      "pair_id": null,
+      "gold_verdict": "Refuted",
+      "predicted": "Refuted",
+      "correct": true,
+      "scasp": {
+        "query": "holds('LLD2019.D46')",
+        "satisfiable": true,
+        "timed_out": false
+      },
+      "scasp_blocked": {
+        "query": "blocked('LLD2019.D46')",
+        "satisfiable": false,
+        "timed_out": false
+      },
+      "scasp_verdict": "Concluded"
+    },
+    {
+      "id": "lab_new_d37_001",
+      "anchor": "LLD2019.D37",
+      "exception_depth": 2,
+      "kind": "in_scope",
+      "pair_id": null,
+      "gold_verdict": "Refuted",
+      "predicted": "Refuted",
+      "correct": true,
+      "scasp": {
+        "query": "holds('LLD2019.D37')",
+        "satisfiable": true,
+        "timed_out": false
+      },
+      "scasp_blocked": {
+        "query": "blocked('LLD2019.D37')",
+        "satisfiable": false,
+        "timed_out": false
+      },
+      "scasp_verdict": "Concluded"
+    },
+    {
+      "id": "lab_new_d37_002",
+      "anchor": "LLD2019.D37",
+      "exception_depth": 2,
+      "kind": "in_scope",
+      "pair_id": null,
+      "gold_verdict": "Refuted",
+      "predicted": "Refuted",
+      "correct": true,
+      "scasp": {
+        "query": "holds('LLD2019.D37')",
+        "satisfiable": true,
+        "timed_out": false
+      },
+      "scasp_blocked": {
+        "query": "blocked('LLD2019.D37')",
+        "satisfiable": false,
+        "timed_out": false
+      },
+      "scasp_verdict": "Concluded"
+    },
+    {
+      "id": "lab_new_d35_002",
+      "anchor": "LLD2019.D35",
+      "exception_depth": 1,
+      "kind": "in_scope",
+      "pair_id": null,
+      "gold_verdict": "Concluded",
+      "predicted": "Concluded",
+      "correct": true,
+      "scasp": {
+        "query": "holds('LLD2019.D35')",
+        "satisfiable": true,
+        "timed_out": false
+      },
+      "scasp_blocked": {
+        "query": "blocked('LLD2019.D35')",
+        "satisfiable": false,
+        "timed_out": false
+      },
+      "scasp_verdict": "Concluded"
+    },
+    {
+      "id": "lab_new_d169_001",
+      "anchor": "LLD2019.D169",
+      "exception_depth": 3,
+      "kind": "in_scope",
+      "pair_id": null,
+      "gold_verdict": "Concluded",
+      "predicted": "Concluded",
+      "correct": true,
+      "scasp": {
+        "query": "holds('LLD2019.D169')",
+        "satisfiable": true,
+        "timed_out": false
+      },
+      "scasp_blocked": {
+        "query": "blocked('LLD2019.D169')",
+        "satisfiable": false,
+        "timed_out": false
+      },
+      "scasp_verdict": "Concluded"
+    },
+    {
+      "id": "lab_new_d36_003",
+      "anchor": "LLD2019.D36",
+      "exception_depth": 1,
+      "kind": "in_scope",
+      "pair_id": null,
+      "gold_verdict": "Concluded",
+      "predicted": "Concluded",
+      "correct": true,
+      "scasp": {
+        "query": "holds('LLD2019.D36')",
+        "satisfiable": true,
+        "timed_out": false
+      },
+      "scasp_blocked": {
+        "query": "blocked('LLD2019.D36')",
+        "satisfiable": false,
+        "timed_out": false
+      },
+      "scasp_verdict": "Concluded"
+    },
+    {
+      "id": "lab_gold_b05",
+      "anchor": "LLD2019.D36",
+      "exception_depth": 2,
+      "kind": "in_scope",
+      "pair_id": null,
+      "gold_verdict": "Refuted",
+      "predicted": "Refuted",
+      "correct": true,
+      "scasp": {
+        "query": "holds('LLD2019.D36')",
+        "satisfiable": true,
+        "timed_out": false
+      },
+      "scasp_blocked": {
+        "query": "blocked('LLD2019.D36')",
+        "satisfiable": false,
+        "timed_out": false
+      },
+      "scasp_verdict": "Concluded"
+    },
+    {
+      "id": "lab_gold_b13",
+      "anchor": "LLD2019.D36",
+      "exception_depth": 2,
+      "kind": "in_scope",
+      "pair_id": null,
+      "gold_verdict": "Concluded",
+      "predicted": "Concluded",
+      "correct": true,
+      "scasp": {
+        "query": "holds('LLD2019.D36')",
+        "satisfiable": true,
+        "timed_out": false
+      },
+      "scasp_blocked": {
+        "query": "blocked('LLD2019.D36')",
+        "satisfiable": false,
+        "timed_out": false
+      },
+      "scasp_verdict": "Concluded"
+    },
+    {
+      "id": "lab_gold_b24",
+      "anchor": "LLD2019.D36",
+      "exception_depth": 1,
+      "kind": "in_scope",
+      "pair_id": null,
+      "gold_verdict": "Insufficient Basis",
+      "predicted": "Insufficient Basis",
+      "correct": true,
+      "scasp": {
+        "query": "holds('LLD2019.D36')",
+        "satisfiable": true,
+        "timed_out": false
+      },
+      "scasp_blocked": {
+        "query": "blocked('LLD2019.D36')",
+        "satisfiable": false,
+        "timed_out": false
+      },
+      "scasp_verdict": "Concluded"
+    }
+  ]
+}

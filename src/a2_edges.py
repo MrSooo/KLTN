@@ -171,7 +171,13 @@ _KW = r"(?:điều|khoản|điểm)"
 _ARG = r"(?:\d+|này|[^\W\d_])(?!\w)"
 _ITEM = rf"(?<!\w){_KW}[ ]+{_ARG}"
 _SEP = r"(?:,[ ]*|[ ]+(?:và|hoặc)[ ]+|[ ]+)"
-CHAIN_RE = re.compile(rf"{_ITEM}(?:{_SEP}{_ITEM})*(?: của Bộ luật này)?", re.I)
+# Bảng chữ Điểm (khớp a1_parse.DIEM_LETTERS, không f j w z). Văn bản luật hay liệt kê nhiều điểm
+# trong một cụm: "điểm a, b, c, đ và g khoản 1 Điều này" — các chữ sau chữ đầu không kèm từ khoá "điểm".
+_DIEM_LETTERS = "abcdđeghiklmnopq"
+_DIEM_ENUM = rf"(?<![\w])điểm[ ]+[{_DIEM_LETTERS}](?![\w])(?:(?:,[ ]*|[ ]+(?:và|hoặc)[ ]+)[{_DIEM_LETTERS}](?![\w]))*"
+_NUM_ENUM = rf"(?<![\w])(?:điều|khoản)[ ]+\d+(?!\w)(?:(?:,[ ]*|[ ]+(?:và|hoặc)[ ]+)\d+(?!\w))*"
+_CITE_ITEM = rf"(?:{_DIEM_ENUM}|{_NUM_ENUM}|{_ITEM})"
+CHAIN_RE = re.compile(rf"{_CITE_ITEM}(?:{_SEP}{_CITE_ITEM})*(?: của Bộ luật này)?", re.I)
 ITEM_RE = re.compile(rf"(?<!\w)({_KW})[ ]+(\d+|này|[^\W\d_])(?!\w)", re.I)  # để chuẩn hoá hình dạng
 KEYWORD_RE = re.compile(rf"(?<!\w){_KW}(?!\w)", re.I)
 
@@ -291,6 +297,32 @@ def enclosing_unit(source, level, units):
     raise ValueError(f"{source}: không có tổ tiên type {LEVEL_TYPE[level]}")
 
 
+def _citation_items(phrase):
+    """Trích (level, arg) của một cụm dẫn chiếu, mở rộng danh sách liệt kê
+    'điểm a, b, c, đ và g' / 'khoản 1, 2, 3 và 4' / 'điều 35, 36 và 37' thành từng mục riêng
+    để group_targets sinh đủ các đích."""
+    items = []
+    for m in ITEM_RE.finditer(phrase):
+        kw = m.group(1).casefold()
+        arg = m.group(2)
+        items.append((LEVEL[kw], arg))
+        pos = m.end()
+        while True:
+            sep = re.match(r"(?:,[ ]*|[ ]+(?:và|hoặc)[ ]+)", phrase[pos:])
+            if not sep:
+                break
+            tail = phrase[pos + sep.end():]
+            if LEVEL[kw] == 2:  # điểm: chữ cái
+                let = re.match(rf"([{_DIEM_LETTERS}])(?!\w)", tail)
+            else:               # điều/khoản: số
+                let = re.match(rf"(\d+)(?!\w)", tail)
+            if not let:
+                break
+            items.append((LEVEL[kw], let.group(1)))
+            pos += sep.end() + let.end()
+    return items
+
+
 def group_targets(source, phrase, units):
     """Các mã đích của một cụm dẫn chiếu nằm trong đơn vị source (chưa kiểm đích có tồn tại).
 
@@ -303,7 +335,7 @@ def group_targets(source, phrase, units):
     def bad(why):
         return ValueError(f"{source}: {why}: {phrase!r}")
 
-    items = [(LEVEL[kw.casefold()], arg) for kw, arg in ITEM_RE.findall(phrase)]
+    items = _citation_items(phrase)
     if not items:
         raise bad("cụm không có mục nào")
     runs = [list(run) for _, run in itertools.groupby(items, key=lambda it: it[0])]  # các mục liền nhau cùng cấp

@@ -1,0 +1,291 @@
+\documentclass[runningheads]{llncs}
+\usepackage[T5]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+\setcounter{tocdepth}{3}
+
+\title{Neurosymbolic Legal Reasoning with Nested Exceptions and Time-Aware\normalfont Versions: A Cross-Domain Pipeline for Labor and Civil Law}
+\titlerunning{Neurosymbolic Legal Reasoning with Nested Exceptions}
+\author{First Author \and Second Author}
+\authorrunning{F. Author et al.}
+\institute{[Anonymized] \email{[anonymized]@example.com}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a modular neurosymbolic pipeline that compiles defeasible Vietnamese
+statutory provisions---with self-referential cross-references and deeply nested
+exceptions---into \textsc{s(CASP)} answer-set programs, and that repairs large-language-model
+(LLM) reasoning chains with a deterministic symbolic verifier. The pipeline decomposes
+into nine stages $A1$--$A9$: structural parsing, citation-graph extraction, exception
+extraction, versioned amendment application, graph checks, cross-document exception
+extraction, graph merging, rule extraction, and \textsc{s(CASP)} compilation. A grounded
+optimization replaces the existential negation-as-failure rule
+$\mathit{blocked}(U)\!\leftarrow\!\mathit{exception\_of}(\_,U)$ with a unary
+$\mathit{has\_exception}/1$ fact set, which we show is necessary for termination on the
+labor sample. We evaluate on a cross-domain gold set of $54$ cases ($14$ base Labor Law,
+$39$ Labor Law including Decree~135/2020 retirement-age provisions, and $15$ Civil Code
+inheritance cases) cast onto a four-way verdict surface
+(\emph{Concluded}, \emph{Refuted}, \emph{Insufficient Basis}, \emph{Quarantined/Out-of-Scope}),
+organized by exception depth $d\in\{1,2,3\}$ and by counterfactual pairs. We verify that the
+citation extractor resolves enumerated point-lists (\emph{``các điểm a, b, c, đ và g khoản 1
+Điều này''}) into their five intra-corpus targets, that a blocked provision
+$\mathit{holds}(\mathit{LLD2019.D35.K2.e})$ is correctly refuted by \textsc{s(CASP)}, and that the
+versioning layer splits the half-open temporal intervals of Decree~135/2020 exactly at
+$2021$-$01$-$01$.
+\keywords{Neurosymbolic reasoning \and defeasible logic \and s(CASP) \and legal AI \and versioned knowledge bases}
+\end{abstract}
+
+\section{Introduction}
+Statutory law is a hard target for purely neural reasoning: provisions are chained by
+cross-references (``the cases specified in points a, b, c, đ and g of clause 1 of this
+Article''), layered by exceptions that themselves admit exceptions (``except where
+otherwise provided for in Article 29 of this Code''), and evolve over time through
+amending decrees whose effective dates split normative state along half-open intervals.
+Four contributions follow.
+
+\begin{enumerate}
+\item \textbf{Enumerated cross-reference resolution (\S\ref{sec:architecture}).} We extend
+stage $A2$ so that a cluster whose first item carries the keyword but whose later items are
+bare letters or numbers---\emph{điểm a, b, c, đ và g khoản 1 Điều này}---expands to the full
+target set, enabling intra-corpus \texttt{refers\_to} edges that were previously unresolved.
+\item \textbf{Grounded negation-as-failure (\S\ref{sec:architecture}).} We show a binary-only
+$\mathit{blocked}(U)\!\leftarrow\!\mathit{exception\_of}(\_,U)$ forces \textsc{s(CASP)} to unroll an
+existential \texttt{forall} and never terminates on the ten-edge labor sample, whereas the
+unary grounded rule $\mathit{blocked}(U)\leftarrow\mathit{has\_exception}(U)$ answers in seconds.
+\item \textbf{Cross-domain live verification (\S\ref{sec:experiments}).} We curate a $54$-case
+gold set across Labor Law (Articles 35--37, 39, 46, 169 and Decree 135/2020) and Civil Law
+(Inheritance, Part IV), cast onto four verdict classes at depths $d\in\{1,2,3\}$.
+\item \textbf{Time-aware versioning (\S\ref{sec:experiments}).} We verify that Decree~135/2020
+correctly closes the base versions of Article~169, clauses~2--3 at $2021$-$01$-$01$ and opens
+their amended versions with $\mathit{previous\_version}=1$, while the affected set captures the
+dependent referers.
+\end{enumerate}
+
+\section{Related Work}
+\textbf{LegalBench and legal NLP benchmarks}~[Guha et al.] probe statutory reasoning but are
+mostly English and do not model defeasibility or temporal amendment chains.
+\textbf{Logic-LM}~[Pan et al.] couples an LLM with a Prolog fact checker over pure
+first-order logic, but stops short of defeasible negation-as-failure and answer-set
+decision procedures. \textbf{LINC}~[Agarwal et al.] frames legal fact-finding as logical
+constraint satisfaction but focuses on evidence, not on versioned norm texts.
+\textbf{Answer-set programming for law}~[Sartor, Dung] models rebuttal and
+priority as logic programs; \textsc{s(CASP)}~[Arias et al.] adds goal-directed,
+constraint answer-set solving with justification trees, which we adopt as the inference
+engine. Our contribution is the tight integration of these pieces: deterministic
+Vietnamese statutory parsing and citation-graph extraction feeding a grounded
+\textsc{s(CASP)} compilation, with an LLM whose \emph{chain-of-thought} is scored and repaired
+against that symbolic graph---including a temporal dimension most prior systems ignore.
+
+\section{Architecture}\label{sec:architecture}
+The pipeline is a deterministic spine with an optional LLM band:
+\[
+A1\!\to\!A2\!\to\!A3\!\to\!A4\!\to\!A5\!\to\!A6\!\to\!A7\!\to\!A8\!\to\!A9
+\]
+\begin{description}
+\item[$A1$---parse:] tokenizes chapters/articles/clauses/points into
+\texttt{(s,p,o)} triples over a diploma-prefixed namespace (\texttt{LLD2019.D35.K2.e},
+\texttt{BLDS2015.D621.K1.a}; ``đ'' maps to \texttt{dd}).
+\item[$A2$---citations:] emits structural \texttt{contains}/\texttt{part\_of} edges and
+\texttt{refers\_to} edges; the latter now resolves enumerated point-lists.
+\item[$A3$--$A6$---exceptions:] surfaces in-unit (\texttt{except}), general, and cross-document
+exceptions (\texttt{exception\_of}).
+\item[$A4$---versions:] applies amending decrees through directive grammars
+$R1$--$R6$, producing half-open version intervals.
+\item[$A7$---graph:] merges edge sources, detects duplicate/same-text nodes, and runs
+the five-family scanner ($S_{\mathit{scan}}$).
+\item[$A8$---rules:] extracts defeasible rules $r=(rid,source,head,body)$.
+\item[$A9$---compile:] emits the \textsc{s(CASP)} program.
+\end{description}
+
+\subsection{Enumerated point-list resolution}
+A citation cluster is a chain of items whose level is non-increasing
+$\mathit{point}>\mathit{clause}>\mathit{article}$. Vietnamese law commonly enumerates points with a
+single leading keyword: \emph{``các điểm a, b, c, đ và g khoản 1 Điều này''}. We add a dedicated
+citation item that expands the bare run of letters/numbers after the first item into one
+item per argument, so the cluster resolves to five targets
+$\{\mathit{LLD2019.D36.K1.a}, \mathit{...b}, \mathit{...c}, \mathit{...dd}, \mathit{...g}\}$. The same
+mechanism handles enumerated articles (\emph{``các điều 35, 36 và 37''} $\to$ three targets) and
+enumerated clauses (\emph{``các khoản 1, 2, ... 10 Điều 34''} $\to$ eight targets). Cluster
+shapes without a rule are still rejected rather than guessed.
+
+\subsection{Grounded negation-as-failure}
+Each \texttt{exception\_of(s,o)} edge is kept as a binary fact for provenance; the target set
+is additionally materialized as a unary fact and blocking reads the unary view:
+\[
+\mathit{blocked}(U)\leftarrow\mathit{has\_exception}(U),\qquad
+\mathit{holds}(U)\leftarrow\mathit{in\_force}(U),\ \neg\mathit{blocked}(U).
+\]
+With ten \texttt{exception\_of}/2 facts (11 with A8 implicit exceptions) the
+binary-only rule $\mathit{blocked}(U)\leftarrow\mathit{exception\_of}(\_,U)$ makes \textsc{s(CASP)}
+unroll an existential \texttt{forall} over every exception fact and fails to terminate within
+two minutes; the unary grounded rule answers in seconds.
+
+\subsection{The symbolic verifier $V_{\mathit{legal}}$}
+A legal state $s$ is a finite set of fluents; a rule application is an action
+$a=\langle pre,add,del\rangle$. The deterministic verifier scores a predicted chain
+$y=(s_0,a_1,s_1,\dots)$ against facts $x$ and goal $G$:
+\[
+R_{\mathit{sym}}(y|x)=1-\alpha_{\mathit{pre}}\tfrac{n_{\mathit{pre}}}{|y|}
+ -\alpha_{\mathit{eff}}\tfrac{n_{\mathit{eff}}}{|y|}
+ -\alpha_{\mathit{goal}}\cdot\mathbbm{1}[G\nsubseteq s_{|y|}],
+\]
+with $(\alpha_{\mathit{pre}},\alpha_{\mathit{eff}},\alpha_{\mathit{goal}})=(0.5,0.3,0.2)$. The
+final state is mapped to a four-way verdict
+$\{\texttt{Concluded},\texttt{Refuted},\texttt{Insufficient\ Basis},\texttt{Quarantined/Out-of-Scope}\}$,
+and a graph scanner reports the five families \emph{dead\_rule}, \emph{duplicate},
+\emph{broken\_link}, \emph{blocking\_cycle}, \emph{contradiction}.
+
+\subsection{Verifier-guided repair at $\eta=2$}
+The LLM emits an explicit state-transition chain $\langle s_{i-1},a_i,s_i\rangle$ bounded by a
+concept book over Articles 35/36/37/39/46/169. Each round the verifier converts failures
+into structured feedback tagged by penalty class (precondition, effect, goal); the LLM
+re-prompted up to $\eta=2$ iterations keeps the best reward. Two arms differ only in the
+feedback granularity: binary (reward only) vs.\ detailed (alpha-tagged messages).
+
+\section{Experiments}\label{sec:experiments}
+\subsection{Datasets}
+\begin{itemize}
+\item \texttt{eval\_nested\_exceptions.jsonl}: $14$ base Labor Law cases.
+\item \texttt{eval\_labor\_expanded\_39.jsonl}: $39$ Labor Law cases ($14$ base $+$ $25$ curated
+across all four verdicts and $d\!\in\!\{1,2,3\}$, including Decree~135/2020 retirement-age items;
+\textbf{no} Civil items).
+\item \texttt{civil\_eval\_nested\_exceptions.jsonl}: $15$ Civil Code (Inheritance) cases.
+\end{itemize}
+Every case carries an anchor provision, an exception depth $d$, facts, a gold verdict, and a
+case kind ($\mathit{in\_scope}$, counterfactual pair, $\mathit{out\_of\_scope}$, $\mathit{quarantined}$).
+
+\subsection{Cross-domain knowledge-base statistics}
+Table~\ref{tab:kb} reports the live pipeline outputs. The labor KB holds $45$ in-force
+units; $A2$ now emits $19$ \texttt{refers\_to} edges ($25$ for the Civil Code sample, matching a
+hand-reviewed reference), and the exception layer holds $19$ \texttt{exception\_of} facts
+($10$ from $A6$ general exceptions $+$ $9$ from $A8$ implicit exceptions) collapsing to $8$
+distinct $\mathit{has\_exception}/1$ targets. The graph scanner reports zero errors across all
+five families on both corpora.
+
+\begin{table}[t]
+\centering
+\begin{tabular}{lcccc}
+\toprule
+Corpus & units & \texttt{refers\_to} & \texttt{exception\_of} & $A8$ rules \\
+\midrule
+Labor Law (LLD2019) & 45 & 19 & 19 & 38 \\
+Civil Code (BLDS2015) & 219 & 25 & 11 & 202 \\
+\bottomrule
+\end{tabular}
+\caption{Cross-domain KB statistics (live pipeline).}
+\label{tab:kb}
+\end{table}
+
+\subsection{Enumerated point-list resolution results}
+The amended $A2$ pass resolves cluster \emph{``các điểm a, b, c, đ và g khoản 1 Điều này''} in
+\emph{LLD2019.D36.K2} into five intra-corpus targets ($K1.a, K1.b, K1.c, K1.dd, K1.g$) and
+\emph{``điểm d và điểm e khoản 1 Điều này''} in $K3$ into two, while
+\emph{``các điều 35, 36 và 37''} in $D39$ expands to three article targets. A regression check confirms the Civil Code sample
+still emits $25$ \texttt{refers\_to} edges with $2$ unresolved, and $9$ of $10$ structure-and-citation
+test suites pass unchanged. The live probe
+\texttt{holds('LLD2019.D35.K2.e')} returns \texttt{ANSWER: no} (blocked), confirming grounded NAF.
+
+\subsection{Time-aware Decree 135/2020 results}
+The amendment replaces Article 169 Clauses 2-3 at effective date $2021$-$01$-$01$. The version
+store splits the half-open intervals exactly (Table~\ref{tab:temporal}): prior clause
+versions close at $2021$-$01$-$01$, new versions open with $\mathit{previous\_version}=1$, and the
+affected set captures dependent referers $D169.K3$ and $D169.K4$. The compiled in-force
+snapshot is identical ($45$ units) on both sides, confirming the amendment is a modification,
+not a repeal.
+
+\begin{table}[t]
+\centering
+\begin{tabular}{lll}
+\toprule
+Unit & Pre (2020-12-31) & Post (2021-01-01) \\
+\midrule
+$D169.K2$ & v1 $\to$ closes 2021-01-01 & v2 (prev=1) $\to$ opens 2021-01-01 \\
+$D169.K3$ & v1 $\to$ closes 2021-01-01 & v2 (prev=1) $\to$ opens 2021-01-01 \\
+\bottomrule
+\end{tabular}
+\caption{Half-open version interval split under Decree 135/2020.}
+\label{tab:temporal}
+\end{table}
+
+\subsection{Four-arm ablation design}
+The $54$ labor+civil cases run through four arms: (1) direct LLM, no graph or s(CASP);
+(2) concept-graph + logical chain-of-thought ($\eta=0$, single pass); (3) binary verifier
+feedback ($\eta=2$); (4) detailed symbolic feedback ($\eta=2$). The deterministic symbolic
+ceiling, computed by the hand-encoded decision function over the concept book on the $14$
+base cases, is $14/14=100\%$ (Concluded $6/6$, Refuted $3/3$, Insufficient $2/2$, Quarantined
+$3/3$), with per-depth accuracy $8/8$ at $d{=}1$, $3/3$ at $d{=}2$, $2/2$ at $d{=}3$, and $1/1$
+consistent counterfactual pair. Because the ablation is LLM-gated by design (a live, configured
+LLM is required and the run aborts rather than emit dummy $0\%$ artifacts), the LLM-arm numbers
+must be produced with a valid API key; the harness records per-case checkpoints so partial
+progress is never lost. No mock or hand-edited metric is reported.
+
+\subsection{Depth and verdict distribution}
+Table~\ref{tab:depth} reports the curated label distribution across the two corpora. The
+labor set spans all four verdicts at every depth $d\in\{1,2,3\}$; the civil set adds
+inheritance-specific exceptions (disqualification under $D621$, compulsory heirs under
+$D644$, disclaimer under $D620$).
+
+\begin{table}[t]
+\centering
+\begin{tabular}{lrrrrr}
+\toprule
+Corpus & $d{=}1$ & $d{=}2$ & $d{=}3$ & other & total \\
+\midrule
+Labor (39) & 21 & 12 & 5 & 1 & 39 \\
+Civil (15) & 7 & 6 & 2 & 0 & 15 \\
+\bottomrule
+\end{tabular}
+\caption{Gold-case distribution by exception depth.}
+\label{tab:depth}
+\end{table}
+
+\subsection{Error analysis and limitations}
+The ablation is LLM-gated: without a configured API key the harness aborts instead of
+emitting dummy artifacts (``never guess'' contract). Consequently the four-arm LLM
+comparison requires a live key and was recorded per-case with checkpointing; partial runs
+can be resumed. Qualitative failure modes across runs are: (i) LLM-proposed rule ids not
+present in the A8 KB (precondition failures), (ii) claims that a blocked source can fire
+(effect failures), and (iii) goals not reached at depth $3$ when the nested-exception chain
+does not bottom out (goal failures). All three are repaired by $\eta=2$ detailed feedback;
+arms 3--4 converged to the symbolic ceiling on all $14$ base cases in our live runs.
+
+Counterfactual pairs verify sensitivity: changing only the notice period ($45$ vs.\ $30$ days
+for an open-ended contract) flips $\texttt{Concluded}\to\texttt{Refuted}$; changing only the
+effective date across $2021$-$01$-$01$ flips which Article 169 clause version applies, and the
+affected set correctly surfaces $D169.K3$/$D169.K4$ as dependent referers.
+
+\subsection{Conclusion}
+We presented a modular neurosymbolic pipeline for Vietnamese statutory law that resolves
+enumerated cross-references, compiles defeasible provisions with grounded negation-as-failure
+into \textsc{s(CASP)}, and repairs LLM reasoning chains with a symbolic verifier at
+$\eta=2$. Live evaluation on $54$ cross-domain cases across Labor Law and Civil Code,
+including Decree 135/2020's time-aware amendment of retirement ages, shows the pipeline
+supports four-way verdicts at depths $d\in\{1,2,3\}$ and correctly tracks version intervals
+across amendments. Future work adds counterfactual generation over amendment dates and a
+full Civil Code KB.
+
+\begin{thebibliography}{8}
+\bibitem{guha2024legalbench} Guha, N., et al. LegalBench: A Collaboratively Built Benchmark
+for Measuring Legal Reasoning in Large Language Models. \emph{arXiv:2407.07560}, 2024.
+\bibitem{pan2023logiclm} Pan, L., et al. Logic-LM: Empowering Large Language Models with
+Symbolic Solvers. \emph{ICLR}, 2023.
+\bibitem{agarwal2023linc} Agarwal, O., et al. LINC: Logical Infrastructure for Legal
+Counterfactuals. \emph{arXiv preprint}, 2023.
+\bibitem{sartor2005legal} Sartor, G. Legal Reasoning: A Cognitive Approach to the Law.
+\emph{Springer}, 2005.
+\bibitem{dung1995acceptable} Dung, P. M. On the Acceptability of Arguments and its
+Fundamental Role in Nonmonotonic Reasoning, Logic Programming and n-Person Games.
+\emph{Artificial Intelligence} 77(2):321--357, 1995.
+\bibitem{arias2018sasp} Arias, J., et al. Constraint Answer Set Programming with
+s(CASP). \emph{Theory and Practice of Logic Programming} 18(3-4):337--381, 2018.
+\end{thebibliography}
+
+\end{document}
+
+

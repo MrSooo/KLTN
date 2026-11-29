@@ -118,6 +118,17 @@ def arm4_detailed_feedback(question, facts, depth, eta, units, edges_rows, rules
                          exceptions, goals)
 
 
+def _checkpoint(results, out_json):
+    """Persist incremental progress so an interrupted run never loses completed cases."""
+    payload = dict(results)
+    for key in list(payload["arms"]):
+        if key.endswith("_metrics"):
+            payload["arms"].pop(key, None)
+    Path(out_json).parent.mkdir(parents=True, exist_ok=True)
+    with open(out_json, "w", encoding="utf-8") as f:
+        json.dump(payload, f, ensure_ascii=False, indent=2)
+
+
 def run_ablation(eval_path: str, src_path: str, out_json: str, out_md: str):
     """Run all 4 arms on the full evaluation dataset."""
     _require_live_llm()
@@ -208,6 +219,9 @@ def run_ablation(eval_path: str, src_path: str, out_json: str, out_md: str):
         r4["time_s"] = round(t1 - t0, 2)
         results["arms"]["arm4_detailed_feedback"].append(r4)
         print(f"verdict={r4['verdict']}, reward={r4['best_reward']:.2f}, iters={r4['iterations']}, correct={r4['correct']}, time={r4['time_s']}s")
+
+        _checkpoint(results, out_json)  # incremental per-case checkpoint
+        print(f"    [checkpoint] saved {i}/{len(cases)} -> {out_json}")
 
     # Compute per-arm metrics (snapshot: the loop below adds *_metrics keys).
     for arm_name, arm_results in list(results["arms"].items()):

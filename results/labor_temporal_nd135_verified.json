@@ -1,0 +1,84 @@
+{
+  "metadata": {
+    "amendment": "ND135/2020/NĐ-CP",
+    "effective_from": "2021-01-01",
+    "base": "lld2019_labor",
+    "name": "nd135_labor"
+  },
+  "pre_amendment": {
+    "date": "2020-12-31",
+    "versions": {
+      "LLD2019.D169.K2": {
+        "version": 1,
+        "previous_version": null,
+        "effective_from": null,
+        "effective_to": "2021-01-01",
+        "text": "Tuổi nghỉ hưu của người lao động trong điều kiện lao động bình thường được điều chỉnh theo lộ trình cho đến khi đủ 62 tuổi đối với lao động nam vào năm 2028 và đủ 60 tuổi đối với lao động nữ vào năm 2035. Kể từ năm 2021, tuổi nghỉ hưu của người lao động trong điều kiện lao động bình thường là đủ 60 tuổi 03 tháng đối với lao động nam và đủ 55 tuổi 04 tháng đối với lao động nữ; sau đó, cứ mỗi năm tăng thêm 03 tháng đối với lao động nam và 04 tháng đối với lao động nữ."
+      },
+      "LLD2019.D169.K3": {
+        "version": 1,
+        "previous_version": null,
+        "effective_from": null,
+        "effective_to": "2021-01-01",
+        "text": "Người lao động bị suy giảm khả năng lao động; làm nghề, công việc đặc biệt nặng nhọc, độc hại, nguy hiểm; làm nghề, công việc nặng nhọc, độc hại, nguy hiểm; làm việc ở vùng có điều kiện kinh tế - xã hội đặc biệt khó khăn có thể nghỉ hưu ở tuổi thấp hơn nhưng không quá 05 tuổi so với quy định tại khoản 2 Điều này tại thời điểm nghỉ hưu, trừ trường hợp pháp luật có quy định khác."
+      },
+      "LLD2019.D169.K4": {
+        "version": 1,
+        "previous_version": null,
+        "effective_from": null,
+        "effective_to": null,
+        "text": "Người lao động có trình độ chuyên môn, kỹ thuật cao và một số trường hợp đặc biệt có thể nghỉ hưu ở tuổi cao hơn nhưng không quá 05 tuổi so với quy định tại khoản 2 Điều này tại thời điểm nghỉ hưu, trừ trường hợp pháp luật có quy định khác."
+      }
+    }
+  },
+  "post_amendment": {
+    "date": "2021-01-01",
+    "versions": {
+      "LLD2019.D169.K2": {
+        "version": 2,
+        "previous_version": 1,
+        "effective_from": "2021-01-01",
+        "effective_to": null,
+        "text": "Tuổi nghỉ hưu của người lao động trong điều kiện lao động bình thường được điều chỉnh theo lộ trình: kể từ ngày 01 tháng 01 năm 2021 là đủ 60 tuổi 03 tháng đối với lao động nam và đủ 55 tuổi 04 tháng đối với lao động nữ; sau đó, cứ mỗi năm tăng thêm 03 tháng đối với lao động nam cho đến khi đủ 62 tuổi vào năm 2028 và tăng thêm 04 tháng đối với lao động nữ cho đến khi đủ 60 tuổi vào năm 2035."
+      },
+      "LLD2019.D169.K3": {
+        "version": 2,
+        "previous_version": 1,
+        "effective_from": "2021-01-01",
+        "effective_to": null,
+        "text": "Người lao động có từ đủ 15 năm làm nghề, công việc nặng nhọc, độc hại, nguy hiểm hoặc đặc biệt nặng nhọc, độc hại, nguy hiểm; làm việc ở vùng có điều kiện kinh tế - xã hội đặc biệt khó khăn; bị suy giảm khả năng lao động từ 61% trở lên có thể nghỉ hưu ở tuổi thấp hơn nhưng không quá 05 tuổi so với tuổi nghỉ hưu quy định tại khoản 2 Điều 169."
+      },
+      "LLD2019.D169.K4": {
+        "version": 1,
+        "previous_version": null,
+        "effective_from": null,
+        "effective_to": null,
+        "text": "Người lao động có trình độ chuyên môn, kỹ thuật cao và một số trường hợp đặc biệt có thể nghỉ hưu ở tuổi cao hơn nhưng không quá 05 tuổi so với quy định tại khoản 2 Điều này tại thời điểm nghỉ hưu, trừ trường hợp pháp luật có quy định khác."
+      }
+    }
+  },
+  "impact_set": {
+    "LLD2019.D169.K3": [
+      "refers_to LLD2019.D169.K2"
+    ],
+    "LLD2019.D169.K4": [
+      "refers_to LLD2019.D169.K2"
+    ]
+  },
+  "scesp_snapshots": {
+    "pre": {
+      "date": "2020-12-31",
+      "program": "data/processed/a9_lld2019_labor_nd135_labor_2020-12-31.pl",
+      "n_units": 45,
+      "n_exceptions": 0,
+      "n_rules": 0
+    },
+    "post": {
+      "date": "2021-01-01",
+      "program": "data/processed/a9_lld2019_labor_nd135_labor_2021-01-01.pl",
+      "n_units": 45,
+      "n_exceptions": 0,
+      "n_rules": 0
+    }
+  }
+}

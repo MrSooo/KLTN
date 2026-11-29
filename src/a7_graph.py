@@ -64,7 +64,8 @@ class Expect(NamedTuple):
 EXPECTED = {
     "blds2015_5dieu": Expect(nodes=36, edges=74, same_text=0),
     "blds2015_p4": Expect(nodes=225, edges=481, same_text=4),
-    "lld2019_labor": Expect(nodes=53, edges=102, same_text=2),
+    # 45 contains + 45 part_of + 19 refers_to (A2b liệt kê điểm nay đã materialise) + 10 exception_of + 2 same_text_as.
+    "lld2019_labor": Expect(nodes=53, edges=121, same_text=2),
 }
 
 

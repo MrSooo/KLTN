@@ -137,11 +137,13 @@ def test_render_program_grounds_blocking():
 
 
 def test_labor_program_has_ten_exceptions_and_grounded_rule():
-    """Chương trình đã sinh cho mẫu lao động: 10 cạnh exception_of, luật chặn đã ground."""
+    """Chương trình đã sinh cho mẫu lao động: exception_of từ A6 + A8, luật chặn đã ground."""
     if not LABOR_PROGRAM.exists():
         return  # chưa chạy src/inference.py cho lld2019_labor
     text = LABOR_PROGRAM.read_text(encoding="utf-8")
-    assert text.count("\nexception_of(") == 10, text.count("\nexception_of(")
+    # 10 cạnh từ A6 (general_except_pattern + general_except_ref) cộng 9 cạnh
+    # ẩn từ A8 (implicit); các đích trùng thì vẫn giữ binary fact để truy nguồn.
+    assert text.count("\nexception_of(") == 19, text.count("\nexception_of(")
     assert "blocked(U) :- has_exception(U)." in text
     assert "blocked(U) :- exception_of(_, U)." not in text
 

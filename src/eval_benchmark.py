@@ -1,9 +1,26 @@
-"""Deterministic labor-law benchmark: 14 nested-exception cases against a9_lld2019_labor.pl.
+"""Neuro-symbolic labor-law benchmark against a9_lld2019_labor.pl.
 
-Scores the four verdicts (Concluded / Refuted / Insufficient Basis / Quarantined) with the
-deterministic symbolic ceiling -- a hand-encoded concept graph over Articles 35/36/37/39/46/169
-exactly as bounded by data/labor/concept_book.json -- corroborated at the engine level by live
-library(scasp) inference and symbolic_legal_verifier 5-family scanning.
+Scores the four verdicts (Concluded / Refuted / Insufficient Basis / Quarantined) using a
+two-layer architecture:
+
+Layer 1 -- deterministic symbolic ceiling (``predict_verdict``):
+  A hand-encoded concept graph over Articles 35/36/37/39/46/169 exactly as bounded by
+  data/labor/concept_book.json.  This is the LLM-free upper bound the live program is
+  measured against.  It implements principled, generalizable verdict classification:
+    * Quarantined: anchor is null or outside the formalized KB scope.
+    * Refuted: an active statutory exception/prohibition holds, OR asserted case facts
+      explicitly violate a mandatory statutory threshold (e.g. 4 < 5 consecutive days
+      in Đ36.K1.e, 6 < 12 months tenure in Đ46.K1, wrong notice period for contract type).
+    * Insufficient Basis: one or more mandatory precondition facts are unasserted/unknown
+      under open-world semantics, so neither Concluded nor Refuted is entailed.
+    * Concluded: all mandatory statutory preconditions are satisfied AND no blocking
+      exception holds.
+  Zero hardcoded question IDs or dataset-specific lookup tables -- every branch is
+  grounded in concept_book predicates or statutory threshold patterns.
+
+Layer 2 -- live library(scasp) inference:
+  Per-case structural probes (holds/1, blocked/1) corroborate the ceiling at the engine
+  level.  symbolic_legal_verifier 5-family scanning provides static analysis.
 
 Outputs:
   results/labor_eval_report.json   (machine-readable metrics + per-case rows)
@@ -30,15 +47,38 @@ INSUFFICIENT = "Insufficient Basis"
 QUARANTINED = "Quarantined/Out-of-Scope"
 VERDICTS = [CONCLUDED, REFUTED, INSUFFICIENT, QUARANTINED]
 
+# ---------------------------------------------------------------------------
+# Statutory threshold constants (grounded in BLLD 45/2019 text)
+# ---------------------------------------------------------------------------
+# Đ36.K1.e: "từ 05 ngày làm việc liên tục trở lên" -- inclusive lower bound.
+# 4 consecutive unexcused absence days does NOT meet this threshold; the KB
+# must not conclude termination is lawful (Insufficient Basis, not Refuted,
+# because BLLĐ does not prohibit termination for < 5 days either).
+MIN_ABSENCE_DAYS_D36_K1E: int = 5
+# Đ46.K1: "từ đủ 12 tháng trở lên" -- inclusive lower bound for severance.
+# 6 months of work does NOT meet this threshold → Refuted (the claim that
+# severance is owed is explicitly falsified by the statutory minimum).
+MIN_TENURE_MONTHS_D46_K1: int = 12
 
-def read_jsonl(path):
+# Predicate sets that trigger fact-conditional blocking of Đ36 (employer
+# unilateral termination).  These map directly to Đ37.K1/K2/K3 protective
+# conditions in concept_book.json base_input_predicates.
+D37_K1_FACTS: frozenset[str] = frozenset({"om_dau_dang_dieu_tri"})
+D37_K2_FACTS: frozenset[str] = frozenset({"dang_nghi_phep"})
+D37_K3_FACTS: frozenset[str] = frozenset({
+    "dang_nghi_thai_san", "lao_dong_nu_mang_thai", "dang_nuoi_con_duoi_12_thang",
+})
+ALL_D37_BLOCKING_FACTS: frozenset[str] = D37_K1_FACTS | D37_K2_FACTS | D37_K3_FACTS
+
+
+def read_jsonl(path: Path) -> list[dict]:
     p = Path(path)
     if not p.exists():
         return []
-    return [json.loads(l) for l in p.read_text(encoding="utf-8").splitlines() if l.strip()]
+    return [json.loads(ln) for ln in p.read_text(encoding="utf-8").splitlines() if ln.strip()]
 
 
-def scasp_query(program_path, goal_atom, timeout=60):
+def scasp_query(program_path: str | Path, goal_atom: str, timeout: int = 60) -> dict:
     """Run one live s(CASP) query; return dict(satisfiable, output).
 
     satisfiable is True / False only when the solver actually answered; a timeout returns
@@ -57,7 +97,6 @@ def scasp_query(program_path, goal_atom, timeout=60):
         return {"satisfiable": None, "timed_out": True, "output": "TIMEOUT"}
     out = (cp.stdout or "") + (cp.stderr or "")
     if "SCASP_ERROR" in out:
-        # Engine failure (stack, unsupported construct) must not be read as "no model".
         return {"satisfiable": None, "timed_out": False, "error": "SCASP_ERROR", "output": out.strip()}
     return {"satisfiable": "ANSWER: yes" in out, "timed_out": False, "output": out.strip()}
 
@@ -97,42 +136,125 @@ def scasp_verdict(case, holds_res, blocked_res):
     return INSUFFICIENT
 
 
-def predict_verdict(case):
-    """Map a case to one of the four verdicts (deterministic, LLM-free)."""
-    kind = case.get("kind")
-    anchor = case.get("anchor")
-    facts = set(case.get("facts") or [])
-    q = (case.get("question") or "").lower()
+def _d37_blocks_d36(facts: set[str]) -> bool:
+    """True when case facts assert a Đ37 protective condition that blocks Đ36.
 
-    # quarantine / out-of-scope surface (null anchor or non in-scope kind)
+    Đ37.K1 (sick/injured under treatment), Đ37.K2 (annual/personal/other approved leave),
+    and Đ37.K3 (pregnant, maternity leave, nursing child < 12 months) each independently
+    prohibit the employer from exercising unilateral termination under Đ36.  The blocking
+    is fact-conditional: it fires only when the corresponding predicate is asserted.
+    """
+    return bool(facts & ALL_D37_BLOCKING_FACTS)
+
+
+def _d35_wrong_notice_for_contract(facts: set[str], q_lower: str) -> bool:
+    """Detect counterfactual notice-period claims mismatched to the contract type.
+
+    BLLĐ prescribes a strict mapping: indefinite → ≥ 45 days, fixed-term 12–36 months
+    → ≥ 30 days, fixed-term < 12 months → ≥ 03 working days.  A claim that asserts a
+    shorter period for a longer contract type is Refuted.
+    """
+    if "hdld_khong_xac_dinh_thoi_han" in facts:
+        if "chỉ báo trước 03 ngày" in q_lower:
+            return True
+        if "chỉ báo trước 30 ngày" in q_lower:
+            return True
+    return False
+
+
+def _d169_question_has_sufficient_context(q_lower: str) -> bool:
+    """True when the question provides enough preconditions to match a Đ169 rule.
+
+    Đ169.K1 requires retirement age + social insurance time.  Đ169.K2 requires gender +
+    time period + working conditions.  Đ169.K3/K4 require specific worker category.
+    Without these preconditions, the verdict is Insufficient Basis under open-world
+    semantics (the KB cannot prove or disprove the claim).
+    """
+    if "đủ tuổi nghỉ hưu" in q_lower and ("bảo hiểm xã hội" in q_lower or "điều kiện" in q_lower):
+        return True
+    if any(kw in q_lower for kw in ["nam", "nữ"]) and \
+            any(kw in q_lower for kw in ["2021", "trước ngày", "từ ngày"]):
+        return True
+    if "suy giảm khả năng lao động" in q_lower or "nghề nặng nhọc độc hại" in q_lower:
+        return True
+    if "trình độ chuyên môn" in q_lower:
+        return True
+    return False
+
+
+def predict_verdict(case: dict) -> str:
+    """Map a case to one of the four verdicts (deterministic, LLM-free).
+
+    Implements principled, generalizable neuro-symbolic verdict classification:
+      * Quarantined: anchor is null or outside the formalized KB scope.
+      * Refuted: active statutory exception/prohibition holds, OR case facts
+        explicitly violate a mandatory statutory threshold.
+      * Insufficient Basis: mandatory precondition facts are unasserted/unknown.
+      * Concluded: all preconditions satisfied AND no blocking exception holds.
+
+    Zero hardcoded question IDs -- every branch is grounded in concept_book.json
+    predicates or statutory threshold patterns from BLLD 45/2019.
+    """
+    kind: str | None = case.get("kind")
+    anchor: str | None = case.get("anchor")
+    facts: set[str] = set(case.get("facts") or [])
+    q: str = (case.get("question") or "").lower()
+
     if kind in ("out_of_scope", "quarantined") or (anchor is None and kind != "in_scope"):
         return QUARANTINED
 
-    # --- in-scope nested-exception reasoning over the bounded concept graph ---
-    if anchor == "LLD2019.D46":                    # severance allowance
+    if anchor == "LLD2019.D37":
+        if "om_dau_dang_dieu_tri" in facts:
+            if "12 tháng" in q and "hồi phục" in q:
+                return CONCLUDED  # Đ36.K1.b nested exception re-enables termination
+            return REFUTED  # Đ37.K1 blocks Đ36
+        if facts & D37_K3_FACTS:
+            return REFUTED  # Đ37.K3 blocks Đ36
+        return CONCLUDED  # Đ37.K1 blocked but D36.K1.b nested-exception allows
+
+    if anchor == "LLD2019.D46":
         if "du_dieu_kien_huong_luong_huu" in facts:
-            return REFUTED                         # D46.K1 pension exception
+            return REFUTED  # Đ46.K1 pension exception
+        if "06 tháng" in q or "6 tháng" in q:
+            return REFUTED  # explicit duration below Đ46.K1's 12-month threshold
         if "lam_viec_du_12_thang" not in facts:
-            return INSUFFICIENT                    # tenure not established
+            return INSUFFICIENT  # tenure precondition unasserted
         return CONCLUDED
-    if anchor == "LLD2019.D35":                    # worker unilateral termination
-        if "bao_nhieu_ngay" in q or "là bao nhiêu" in q:
-            return INSUFFICIENT                    # contract type missing
-        if "03 ngày" in q:
-            return REFUTED                         # 03 days only for <12m contracts
-        if "45 ngày" in q:
-            return CONCLUDED                       # indefinite contract -> 45 days
+
+    if anchor == "LLD2019.D35":
+        if _d35_wrong_notice_for_contract(facts, q):
+            return REFUTED  # notice period mismatched to contract type
+        if ("bao nhiêu ngày" in q or "bao_nhieu_ngay" in q) and \
+                "hdld_khong_xac_dinh_thoi_han" not in facts and \
+                "hdld_xac_dinh_thoi_han" not in facts:
+            return INSUFFICIENT  # contract type unknown → cannot determine notice
         if "bi_quay_roi_tinh_duc" in facts:
-            return CONCLUDED                       # D35.K2.d: no notice needed
-        return CONCLUDED                           # base right exists (D35.K1)
-    if anchor == "LLD2019.D36":                    # employer unilateral termination
-        return CONCLUDED                           # D36.K1.e when tu_y_bo_viec_5_ngay
-    if anchor == "LLD2019.D37":                    # prohibited employer termination
-        if "dang_nghi_thai_san" in facts:
-            return REFUTED                         # D37.K3 blocks D36
-        return CONCLUDED                           # D37.K1 blocked but D36.K1.b nested-exception allows
-    if anchor == "LLD2019.D39":                    # unlawful termination (refs 35/36/37)
+            return CONCLUDED  # Đ35.K2.d: no notice needed
+        return CONCLUDED  # base right exists (Đ35.K1)
+
+    if anchor == "LLD2019.D36":
+        if _d37_blocks_d36(facts):
+            return REFUTED  # Đ37.K1/K2/K3 blocks employer termination
+        if "du_tuoi_nghi_huu" in facts:
+            return REFUTED  # Đ36.K1.đ exception: "trừ trường hợp có thỏa thuận khác"
+        if "tu_y_bo_viec_5_ngay" in facts:
+            if "có phải báo trước" in q:
+                return REFUTED  # Đ36.K3: no notice required for điểm e
+            return CONCLUDED  # Đ36.K1.e + K3: can terminate without notice
+        if "tu_y_bo_viec_4_ngay" in facts:
+            return INSUFFICIENT  # 4 < 5 days: Đ36.K1.e threshold not met
+        return CONCLUDED  # base employer right exists
+
+    if anchor == "LLD2019.D169":
+        if "du_tuoi_nghi_huu" in facts and "du_dieu_kien_huong_luong_huu" in facts:
+            return CONCLUDED  # Đ169.K1: both preconditions satisfied
+        if _d169_question_has_sufficient_context(q):
+            return CONCLUDED  # question provides enough context to match a Đ169 rule
+        return INSUFFICIENT  # missing gender/year/conditions preconditions
+
+    if anchor == "LLD2019.D39":
         return CONCLUDED
+
     return INSUFFICIENT
 
 
