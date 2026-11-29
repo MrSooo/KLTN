@@ -11,7 +11,6 @@ Phép đếm thứ hai (independent_counts) quét file thô bằng bộ đếm n
 """
 import collections
 import datetime
-import json
 import re
 import sys
 from pathlib import Path
@@ -22,7 +21,6 @@ import parse
 import refs
 import versions
 import corpus
-from textutil import text_norm
 
 
 class Expect(NamedTuple):
@@ -90,67 +88,6 @@ def residue_problems(got, known):
     return [f"ca 'trừ' chưa xử lý của BLLĐ lệch danh sách đã biết: thừa {sorted(got - known)}, thiếu {sorted(known - got)}"]
 
 
-def lead_in_text(units, u):
-    """Chữ câu dẫn (chapeau) của đơn vị u theo mô tả bước 1.6, tính lại độc lập với concepts.py: chữ khoản cha của điểm, hoặc (A35) chữ của Điều
-    đứng trên khoản. Lần chạy 14/11 có cụm chapeau ở khoản (D67.K1-8) bị báo lỗi vì chỗ này vẫn chỉ tính cho điểm."""
-    parent = units.get(u.get("parent"))
-    if parent is not None and (u["type"] == "diem" or (u["type"] == "khoan" and parent["type"] == "dieu")):
-        return parent.get("text") or ""
-    return ""
-
-
-NAME_RE = re.compile(r"^[a-z][a-z0-9_]{2,49}$")  # mô tả bước 1.6 bước 9; chép lại (không import) để kiểm độc lập
-
-
-def names_files_problems(spans, units, base):
-    d = corpus.out_dir("concepts")
-    pn, pl = d / f"concepts_named_{base}.jsonl", d / f"concepts_ledger_{base}.jsonl"
-    if not (pn.exists() and pl.exists()):
-        return [f"chưa có {pn.name} hoặc {pl.name}"]
-    return names_problems(spans, units, parse.read_jsonl(pn), parse.read_jsonl(pl))
-
-
-def names_problems(spans, units, named, ledger):
-    """Bất biến của đầu ra 1.6B, đúng cả khi chưa có lượt nào (off, hoặc replay dừng CHƯA ĐỦ: predicate toàn null, sổ rỗng)."""
-    p = []
-    if len(named) != len(spans):
-        return [f"bảng đặt tên có {len(named)} hàng, bảng cụm có {len(spans)}"]
-    name_of_text = {}
-    rows_of = collections.defaultdict(list)
-    for a, b in zip(spans, named):
-        if {k: v for k, v in a.items() if k not in ("predicate", "flags")} != {k: v for k, v in b.items() if k not in ("predicate", "flags")}:
-            p.append(f"{b['unit']}: hàng đặt tên khác hàng bảng cụm ngoài predicate/flags")
-            continue
-        name = b["predicate"]
-        if b["targets"]:
-            if name is not None or b["flags"]:
-                p.append(f"{b['unit']}: hàng có targets mà có tên hoặc cờ")
-            continue
-        key = text_norm(b["span"])
-        if name_of_text.setdefault(key, name) != name:
-            p.append(f"{b['unit']}: cùng chữ {b['span'][:40]!r} mà khác tên ({name_of_text[key]} / {name})")
-        if not set(b["flags"]) <= {"reuse_llm", "param_conflict"} or (name is None and b["flags"]):
-            p.append(f"{b['unit']}: cờ sai {b['flags']}")
-        if name is not None:
-            if not NAME_RE.match(name) or name in ("not", "non") or name.startswith(("not_", "no_", "non_")):
-                p.append(f"{b['unit']}: tên sai dạng hoặc phủ định: {name}")
-            rows_of[name].append(b)
-    seen = [e["predicate"] for e in ledger]
-    if len(seen) != len(set(seen)) or set(seen) != set(rows_of):
-        p.append(f"sổ vị từ không khớp tên trong bảng: sổ {len(seen)} ({len(set(seen))} khác nhau), bảng {len(rows_of)}")
-    for e in ledger:
-        rs = rows_of.get(e["predicate"], [])
-        if not {text_norm(s) for s in e["surface"]} <= {text_norm(r["span"]) for r in rs}:
-            p.append(f"sổ {e['predicate']}: surface không phải chữ của hàng mang tên")
-        if e["anchors"] != sorted({r["unit"] for r in rs if r["role"] == "ket_luan"}) or e["kind"] != ("concept" if e["anchors"] else "input"):
-            p.append(f"sổ {e['predicate']}: anchors/kind không khớp hàng ket_luan")
-        if any(u not in units for u in e["used_in"]):
-            p.append(f"sổ {e['predicate']}: used_in trỏ đơn vị không tồn tại")
-    if not any(r["how"] == "llm" for r in spans) and (rows_of or ledger):
-        p.append("bảng cụm không có cụm LLM (chế độ off) mà 1.6B có tên")
-    return p
-
-
 def checks(docs):
     """-> list[(nhãn, [vấn đề])]."""
     out = []
@@ -211,49 +148,6 @@ def checks(docs):
     got = {u["unit"] for u in parse.read_jsonl(corpus.out_dir("exceptions_general") / "exceptions_general_unhandled_BLLD_45-2019.jsonl")}
     p += residue_problems(got, {B + u for u in BLLD_UNHANDLED_KNOWN if corpus.in_subset(B + u)})
     out.append(("1.5 tường minh/1.5 chung exception_of (mốc D154→D151.K1.d, D36.K1.b→D37.K1, D29/D97→D35; ca chưa xử lý của BLLĐ = D24.K3, D188.K1)", p))
-    # 1.6 giai đoạn A: bảng cụm. Kiểm độc lập bằng text_norm (concepts.py so theo từ), không import concepts.py.
-    p = []
-    base = "BLLD_45-2019"
-    units = all_units[base]
-    labels = {r["id"]: r["label"] for r in parse.read_jsonl(corpus.out_dir("article_type") / "article_type_labels.jsonl")}
-    rows = parse.read_jsonl(corpus.out_dir("concepts") / f"concepts_spans_{base}.jsonl")
-    for r in rows:
-        u = units.get(r["unit"])
-        if u is None:
-            p.append(f"cụm trỏ đơn vị không tồn tại: {r['unit']}")
-            continue
-        dieu = ".".join(r["unit"].split(".")[:2])
-        if labels.get(dieu) not in ("substantive", "definition"):
-            p.append(f"{r['unit']}: cụm của Điều ngoài phạm vi (nhãn {labels.get(dieu)})")
-        if r["role"] not in ("chu_the", "dieu_kien", "ngoai_le", "ket_luan") or r["how"] not in ("llm", "cond_node") or r["source"] not in ("own", "chapeau", "heading"):
-            p.append(f"{r['unit']}: vai/how/source sai: {r['role']}/{r['how']}/{r['source']}")
-            continue
-        src = {"own": u.get("text"), "chapeau": lead_in_text(units, u), "heading": units.get(dieu, {}).get("heading")}[r["source"]] or ""
-        if text_norm(r["span"]) not in text_norm(src):
-            p.append(f"{r['unit']}: cụm không nằm trong {r['source']}: {r['span'][:50]!r}")
-        if r["predicate"] is not None:
-            p.append(f"{r['unit']}: giai đoạn A mà predicate khác null")
-        if any(x not in "WECJGDA" for x in r["params"]) or (r["how"] == "cond_node" and r["params"]):
-            p.append(f"{r['unit']}: tham số sai {r['params']}")
-        if r["targets"] and r["source"] != "own":
-            p.append(f"{r['unit']}: cụm {r['source']} mà có targets")
-        for tg in r["targets"]:
-            if tg not in all_units.get(tg.split(".")[0], {}):
-                p.append(f"{r['unit']}: targets trỏ mã không tồn tại {tg}")
-    nodes = parse.read_jsonl(corpus.out_dir("exceptions_general") / f"exceptions_general_conditions_{base}.jsonl")
-    want = sum(1 for n in nodes for uid in n["units"] if labels.get(".".join(uid.split(".")[:2])) in ("substantive", "definition"))
-    got = sum(1 for r in rows if r["how"] == "cond_node")
-    if got != want:
-        p.append(f"số cụm cond_node {got} khác số (nút 1.5, đơn vị trong phạm vi) {want}")
-    cn = {r["unit"]: r for r in rows if r["how"] == "cond_node"}
-    if corpus.in_subset(base + ".D14.K2") and sorted(cn.get(base + ".D14.K2", {}).get("targets", [])) != sorted(base + "." + x for x in ("D18.K2", "D145.K1.a", "D162.K1")):
-        p.append("mốc: cụm ngoại lệ của D14.K2 phải có targets D18.K2, D145.K1.a, D162.K1")
-    if cn.get(base + ".D151.K1.d", {}).get("targets") != [base + ".D154"]:
-        p.append("mốc: cụm ngoại lệ của D151.K1.d phải có targets D154")
-    out.append(("1.6 bảng cụm (cụm nguyên văn trong ngữ cảnh, vai, nguồn, targets tồn tại; số cụm cond_node = số nút 1.5 trong phạm vi; mốc D14.K2, D151.K1.d)", p))
-    # 1.6 giai đoạn B: bảng cụm đã đặt tên và sổ vị từ. Cài lại độc lập, không import concepts_names.py.
-    out.append(("1.6B tên vị từ (bảng đặt tên = bảng cụm ngoài predicate/flags; cùng chữ cùng tên; hàng có targets không tên; tên đúng dạng, khẳng định; sổ khớp bảng)",
-                names_files_problems(rows, units, base)))
     # 2.2
     p = []
     links = parse.read_jsonl(corpus.out_dir("links") / "links_edges.jsonl")
@@ -296,41 +190,7 @@ def checks(docs):
         if e["s"] not in ids and not e["s"].startswith("external:"):
             p.append(f"cạnh {e['p']} xuất phát từ mã không tồn tại {e['s']}")
     out.append(("2.3-2.4 phiên bản liên tiếp, khoảng hiệu lực không chồng, không mất nút, phiên bản 1 = chữ 1.1, không còn hiệu lực dưới cha đã đóng, cạnh hai đầu tồn tại", p))
-    # 2.6 (A42): R của chế độ tăng dần, kiểm chỉ từ versions.jsonl (không import update.py)
-    up = corpus.out_dir("update") / "update_rules.jsonl"
-    if up.exists():
-        out.append(("2.6 R: mọi đơn vị nguồn có phiên bản hiệu lực suốt khoảng của quy tắc; cùng một quy tắc không có hai khoảng chồng nhau",
-                    update_rules_problems(parse.read_jsonl(up), by)))
     return out
-
-
-def update_rules_problems(R, by):
-    """Kiểm độc lập R của 2.6. by: {mã đơn vị: [phiên bản]} của versions.jsonl. Một quy tắc dùng được trong [valid_from, valid_to) chỉ khi
-    mỗi đơn vị nguồn có phiên bản `normal` phủ liền cả khoảng đó; tính lại từ khoảng hiệu lực của phiên bản, không dùng mã của bước."""
-    p = []
-
-    def covered(uid, a, b):
-        spans = sorted((v["effective_from"], v["effective_to"]) for v in by.get(uid, []) if v["state"] == "normal" and v["effective_from"])
-        cur = a
-        for f, t in spans:
-            if f <= cur and (t is None or t > cur):
-                cur = t
-                if cur is None or (b is not None and cur >= b):
-                    return True
-        return False
-    for r in R:
-        for u in r["source_units"]:
-            if not covered(u, r["valid_from"], r["valid_to"]):
-                p.append(f"{r['id']}: đơn vị nguồn {u} không hiệu lực suốt [{r['valid_from']}, {r['valid_to']})")
-    same = collections.defaultdict(list)
-    for r in R:
-        same[json.dumps([r["id"], r["head"], r["body"], r.get("isolated")], ensure_ascii=False, sort_keys=True)].append((r["valid_from"], r["valid_to"] or "9999-12-31"))
-    for k, spans in same.items():
-        spans.sort()
-        for (a1, b1), (a2, _b2) in zip(spans, spans[1:]):
-            if a2 < b1:
-                p.append(f"{json.loads(k)[0]}: hai khoảng chồng nhau bắt đầu {a1} và {a2}")
-    return p
 
 
 def main():

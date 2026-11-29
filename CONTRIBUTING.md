@@ -18,7 +18,7 @@ Tài liệu này nêu quy ước làm việc chung của dự án. Tổng quan v
    python -I src/run_all.py --llm off    --viewer --tests
    python -I src/run_all.py --llm replay --viewer --tests
    ```
-   Cả hai phải ra `XONG: 14/14 bước` (số bước có thể đổi khi thêm bước) và mọi bộ test `tổng test lỗi: 0`. Đổi một trường mà chỉ kiểm một chế độ đã từng làm hỏng nhánh còn lại.
+   Cả hai phải ra `XONG: 12/12 bước` (số bước có thể đổi khi thêm bước) và mọi bộ test `tổng test lỗi: 0`. Đổi một trường mà chỉ kiểm một chế độ đã từng làm hỏng nhánh còn lại.
 4. "Xanh" chỉ nghĩa là mã chạy, các kiểm chặn qua và các mốc còn đó; chưa phải "đúng" (`checks` không đo độ chính xác của cạnh). Khi báo kết quả, nói rõ cái gì đã chạy, cái gì chưa kiểm; không ghi "xong" khi chưa chạy test.
 5. Khi đổi một bước, xem `git diff --stat docs/run_reports/` để biết báo cáo nào đổi; mọi chênh lệch phải giải thích được.
 6. Thêm một bước mới: viết module, thêm vào `run_all.py` đúng thứ tự phụ thuộc, thêm kiểm độc lập vào `checks.py`, viết test, viết mô tả trong `docs/design/` theo khuôn ở `docs/design/pipeline_design.md` mục 6, và ghi quyết định vào `docs/decisions.md`.

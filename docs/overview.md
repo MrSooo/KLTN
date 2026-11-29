@@ -1,5 +1,7 @@
 # Tổng quan pipeline 1.1 đến 2.7, kể bằng một ví dụ xuyên suốt: Điều 35
 
+**A69 (30/11):** các phần 1.6 đến 1.9 và 2.5 đến 2.7 trong tài liệu này mô tả chuỗi trích cũ đã gỡ khỏi mã (tag `chuoi-cu-truoc-khi-go`); chỉ còn là lịch sử. Hướng mới: `docs/status.md` mục 000.
+
 Cách đọc: mỗi bước kể (1) bước này làm gì bằng lời thường, (2) **Điều 35 đi vào** là gì, (3) **Điều 35 đi ra** là gì, (4) vì sao làm vậy, (5) đầu ra được ai dùng. Cuối file là câu hỏi thật về Điều 35 và cách pipeline trả lời.
 
 **Nhãn độ tin của dữ liệu ví dụ** (quan trọng, đọc trước):

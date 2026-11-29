@@ -888,8 +888,22 @@ Chờ ckey (27/11, user: "chờ 900s lâu quá"): lượt 072 của 1.6B treo 16
 
 ## A68. Sửa bước 1.1: đoạn không ký hiệu giữa hai điểm thuộc điểm đứng trước (30/11, `[CHỦ ĐỀ TÀI]` "sửa ngay đi"); nằm ở nhánh riêng, CHƯA gộp
 
+**Cập nhật 30/11:** đã gộp vào `v4_final` (fast-forward) cùng lúc gỡ chuỗi cũ ở A69, nên 14 test hỏng bên dưới không còn.
+
 **Lệch (đặt lên đầu).** Bản sửa làm hỏng 15 test của chuỗi trích cũ (`test_clause_roles.py`, `test_concepts_names.py`) vì cache và gold của chuỗi cũ khoá theo chữ đơn vị (D36.K1, D174.K1 đổi chữ, replay 1.6A còn 202/204 lô; `KeyError: 'BLLD_45-2019.D174.K1.e#2'`). Trên kết quả parse cũ, hai bộ test đó qua 0 lỗi. Chủ đề tài chọn: bản sửa commit ở nhánh `fix/parse-doan-giua-diem`; `v4_final` giữ parse cũ. Việc còn lại (gộp và gỡ test của chuỗi cũ, hay giữ) chưa quyết.
 
 **Quyết định.** Trong `parse.py`, đoạn không nhãn (không phải gạch đầu dòng) mà dòng có nhãn kế tiếp là một Điểm thì gắn vào Điểm đứng trước; đoạn sau Điểm cuối vẫn vào Khoản như cũ (đặc tả chưa nói đoạn đuôi thuộc đâu). Test mới `test_para_between_two_diem_goes_to_previous_diem`; `test_parse.py` 18/18.
 
 **Kết quả.** 41 đơn vị đổi chữ trên 18 văn bản (BLLĐ: D36.K1, D36.K1.b, D174.K1, D174.K1.c, .e, .g; còn lại ở ND 135, 145, 152, 219, TT 10, VBHN 125). Agent đọc tay các đoạn được chuyển ở văn bản ngoài BLLĐ: đều là phần tiếp của điểm trước (ND_145 D96.K1.a và D103.K1.a tự ghi "mức quy định tại điểm này"). Không chắc: TT_10 D3.K5.c2 (đoạn có thể thuộc điểm c chứ không thuộc c2).
+
+## A69. Gỡ chuỗi trích cũ khỏi repo (30/11, `[CHỦ ĐỀ TÀI]` "gỡ luôn cho triệt để đi, hỏi advisor cho chắc, gỡ đi rồi merge vào v4 luôn")
+
+**Lấy lại:** mọi thứ bị gỡ còn nguyên ở tag `chuoi-cu-truoc-khi-go` (commit `95b1d94`, đã push), ví dụ `git checkout chuoi-cu-truoc-khi-go -- src/update.py`.
+
+**Đã gỡ.** Module `concepts`, `concepts_names`, `propositions`, `segments`, `clause_roles`, `predicates`, `predicate_registry`, `knowledge_units`, `implicit_exceptions`, `rules` (chuỗi cũ, QD-003) và, vì import chúng, `answering` (1.9), `update`, `affected` (2.5-2.7), `utils/demo/` (demo hỏi đáp); test tương ứng (10 file) và một test của `checks.lead_in_text`; các bước tương ứng trong `run_all.py` (còn 12 bước) và phần kiểm 1.6A, 1.6B, 2.6 trong `checks.py`; 10 script ở `utils/llm_runs/` dùng chúng hay đầu ra của chúng (kể cả `typed_rules_m5.py`, vì import `rules`); cache `data/llm_cache/` của `concepts_spans`, `propositions`, `predicates`, `implicit_exceptions`, `answering`, `embeddings`, `sandbox_api`; `data/sandbox_runs/`; gold và bộ câu hỏi của chuỗi cũ trong `data/eval_dev/` (`clause_roles_gold_*`, `segment_gold_*`, `proposition_panel.json`, `lldnn_questions.json`); báo cáo lịch sử `docs/run_reports_{ckey,tach,tach2,subset}/` và `docs/run_reports/concepts/`; tài liệu thiết kế `docs/design/step_1_6a_propositions.md`, `steps_1_6_to_1_8.md`, `steps_2_5_to_2_7.md`, `docs/operations/llm_sandbox.md`. Tài liệu chính chỉ sửa tối thiểu (README, CONTRIBUTING số bước 12/12, `pipeline_design.md` bỏ dòng bảng, một dòng đầu `overview.md`).
+
+**Cái mất.** Không còn mã hỏi đáp theo ngày trên Π_τ và không còn phép đối chứng "tăng dần bằng dựng lại" (`update.compare`): cả hai gắn với dạng quy tắc cũ, bước trích mới phải viết lại (lấy ý từ tag). Không dựng lại được KB `tach`, `tach2`, `ckey` bằng replay; các số cũ chỉ còn ở tag và trong chữ của sổ này. Các mục A38-A64 trích dẫn file đã gỡ: tìm ở tag. Lỗi biết trước `test_qa_server_offline_on_subset_dev_question` biến mất vì demo đã gỡ, không phải vì được sửa.
+
+**Giữ, chưa quyết.** `typed_rules.py`, test và `utils/llm_runs/typed_rules_build.py`, `typed_rules_m2.py`, cache `typed_rules_*`, `data/eval_dev/blld_questions.json`, `data/eval_dev/typed_rules_gold/` (lần thử A64, không thuộc QD-003; cổng G1-G6 và phần dịch s(CASP) gần với bước biên dịch mới; mặc định của nó vẫn trỏ bộ 34 câu và gold do LLM viết mà A65 đã bỏ làm tiêu chí). `sandbox_api.py` (bộ chạy ckey chung, chỉ import `llm_client`). `llm_client.py`, `docs/llm_config.md` không đổi (vai `trich`, `ten`, `hop_cat` vẫn được kiểm khi nạp cấu hình). Hạ tầng kho con (`utils/subset/`, `--tap-con`).
+
+**Kiểm.** `run_all --llm off` rồi `--llm replay`, cả hai `--viewer --tests`: `XONG: 12/12 bước`, không bộ test nào lỗi. `docs/run_reports/`: ngoài các file bị xoá, chỉ `checks_report.txt` đổi (mất 2 dòng kiểm 1.6). Grep không còn import nào tới module đã gỡ.

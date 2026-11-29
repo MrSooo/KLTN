@@ -1,13 +1,14 @@
 # Trạng thái dự án
 
-Cập nhật lần cuối: 30/11/2026. Nhánh làm việc: `v4_final` (bản sửa parse ở nhánh `fix/parse-doan-giua-diem`, chưa gộp, A68).
+Cập nhật lần cuối: 30/11/2026. Nhánh làm việc: `v4_final` (đã gộp bản sửa parse A68 và gỡ chuỗi cũ A69; trạng thái trước khi gỡ: tag `chuoi-cu-truoc-khi-go`).
 
 ## 000. HƯỚNG MỚI (29-30/11): đọc mục này trước, các mục cũ bên dưới chỉ là lịch sử
 - **Luật làm việc:** `.claude/CLAUDE.md` trỏ tới `.claude/AGENT_RULES.md`, `.claude/PIPELINE_REVIEW.md`, `.claude/QUY_UOC.md` (bảng mẫu câu, v1 đóng băng), `.claude/SO_LOI.md` (sổ lỗi). Sổ quyết định duy nhất: `docs/decisions.md` (Phần 0 là quyết định hiện hành; A65-A68 là các quyết định của hướng mới). `.claude/QUYET_DINH.md` nếu còn trên máy thì là bản trùng của Phần 0, xoá được. `CLAUDE.local.md` không nằm trong git: chép tay sang máy mới nếu cần.
 - **Bỏ** chuỗi trích cũ (tách mệnh đề, đặt tên vị từ, ngoại lệ ngầm, quy tắc; QD-003) và bộ 34 câu dev làm tiêu chí nhận hay bỏ (A65). Giữ các bước máy 1.1-1.5, 2.2-2.4 (QD-008). Dòng "một bản sửa KB chỉ tính là tốt hơn khi điểm trên bộ này tăng" ở mục 4 bên dưới KHÔNG còn hiệu lực.
 - **Cách trích mới** (QD-011 phương án a, chọn theo luật X = 80% ở A67): mỗi lời gọi LLM nhận MỘT đơn vị cùng tiêu đề Điều và câu dẫn, chỉ chọn mã mẫu câu trong tập đóng của `QUY_UOC.md` v1 và chỉ khoảng chữ (âm tiết đánh số); máy kiểm, lắp luật lệ theo khuôn, sinh mọi liên kết giữa đơn vị lúc biên dịch (Q6 từ bước 1.5, Q7 từ 1.3). Bước thứ hai: chọn khái niệm trong bộ toàn cục, mỗi lời gọi chỉ thấy khoảng 15 ứng viên do máy lấy (A67). CHƯA viết mã, CHƯA viết chữ prompt (chữ prompt do chủ đề tài duyệt). Model dự định: `deepseek-v4.1-flash` qua ckey (đã là `api.model`; nhánh ckey đã stream).
+- **Đã gỡ (A69):** mã, test, cache, dữ liệu làm việc, báo cáo lịch sử và tài liệu thiết kế của chuỗi trích cũ 1.6A đến 1.9 và 2.5 đến 2.7, cùng demo hỏi đáp. `run_all` còn 12 bước (1.1-1.5, 1.3, 2.2, 2.3-2.4, checks, graph, viewer, test), bộ test 0 lỗi ở cả off và replay. Các bảng và mục 0-5 bên dưới của file này còn nhắc các module đó: là lịch sử.
 - **Việc kế tiếp, theo thứ tự:**
-  1. Quyết gộp nhánh `fix/parse-doan-giua-diem` (A68): gộp thì phải gỡ hoặc sửa 15 test của chuỗi cũ; không gộp thì loại D36.K1.b và D174.K1 khỏi mẫu đọc.
+  1. (Đã xong 30/11: gộp bản sửa parse A68.)
   2. Chủ đề tài đọc mẫu: rút ngẫu nhiên có seed trong Chương III (227 đơn vị) tới đủ 60 đơn vị có quy tắc, đánh dấu mẫu nào của bảng v1 khớp. Đạt >= 80% thì dùng cách (a), dưới thì (b) (A67). Không cần LLM.
   3. Thiết kế vào/ra của prompt bước chọn mẫu (bản nháp các điểm cần có: đầu ra tối đa 3 mục {mẫu, cụm}, mỗi cụm ghi nguồn chu/câu dẫn/tiêu đề; thêm `khong_quy_tac`; trần token đặt từ lần thử 5 đơn vị), soạn thẻ theo `AGENT_RULES.md` mục 3, chủ đề tài duyệt, rồi mới viết mã.
   4. Đặt trước khi chạy: ngưỡng độ chính xác phân loại của LLM (QD-017), tỉ lệ `khac` tối đa thì dừng.

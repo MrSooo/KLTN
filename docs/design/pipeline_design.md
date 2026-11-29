@@ -1,5 +1,7 @@
 # Thiết kế pipeline
 
+**A69 (30/11):** các bước trích tri thức cũ 1.6A đến 1.9 và 2.5 đến 2.7 đã gỡ khỏi mã và khỏi các bảng dưới đây (lấy lại được từ tag `chuoi-cu-truoc-khi-go`). Bước trích mới: `docs/status.md` mục 000 và `.claude/PIPELINE_REVIEW.md` mục 6. Phần chữ còn nhắc các bước đó là lịch sử.
+
 Tài liệu này là bản thiết kế hiện hành của pipeline: mục tiêu, mô hình dữ liệu, nguyên tắc, các bước và trạng thái. Kể chuyện từng bước bằng một ví dụ: `docs/overview.md`. Mô tả chi tiết từng bước: các file khác trong `docs/design/`. Lý do của từng lựa chọn: `docs/decisions.md`. Phương pháp của đồ án (mô hình K, thuật toán cập nhật): `docs/reference/method.md`.
 
 ## 1. Mục tiêu
@@ -29,11 +31,6 @@ K = (D, U, V, E, Δ, P, R)
 | 1.3 Điều khoản giao | `delegation.py` | Δ | không | các mốc của bảng đối chiếu; tầng lỏng gắn cờ `loose` | xong |
 | 1.4 Loại Điều | `article_type.py` | nhãn quyết định Điều nào được trích quy tắc | không (A14) | regex trên tiêu đề; Điều không khớp thì mặc định `substantive` | xong |
 | 1.5 Ngoại lệ tường minh | `exceptions_explicit.py`, `exceptions_general.py` | E: `exception_of` ("trừ trường hợp ...", "không áp dụng ...") | không | các mốc đã biết; mọi trigger thuộc đúng một trạng thái | xong |
-| 1.6A Mệnh đề | `propositions.py` | tách chữ luật thành mệnh đề | có | cổng nguyên văn và cổng âm tiết | đang làm lại (A38, A39); `concepts.py` là bản cũ |
-| 1.6B Sổ vị từ | `concepts_names.py` | P: đặt tên vị từ, tái dùng tên | có | tên đúng dạng; tái dùng chỉ khi cùng nghĩa và cùng chữ ký đối số | phải viết lại để đọc mệnh đề (A39) |
-| 1.7 Ngoại lệ ngầm | chưa có | E: `exception_of` giữa hai đơn vị cùng dùng một vị từ | có (xét từng cặp) | câu bằng chứng nguyên văn; hai đầu tồn tại; không tạo vòng | bản nháp |
-| 1.8 Quy tắc | chưa có | R: quy tắc s(CASP); quét lỗi; tự sửa tối đa 2 vòng | có | biên dịch được; chỉ dùng vị từ được phép; bộ quét; không qua thì cô lập | bản nháp |
-| 1.9 Hỏi đáp theo ngày | chưa có | câu trả lời từ Π_τ | có (đổi câu hỏi thành dữ kiện) | chạy φ và ¬φ; bốn kết quả: kết luận được, bị bác, chưa đủ căn cứ, không trả lời | chưa thiết kế |
 
 Nhóm theo lớp: **cấu trúc** (1.1-1.2), **quan hệ pháp lý** (1.3-1.5), **tri thức** (1.6-1.8), **hỏi đáp** (1.9). Bộ kiểm độc lập `checks.py` đếm lại bằng cách khác sau mỗi lớp.
 
@@ -53,9 +50,6 @@ Khuôn **cạnh** chung cho mọi bước tạo cạnh (A12): `{s, p, o, evidenc
 | 2.2 | Nối vào KB: quan hệ chờ đích, `based_on`, `details` (văn bản không nêu số Điều thì LLM chọn trong Δ; giữ khi model thứ hai cùng chọn và từ khoá phạm vi có trong Điều đích) | `links.py` | xong cho kho hiện tại |
 | 2.3 | Đọc chỉ thị: regex trước; câu lạ thì báo lỗi, không đoán | `directives.py`, `directives_rare.py` | xong cho kho hiện tại; bảng loại ở `docs/reference/directive_types.md` |
 | 2.4 | Áp chỉ thị lên phiên bản: đóng phiên bản cũ, mở phiên bản mới, không xoá nút | `versions.py` | xong cho kho hiện tại |
-| 2.5 | Tính tập ảnh hưởng A(e) = T(e) ∪ N(T(e)) theo từng mốc của kho phiên bản; N một bước | `affected.py` | có mã, chạy trên tập con (A42; `steps_2_5_to_2_7.md`) |
-| 2.6 | Trích lại mệnh đề, vị từ, ngoại lệ ngầm, quy tắc cho A(e); quét lỗi | `update.py`, `predicate_registry.py`, `knowledge_units.py` | có mã; tri thức của nghị định chờ phiên LLM (A42) |
-| 2.7 | Đối chứng: chạy tăng dần và dựng lại toàn bộ phải ra cùng Π_τ tại cùng ngày | `update.py` | có mã; đạt trên tập con với tri thức BLLĐ; test tổng hợp trượt đúng khi cắt N (A42) |
 
 Công cụ phụ: `checks.py` (kiểm tra độc lập), `graph.py` (đồ thị gộp, mỗi nút có khoảng hiệu lực), `utils/viewer/` (trang HTML xem đồ thị theo ngày, mở offline).
 
@@ -68,7 +62,7 @@ Mỗi bước được mô tả theo cùng một khuôn; nhiều ví dụ dữ l
 5. Vì sao: thiếu bước này thì hỏng gì; cách khác đã cân nhắc và vì sao không chọn.
 6. Kiểm và số đo: máy kiểm gì; số đo trên dữ liệu thật và đo ở đâu; cái gì chưa kiểm được.
 
-Mẫu hoàn chỉnh: bước 1.1 đến 1.5 ở `docs/design/steps_1_1_to_1_5.md`; bước 1.6A ở `docs/design/step_1_6a_propositions.md`.
+Mẫu hoàn chỉnh: bước 1.1 đến 1.5 ở `docs/design/steps_1_1_to_1_5.md`.
 
 ## 7. Câu hỏi thiết kế còn mở
 1. **Điều khoản giao chưa có văn bản lấp** (ví dụ Điều 154 khoản 9 giao cho Chính phủ): nếu suy luận kiểu "không chứng minh được thì coi là sai", KB chỉ có BLLĐ sẽ trả "phải có giấy phép lao động" dù đáp án trung thực là "chưa đủ căn cứ". Cần quyết cách để Δ ảnh hưởng tới suy luận.

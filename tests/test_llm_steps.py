@@ -142,9 +142,8 @@ def run_script(*args):
 
 
 def test_live_without_key_stops_immediately_everywhere():
-    # mỗi bước đòi khoá của nhà cung cấp mà bước đó dùng: 2.2 (links) dùng Gemini, 1.6 (concepts, vai trich) dùng Anthropic, run_all đòi cả hai
-    for script, need in ((["src/run_all.py", "--llm", "live"], ("GEMINI_API_KEY", "ANTHROPIC_API_KEY")), (["src/links.py", "--llm", "live"], ("GEMINI_API_KEY",)),
-                         (["src/concepts.py", "--llm", "live"], ("ANTHROPIC_API_KEY",))):
+    # mỗi bước đòi khoá của nhà cung cấp mà bước đó dùng: 2.2 (links) dùng Gemini; run_all đòi khoá của mọi vai trong llm_config.md
+    for script, need in ((["src/run_all.py", "--llm", "live"], ("GEMINI_API_KEY", "ANTHROPIC_API_KEY")), (["src/links.py", "--llm", "live"], ("GEMINI_API_KEY",))):
         out = run_script(*script)
         assert out.returncode != 0 and all(v in out.stderr for v in need), (script, out.returncode, out.stderr[-200:])
     out = run_script("src/run_all.py", "--llm", "live")
@@ -493,13 +492,12 @@ def test_check_models_asks_each_provider_without_generating():
     assert asked == ["m-claude", "m-claude-sai"]
 
 
-def test_run_all_passes_llm_mode_only_to_llm_steps_and_runs_names_step_in_replay_under_live():
+def test_run_all_passes_llm_mode_only_to_llm_steps():
     import run_all
-    names, a, other = [run_all.NAMES_SCRIPT], ["src/concepts.py"], ["src/parse.py", "--all"]
-    assert [run_all.llm_flag(c, "off") for c in (names, a, other)] == [[], [], []]
-    assert [run_all.llm_flag(c, "replay") for c in (names, a, other)] == [["--llm", "replay"], ["--llm", "replay"], []]
-    assert [run_all.llm_flag(c, "live") for c in (names, a, other)] == [["--llm", "replay"], ["--llm", "live"], []]  # 1.6B không có live (A37 (14) (i))
-    assert any(cmd == names for _, cmd in run_all.STEPS) and [c[0] for _, c in run_all.STEPS].index(run_all.NAMES_SCRIPT) == [c[0] for _, c in run_all.STEPS].index("src/concepts.py") + 1
+    links, other = ["src/links.py"], ["src/parse.py", "--all"]
+    assert [run_all.llm_flag(c, "off") for c in (links, other)] == [[], []]
+    assert [run_all.llm_flag(c, m) for c in (links, other) for m in ("replay", "live")] == [["--llm", "replay"], ["--llm", "live"], [], []]
+    assert not any(c[0] in ("src/concepts.py", "src/rules.py", "src/update.py", "src/answering.py") for _, c in run_all.STEPS), "chuỗi cũ đã gỡ (A69)"
 
 
 _harness.run(globals())
