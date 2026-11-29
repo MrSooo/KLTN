@@ -1,0 +1,25 @@
+cổng G1-G6, lát Điều 34 35 36 37 99 154 175 177
+lỗi theo cổng: không có
+đơn vị bị cô lập (0): không
+luật lệ vào chương trình: 172
+  CẢNH BÁO ap_dung(d29) không có định nghĩa (ngoại lệ không bao giờ áp dụng), dùng bởi D35.K2.a#1 D35.K2.a#2 D35.K2.a#3 D35.K2.a#4
+  CẢNH BÁO ap_dung(d97_k4) không có định nghĩa (ngoại lệ không bao giờ áp dụng), dùng bởi D35.K2.b#1 D35.K2.b#2 D35.K2.b#3 D35.K2.b#4
+
+hỏi đáp:
+  B01: chuẩn=ket_luan_duoc ra=ket_luan_duoc ĐÚNG | căn cứ=['BLLD_45-2019.D34.K8'] | căn cứ chuẩn=['BLLD_45-2019.D34.K8'] | chứng minh được phi
+  B03: chuẩn=chua_du_can_cu ra=chua_du_can_cu ĐÚNG | căn cứ=[] | căn cứ chuẩn=['BLLD_45-2019.D34.K4'] | không chứng minh được phi lẫn -phi
+  B04: chuẩn=ket_luan_duoc ra=ket_luan_duoc ĐÚNG | căn cứ=['BLLD_45-2019.D34.K7'] | căn cứ chuẩn=['BLLD_45-2019.D34.K7'] | chứng minh được phi
+  B05: chuẩn=bi_bac ra=bi_bac ĐÚNG | căn cứ=['BLLD_45-2019.D36.K1.a', 'BLLD_45-2019.D37.K2'] | căn cứ chuẩn=['BLLD_45-2019.D36.K1.a', 'BLLD_45-2019.D37.K2'] | chứng minh được -phi
+  B06: chuẩn=ket_luan_duoc ra=ket_luan_duoc ĐÚNG (căn cứ thiếu) | căn cứ=['BLLD_45-2019.D36.K1.b'] | căn cứ chuẩn=['BLLD_45-2019.D36.K1.b', 'BLLD_45-2019.D37.K1'] | chứng minh được phi
+  B07: chuẩn=bi_bac ra=bi_bac ĐÚNG | căn cứ=['BLLD_45-2019.D154.K8'] | căn cứ chuẩn=['BLLD_45-2019.D154.K8'] | chứng minh được -phi
+  B08: chuẩn=bi_bac ra=bi_bac ĐÚNG | căn cứ=['BLLD_45-2019.D154.K6'] | căn cứ chuẩn=['BLLD_45-2019.D154.K6'] | chứng minh được -phi
+  B11: chuẩn=ket_luan_duoc ra=ket_luan_duoc ĐÚNG | căn cứ=['BLLD_45-2019.D99.K1'] | căn cứ chuẩn=['BLLD_45-2019.D99.K1'] | chứng minh được phi
+  B12: chuẩn=bi_bac ra=bi_bac ĐÚNG | căn cứ=['BLLD_45-2019.D99.K2'] | căn cứ chuẩn=['BLLD_45-2019.D99.K2'] | chứng minh được -phi
+  B13: chuẩn=ket_luan_duoc ra=ket_luan_duoc ĐÚNG (căn cứ thiếu) | căn cứ=['BLLD_45-2019.D36.K1.a', 'BLLD_45-2019.D36.K2'] | căn cứ chuẩn=['BLLD_45-2019.D36.K1.a', 'BLLD_45-2019.D36.K2', 'BLLD_45-2019.D36.K2.a'] | chứng minh được phi
+  B17: chuẩn=ket_luan_duoc ra=ket_luan_duoc ĐÚNG | căn cứ=['BLLD_45-2019.D36.K1.c'] | căn cứ chuẩn=['BLLD_45-2019.D36.K1.c'] | chứng minh được phi
+  B24: chuẩn=chua_du_can_cu ra=chua_du_can_cu ĐÚNG | căn cứ=[] | căn cứ chuẩn=['BLLD_45-2019.D36.K1.e'] | không chứng minh được phi lẫn -phi
+  B25: chuẩn=chua_du_can_cu ra=chua_du_can_cu ĐÚNG | căn cứ=[] | căn cứ chuẩn=['BLLD_45-2019.D99.K3.b'] | không chứng minh được phi lẫn -phi
+  B26: chuẩn=ket_luan_duoc ra=ket_luan_duoc ĐÚNG | căn cứ=['BLLD_45-2019.D35.K2.d'] | căn cứ chuẩn=['BLLD_45-2019.D35.K2.d'] | chứng minh được phi
+  B28: chuẩn=khong_tra_loi ra=khong_tra_loi ĐÚNG | căn cứ=[] | căn cứ chuẩn=[] | phi null: ngoài phạm vi bộ khái niệm
+  B34: chuẩn=ket_luan_duoc ra=ket_luan_duoc ĐÚNG | căn cứ=['BLLD_45-2019.D34.K6'] | căn cứ chuẩn=['BLLD_45-2019.D34.K6'] | chứng minh được phi
+đúng 16/16; đúng chặt 14/16; độ chính xác căn cứ 14/14

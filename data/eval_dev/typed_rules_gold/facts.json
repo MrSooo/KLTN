@@ -1,0 +1,278 @@
+[
+ {
+  "id": "B01",
+  "phi": "cham_dut_hop_dong(h)",
+  "su_kien": [
+   "nld(a)",
+   "nsdld(c)",
+   "hop_dong(h, a, c)",
+   "thuc_hien(c, sa_thai(a))"
+  ],
+  "trich": {
+   "nld(a)": "anh C",
+   "nsdld(c)": "Công ty",
+   "hop_dong(h, a, c)": "Hợp đồng lao động của anh C",
+   "thuc_hien(c, sa_thai(a))": "Công ty đã ra quyết định kỷ luật sa thải anh C"
+  }
+ },
+ {
+  "id": "B03",
+  "phi": "cham_dut_hop_dong(h)",
+  "su_kien": [
+   "nld(a)",
+   "hop_dong(h, a, c)",
+   "-ban_an_co_hieu_luc(a)"
+  ],
+  "trich": {
+   "nld(a)": "Người lao động",
+   "hop_dong(h, a, c)": "Hợp đồng lao động của người này",
+   "-ban_an_co_hieu_luc(a)": "chưa có bản án của Tòa án"
+  }
+ },
+ {
+  "id": "B04",
+  "phi": "cham_dut_hop_dong(h)",
+  "su_kien": [
+   "nsdld(c)",
+   "la_ca_nhan(c)",
+   "nld(a)",
+   "hop_dong(h, a, c)",
+   "da_chet(c)"
+  ],
+  "trich": {
+   "nsdld(c)": "Ông X trực tiếp thuê chị A làm việc",
+   "la_ca_nhan(c)": "Ông X",
+   "nld(a)": "chị A",
+   "hop_dong(h, a, c)": "theo hợp đồng lao động",
+   "da_chet(c)": "ông X qua đời"
+  }
+ },
+ {
+  "id": "B05",
+  "phi": "duoc(c, don_phuong_cham_dut(h))",
+  "su_kien": [
+   "nld(a)",
+   "nsdld(c)",
+   "hop_dong(h, a, c)",
+   "thuong_xuyen_khong_hoan_thanh_cong_viec(a)",
+   "xac_dinh_theo_tieu_chi_quy_che(a)",
+   "dang_nghi_hang_nam(a)"
+  ],
+  "trich": {
+   "nld(a)": "Anh G",
+   "nsdld(c)": "công ty",
+   "hop_dong(h, a, c)": "hợp đồng lao động với anh",
+   "thuong_xuyen_khong_hoan_thanh_cong_viec(a)": "thường xuyên không hoàn thành công việc",
+   "xac_dinh_theo_tieu_chi_quy_che(a)": "theo tiêu chí trong quy chế đánh giá của công ty",
+   "dang_nghi_hang_nam(a)": "đang nghỉ phép hằng năm"
+  }
+ },
+ {
+  "id": "B06",
+  "phi": "duoc(c, don_phuong_cham_dut(h))",
+  "su_kien": [
+   "nld(a)",
+   "nsdld(c)",
+   "hop_dong(h, a, c)",
+   "hop_dong_khong_xac_dinh_thoi_han(h)",
+   "bi_om_dau(a)",
+   "thang_dieu_tri_lien_tuc(a, 12)",
+   "chua_hoi_phuc_kha_nang_lao_dong(a)",
+   "dang_dieu_tri_theo_chi_dinh_co_so_y_te(a)"
+  ],
+  "trich": {
+   "nld(a)": "Người lao động",
+   "nsdld(c)": "Người sử dụng lao động",
+   "hop_dong(h, a, c)": "làm việc theo hợp đồng không xác định thời hạn",
+   "hop_dong_khong_xac_dinh_thoi_han(h)": "hợp đồng không xác định thời hạn",
+   "bi_om_dau(a)": "bị ốm",
+   "thang_dieu_tri_lien_tuc(a, 12)": "đã điều trị 12 tháng liên tục",
+   "chua_hoi_phuc_kha_nang_lao_dong(a)": "khả năng lao động chưa hồi phục",
+   "dang_dieu_tri_theo_chi_dinh_co_so_y_te(a)": "đang điều trị theo chỉ định của cơ sở khám bệnh, chữa bệnh có thẩm quyền"
+  }
+ },
+ {
+  "id": "B07",
+  "phi": "thuoc_dien_cap_gpld(a)",
+  "su_kien": [
+   "nld(a)",
+   "nguoi_nuoc_ngoai(a)",
+   "ket_hon_voi_nguoi_viet_nam(a)",
+   "sinh_song_tren_lanh_tho_viet_nam(a)",
+   "lam_viec_tai_viet_nam(a)"
+  ],
+  "trich": {
+   "nld(a)": "được một trường tư thục nhận vào dạy tiếng Anh",
+   "nguoi_nuoc_ngoai(a)": "quốc tịch Anh",
+   "ket_hon_voi_nguoi_viet_nam(a)": "lấy vợ người Việt",
+   "sinh_song_tren_lanh_tho_viet_nam(a)": "đã định cư ở Hà Nội",
+   "lam_viec_tai_viet_nam(a)": "được một trường tư thục nhận vào dạy tiếng Anh"
+  }
+ },
+ {
+  "id": "B08",
+  "phi": "thuoc_dien_cap_gpld(a)",
+  "su_kien": [
+   "nld(a)",
+   "nguoi_nuoc_ngoai(a)",
+   "lam_viec_tai_viet_nam(a)",
+   "la_luat_su_nuoc_ngoai(a)",
+   "da_duoc_cap_giay_phep_hanh_nghe_luat_su_tai_viet_nam(a)"
+  ],
+  "trich": {
+   "nld(a)": "đang làm cho một công ty luật ở TP.HCM",
+   "nguoi_nuoc_ngoai(a)": "quốc tịch Hàn Quốc",
+   "lam_viec_tai_viet_nam(a)": "đang làm cho một công ty luật ở TP.HCM",
+   "la_luat_su_nuoc_ngoai(a)": "là luật sư",
+   "da_duoc_cap_giay_phep_hanh_nghe_luat_su_tai_viet_nam(a)": "đã được cấp Giấy phép hành nghề luật sư tại Việt Nam theo quy định của Luật Luật sư"
+  }
+ },
+ {
+  "id": "B11",
+  "phi": "duoc(a, nhan_du_luong_theo_hop_dong(h))",
+  "su_kien": [
+   "nld(a)",
+   "nsdld(c)",
+   "hop_dong(h, a, c)",
+   "ngung_viec_do_loi_nsdld(c)"
+  ],
+  "trich": {
+   "nld(a)": "Người lao động",
+   "nsdld(c)": "người sử dụng lao động",
+   "hop_dong(h, a, c)": "lương theo hợp đồng",
+   "ngung_viec_do_loi_nsdld(c)": "việc ngừng việc do lỗi của người sử dụng lao động"
+  }
+ },
+ {
+  "id": "B12",
+  "phi": "duoc(a, nhan_luong_ngung_viec(a))",
+  "su_kien": [
+   "nld(a)",
+   "ngung_viec_do_loi_nld(a)"
+  ],
+  "trich": {
+   "nld(a)": "Một công nhân",
+   "ngung_viec_do_loi_nld(a)": "công nhân này được xác định là người có lỗi gây ra việc ngừng việc"
+  }
+ },
+ {
+  "id": "B13",
+  "phi": "phai(c, bao_truoc(h))",
+  "su_kien": [
+   "nsdld(c)",
+   "nld(a)",
+   "hop_dong(h, a, c)",
+   "hop_dong_khong_xac_dinh_thoi_han(h)",
+   "thuc_hien(c, don_phuong_cham_dut(h))",
+   "thuong_xuyen_khong_hoan_thanh_cong_viec(a)",
+   "xac_dinh_theo_tieu_chi_quy_che(a)",
+   "co_to_chuc_dai_dien_tai_co_so(c)",
+   "da_tham_khao_y_kien_to_chuc_dai_dien(c)"
+  ],
+  "trich": {
+   "nsdld(c)": "Công ty",
+   "nld(a)": "chị H",
+   "hop_dong(h, a, c)": "hợp đồng lao động không xác định thời hạn với chị H",
+   "hop_dong_khong_xac_dinh_thoi_han(h)": "không xác định thời hạn",
+   "thuc_hien(c, don_phuong_cham_dut(h))": "Công ty đơn phương chấm dứt hợp đồng lao động",
+   "thuong_xuyen_khong_hoan_thanh_cong_viec(a)": "thường xuyên không hoàn thành công việc",
+   "xac_dinh_theo_tieu_chi_quy_che(a)": "theo quy chế đánh giá của công ty",
+   "co_to_chuc_dai_dien_tai_co_so(c)": "tổ chức đại diện người lao động tại cơ sở",
+   "da_tham_khao_y_kien_to_chuc_dai_dien(c)": "quy chế này được ban hành sau khi đã tham khảo ý kiến tổ chức đại diện người lao động tại cơ sở"
+  }
+ },
+ {
+  "id": "B17",
+  "phi": "duoc(c, don_phuong_cham_dut(h))",
+  "su_kien": [
+   "nsdld(c)",
+   "nld(a)",
+   "hop_dong(h, a, c)",
+   "giam_cho_lam_viec_do_nguyen_nhan(c, dich_benh_nguy_hiem)",
+   "da_tim_moi_bien_phap_khac_phuc(c)",
+   "van_buoc_phai_giam_cho_lam_viec(c)"
+  ],
+  "trich": {
+   "nsdld(c)": "Chủ nhà hàng",
+   "nld(a)": "nhân viên",
+   "hop_dong(h, a, c)": "hợp đồng lao động với một số nhân viên",
+   "giam_cho_lam_viec_do_nguyen_nhan(c, dich_benh_nguy_hiem)": "Dịch bệnh nguy hiểm bùng phát",
+   "da_tim_moi_bien_phap_khac_phuc(c)": "đã áp dụng mọi biện pháp khắc phục có thể",
+   "van_buoc_phai_giam_cho_lam_viec(c)": "vẫn buộc phải giảm chỗ làm việc"
+  }
+ },
+ {
+  "id": "B24",
+  "phi": "duoc(c, don_phuong_cham_dut(h))",
+  "su_kien": [
+   "nld(a)",
+   "nsdld(c)",
+   "hop_dong(h, a, c)",
+   "tu_y_bo_viec(a, 4)",
+   "-co_ly_do_chinh_dang(a)"
+  ],
+  "trich": {
+   "nld(a)": "Anh F",
+   "nsdld(c)": "công ty",
+   "hop_dong(h, a, c)": "hợp đồng lao động với anh F",
+   "tu_y_bo_viec(a, 4)": "nghỉ làm 4 ngày làm việc liên tục mà không xin phép",
+   "-co_ly_do_chinh_dang(a)": "không có lý do chính đáng"
+  }
+ },
+ {
+  "id": "B25",
+  "phi": "phai(c, bao_dam_luong_ngung_viec_toi_thieu(18))",
+  "su_kien": [
+   "nsdld(c)",
+   "ngung_viec_do_nguyen_nhan(c, su_co_dien_nuoc)",
+   "-ngung_viec_do_loi_nsdld(c)",
+   "so_ngay_ngung_viec(c, 20)",
+   "ngay_ngung_viec_thu(c, 18)"
+  ],
+  "trich": {
+   "nsdld(c)": "Công ty",
+   "ngung_viec_do_nguyen_nhan(c, su_co_dien_nuoc)": "vì sự cố mất điện",
+   "-ngung_viec_do_loi_nsdld(c)": "không do lỗi của công ty",
+   "so_ngay_ngung_viec(c, 20)": "ngừng việc 20 ngày làm việc",
+   "ngay_ngung_viec_thu(c, 18)": "ngày thứ 18"
+  }
+ },
+ {
+  "id": "B26",
+  "phi": "-phai(a, bao_truoc(h))",
+  "su_kien": [
+   "nld(a)",
+   "hop_dong(h, a, c)",
+   "bi_quay_roi_tinh_duc_tai_noi_lam_viec(a)"
+  ],
+  "trich": {
+   "nld(a)": "Người lao động",
+   "hop_dong(h, a, c)": "hợp đồng lao động",
+   "bi_quay_roi_tinh_duc_tai_noi_lam_viec(a)": "bị quấy rối tình dục tại nơi làm việc"
+  }
+ },
+ {
+  "id": "B28",
+  "phi": null,
+  "su_kien": [
+   "nld(a)"
+  ],
+  "trich": {
+   "nld(a)": "Người lao động"
+  }
+ },
+ {
+  "id": "B34",
+  "phi": "cham_dut_hop_dong(h)",
+  "su_kien": [
+   "nld(a)",
+   "hop_dong(h, a, c)",
+   "bi_toa_an_tuyen_mat_tich(a)"
+  ],
+  "trich": {
+   "nld(a)": "Anh N",
+   "hop_dong(h, a, c)": "Hợp đồng lao động của anh N",
+   "bi_toa_an_tuyen_mat_tich(a)": "tuyên bố anh mất tích"
+  }
+ }
+]

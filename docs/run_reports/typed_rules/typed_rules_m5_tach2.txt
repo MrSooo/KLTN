@@ -1,0 +1,933 @@
+M5: cổng G4 (src/typed_rules.py) trên luật lệ tach2 BLLD_45-2019; không gọi API.
+
+đơn vị có chữ (trong Điều): 954; có luật lệ: 759; không có luật lệ (G4 sẽ đòi khong_quy_tac, KHÔNG tính vào số bị báo dưới đây): 195
+luật lệ tach2: 2166 (dựng lại trùng rules_BLLD_45-2019.jsonl về id, đơn vị, đầu, đơn vị nguồn); mọi luật lệ ghép được trích
+đơn vị có luật lệ và có câu dẫn (xét G4(b)): 278
+BỊ BÁO: 694/759 đơn vị có luật lệ; G4(a): 555; G4(b): 277; cả hai: 138
+
+(i) 4 lỗi đã biết:
+  BLLD_45-2019.D175.K1.b: có luật lệ=True BÁO (a)=không | (b)=ban bao biệt chức cơ diện gồm hoạt lãnh lý lập nhập phân sở thành tổ viên vì xử đại đạo đối
+    chữ: 'Sa thải, kỷ luật, đơn phương chấm dứt hợp đồng lao động, không tiếp tục giao kết hoặc gia hạn hợp đồng lao động, chuyển người lao động làm công việc khác;'
+    r1502 [compiled] forbidden_dismiss_employee(X) :- employer(X).
+      trích: ['Sa thải', 'người sử dụng lao động']
+    r1503 [compiled] forbidden_handle_labor_discipline_violation(X) :- employer(X).
+      trích: ['kỷ luật', 'người sử dụng lao động']
+    r1504 [compiled] forbidden_unilaterally_terminate_employment_contract(X) :- employer(X).
+      trích: ['đơn phương chấm dứt hợp đồng lao động', 'người sử dụng lao động']
+    r1505 [compiled] forbidden_neg_continue_entering_into_employment_contract(X) :- employer(X).
+      trích: ['tiếp tục', 'giao kết', 'hợp đồng lao động', 'người sử dụng lao động']
+    r1506 [compiled] forbidden_neg_continue_extending_employment_contract(X) :- employer(X).
+      trích: ['tiếp tục', 'gia hạn', 'hợp đồng lao động', 'người sử dụng lao động']
+    r1507 [compiled] forbidden_transfer_to_other_work(X) :- employer(X).
+      trích: ['chuyển người lao động làm công việc khác', 'người sử dụng lao động']
+  BLLD_45-2019.D177.K4: có luật lệ=True BÁO (a)=phải | (b)=-
+    chữ: 'Phải gia hạn hợp đồng lao động đã giao kết đến hết nhiệm kỳ cho người lao động là thành viên ban lãnh đạo của tổ chức đại diện người lao động tại cơ sở đang trong nhiệm kỳ mà hết hạn hợp đồng lao động.'
+    r1539 [compiled] must_extend_rep_org_board_member_contract_to_term_end(X) :- employer(X).
+      trích: ['gia hạn hợp đồng lao động đã giao kết đến hết nhiệm kỳ cho người lao động là thành viên ban lãnh đạo của tổ chức đại diện người lao động tại cơ sở đang trong nhiệm kỳ mà hết hạn hợp đồng lao động', 'người sử dụng lao động']
+  BLLD_45-2019.D162.K1: có luật lệ=True BÁO (a)=dụng gia giúp người phải sử việc đình | (b)=-
+    chữ: 'Người sử dụng lao động phải giao kết hợp đồng lao động bằng văn bản với lao động là người giúp việc gia đình.'
+    r1356 [compiled] must_enter_into_written_employment_contract(X) :- employer(X).
+      trích: ['giao kết hợp đồng lao động bằng văn bản']
+  BLLD_45-2019.D18.K2: có luật lệ=True BÁO (a)=chữ cư giới họ ký ngày năm nơi phải sinh thể trú trường trở tuổi tên tính đủ | (b)=-
+    chữ: 'Đối với công việc theo mùa vụ, công việc nhất định có thời hạn dưới 12 tháng thì nhóm người lao động từ đủ 18 tuổi trở lên có thể ủy quyền cho một người lao động trong nhóm để giao kết hợp đồng lao động; trong trường hợp này, hợp đồng lao động phải được giao kết bằng văn bản và có hiệu lực như giao '
+    r0211 [compiled] may_authorize_employee_in_group(X) :- group_of_employees_aged_18_or_older(X), seasonal_or_specific_work_under_12_months(X).
+      trích: ['Đối với công việc theo mùa vụ, công việc nhất định có thời hạn dưới 12 tháng', 'ủy quyền cho một người lao động trong nhóm']
+    r0212 [compiled] may_conclude_employment_contract(X) :- employee_in_group(X), seasonal_or_specific_work_under_12_months(X).
+      trích: ['Đối với công việc theo mùa vụ, công việc nhất định có thời hạn dưới 12 tháng', 'giao kết hợp đồng lao động']
+    r0213 [compiled] must_concluded_in_writing(X) :- employment_contract(X).
+      trích: ['được giao kết bằng văn bản']
+    r0214 [compiled] effective_as_concluded_with_each_employee(X) :- employment_contract(X).
+      trích: ['có hiệu lực như giao kết với từng người lao động']
+    r0215 [compiled] must_accompanied_by_list_specifying_full_name(X) :- employment_contract_signed_by_authorized_person(X).
+      trích: ['kèm theo danh sách ghi rõ']
+    r0216 [compiled] must_accompanied_by_list_specifying_date_of_birth(X) :- employment_contract_signed_by_authorized_person(X).
+      trích: ['kèm theo danh sách ghi rõ']
+    r0217 [compiled] must_accompanied_by_list_specifying_gender(X) :- employment_contract_signed_by_authorized_person(X).
+      trích: ['kèm theo danh sách ghi rõ']
+    r0218 [compiled] must_accompanied_by_list_specifying_residence(X) :- employment_contract_signed_by_authorized_person(X).
+      trích: ['kèm theo danh sách ghi rõ']
+    r0219 [compiled] must_accompanied_by_list_specifying_each_signature(X) :- employment_contract_signed_by_authorized_person(X).
+      trích: ['kèm theo danh sách ghi rõ']
+
+độ nhạy với hư từ đề xuất (thử tạm, KHÔNG sửa module):
+  bộ A (+phải được có quyền nghĩa vụ): bị báo 668; G4(a) 535; G4(b) 249; 4 lỗi đã biết còn bị báo: 3/4 ['D175.K1.b', 'D162.K1', 'D18.K2']
+  bộ B (+phải được có quyền nghĩa vụ quy trường ngoài bao gồm loại): bị báo 661; G4(a) 530; G4(b) 233; 4 lỗi đã biết còn bị báo: 3/4 ['D175.K1.b', 'D162.K1', 'D18.K2']
+
+âm tiết thiếu hay gặp nhất (số đơn vị bị báo có âm tiết đó, (a) và (b) cộng lại): người:221, phải:200, trường:196, được:165, có:162, quy:155, sử:149, lao:147, dụng:143, động:143, định:141, không:137, hợp:133, quyền:102, bên:87, nội:73, dung:72, thể:68, việc:65, chủ:58, nhưng:49, yếu:46, hai:45, trừ:44, làm:44, nếu:44, gồm:44, chức:40, đồng:40, bao:39, tập:38, tổ:37, công:36, quan:35, nghiệp:34, ban:33, số:33, vụ:32, pháp:29, lương:29, chưa:28, diện:28, đại:28, doanh:27, ngoài:27, nghĩa:27, thời:26, khác:26, cơ:26, nhân:25, đối:24, nhiệm:23, trách:22, thỏa:22, trước:22, đủ:22, gia:22, tuổi:21, hành:20, cấp:19
+
+danh sách đơn vị bị báo (694):
+  BLLD_45-2019.D10.K1 (a)=được | (b)=-
+  BLLD_45-2019.D10.K2 (a)=dụng sử | (b)=-
+  BLLD_45-2019.D100.K1 (a)=cai chính chủ gian nào nơi phải thầu trung trò tương tự vai | (b)=-
+  BLLD_45-2019.D100.K2 (a)=chính chịu chủ dụng hợp không lao nhiệm phải sử trách trường động | (b)=-
+  BLLD_45-2019.D101.K1 (a)=không lao người được động | (b)=-
+  BLLD_45-2019.D101.K2 (a)=dụng người phải sử được | (b)=-
+  BLLD_45-2019.D101.K3 (a)=lao người được động | (b)=-
+  BLLD_45-2019.D102.K1 (a)=bị chỉ cụ dụng lao người quy sản sử thiết tài được định động | (b)=-
+  BLLD_45-2019.D102.K2 (a)=có lao người quyền được động | (b)=-
+  BLLD_45-2019.D102.K3 (a)=không khấu mức trừ được | (b)=-
+  BLLD_45-2019.D103 (a)=đối | (b)=-
+  BLLD_45-2019.D104.K1 (a)=dụng sử | (b)=-
+  BLLD_45-2019.D104.K2 (a)=dụng sử | (b)=-
+  BLLD_45-2019.D105.K1 (a)=bình làm thường thời việc | (b)=-
+  BLLD_45-2019.D105.K2 (a)=bình có hợp nhà nhưng nước phải quyền thường trường đối | (b)=-
+  BLLD_45-2019.D105.K3 (a)=dụng lao người nhiệm sử trách động | (b)=-
+  BLLD_45-2019.D106 (a)=ban làm việc đêm | (b)=-
+  BLLD_45-2019.D107.K1 (a)=lao nội pháp quy thể thỏa tập định động ước | (b)=-
+  BLLD_45-2019.D107.K3 (a)=giờ làm nghề ngành năm quá số thêm được | (b)=-
+  BLLD_45-2019.D107.K3.a (a)=- | (b)=hợp nghề ngành số trường việc được
+  BLLD_45-2019.D107.K3.b (a)=- | (b)=công hợp nghề ngành số trường việc được
+  BLLD_45-2019.D107.K3.c (a)=hợp thị trường | (b)=hợp nghề ngành số trường được
+  BLLD_45-2019.D107.K3.d (a)=hợp phải trường | (b)=hợp nghề ngành số trường được
+  BLLD_45-2019.D107.K3.dd (a)=- | (b)=công nghề ngành số việc được
+  BLLD_45-2019.D107.K4 (a)=dụng người phải quy sử định | (b)=-
+  BLLD_45-2019.D108.K1 (a)=- | (b)=có hợp quyền trường được
+  BLLD_45-2019.D108.K2 (a)=hợp nhằm trường trừ | (b)=bất bị chối cầu giới giờ hạn hợp không kỳ làm ngày nào quyền số thêm trường yêu được
+  BLLD_45-2019.D109.K1 (a)=gian hợp lao người quy trường định động | (b)=-
+  BLLD_45-2019.D109.K2 (a)=dụng người sử định | (b)=-
+  BLLD_45-2019.D11.K1 (a)=chức có doanh dịch hoạt làm lại nghiệp quyền thuê tổ việc vụ | (b)=-
+  BLLD_45-2019.D11.K2 (a)=không người phải | (b)=-
+  BLLD_45-2019.D110 (a)=lao người trước được động | (b)=-
+  BLLD_45-2019.D111.K1 (a)=có dụng hợp không người nhiệm sử trách trường được | (b)=-
+  BLLD_45-2019.D111.K2 (a)=chủ có dụng khác người nhưng nhật phải quyền sử xác | (b)=-
+  BLLD_45-2019.D111.K3 (a)=lao người nếu quy được định động | (b)=-
+  BLLD_45-2019.D112.K1 (a)=hưởng làm lương lễ nghỉ nguyên người tết việc được | (b)=-
+  BLLD_45-2019.D112.K1.a (a)=- | (b)=hưởng làm lương lễ nghỉ nguyên việc được
+  BLLD_45-2019.D112.K1.b (a)=- | (b)=hưởng làm lương lễ nghỉ nguyên việc được
+  BLLD_45-2019.D112.K1.c (a)=- | (b)=hưởng làm lương lễ nghỉ nguyên tết việc được
+  BLLD_45-2019.D112.K1.d (a)=- | (b)=lễ người tết được
+  BLLD_45-2019.D112.K1.dd (a)=- | (b)=hưởng làm lương lễ nghỉ nguyên tết việc được
+  BLLD_45-2019.D112.K1.e (a)=- | (b)=hưởng làm lương lễ nghỉ nguyên tết việc được
+  BLLD_45-2019.D112.K2 (a)=còn cổ dân họ khánh lao ngoài ngày người nước quy quốc truyền tết tộc được định động | (b)=-
+  BLLD_45-2019.D112.K3 (a)=chính phủ quy thủ tướng | (b)=-
+  BLLD_45-2019.D113.K1 (a)=dụng hưởng hợp lương nguyên sử được đồng | (b)=-
+  BLLD_45-2019.D113.K1.a (a)=- | (b)=dụng hưởng hằng hợp lương nghỉ nguyên năm sử tháng được đồng đủ
+  BLLD_45-2019.D113.K1.b (a)=chưa công hiểm hại khuyết nghề nguy nhọc niên nặng thành tật độc | (b)=dụng hưởng hằng hợp lương nghỉ nguyên năm sử tháng được đồng đủ
+  BLLD_45-2019.D113.K1.c (a)=- | (b)=dụng hưởng hằng hợp lương nghỉ nguyên năm sử tháng được đồng đủ
+  BLLD_45-2019.D113.K2 (a)=chưa hằng nghỉ ngày năm | (b)=-
+  BLLD_45-2019.D113.K3 (a)=hợp trường | (b)=-
+  BLLD_45-2019.D113.K4 (a)=có nhiệm phải thể trách | (b)=-
+  BLLD_45-2019.D113.K5 (a)=chưa lao người quy được định động | (b)=-
+  BLLD_45-2019.D113.K6 (a)=lao người nếu sắt thủy được động | (b)=-
+  BLLD_45-2019.D114 (a)=quy được định | (b)=-
+  BLLD_45-2019.D115.K1 (a)=dụng hợp lao người phải sử trường vẫn được động | (b)=-
+  BLLD_45-2019.D115.K1.a (a)=- | (b)=báo dụng hưởng hợp lương nguyên phải riêng sử thông trường việc vẫn được
+  BLLD_45-2019.D115.K1.b (a)=- | (b)=báo dụng hưởng hợp lương nguyên phải riêng sử thông trường việc vẫn được
+  BLLD_45-2019.D115.K1.c (a)=- | (b)=báo dụng hưởng hợp lương nguyên phải riêng sử thông trường việc vẫn được
+  BLLD_45-2019.D115.K2 (a)=dụng lao người phải sử được động | (b)=-
+  BLLD_45-2019.D115.K3 (a)=có dụng lao ngoài người quy sử thể định động | (b)=-
+  BLLD_45-2019.D116 (a)=lý ngành quản | (b)=-
+  BLLD_45-2019.D117 (a)=công doanh dụng gian kinh nghệ người pháp sản sử thời xuất | (b)=-
+  BLLD_45-2019.D118.K1 (a)=nếu phải | (b)=-
+  BLLD_45-2019.D118.K2 (a)=bao chủ dung gồm không nội yếu được | (b)=-
+  BLLD_45-2019.D118.K2.a (a)=- | (b)=bao chủ có dung gồm không liên pháp quan trái yếu được định
+  BLLD_45-2019.D118.K2.b (a)=- | (b)=bao chủ có dung gồm không liên pháp quan trái yếu được định
+  BLLD_45-2019.D118.K2.c (a)=- | (b)=bao chủ có dung gồm không liên pháp quan trái yếu được định
+  BLLD_45-2019.D118.K2.d (a)=- | (b)=bao chủ có dung gồm không liên pháp quan trái yếu được định
+  BLLD_45-2019.D118.K2.dd (a)=- | (b)=bao chủ có dung gồm không liên pháp quan trái yếu được định
+  BLLD_45-2019.D118.K2.e (a)=- | (b)=bao chủ có dung gồm không liên pháp quan trái yếu định
+  BLLD_45-2019.D118.K2.g (a)=- | (b)=bao chủ có dung gồm không liên pháp quan trái yếu được định
+  BLLD_45-2019.D118.K2.h (a)=- | (b)=bao chủ có dung gồm không liên pháp quan trái yếu được định
+  BLLD_45-2019.D118.K2.i (a)=- | (b)=bao chủ dung gồm không liên pháp quan trái yếu được định
+  BLLD_45-2019.D118.K3 (a)=dụng phải sử trước | (b)=-
+  BLLD_45-2019.D118.K4 (a)=chính dung lao người nội phải quy động | (b)=-
+  BLLD_45-2019.D119.K1 (a)=phải | (b)=-
+  BLLD_45-2019.D119.K2 (a)=dụng người phải sử | (b)=-
+  BLLD_45-2019.D119.K3 (a)=ban chuyên cơ cấp dung dân môn nhân nếu quan thuộc tỉnh ủy | (b)=-
+  BLLD_45-2019.D119.K4 (a)=dụng người sử | (b)=-
+  BLLD_45-2019.D119.K5 (a)=có tỉnh định | (b)=-
+  BLLD_45-2019.D12.K1 (a)=có cơ nhà nước quan quyền thẩm | (b)=-
+  BLLD_45-2019.D122.K1.a (a)=dụng phải sử | (b)=kỷ lý quy việc xử định
+  BLLD_45-2019.D122.K1.b (a)=phải | (b)=quy việc được định
+  BLLD_45-2019.D122.K1.c (a)=hợp phải quyền trường | (b)=kỷ lý quy việc xử được định
+  BLLD_45-2019.D122.K1.d (a)=kỷ lao lý phải việc xử động | (b)=kỷ lao lý quy việc xử định động
+  BLLD_45-2019.D122.K2 (a)=không được | (b)=-
+  BLLD_45-2019.D122.K3 (a)=người | (b)=-
+  BLLD_45-2019.D122.K4 (a)=gian không kỷ lý thời xử | (b)=-
+  BLLD_45-2019.D122.K4.a (a)=dưỡng đau ốm | (b)=gian không thời đang đối
+  BLLD_45-2019.D122.K4.b (a)=- | (b)=gian không thời được đối
+  BLLD_45-2019.D122.K4.c (a)=quy được định | (b)=gian không thời được
+  BLLD_45-2019.D122.K4.d (a)=người nữ | (b)=gian không người thời đang được đối
+  BLLD_45-2019.D122.K5 (a)=bệnh hành khiển khác không khả làm mình mất nhận năng thần thức tâm | (b)=-
+  BLLD_45-2019.D122.K6 (a)=chính phủ | (b)=-
+  BLLD_45-2019.D123.K1 (a)=hợp trường | (b)=-
+  BLLD_45-2019.D123.K2 (a)=nhưng nếu quy được định | (b)=-
+  BLLD_45-2019.D123.K3 (a)=dụng người phải quy sử | (b)=-
+  BLLD_45-2019.D125.K1 (a)=bạc cắp cố gây lao ma người sử tham thương trộm tích túy đánh động | (b)=hợp lao người sử trường được động
+  BLLD_45-2019.D125.K2 (a)=bí công doanh kinh mật nghệ | (b)=hợp trường
+  BLLD_45-2019.D125.K3 (a)=hợp lao người quy trường định động | (b)=hợp lao người sử trường động
+  BLLD_45-2019.D125.K4 (a)=bản bệnh bị chữa cơ hoạn hỏa khác khám không lao người nhân nhận nội quy quyền sở tai thiên thân thẩm xác định động ốm | (b)=lao người sử động
+  BLLD_45-2019.D126.K1 (a)=không người nếu | (b)=-
+  BLLD_45-2019.D126.K2 (a)=có nếu thể | (b)=-
+  BLLD_45-2019.D127.K1 (a)=danh dự khỏe lao mạng người nhân phẩm sức tín tính uy động | (b)=-
+  BLLD_45-2019.D127.K3 (a)=giao hợp không kết nội pháp quy thuận thỏa được định đồng | (b)=-
+  BLLD_45-2019.D128.K1 (a)=dụng nếu quyền sử được | (b)=-
+  BLLD_45-2019.D128.K2 (a)=dụng không phải sử được | (b)=-
+  BLLD_45-2019.D128.K3 (a)=hợp không người phải trường | (b)=-
+  BLLD_45-2019.D128.K4 (a)=dụng hợp không người sử trường được | (b)=-
+  BLLD_45-2019.D129.K1 (a)=phải | (b)=-
+  BLLD_45-2019.D129.K2 (a)=bị cụ giao khác người phải sản sử tài | (b)=-
+  BLLD_45-2019.D13.K1 (a)=hai nhưng trường | (b)=-
+  BLLD_45-2019.D13.K2 (a)=dụng phải sử trước | (b)=-
+  BLLD_45-2019.D130.K1 (a)=cảnh gia hoàn lao lỗi người nhân phải sản thân thực tài tế việc đình độ động | (b)=-
+  BLLD_45-2019.D131 (a)=chính có cơ dụng không người nếu phải phủ quan quyền sử thẩm | (b)=-
+  BLLD_45-2019.D132 (a)=chức cá có cơ doanh dụng kinh liên người nhân phải quan sản sử tổ xuất | (b)=-
+  BLLD_45-2019.D133.K1 (a)=chính phủ | (b)=-
+  BLLD_45-2019.D133.K2 (a)=ban tỉnh ủy | (b)=-
+  BLLD_45-2019.D134.K1 (a)=có dụng người nhiệm nhằm sử trách | (b)=-
+  BLLD_45-2019.D134.K2 (a)=có cầu người nhiệm nội quy trách trình yêu định | (b)=-
+  BLLD_45-2019.D136.K1 (a)=bố chế giờ khác làm lương nghỉ ngơi sắp thời tiền trí tuyển tạo việc xếp đào độ | (b)=-
+  BLLD_45-2019.D136.K4 (a)=chi dựng giáo gửi lớp mẫu nhà phí phần trẻ xây | (b)=-
+  BLLD_45-2019.D137.K1.a (a)=biên cao giới hải nếu sâu vùng đảo | (b)=hợp không trường được
+  BLLD_45-2019.D137.K1.b (a)=hợp lao người trường trừ được động | (b)=hợp không lao người trường được động
+  BLLD_45-2019.D137.K2 (a)=không nữ được | (b)=-
+  BLLD_45-2019.D137.K3 (a)=cá dụng hành hôn lực mất nghỉ năng phải sản sử sự trường trừ tích vi đối | (b)=-
+  BLLD_45-2019.D137.K4 (a)=nữ vẫn được | (b)=-
+  BLLD_45-2019.D138.K1 (a)=dụng người nếu phải sử trường | (b)=-
+  BLLD_45-2019.D138.K2 (a)=bên dụng hai không người nhưng phải sử trường | (b)=-
+  BLLD_45-2019.D139.K1 (a)=hợp lao mẹ người nữ trường được động | (b)=-
+  BLLD_45-2019.D139.K2 (a)=lao nữ được động | (b)=-
+  BLLD_45-2019.D139.K3 (a)=dụng lao người nếu nữ quy sử thể định động | (b)=-
+  BLLD_45-2019.D139.K4 (a)=hợp nhưng nữ phải thể trường | (b)=-
+  BLLD_45-2019.D139.K5 (a)=lao nam nữ được động | (b)=-
+  BLLD_45-2019.D14.K1 (a)=dụng người phải sử trường trừ | (b)=-
+  BLLD_45-2019.D14.K2 (a)=bên hai quy thể trường trừ định | (b)=-
+  BLLD_45-2019.D140 (a)=bị dụng họ hợp lao người phải quy sử trường được định động | (b)=-
+  BLLD_45-2019.D141 (a)=biện bệnh chăm chết con hiện hút khám lao lý lưu người nạo phá sóc sản sẩy thai thực triệt tránh tuổi đau được động ốm | (b)=-
+  BLLD_45-2019.D142.K1 (a)=binh hội lao thương trưởng xã động | (b)=-
+  BLLD_45-2019.D142.K2 (a)=người phải | (b)=-
+  BLLD_45-2019.D143.K1 (a)=người | (b)=-
+  BLLD_45-2019.D143.K2 (a)=chưa không người quy tuổi được định đủ | (b)=-
+  BLLD_45-2019.D143.K3 (a)=chưa chỉ người tuổi được đủ | (b)=-
+  BLLD_45-2019.D143.K4 (a)=chưa chỉ người quy tuổi được định đủ | (b)=-
+  BLLD_45-2019.D144.K1 (a)=chưa chỉ lao niên thành được động | (b)=-
+  BLLD_45-2019.D144.K2 (a)=có học khỏe nhiệm sức trách tập | (b)=-
+  BLLD_45-2019.D144.K3 (a)=công cơ họ khỏe kiểm kết kỳ làm lần ngày nhà năm nước phải quan quyền quả sinh sức tháng thẩm tra tên việc đang định | (b)=-
+  BLLD_45-2019.D144.K4 (a)=chưa dụng lao người niên phải sử thành được động | (b)=-
+  BLLD_45-2019.D145.K1.a (a)=phải | (b)=phải quy tuân định
+  BLLD_45-2019.D145.K1.b (a)=- | (b)=phải quy tuân định
+  BLLD_45-2019.D145.K1.c (a)=phải | (b)=phải quy tuân
+  BLLD_45-2019.D145.K1.d (a)=- | (b)=phải quy tuân định
+  BLLD_45-2019.D145.K2 (a)=chỉ lao quy được định động | (b)=-
+  BLLD_45-2019.D145.K3 (a)=không nhưng phải trừ được | (b)=-
+  BLLD_45-2019.D146.K1 (a)=chưa không người tuổi được đủ | (b)=-
+  BLLD_45-2019.D146.K2 (a)=chưa có không người thể thời tuổi được đủ | (b)=-
+  BLLD_45-2019.D147.K1 (a)=công cấm dụng lao sử tuổi động đủ | (b)=-
+  BLLD_45-2019.D147.K1.a (a)=- | (b)=công cấm dụng làm sử việc
+  BLLD_45-2019.D147.K1.b (a)=bia chất cồn gây khác lá nghiện rượu thuốc thần tinh tác động | (b)=chưa công cấm dụng lao làm người sử tuổi việc động đủ
+  BLLD_45-2019.D147.K1.c (a)=chất gas hóa khí nổ | (b)=chưa công cấm lao làm người tuổi việc động đủ
+  BLLD_45-2019.D147.K1.d (a)=- | (b)=chưa công cấm dụng lao làm người sử tuổi việc động đủ
+  BLLD_45-2019.D147.K1.dd (a)=- | (b)=chưa cấm dụng lao làm người sử tuổi việc động đủ
+  BLLD_45-2019.D147.K1.e (a)=- | (b)=chưa công cấm dụng lao làm người sử tuổi việc động đủ
+  BLLD_45-2019.D147.K1.g (a)=- | (b)=chưa công cấm dụng lao làm người sử tuổi việc động đủ
+  BLLD_45-2019.D147.K1.h (a)=- | (b)=cấm dụng lao làm sử tuổi động đủ
+  BLLD_45-2019.D147.K2.a (a)=- | (b)=chưa cấm dụng lao làm người nơi sử tuổi việc đủ
+  BLLD_45-2019.D147.K2.b (a)=- | (b)=chưa cấm dụng lao làm người nơi sử tuổi việc động đủ
+  BLLD_45-2019.D147.K2.c (a)=- | (b)=chưa cấm dụng lao làm người nơi sử tuổi việc động đủ
+  BLLD_45-2019.D147.K2.d (a)=- | (b)=chưa cấm dụng lao làm người nơi sử tuổi việc động đủ
+  BLLD_45-2019.D148.K1 (a)=quy định | (b)=-
+  BLLD_45-2019.D148.K2 (a)=cao chế có dụng gian giờ hằng không lao làm ngày người ngắn quyền rút sử thời trọn tuổi áp độ động | (b)=-
+  BLLD_45-2019.D149.K1 (a)=bên có hai thể | (b)=-
+  BLLD_45-2019.D149.K2 (a)=cao khác người tiền tuổi được | (b)=-
+  BLLD_45-2019.D149.K3 (a)=hợp không trường trừ được | (b)=-
+  BLLD_45-2019.D149.K4 (a)=có dụng nhiệm sử trách | (b)=-
+  BLLD_45-2019.D15.K2 (a)=hội không nhưng pháp thể thỏa tập xã được đạo đức ước | (b)=-
+  BLLD_45-2019.D150.K1 (a)=hợp nhà pháp phải sở trừ | (b)=-
+  BLLD_45-2019.D150.K2 (a)=phải được | (b)=-
+  BLLD_45-2019.D151.K1 (a)=phải | (b)=-
+  BLLD_45-2019.D151.K2 (a)=bên có hai không thể được đối | (b)=-
+  BLLD_45-2019.D151.K3 (a)=hợp ngoài người phải trường trừ được | (b)=-
+  BLLD_45-2019.D152.K1 (a)=chuyên chưa chỉ chức cá cơ gia hành kỹ lý nam nghiệp nhà nhân quan quản thuật thầu tổ việt | (b)=-
+  BLLD_45-2019.D152.K2 (a)=chức cá doanh nghiệp nhân phải trước tổ | (b)=-
+  BLLD_45-2019.D152.K3 (a)=phải trước | (b)=-
+  BLLD_45-2019.D153.K1 (a)=ngoài người phải | (b)=-
+  BLLD_45-2019.D153.K2 (a)=không | (b)=-
+  BLLD_45-2019.D153.K3 (a)=không | (b)=-
+  BLLD_45-2019.D155 (a)=hợp trường được | (b)=-
+  BLLD_45-2019.D156.K3 (a)=không | (b)=-
+  BLLD_45-2019.D156.K4 (a)=không | (b)=-
+  BLLD_45-2019.D156.K5 (a)=cơ hợp lĩnh phát sinh sở vực đồng | (b)=-
+  BLLD_45-2019.D156.K7 (a)=chức doanh nam nghiệp phía tác tổ việt đối | (b)=-
+  BLLD_45-2019.D159.K1 (a)=an công cụ dụng kiện phải sinh sử toàn vệ | (b)=-
+  BLLD_45-2019.D159.K2 (a)=dụng phải sử | (b)=-
+  BLLD_45-2019.D16.K1 (a)=an bí bảo công cầu doanh dụng giao giờ hiểm hình hội hợp khác kinh kiện kết lao liên làm lương mật nghiệp nghệ nghỉ ngơi người phải quan quy sinh sử thất thời thức tiếp tiền toàn trả trực tế việc vấn vệ xã yêu đề địa định đồng động | (b)=-
+  BLLD_45-2019.D16.K2 (a)=cư cầu dụng giao giới họ học hợp khác khỏe kết kỹ lao liên nghề ngày người nhận năm năng nơi phải quan sinh sức sử tháng tiếp trình trú trạng trực tên tình tính việc vấn xác yêu đề đồng độ động | (b)=-
+  BLLD_45-2019.D160.K1 (a)=hợp trường trừ | (b)=-
+  BLLD_45-2019.D160.K2 (a)=không được | (b)=-
+  BLLD_45-2019.D161.K1 (a)=bệnh chăm em già khác không lái nhưng nội quản sóc trẻ trợ vườn xe | (b)=-
+  BLLD_45-2019.D162.K1 (a)=dụng gia giúp người phải sử việc đình | (b)=-
+  BLLD_45-2019.D162.K2 (a)=bên có hai nhưng phải quyền | (b)=-
+  BLLD_45-2019.D162.K3 (a)=bên chỗ giờ hai hình hạn hằng kỳ làm lương ngày thời thức trả việc | (b)=-
+  BLLD_45-2019.D163.K2 (a)=giúp việc đình | (b)=-
+  BLLD_45-2019.D163.K4 (a)=gia giúp nếu việc đình | (b)=-
+  BLLD_45-2019.D163.K5 (a)=giúp việc đình được | (b)=-
+  BLLD_45-2019.D163.K6 (a)=gia giúp trường trừ đình | (b)=-
+  BLLD_45-2019.D164.K2 (a)=nếu phải | (b)=-
+  BLLD_45-2019.D164.K4 (a)=bức cưỡng dục dụng ngược nếu quấy rối sử tình đãi | (b)=-
+  BLLD_45-2019.D165.K1 (a)=gia giúp việc đình đối | (b)=-
+  BLLD_45-2019.D165.K2 (a)=gia giúp đình | (b)=-
+  BLLD_45-2019.D166 (a)=an bồi cao dưỡng dục giờ hàng hải không kỹ lao lương nghề nghệ nghỉ ngơi người nâng năng sinh thao thuật thưởng thể thời tiền toàn trình tạo vệ đào được đồng động | (b)=-
+  BLLD_45-2019.D167 (a)=có thể | (b)=-
+  BLLD_45-2019.D168.K1 (a)=buộc bắt dụng lao người phải sử được đối động | (b)=-
+  BLLD_45-2019.D168.K2 (a)=bên dụng gian hai hợp không lao người phải sử thời trường trừ động | (b)=-
+  BLLD_45-2019.D168.K3 (a)=có không nhiệm trách | (b)=-
+  BLLD_45-2019.D169.K1 (a)=người được | (b)=-
+  BLLD_45-2019.D169.K2 (a)=hưu nghỉ người | (b)=-
+  BLLD_45-2019.D169.K3 (a)=hợp người nhưng thể trường trừ | (b)=-
+  BLLD_45-2019.D169.K4 (a)=lao người nhưng pháp thể trừ động | (b)=-
+  BLLD_45-2019.D17.K1 (a)=chỉ chứng giấy thân tùy tờ văn | (b)=-
+  BLLD_45-2019.D17.K2 (a)=phải | (b)=-
+  BLLD_45-2019.D17.K3 (a)=dụng sử | (b)=-
+  BLLD_45-2019.D170.K1 (a)=có lao người quyền | (b)=-
+  BLLD_45-2019.D170.K2 (a)=có quy quyền định | (b)=-
+  BLLD_45-2019.D170.K3 (a)=chức quy tổ định | (b)=-
+  BLLD_45-2019.D171.K1 (a)=cơ doanh nghiệp quan sở vị đơn | (b)=-
+  BLLD_45-2019.D172.K1 (a)=bạch chủ có cơ doanh dân hiến lao lệ minh nghiệp nguyện người nhà nước phải quan quyền quản thẩm thủ tuân tự | (b)=-
+  BLLD_45-2019.D172.K2 (a)=doanh lao nghiệp người quy trường định động | (b)=-
+  BLLD_45-2019.D172.K3 (a)=chức doanh hợp lao nghiệp người trường tổ động | (b)=-
+  BLLD_45-2019.D173.K1 (a)=chức phải tổ | (b)=-
+  BLLD_45-2019.D173.K2 (a)=an chưa chủ chức con công dân gia hữu không ninh quy quyền quốc sở tổ tội tự xâm định | (b)=-
+  BLLD_45-2019.D174.K1 (a)=bao chi chính chủ dung gồm không nội phải thu tài yếu được | (b)=-
+  BLLD_45-2019.D174.K1.a (a)=nếu | (b)=chủ dung nội phải yếu
+  BLLD_45-2019.D174.K1.b (a)=- | (b)=chủ có dung nội phải yếu
+  BLLD_45-2019.D174.K1.c (a)=- | (b)=chủ có dung nội phải yếu
+  BLLD_45-2019.D174.K1.d (a)=- | (b)=chủ có dung nội phải yếu
+  BLLD_45-2019.D174.K1.dd (a)=- | (b)=chủ có dung nội phải yếu
+  BLLD_45-2019.D174.K1.e (a)=- | (b)=chủ có dung nội phải yếu
+  BLLD_45-2019.D174.K1.g (a)=- | (b)=chủ có dung nội phải yếu
+  BLLD_45-2019.D174.K1.h (a)=- | (b)=chủ có dung phải yếu
+  BLLD_45-2019.D175.K1.a (a)=không | (b)=ban bao biệt gồm hoạt lãnh lý lập nhập phân thành viên vì xử đạo đối
+  BLLD_45-2019.D175.K1.b (a)=không | (b)=ban bao biệt chức cơ diện gồm hoạt lãnh lý lập nhập phân sở thành tổ viên vì xử đại đạo đối
+  BLLD_45-2019.D175.K1.c (a)=giờ hệ khác làm lương nghĩa quan quyền thời tiền việc vụ | (b)=ban bao chức cơ diện gia gồm hoạt lãnh lý lập nhập sở thành tổ viên vì đại đạo
+  BLLD_45-2019.D175.K1.d (a)=nhằm | (b)=ban bao biệt gia gồm lãnh lý lập nhập phân thành viên vì xử đạo đối
+  BLLD_45-2019.D176.K1.a (a)=phải quyền | (b)=có quyền
+  BLLD_45-2019.D176.K1.b (a)=- | (b)=có quyền
+  BLLD_45-2019.D176.K1.c (a)=quy vẫn định | (b)=có quyền
+  BLLD_45-2019.D176.K1.d (a)=được | (b)=có quyền
+  BLLD_45-2019.D176.K3 (a)=ban chức cách cơ diện dụng gian hợp kiện lao làm lãnh người phù quy so sở sử thiểu thành thêm thời thức thực tăng tế tối tổ viên việc đại đạo định động | (b)=-
+  BLLD_45-2019.D177.K1 (a)=không nhằm được | (b)=-
+  BLLD_45-2019.D177.K3 (a)=bên có hai không mới phải quyền trường | (b)=-
+  BLLD_45-2019.D177.K4 (a)=phải | (b)=-
+  BLLD_45-2019.D178.K1 (a)=dụng quy sử định | (b)=-
+  BLLD_45-2019.D178.K2 (a)=quy định | (b)=-
+  BLLD_45-2019.D178.K3 (a)=bảng chế liên lương lợi mình mức nội quan quy quyền thang thành thưởng trả viên vấn ích được đề | (b)=-
+  BLLD_45-2019.D178.K4 (a)=chấp cá khiếu nhân nại tranh | (b)=-
+  BLLD_45-2019.D178.K5 (a)=quy định | (b)=-
+  BLLD_45-2019.D178.K6 (a)=nhằm | (b)=-
+  BLLD_45-2019.D178.K7 (a)=dụng sử được | (b)=-
+  BLLD_45-2019.D179.K1 (a)=bao gồm loại | (b)=-
+  BLLD_45-2019.D179.K1.a (a)=- | (b)=bao bên chấm có diện dứt gồm hiện hệ liên loại lập lợi nghĩa nhau phát quan quyền quá sinh thực tiếp trình trực vụ xác ích đại
+  BLLD_45-2019.D179.K1.b (a)=- | (b)=bao bên chấm có dứt gồm hiện hệ liên loại lập nghĩa nhau phát quan quá sinh thực tiếp trình trực vụ xác
+  BLLD_45-2019.D179.K2.a (a)=chế hợp nội pháp thuận thỏa ước | (b)=hợp phát sinh trường
+  BLLD_45-2019.D179.K2.b (a)=- | (b)=hợp phát sinh trường
+  BLLD_45-2019.D179.K2.c (a)=- | (b)=hợp phát sinh trường
+  BLLD_45-2019.D179.K3.a (a)=- | (b)=bao gồm lợi ích
+  BLLD_45-2019.D18.K1 (a)=người quy trường trừ định | (b)=-
+  BLLD_45-2019.D18.K2 (a)=chữ cư giới họ ký ngày năm nơi phải sinh thể trú trường trở tuổi tên tính đủ | (b)=-
+  BLLD_45-2019.D18.K3.a (a)=- | (b)=thuộc trường
+  BLLD_45-2019.D18.K3.b (a)=- | (b)=thuộc trường
+  BLLD_45-2019.D18.K3.c (a)=- | (b)=thuộc trường
+  BLLD_45-2019.D18.K3.d (a)=cá nhân | (b)=thuộc trường
+  BLLD_45-2019.D18.K4.a (a)=- | (b)=thuộc trường
+  BLLD_45-2019.D18.K4.b (a)=- | (b)=thuộc trường
+  BLLD_45-2019.D18.K4.c (a)=- | (b)=thuộc trường
+  BLLD_45-2019.D18.K4.d (a)=- | (b)=thuộc trường
+  BLLD_45-2019.D182.K1.a (a)=- | (b)=chấp có lao quyền tranh động
+  BLLD_45-2019.D182.K1.b (a)=- | (b)=chấp có giải lao quyết quyền tranh động
+  BLLD_45-2019.D182.K1.c (a)=khách không nếu quan tư vô | (b)=quyền
+  BLLD_45-2019.D182.K2.a (a)=cứ liệu tài | (b)=chấp có giải lao nghĩa quyết tranh vụ động
+  BLLD_45-2019.D182.K2.b (a)=ban bản có hiệu lao lực pháp quyết thuận thỏa trọng tài tòa án được đạt định động | (b)=có giải lao nghĩa quyết tranh vụ động
+  BLLD_45-2019.D183 (a)=giải lao làm người quyết thẩm động | (b)=-
+  BLLD_45-2019.D184.K1 (a)=ban chấp chủ cấp dân hợp nghề người nhân tranh tạo tỉnh tịch đào đồng ủy | (b)=-
+  BLLD_45-2019.D185.K1 (a)=ban chủ cấp dân ký nhân thư tỉnh tịch viên ủy | (b)=-
+  BLLD_45-2019.D185.K2 (a)=ban bao bên chủ cấp cụ cử dân gồm ngang nhau nhân thể tỉnh tịch đề ủy | (b)=-
+  BLLD_45-2019.D185.K2.a (a)=chủ có hội ký thư tịch đồng | (b)=bao bên chủ cụ gồm hội lượng ngang người nhau nhất quyết số thể trọng tài tịch ít định đồng
+  BLLD_45-2019.D185.K2.b (a)=công cấp tỉnh đoàn | (b)=ban bao bên chủ cấp cụ dân gồm hội lao lượng ngang người nhau nhân nhất quyết số thể trọng tài tỉnh tịch ít định đồng động ủy
+  BLLD_45-2019.D185.K2.c (a)=bàn chức diện dụng lao người sử tỉnh tổ đại địa động | (b)=ban bao bên chủ cấp cụ dân gồm hội lao lượng ngang người nhau nhân quyết số thể trọng tài tỉnh tịch ít định đồng động ủy
+  BLLD_45-2019.D185.K3.a (a)=- | (b)=chuẩn chế làm quy tiêu việc được định độ
+  BLLD_45-2019.D185.K3.b (a)=ban chuyên có công cấp diện dân dụng môn nhân sử thuộc thể tỉnh đoàn đại ủy | (b)=chế làm việc được độ
+  BLLD_45-2019.D185.K3.c (a)=chuyên kiêm ký thư trách viên | (b)=chuẩn quy tiêu viên được định
+  BLLD_45-2019.D185.K4 (a)=hội quy đồng | (b)=-
+  BLLD_45-2019.D185.K4.a (a)=bên chấp diện tranh đại | (b)=ban chấp có cầu giải hội lập quy quyết thành tranh yêu định đồng
+  BLLD_45-2019.D185.K4.b (a)=bên quy định | (b)=chấp có cầu giải hội lập quy quyết thành tranh yêu định đồng
+  BLLD_45-2019.D185.K4.c (a)=ban bên hợp trường | (b)=ban có cầu hội lập quy thành yêu định đồng
+  BLLD_45-2019.D185.K5 (a)=ban hợp lao quy trường trọng trừ tài động | (b)=-
+  BLLD_45-2019.D186 (a)=không nào | (b)=-
+  BLLD_45-2019.D189.K1 (a)=bên có hợp không quy quyền trường trừ | (b)=-
+  BLLD_45-2019.D189.K2 (a)=ban lao phải quy trọng tài định động | (b)=-
+  BLLD_45-2019.D189.K3 (a)=phải | (b)=-
+  BLLD_45-2019.D189.K4 (a)=bên có hợp không quy quyền trường | (b)=-
+  BLLD_45-2019.D189.K5 (a)=bên có hợp không quyền trường | (b)=-
+  BLLD_45-2019.D19.K1 (a)=có nhưng phải thể | (b)=-
+  BLLD_45-2019.D19.K2 (a)=dụng gia người sử tham việc | (b)=-
+  BLLD_45-2019.D190.K3 (a)=cá cầu giải hiệu lao nhân quyết thời tòa yêu án động | (b)=-
+  BLLD_45-2019.D190.K4 (a)=có gian hợp người trường | (b)=-
+  BLLD_45-2019.D193.K1 (a)=bên hợp không quy quyền trường viên | (b)=-
+  BLLD_45-2019.D193.K2 (a)=ban lao phải quy trọng tài định động | (b)=-
+  BLLD_45-2019.D193.K3 (a)=ban chế hợp khác không ký lao nội phải thuận thể thỏa trọng tập đăng động ước | (b)=-
+  BLLD_45-2019.D193.K4 (a)=bên hợp không quy trường được định | (b)=-
+  BLLD_45-2019.D193.K5 (a)=ban bên có không lao quy quyền trọng tài động | (b)=-
+  BLLD_45-2019.D193.K6 (a)=bên có hợp không quyền trường | (b)=-
+  BLLD_45-2019.D197.K1 (a)=bên có hợp không quy quyền trường viên | (b)=-
+  BLLD_45-2019.D197.K2 (a)=ban lao phải quy trọng tài định động | (b)=-
+  BLLD_45-2019.D197.K3 (a)=ban chế hợp khác ký lao nội pháp phải quy thuận thể thỏa trọng tài tập đăng động ước | (b)=-
+  BLLD_45-2019.D197.K4 (a)=bên chức có diện dụng không người quy quyền sử tổ đại | (b)=-
+  BLLD_45-2019.D198 (a)=bên diện lượng người nhằm quyền thương thể tập đại | (b)=-
+  BLLD_45-2019.D199 (a)=bên chức có công diện hợp lợi người quy quyền thể thủ trường tập tổ tục ích đình đại | (b)=-
+  BLLD_45-2019.D199.K1 (a)=không lao quy viên định động | (b)=bên chấp chức có diện hợp lao lợi người quy quyền thể tranh trường tập tổ ích đại định động
+  BLLD_45-2019.D199.K2 (a)=bên dụng không người nhưng sử | (b)=bên chức có diện hợp lợi người quy quyền thể trường tập tổ ích đại
+  BLLD_45-2019.D2.K3 (a)=lao ngoài người nước động | (b)=-
+  BLLD_45-2019.D2.K4 (a)=chức cá cơ khác nhân tổ | (b)=-
+  BLLD_45-2019.D20.K1.a (a)=bên chấm dứt hai hiệu lực | (b)=giao kết loại phải được
+  BLLD_45-2019.D20.K1.b (a)=bên hai | (b)=giao kết loại phải được
+  BLLD_45-2019.D20.K2.a (a)=bên chưa hai phải | (b)=người quy định
+  BLLD_45-2019.D20.K2.b (a)=bên giao hai nếu quy | (b)=hiện người quy thực
+  BLLD_45-2019.D20.K2.c (a)=bên hai nếu phải quy trường trừ | (b)=hiện quy thực
+  BLLD_45-2019.D201.K1 (a)=ban chức có diện gia lao lãnh lượng người nhiệm quy quyền tham thành thương thể toàn trách trước tổ viên đại đạo định động | (b)=-
+  BLLD_45-2019.D201.K2 (a)=bao dung gồm kiến lấy nội | (b)=-
+  BLLD_45-2019.D201.K2.a (a)=hay không | (b)=bao dung gồm kiến lấy nội
+  BLLD_45-2019.D201.K2.b (a)=quy định | (b)=bao gồm kiến lấy
+  BLLD_45-2019.D201.K4 (a)=không phải việc được | (b)=-
+  BLLD_45-2019.D202.K1 (a)=chức diện lao quy tổ đại động | (b)=-
+  BLLD_45-2019.D202.K2.a (a)=- | (b)=có dung nội phải
+  BLLD_45-2019.D202.K2.b (a)=- | (b)=có dung nội phải
+  BLLD_45-2019.D202.K2.c (a)=- | (b)=có dung nội phải
+  BLLD_45-2019.D202.K2.d (a)=- | (b)=có dung nội phải
+  BLLD_45-2019.D202.K2.dd (a)=- | (b)=có dung nội phải
+  BLLD_45-2019.D202.K3 (a)=ban chuyên chức cơ cấp diện dân dụng huyện lao lãnh môn người nhân phải quan sử thuộc tỉnh tổ đại đạo động ủy | (b)=-
+  BLLD_45-2019.D202.K4 (a)=diện dụng không nếu sử đại | (b)=-
+  BLLD_45-2019.D203.K2.a (a)=chưa nếu | (b)=có quy quyền
+  BLLD_45-2019.D203.K3.a (a)=- | (b)=có quyền
+  BLLD_45-2019.D203.K3.b (a)=không | (b)=có quyền
+  BLLD_45-2019.D203.K3.c (a)=- | (b)=có quyền
+  BLLD_45-2019.D204.K1 (a)=không quy định | (b)=-
+  BLLD_45-2019.D204.K2 (a)=có diện không lao người quyền đại động | (b)=-
+  BLLD_45-2019.D204.K4 (a)=quy định | (b)=-
+  BLLD_45-2019.D204.K5 (a)=không quy trường được định | (b)=-
+  BLLD_45-2019.D204.K6 (a)=quy | (b)=-
+  BLLD_45-2019.D205.K1 (a)=diện lao người đại động | (b)=báo cơ dụng lao người phải quan sử thông động
+  BLLD_45-2019.D205.K2 (a)=- | (b)=báo chức công cơ khai ngày nhất niêm phải quan quyết thông thời trước tạm tổ yết ít định
+  BLLD_45-2019.D205.K3 (a)=- | (b)=báo chức công cơ khai ngày nhất niêm phải quan quyết thông thời trước tạm tổ yết ít định
+  BLLD_45-2019.D206.K2 (a)=lao người động | (b)=-
+  BLLD_45-2019.D207.K1 (a)=không người nhưng phải được | (b)=-
+  BLLD_45-2019.D207.K2 (a)=bên hợp không lao lương lợi người pháp quy quyền trường trừ được định động | (b)=-
+  BLLD_45-2019.D208.K2 (a)=bị dụng lao máy người sản sử thiết tài động | (b)=-
+  BLLD_45-2019.D208.K5 (a)=công gia lao lãnh người tham đình đạo động | (b)=-
+  BLLD_45-2019.D209.K1 (a)=an con có cộng không khỏe người ninh phòng quốc sức thể trật tự được | (b)=-
+  BLLD_45-2019.D21.K1.a (a)=- | (b)=chủ có dung nội phải yếu
+  BLLD_45-2019.D21.K1.b (a)=- | (b)=chủ có dung nội phải yếu
+  BLLD_45-2019.D21.K1.c (a)=- | (b)=chủ có dung nội phải yếu
+  BLLD_45-2019.D21.K1.d (a)=- | (b)=chủ có dung nội phải yếu
+  BLLD_45-2019.D21.K1.dd (a)=- | (b)=chủ có dung nội phải yếu
+  BLLD_45-2019.D21.K1.g (a)=- | (b)=chủ có dung nội phải yếu
+  BLLD_45-2019.D21.K1.h (a)=người | (b)=chủ có dung nội phải yếu
+  BLLD_45-2019.D21.K1.i (a)=- | (b)=chủ có dung nội phải yếu
+  BLLD_45-2019.D21.K1.k (a)=- | (b)=chủ có dung nội phải yếu
+  BLLD_45-2019.D21.K2 (a)=dụng lao người sử động | (b)=-
+  BLLD_45-2019.D21.K3 (a)=bên có hai thể | (b)=-
+  BLLD_45-2019.D21.K4 (a)=chính phủ | (b)=-
+  BLLD_45-2019.D210.K1 (a)=ban chủ cấp nhân tỉnh tịch ủy | (b)=-
+  BLLD_45-2019.D211 (a)=dân huyện trường tịch ủy | (b)=-
+  BLLD_45-2019.D212.K2 (a)=khung nam người thuộc trình việt đối độ | (b)=-
+  BLLD_45-2019.D212.K3 (a)=biến chất lương lượng mức người nhập số sống thu thị tiền trường | (b)=-
+  BLLD_45-2019.D214.K2 (a)=an lao nạn phạm sinh tai toàn vi vệ động | (b)=-
+  BLLD_45-2019.D216 (a)=cần hợp không trường | (b)=-
+  BLLD_45-2019.D217.K1 (a)=người nào nếu phải | (b)=-
+  BLLD_45-2019.D217.K2 (a)=diện dụng gia không người nếu phải sử tham thể trường đang đại | (b)=-
+  BLLD_45-2019.D217.K3 (a)=nếu phải | (b)=-
+  BLLD_45-2019.D218 (a)=chính giảm miễn nhưng phủ số thủ tục được | (b)=-
+  BLLD_45-2019.D22.K1 (a)=lục phụ | (b)=-
+  BLLD_45-2019.D22.K2 (a)=có hiệu không lục lực nhưng phải phụ trường được | (b)=-
+  BLLD_45-2019.D23 (a)=hợp lao pháp trường trừ đồng động | (b)=-
+  BLLD_45-2019.D24.K1 (a)=có dụng người sử thể | (b)=-
+  BLLD_45-2019.D24.K2 (a)=gian hợp quy thời thử việc định đồng | (b)=-
+  BLLD_45-2019.D24.K3 (a)=dụng không áp | (b)=-
+  BLLD_45-2019.D25 (a)=bên hai kiện nhưng được | (b)=-
+  BLLD_45-2019.D25.K1 (a)=- | (b)=bên bảo chất chỉ căn cứ hai kiện lần mức nhưng phức thuận thỏa tính tạp được đảm độ
+  BLLD_45-2019.D25.K2 (a)=- | (b)=bên bảo chất chỉ căn cứ hai kiện lần mức nhưng phức thuận thỏa tính tạp được đảm
+  BLLD_45-2019.D25.K3 (a)=chuyên cấp kỹ môn nhân thuật trung viên vụ độ | (b)=bên bảo chất chỉ căn cứ hai kiện lần mức nhưng phức thuận thỏa tính tạp được đảm độ
+  BLLD_45-2019.D25.K4 (a)=- | (b)=bên bảo chất chỉ căn cứ hai kiện lần mức nhưng phức thuận thỏa tính tạp được đảm độ
+  BLLD_45-2019.D26 (a)=bên hai nhưng phải | (b)=-
+  BLLD_45-2019.D27.K1 (a)=dụng không người phải sử | (b)=-
+  BLLD_45-2019.D27.K2 (a)=bên có cần giao hợp không kết lao phải quyền đồng động | (b)=-
+  BLLD_45-2019.D28 (a)=bên giao hai kết người phải trường trừ | (b)=-
+  BLLD_45-2019.D29.K1 (a)=không nhưng quyền | (b)=-
+  BLLD_45-2019.D29.K2 (a)=dụng phải quy sử định | (b)=-
+  BLLD_45-2019.D29.K3 (a)=người nhưng nếu phải | (b)=-
+  BLLD_45-2019.D29.K4 (a)=dụng không người phải quy sử định | (b)=-
+  BLLD_45-2019.D3.K1 (a)=trừ | (b)=hiểu ngữ
+  BLLD_45-2019.D3.K2 (a)=chức cơ doanh gia hộ hợp nghiệp phải quan trường tác tổ xã đình | (b)=hiểu ngữ được
+  BLLD_45-2019.D3.K3 (a)=công doanh nghiệp nhằm đoàn | (b)=hiểu ngữ
+  BLLD_45-2019.D3.K4 (a)=- | (b)=hiểu ngữ
+  BLLD_45-2019.D3.K5 (a)=cá nhân thể tập | (b)=hiểu ngữ được
+  BLLD_45-2019.D3.K6 (a)=- | (b)=hiểu ngữ được
+  BLLD_45-2019.D3.K7 (a)=phải | (b)=hiểu ngữ được
+  BLLD_45-2019.D3.K8 (a)=không | (b)=hiểu ngữ được
+  BLLD_45-2019.D3.K9 (a)=không | (b)=hiểu ngữ
+  BLLD_45-2019.D30.K1.a (a)=dân gia nghĩa người quân sự tham tự vệ vụ | (b)=bao gồm trường
+  BLLD_45-2019.D30.K1.b (a)=người | (b)=bao gồm trường
+  BLLD_45-2019.D30.K1.c (a)=buộc bắt cai cơ dưỡng dục giáo nghiện người phải sở trường | (b)=bao gồm trường
+  BLLD_45-2019.D30.K1.d (a)=nữ quy định | (b)=bao gồm trường
+  BLLD_45-2019.D30.K1.dd (a)=- | (b)=bao gồm trường
+  BLLD_45-2019.D30.K1.e (a)=lao người động | (b)=bao gồm hoãn hợp lao trường tạm đồng động
+  BLLD_45-2019.D30.K1.g (a)=người | (b)=bao gồm trường
+  BLLD_45-2019.D30.K1.h (a)=bên hai | (b)=bao gồm
+  BLLD_45-2019.D30.K2 (a)=bên giao hai không kết lương lợi người pháp quyền trường trừ ích được | (b)=-
+  BLLD_45-2019.D31 (a)=bên dụng hai nếu pháp phải sử trường trừ | (b)=-
+  BLLD_45-2019.D32.K2 (a)=dụng người sử | (b)=-
+  BLLD_45-2019.D32.K3 (a)=được | (b)=-
+  BLLD_45-2019.D33.K1 (a)=nào nếu phải | (b)=-
+  BLLD_45-2019.D33.K2 (a)=bên giao hai ký kết lục mới phụ trường | (b)=-
+  BLLD_45-2019.D33.K3 (a)=bên hai không trường | (b)=-
+  BLLD_45-2019.D34.K1 (a)=quy trường trừ định | (b)=-
+  BLLD_45-2019.D34.K10 (a)=dụng người quy sử định | (b)=-
+  BLLD_45-2019.D34.K11 (a)=dụng người quy sử định | (b)=-
+  BLLD_45-2019.D34.K12 (a)=giấy phép quy định | (b)=-
+  BLLD_45-2019.D34.K13 (a)=bên không trường | (b)=-
+  BLLD_45-2019.D34.K3 (a)=bên hai | (b)=-
+  BLLD_45-2019.D34.K4 (a)=không người nhưng | (b)=-
+  BLLD_45-2019.D34.K5 (a)=bản có cơ hiệu lực ngoài người nhà nước pháp quan quyết quyền thẩm tòa án định | (b)=-
+  BLLD_45-2019.D34.K6 (a)=người | (b)=-
+  BLLD_45-2019.D34.K7 (a)=cá diện dụng hiện hành lực mất nghĩa người năng pháp phải quyền sử sự thực tích vi vụ được đại | (b)=-
+  BLLD_45-2019.D34.K8 (a)=người | (b)=-
+  BLLD_45-2019.D34.K9 (a)=người quy định | (b)=-
+  BLLD_45-2019.D35.K1 (a)=dụng nhưng phải quyền sử | (b)=-
+  BLLD_45-2019.D35.K1.a (a)=nếu | (b)=báo chấm có dụng dứt nhưng phương phải quyền sử trước đơn
+  BLLD_45-2019.D35.K1.b (a)=nếu | (b)=báo chấm dụng dứt nhưng phương phải quyền sử trước đơn
+  BLLD_45-2019.D35.K1.c (a)=nếu | (b)=báo chấm dụng dứt nhưng phương phải quyền sử trước đơn
+  BLLD_45-2019.D35.K1.d (a)=báo hạn thời trước | (b)=báo chấm có dụng dứt hợp lao người nhưng phương phải quyền sử trước đơn đồng động
+  BLLD_45-2019.D35.K2.a (a)=quy trường trừ định | (b)=có quyền trường
+  BLLD_45-2019.D35.K2.b (a)=quy trường trừ định | (b)=có quyền trường
+  BLLD_45-2019.D35.K2.c (a)=danh dụng dự hành hưởng khỏe làm lời mạ nhân nhục nói phẩm sức sử vi ảnh | (b)=quyền trường
+  BLLD_45-2019.D35.K2.d (a)=- | (b)=có quyền trường
+  BLLD_45-2019.D35.K2.dd (a)=nữ phải quy định | (b)=có người quyền trường
+  BLLD_45-2019.D35.K2.e (a)=bên quy trường trừ định | (b)=quyền trường
+  BLLD_45-2019.D35.K2.g (a)=dụng người quy sử định | (b)=có người quyền trường
+  BLLD_45-2019.D36.K1 (a)=trường | (b)=-
+  BLLD_45-2019.D36.K1.a (a)=không nhưng phải | (b)=quyền trường
+  BLLD_45-2019.D36.K1.b (a)=chưa nạn tai đau ốm | (b)=dụng quyền sử trường
+  BLLD_45-2019.D36.K1.c (a)=dụng người nhưng sử vẫn | (b)=dụng người sử trường
+  BLLD_45-2019.D36.K1.d (a)=không người quy định | (b)=dụng người quyền sử trường
+  BLLD_45-2019.D36.K1.dd (a)=người quy trường trừ định | (b)=dụng người quyền sử trường
+  BLLD_45-2019.D36.K1.e (a)=không người | (b)=dụng người quyền sử trường
+  BLLD_45-2019.D36.K1.g (a)=quy định | (b)=có quyền sử trường
+  BLLD_45-2019.D36.K2 (a)=báo dụng người phải quy sử trước trường định | (b)=-
+  BLLD_45-2019.D36.K2.a (a)=- | (b)=báo phải quy trước trường
+  BLLD_45-2019.D36.K2.b (a)=- | (b)=báo phải quy trước trường
+  BLLD_45-2019.D36.K2.c (a)=quy trường | (b)=báo phải quy trước trường
+  BLLD_45-2019.D36.K2.d (a)=- | (b)=dụng người phải sử trường
+  BLLD_45-2019.D36.K3 (a)=dụng không người phải quy sử định | (b)=-
+  BLLD_45-2019.D37.K1 (a)=quy trường trừ | (b)=-
+  BLLD_45-2019.D37.K3 (a)=nữ | (b)=-
+  BLLD_45-2019.D38 (a)=có nhưng phải quyền đều | (b)=-
+  BLLD_45-2019.D39 (a)=trường | (b)=-
+  BLLD_45-2019.D40.K1 (a)=không | (b)=-
+  BLLD_45-2019.D40.K2 (a)=báo dụng hợp không lương ngày nửa phải sử tháng tiền trước tương đồng ứng | (b)=-
+  BLLD_45-2019.D40.K3 (a)=dụng phải quy sử định | (b)=-
+  BLLD_45-2019.D41.K1 (a)=bên bảo cấp dụng hai hiểm hội mất nghiệp nếu phải sử thôi thất trường trợ tế xã | (b)=-
+  BLLD_45-2019.D41.K2 (a)=dụng không ngoài người phải quy sử tiền trường định | (b)=-
+  BLLD_45-2019.D41.K3 (a)=bên dụng hai không ngoài người nhưng phải sử trường | (b)=-
+  BLLD_45-2019.D42.K1 (a)=coi hợp trường được | (b)=-
+  BLLD_45-2019.D42.K1.a (a)=- | (b)=hợp trường
+  BLLD_45-2019.D42.K1.b (a)=dụng lao người sử động | (b)=hợp trường
+  BLLD_45-2019.D42.K1.c (a)=phẩm sản | (b)=hợp trường
+  BLLD_45-2019.D42.K2.a (a)=- | (b)=hợp trường
+  BLLD_45-2019.D42.K2.b (a)=- | (b)=hợp trường
+  BLLD_45-2019.D42.K3 (a)=hợp phải quy trường định | (b)=-
+  BLLD_45-2019.D42.K4 (a)=hợp người nhiều phải quy trường định | (b)=-
+  BLLD_45-2019.D42.K5 (a)=dụng hợp không lao người phải quy sử thể trường định động | (b)=-
+  BLLD_45-2019.D42.K6 (a)=chỉ quy được định | (b)=-
+  BLLD_45-2019.D43.K1 (a)=phải quy trường định | (b)=-
+  BLLD_45-2019.D43.K2 (a)=có kế người nhiệm tiếp trách | (b)=-
+  BLLD_45-2019.D43.K3 (a)=lao người quy được định động | (b)=-
+  BLLD_45-2019.D44.K1 (a)=chủ dung nội phải yếu | (b)=-
+  BLLD_45-2019.D44.K1.a (a)=chuyển gian không làm lại người sang thời tiếp trọn tạo tục việc đào được | (b)=chủ có dung nội phải yếu
+  BLLD_45-2019.D44.K1.b (a)=- | (b)=chủ có dung nội phải yếu
+  BLLD_45-2019.D44.K1.c (a)=- | (b)=chủ có dung nội yếu
+  BLLD_45-2019.D44.K1.d (a)=- | (b)=chủ có dung nội phải yếu
+  BLLD_45-2019.D44.K1.dd (a)=- | (b)=chủ có dung nội phải yếu
+  BLLD_45-2019.D44.K2 (a)=phải | (b)=-
+  BLLD_45-2019.D45.K1 (a)=dụng người phải quy sử trường trừ định | (b)=-
+  BLLD_45-2019.D45.K2 (a)=cá dụng hợp lao phải quy sử trường định đồng | (b)=-
+  BLLD_45-2019.D46.K1 (a)=có dụng nhiệm sử trách trừ đồng | (b)=-
+  BLLD_45-2019.D46.K3 (a)=cấp trợ tính | (b)=-
+  BLLD_45-2019.D47.K1 (a)=dụng lao người nhưng quy sử định động | (b)=-
+  BLLD_45-2019.D47.K3 (a)=cấp trợ tính | (b)=-
+  BLLD_45-2019.D48.K1 (a)=bên chấm có dứt hai hạn hợp không kể lao liên làm lợi nhiệm nhưng quan quyền thanh thể thời tiền toán trách trường trừ việc được đầy đồng động đủ | (b)=-
+  BLLD_45-2019.D48.K1.a (a)=dụng không người phải sử | (b)=dài hai không kéo nhiệm nhưng quá thể trách trường trừ được
+  BLLD_45-2019.D48.K1.b (a)=công cơ cấu dụng nghệ người sử | (b)=dài hai không kéo nhiệm nhưng quá thể trách trường trừ được
+  BLLD_45-2019.D48.K1.c (a)=- | (b)=dài hai không kéo nhiệm nhưng quá thể trách trường trừ được
+  BLLD_45-2019.D48.K1.d (a)=- | (b)=dài hai không kéo nhiệm nhưng quá thể trách trường trừ được
+  BLLD_45-2019.D48.K2 (a)=doanh người trường tác | (b)=-
+  BLLD_45-2019.D48.K3.a (a)=nếu | (b)=có nhiệm trách
+  BLLD_45-2019.D48.K3.b (a)=nếu | (b)=nhiệm trách
+  BLLD_45-2019.D49.K1.a (a)=dung hợp lao nội đồng động | (b)=hợp lao trường đồng động
+  BLLD_45-2019.D49.K1.b (a)=không người quy định | (b)=trường
+  BLLD_45-2019.D49.K1.c (a)=giao hợp kết lao đồng động | (b)=hợp lao trường đồng động
+  BLLD_45-2019.D49.K2 (a)=dung không lao nhưng nội động | (b)=-
+  BLLD_45-2019.D5.K1.a (a)=biệt bức cao cưỡng dục học không nghiệp nghề nâng nơi phân quấy rối trình tình xử đối độ | (b)=có quyền
+  BLLD_45-2019.D5.K1.b (a)=được | (b)=quyền
+  BLLD_45-2019.D5.K1.c (a)=chức diện khác nghiệp nghề tổ đại định | (b)=có
+  BLLD_45-2019.D5.K1.d (a)=nếu | (b)=quyền
+  BLLD_45-2019.D5.K1.dd (a)=- | (b)=có quyền
+  BLLD_45-2019.D5.K1.e (a)=- | (b)=có quyền
+  BLLD_45-2019.D5.K1.g (a)=- | (b)=có
+  BLLD_45-2019.D5.K2.a (a)=hợp khác pháp thuận thể thỏa tập đồng ước | (b)=có nghĩa vụ
+  BLLD_45-2019.D5.K2.b (a)=kỷ nội quy | (b)=có nghĩa vụ
+  BLLD_45-2019.D5.K2.c (a)=an bảo dục giáo hiểm hội làm nghiệp nghề sinh thất toàn tế việc vệ xã | (b)=có nghĩa vụ
+  BLLD_45-2019.D51.K1.a (a)=bên hai hợp không trường | (b)=hợp lý xử đồng
+  BLLD_45-2019.D51.K1.b (a)=bên hai pháp thể thỏa tập ước | (b)=lý xử
+  BLLD_45-2019.D51.K2 (a)=bên hai hợp lao người trường đồng động | (b)=-
+  BLLD_45-2019.D52.K1 (a)=vẫn | (b)=-
+  BLLD_45-2019.D52.K2 (a)=chỉ được | (b)=-
+  BLLD_45-2019.D53.K1 (a)=người đối | (b)=-
+  BLLD_45-2019.D53.K2.a (a)=- | (b)=hợp trường được
+  BLLD_45-2019.D53.K2.b (a)=bệnh bị công dân hiện nghiệp nghĩa nghề nghỉ nạn phải sản tai thai thực vụ | (b)=hợp trường được
+  BLLD_45-2019.D53.K2.c (a)=- | (b)=hợp trường được
+  BLLD_45-2019.D53.K3.a (a)=chấp công giải hiện quyết quyền thực tranh đình | (b)=hợp không trường được
+  BLLD_45-2019.D53.K3.b (a)=không | (b)=hợp không trường được
+  BLLD_45-2019.D53.K3.c (a)=- | (b)=không trường được
+  BLLD_45-2019.D53.K4 (a)=bên | (b)=-
+  BLLD_45-2019.D54.K1 (a)=doanh nghiệp phải | (b)=-
+  BLLD_45-2019.D55.K1 (a)=bên doanh nghiệp phải | (b)=-
+  BLLD_45-2019.D55.K2.a (a)=- | (b)=chủ gồm yếu
+  BLLD_45-2019.D55.K2.b (a)=- | (b)=chủ dung gồm nội yếu
+  BLLD_45-2019.D55.K2.c (a)=- | (b)=chủ dung gồm nội yếu
+  BLLD_45-2019.D55.K2.d (a)=bệnh nghiệp nghề nạn tai | (b)=chủ dung gồm nội yếu
+  BLLD_45-2019.D55.K2.dd (a)=người đối | (b)=chủ dung gồm nội yếu
+  BLLD_45-2019.D55.K3 (a)=không được | (b)=-
+  BLLD_45-2019.D56.K1 (a)=- | (b)=nghĩa ngoài quy quyền vụ định
+  BLLD_45-2019.D56.K2 (a)=biết người | (b)=có nghĩa ngoài quy quyền vụ định
+  BLLD_45-2019.D56.K3 (a)=biết bên cầu lý lịch người sơ yêu yếu | (b)=có nghĩa ngoài quy quyền vụ định
+  BLLD_45-2019.D56.K4 (a)=- | (b)=nghĩa ngoài quy quyền vụ định
+  BLLD_45-2019.D56.K5 (a)=- | (b)=có nghĩa ngoài quy quyền vụ
+  BLLD_45-2019.D56.K6 (a)=bên | (b)=có nghĩa ngoài quy quyền vụ định
+  BLLD_45-2019.D57.K1 (a)=chế khác mình người nội quy | (b)=-
+  BLLD_45-2019.D57.K2 (a)=không được | (b)=-
+  BLLD_45-2019.D57.K3 (a)=ban giờ làm người quy thêm việc đêm định | (b)=-
+  BLLD_45-2019.D57.K4 (a)=chưa hợp trường đồng | (b)=-
+  BLLD_45-2019.D57.K5 (a)=doanh không nghiệp | (b)=-
+  BLLD_45-2019.D57.K6 (a)=doanh nghiệp | (b)=-
+  BLLD_45-2019.D58.K1 (a)=- | (b)=có nghĩa ngoài quy quyền vụ định
+  BLLD_45-2019.D58.K2 (a)=kỷ nội quy | (b)=có nghĩa ngoài quy quyền vụ định
+  BLLD_45-2019.D58.K3 (a)=được | (b)=nghĩa ngoài quy quyền vụ định
+  BLLD_45-2019.D58.K4 (a)=bên bị doanh nghiệp trường | (b)=có nghĩa ngoài quy quyền vụ định
+  BLLD_45-2019.D59.K1 (a)=lao người được động | (b)=-
+  BLLD_45-2019.D6.K1.a (a)=- | (b)=có quyền
+  BLLD_45-2019.D6.K1.b (a)=chức diện khác nghiệp nghề pháp quy tổ đại định | (b)=có quyền
+  BLLD_45-2019.D6.K1.c (a)=chấp công tranh đình | (b)=có quyền
+  BLLD_45-2019.D6.K1.d (a)=- | (b)=có quyền
+  BLLD_45-2019.D6.K1.dd (a)=- | (b)=có
+  BLLD_45-2019.D6.K2.a (a)=hợp khác pháp thuận thể thỏa tập đồng ước | (b)=có nghĩa vụ
+  BLLD_45-2019.D6.K2.b (a)=- | (b)=có nghĩa vụ
+  BLLD_45-2019.D6.K2.c (a)=nhằm | (b)=có nghĩa vụ
+  BLLD_45-2019.D6.K2.d (a)=an bảo giáo hiểm hội nghiệp nghề sinh thất toàn tế vệ xã | (b)=có nghĩa vụ
+  BLLD_45-2019.D6.K2.dd (a)=- | (b)=có nghĩa vụ
+  BLLD_45-2019.D60.K1 (a)=dụng sử trước | (b)=-
+  BLLD_45-2019.D60.K2 (a)=dụng người sử | (b)=-
+  BLLD_45-2019.D61.K2 (a)=hạn thời | (b)=-
+  BLLD_45-2019.D61.K3 (a)=dụng không lao phải sử tập được | (b)=-
+  BLLD_45-2019.D61.K4 (a)=người phải trừ | (b)=-
+  BLLD_45-2019.D61.K5 (a)=nếu | (b)=-
+  BLLD_45-2019.D61.K6 (a)=bên hai học nghề phải tập | (b)=-
+  BLLD_45-2019.D62.K1 (a)=bên hai phải trường | (b)=-
+  BLLD_45-2019.D62.K2.a (a)=- | (b)=chủ có dung nội phải yếu
+  BLLD_45-2019.D62.K2.b (a)=- | (b)=chủ có dung nội phải yếu
+  BLLD_45-2019.D62.K2.c (a)=- | (b)=chủ có dung nội yếu
+  BLLD_45-2019.D62.K2.d (a)=- | (b)=chủ có dung nội phải yếu
+  BLLD_45-2019.D62.K2.dd (a)=- | (b)=chủ có dung nội phải yếu
+  BLLD_45-2019.D62.K2.e (a)=- | (b)=chủ có dung nội phải yếu
+  BLLD_45-2019.D62.K3 (a)=bảo bị dạy gian hiểm hoạt hành học hỗ hội khác lao liệu lương lại lớp máy nghiệp người phí sinh thiết thất thời thực tiền trường trả trợ tài tập tế vật xã đóng động | (b)=-
+  BLLD_45-2019.D63.K1 (a)=nhằm | (b)=-
+  BLLD_45-2019.D63.K2.a (a)=- | (b)=hợp phải trường
+  BLLD_45-2019.D63.K2.b (a)=- | (b)=dụng hợp lao người phải sử trường động
+  BLLD_45-2019.D63.K2.c (a)=quy định | (b)=dụng hợp lao người phải sử trường động
+  BLLD_45-2019.D64.K1 (a)=quy định | (b)=-
+  BLLD_45-2019.D64.K2 (a)=bên chọn dung lựa ngoài nội quy số định | (b)=-
+  BLLD_45-2019.D64.K2.a (a)=- | (b)=chọn dung hành lựa ngoài nội quy số thoại tiến định đối
+  BLLD_45-2019.D64.K2.b (a)=cam chế hợp khác kết lao làm nơi nội quy thuận thể thỏa tập đồng động ước | (b)=chọn dung hành lựa ngoài nội quy số thoại tiến định đối
+  BLLD_45-2019.D64.K2.c (a)=- | (b)=chọn dung hành lựa ngoài nội quy số thoại tiến định đối
+  BLLD_45-2019.D64.K2.d (a)=- | (b)=chọn dung hành lựa ngoài nội quy số thoại tiến định
+  BLLD_45-2019.D64.K2.dd (a)=- | (b)=chọn dung hành lựa ngoài nội quy số thoại tiến định
+  BLLD_45-2019.D64.K2.e (a)=- | (b)=chọn hành lựa ngoài quy số thoại tiến định đối
+  BLLD_45-2019.D65 (a)=nhằm việc | (b)=-
+  BLLD_45-2019.D66 (a)=bình bạch chí công hợp khai lượng minh nguyện thiện thương thể tác tập tự đẳng | (b)=-
+  BLLD_45-2019.D67 (a)=bên | (b)=-
+  BLLD_45-2019.D67.K1 (a)=- | (b)=chọn dung hành lựa nội số thể tiến tập
+  BLLD_45-2019.D67.K2 (a)=- | (b)=chọn dung hành lựa nội số thể tiến tập
+  BLLD_45-2019.D67.K3 (a)=lao người đối động | (b)=chọn dung hành lựa nội số thể tiến tập
+  BLLD_45-2019.D67.K4 (a)=- | (b)=chọn dung hành lựa số thể tiến tập
+  BLLD_45-2019.D67.K5 (a)=- | (b)=chọn dung hành lựa nội số thể tiến tập
+  BLLD_45-2019.D67.K6 (a)=- | (b)=chọn dung hành lựa nội số thể tiến tập
+  BLLD_45-2019.D67.K7 (a)=- | (b)=chọn dung hành lựa nội số thể tiến tập
+  BLLD_45-2019.D67.K8 (a)=- | (b)=chọn hành lựa số thể tiến tập
+  BLLD_45-2019.D68.K1 (a)=chức có cơ diện quyền sở tổ đại | (b)=-
+  BLLD_45-2019.D68.K2 (a)=hợp khác trường | (b)=-
+  BLLD_45-2019.D68.K3 (a)=doanh không nghiệp nhưng phải quyền số thành trường tổng viên | (b)=-
+  BLLD_45-2019.D69.K2 (a)=cầu hợp không lao người quy quyền trường từng yêu động | (b)=-
+  BLLD_45-2019.D69.K3 (a)=có hợp không quy quyền thể trường trừ tập định | (b)=-
+  BLLD_45-2019.D7.K1 (a)=hệ lao quan động | (b)=-
+  BLLD_45-2019.D7.K3 (a)=công đoàn | (b)=-
+  BLLD_45-2019.D7.K4 (a)=chức công khác liên lập minh mại nam nghiệp phòng quy thành thương tác tổ việt xã được | (b)=-
+  BLLD_45-2019.D71.K1.a (a)=bên quy định | (b)=hợp thuộc thể trường tập
+  BLLD_45-2019.D71.K1.b (a)=bên quy định | (b)=hợp lượng thuộc thương thể trường tập
+  BLLD_45-2019.D71.K1.c (a)=bên chưa nhưng quy | (b)=hợp thuộc trường
+  BLLD_45-2019.D71.K2 (a)=bên diện người quy được đại định | (b)=-
+  BLLD_45-2019.D72.K2 (a)=bên | (b)=-
+  BLLD_45-2019.D72.K3 (a)=bên chức công cấp dụng hợp lao người sử trường tổ đoàn động | (b)=-
+  BLLD_45-2019.D73.K2 (a)=ban bao cấp dân gồm nhân phần tỉnh ủy | (b)=-
+  BLLD_45-2019.D73.K2.a (a)=có nhiệm trách | (b)=ban bao chức có cấp cầu doanh dân gia gồm lập nghiệp nhiều nhân nhận phần tham thành tỉnh tổ yêu được ủy
+  BLLD_45-2019.D73.K2.b (a)=- | (b)=ban bao chức có cấp cầu doanh dân gồm lập nghiệp nhiều nhân nhận phần quyết thành tỉnh tổ việc yêu được định ủy
+  BLLD_45-2019.D73.K2.c (a)=- | (b)=bao bên chức có cầu doanh gia gồm lập nghiệp nhiều nhận phần quyết tham thành tổ việc yêu được định
+  BLLD_45-2019.D73.K3 (a)=có doanh gia hội lao nghiệp nhiều tham thể tập đồng ước | (b)=-
+  BLLD_45-2019.D73.K4 (a)=binh chức hoạt hội lao lượng nhiệm năng thương thể trưởng tập vụ xã đồng động | (b)=-
+  BLLD_45-2019.D75.K1 (a)=bên có doanh khác nghiệp ngành nhiều | (b)=-
+  BLLD_45-2019.D75.K2 (a)=dung không lao người nội thể thỏa tập được động ước | (b)=-
+  BLLD_45-2019.D76.K1 (a)=chỉ dự phải thảo trước | (b)=-
+  BLLD_45-2019.D76.K2 (a)=chỉ mới | (b)=-
+  BLLD_45-2019.D76.K3 (a)=dụng không nhưng sử được | (b)=-
+  BLLD_45-2019.D76.K4 (a)=có doanh lao nghiệp nhiều thỏa trường động ước | (b)=-
+  BLLD_45-2019.D76.K5 (a)=chức diện dụng gia người phải quy sử tham tổ từng đại định đối | (b)=-
+  BLLD_45-2019.D76.K6 (a)=dụng phải sử | (b)=-
+  BLLD_45-2019.D77 (a)=dụng gia người phải sử tham | (b)=-
+  BLLD_45-2019.D78.K1 (a)=bên hợp không phải trường | (b)=-
+  BLLD_45-2019.D78.K2 (a)=ngành nhiều | (b)=-
+  BLLD_45-2019.D78.K3 (a)=bên quyền | (b)=-
+  BLLD_45-2019.D79.K1 (a)=bao dụng gồm làm nghĩa ngày người sử việc vụ | (b)=-
+  BLLD_45-2019.D79.K2 (a)=dụng người phải sử trường | (b)=-
+  BLLD_45-2019.D79.K3 (a)=có nhiệm nếu quyền trách đều | (b)=-
+  BLLD_45-2019.D8.K5 (a)=phải | (b)=-
+  BLLD_45-2019.D8.K6 (a)=bán bóc bức cưỡng dịch hoạt hợp làm lột mua ngoài nước việc vụ đi đưa đồng | (b)=-
+  BLLD_45-2019.D80.K1 (a)=chức có diện kế người quy trường tổ đại định | (b)=-
+  BLLD_45-2019.D80.K2 (a)=dụng hợp người sử trường | (b)=-
+  BLLD_45-2019.D81.K1 (a)=hợp trường | (b)=-
+  BLLD_45-2019.D81.K2 (a)=chưa nhưng | (b)=-
+  BLLD_45-2019.D82.K1 (a)=chỉ | (b)=-
+  BLLD_45-2019.D82.K2 (a)=bên người phải trường | (b)=-
+  BLLD_45-2019.D83 (a)=bên cũ hợp phải quy trường trừ định | (b)=-
+  BLLD_45-2019.D84.K1 (a)=chức diện nhiều sử thể tập tổ đại | (b)=-
+  BLLD_45-2019.D84.K2 (a)=chính phủ | (b)=-
+  BLLD_45-2019.D85.K1 (a)=hợp ngành nhiều quy thể trường trừ tập định | (b)=-
+  BLLD_45-2019.D85.K2 (a)=hợp ngành nhiều trường trừ được | (b)=-
+  BLLD_45-2019.D86.K1 (a)=dung lao nội số thể thỏa tập động ước | (b)=-
+  BLLD_45-2019.D86.K2.a (a)=dung lao nội thể thỏa tập động ước | (b)=hợp lao thuộc thể thỏa trường tập động ước
+  BLLD_45-2019.D86.K2.b (a)=không ký kết người | (b)=hợp lao thuộc thể thỏa trường tập động ước
+  BLLD_45-2019.D86.K2.c (a)=không | (b)=hợp thuộc trường
+  BLLD_45-2019.D88 (a)=bên | (b)=-
+  BLLD_45-2019.D89 (a)=dụng người phía sử | (b)=-
+  BLLD_45-2019.D9.K1 (a)=không pháp | (b)=-
+  BLLD_45-2019.D90.K1 (a)=bổ chức cấp danh dụng khác lao mức người phụ sung số sử động | (b)=-
+  BLLD_45-2019.D90.K2 (a)=chức công danh không việc được | (b)=-
+  BLLD_45-2019.D90.K3 (a)=dụng không phải sử | (b)=-
+  BLLD_45-2019.D91.K1 (a)=nhằm | (b)=-
+  BLLD_45-2019.D91.K2 (a)=giờ lương mức thiểu tháng tối | (b)=-
+  BLLD_45-2019.D91.K3 (a)=chi chỉ cung cầu doanh dùng gia giá giữa hệ họ khả kinh lao làm lương mức nghiệp người năng quan suất số sống thiểu thất thị tiêu trường trưởng trả tăng tương tế tốc tối việc đình độ động | (b)=-
+  BLLD_45-2019.D91.K4 (a)=chính phủ | (b)=-
+  BLLD_45-2019.D92.K1 (a)=lao mức người sách thiểu tối đối động | (b)=-
+  BLLD_45-2019.D92.K2 (a)=binh chuyên chính chức diện dụng lao liên nam người phủ số sử thương thủ trung tướng tổ tổng việt xã đoàn đại độc động ương | (b)=-
+  BLLD_45-2019.D92.K3 (a)=chính chức cơ cấu hoạt nhiệm năng phủ tổ vụ động | (b)=-
+  BLLD_45-2019.D93.K1 (a)=phải | (b)=-
+  BLLD_45-2019.D93.K2 (a)=trước | (b)=-
+  BLLD_45-2019.D93.K3 (a)=dụng phải sử trước | (b)=-
+  BLLD_45-2019.D94.K1 (a)=có dụng không phải sử thể trường | (b)=-
+  BLLD_45-2019.D94.K2 (a)=không được | (b)=-
+  BLLD_45-2019.D95.K1 (a)=chất công dụng hiện lao lượng người năng suất sử thuận thỏa thực tiền việc động | (b)=-
+  BLLD_45-2019.D95.K2 (a)=có ghi hợp lao lương thể trường trả động | (b)=-
+  BLLD_45-2019.D95.K3 (a)=ban bị có dung dụng giờ khấu lao làm người nếu nội phải số sử thêm tiền trừ việc đêm động | (b)=-
+  BLLD_45-2019.D96.K1 (a)=dụng gian khoán lao người phẩm sản sử thời động | (b)=-
+  BLLD_45-2019.D96.K2 (a)=dụng hợp phải sử trường | (b)=-
+  BLLD_45-2019.D97.K1 (a)=bên hai lao người nhưng phải động | (b)=-
+  BLLD_45-2019.D97.K2 (a)=lao lần người nửa phải động | (b)=-
+  BLLD_45-2019.D97.K3 (a)=hưởng khoán lao người nếu phải phẩm sản được động | (b)=-
+  BLLD_45-2019.D97.K4 (a)=hợp không nhưng nếu phải thể trường được | (b)=-
+  BLLD_45-2019.D98.K1.a (a)=- | (b)=công giá lương thực tiền trả tính việc đang đơn được
+  BLLD_45-2019.D98.K1.b (a)=- | (b)=công giá lương thực tiền trả tính việc đang đơn được
+  BLLD_45-2019.D98.K1.c (a)=- | (b)=công giá thực trả tính việc đang đơn được
+  BLLD_45-2019.D98.K2 (a)=lao người được động | (b)=-
+  BLLD_45-2019.D98.K3 (a)=còn lao ngoài người quy được định động | (b)=-
+  BLLD_45-2019.D99.K1 (a)=dụng người nếu sử được | (b)=người phải trường được
+  BLLD_45-2019.D99.K2 (a)=cùng khác lao người nếu phải vị đơn động | (b)=hợp lao người phải trường động
+  BLLD_45-2019.D99.K3 (a)=bên hai nếu vì | (b)=hợp phải trường trả được
+  BLLD_45-2019.D99.K3.a (a)=hợp tiền trường | (b)=bên bệnh có cơ cầu cố di dịch dời dụng hai hiểm hoạn hoạt họa hỏa kinh lao lý lỗi nguy người nhà nước nếu quan quyền sử sự tai thiên thẩm tiền tế vì yêu điện địa địch động
+  BLLD_45-2019.D99.K3.b (a)=bên hai hợp nhưng phải trường | (b)=bên bệnh có cơ cầu cố di dịch dời dụng hai hiểm hoạn hoạt họa hỏa kinh lao lý lỗi nguy người nhà nước nếu quan quyền sử sự tai thiên thẩm tế vì yêu điện địa địch động
+
+MẪU 20 (random.Random(20260528).sample trên danh sách bị báo đã sắp):
+- BLLD_45-2019.D101.K3
+  chữ: 'Khi nghỉ hằng năm, người lao động được tạm ứng một khoản tiền ít nhất bằng tiền lương của những ngày nghỉ.'
+  thiếu (a): lao người được động | thiếu (b): -
+  r0899 [compiled] may_receive_advance_at_least_leave_days_wage(X) :- employee(X), take_paid_annual_leave(X).
+    trích: ['nghỉ hằng năm', 'tạm ứng một khoản tiền ít nhất bằng tiền lương của những ngày nghỉ']
+- BLLD_45-2019.D114
+  chữ: 'Cứ đủ 05 năm làm việc cho một người sử dụng lao động thì số ngày nghỉ hằng năm của người lao động theo quy định tại khoản 1 Điều 113 của Bộ luật này được tăng thêm tương ứng 01 ngày.'
+  thiếu (a): quy được định | thiếu (b): -
+  r0981 [compiled] may_increase_annual_leave_by_1_day(X) :- employee(X), work_every_full_5_years_for_one_employer(X), applies_d113_k1(X).
+    trích: ['Cứ đủ 05 năm làm việc cho một người sử dụng lao động', 'số ngày nghỉ hằng năm', 'tăng thêm tương ứng 01 ngày', 'khoản 1 Điều 113 của Bộ luật này']
+- BLLD_45-2019.D126.K2
+  chữ: 'Người lao động bị xử lý kỷ luật kéo dài thời hạn nâng lương sau khi chấp hành được một nửa thời hạn nếu sửa chữa tiến bộ thì có thể được người sử dụng lao động xét giảm thời hạn.'
+  thiếu (a): có nếu thể | thiếu (b): -
+  r1080 [compiled] may_considered_for_term_reduction(X) :- employee(X), disciplined_by_extending_wage_increase_period(X), serve_half_of_term(X), show_improvement(X).
+    trích: ['bị xử lý kỷ luật kéo dài thời hạn nâng lương', 'chấp hành được một nửa thời hạn', 'sửa chữa tiến bộ', 'được người sử dụng lao động xét giảm thời hạn']
+- BLLD_45-2019.D148.K1
+  chữ: 'Người lao động cao tuổi là người tiếp tục lao động sau độ tuổi theo quy định tại khoản 2 Điều 169 của Bộ luật này.'
+  thiếu (a): quy định | thiếu (b): -
+  r1287 [compiled] elderly_employee(X) :- person(X), continue_to_work(X), after_retirement_age(X), applies_d169_k2(X).
+    trích: ['tiếp tục lao động', 'sau độ tuổi', 'là', 'Người lao động cao tuổi', 'khoản 2 Điều 169 của Bộ luật này']
+- BLLD_45-2019.D168.K1
+  chữ: 'Người sử dụng lao động, người lao động phải tham gia bảo hiểm xã hội bắt buộc, bảo hiểm y tế, bảo hiểm thất nghiệp; người lao động được hưởng các chế độ theo quy định của pháp luật về bảo hiểm xã hội, bảo hiểm y tế và bảo hiểm thất nghiệp.\nKhuyến khích người sử dụng lao động, người lao động tham gia các hình thức bảo hiểm khác đối với người lao động.'
+  thiếu (a): buộc bắt dụng lao người phải sử được đối động | thiếu (b): -
+  r1409 [compiled] must_join_compulsory_social_insurance(X) :- employer_and_employee(X).
+    trích: ['tham gia']
+  r1410 [compiled] must_join_health_insurance(X) :- employer_and_employee(X).
+    trích: ['tham gia']
+  r1411 [compiled] must_join_unemployment_insurance(X) :- employer_and_employee(X).
+    trích: ['tham gia']
+  r1412 [compiled] may_receive_insurance_benefits_under_law(X) :- employee(X).
+    trích: ['hưởng các chế độ theo quy định của pháp luật về bảo hiểm xã hội, bảo hiểm y tế và bảo hiểm thất nghiệp']
+  r1413 [compiled] encourage_joining_other_insurance_forms(X) :- employer_and_employee(X).
+    trích: ['Khuyến khích', 'tham gia các hình thức bảo hiểm khác']
+- BLLD_45-2019.D174.K1.g
+  chữ: 'Phí thành viên, nguồn tài sản, tài chính và việc quản lý, sử dụng tài sản, tài chính của tổ chức.'
+  câu dẫn (BLLD_45-2019.D174.K1): 'Điều lệ tổ chức của người lao động tại doanh nghiệp phải có các nội dung chủ yếu sau đây:'
+  thiếu (a): - | thiếu (b): chủ có dung nội phải yếu
+  r1493 [compiled] must_membership_dues_assets_finances_and_management(X) :- charter_of_employees_organization_at_enterprise(X).
+    trích: ['Phí thành viên, nguồn tài sản, tài chính và việc quản lý, sử dụng tài sản, tài chính của tổ chức', 'Điều lệ tổ chức của người lao động tại doanh nghiệp']
+- BLLD_45-2019.D179.K1
+  chữ: 'Tranh chấp lao động là tranh chấp về quyền và nghĩa vụ, lợi ích phát sinh giữa các bên trong quá trình xác lập, thực hiện hoặc chấm dứt quan hệ lao động; tranh chấp giữa các tổ chức đại diện người lao động với nhau; tranh chấp phát sinh từ quan hệ có liên quan trực tiếp đến quan hệ lao động. Các loại tranh chấp lao động bao gồm:'
+  thiếu (a): bao gồm loại | thiếu (b): -
+  r1565 [compiled] labor_dispute(X) :- dispute_over_rights_obligations_and_interests(X), establish_perform_or_terminate_labor_relations(X).
+    trích: ['tranh chấp về quyền và nghĩa vụ, lợi ích phát sinh giữa các bên', 'trong quá trình xác lập, thực hiện hoặc chấm dứt quan hệ lao động', 'là', 'Tranh chấp lao động', 'là', 'Tranh chấp lao động', 'là', 'Tranh chấp lao động']
+  r1566 [compiled] labor_dispute(X) :- dispute_between_employee_representative_orgs(X).
+    trích: ['là', 'Tranh chấp lao động', 'tranh chấp giữa các tổ chức đại diện người lao động với nhau', 'là', 'Tranh chấp lao động', 'là', 'Tranh chấp lao động']
+  r1567 [compiled] labor_dispute(X) :- dispute_from_relations_directly_related_to_labor(X).
+    trích: ['là', 'Tranh chấp lao động', 'là', 'Tranh chấp lao động', 'tranh chấp phát sinh từ quan hệ có liên quan trực tiếp đến quan hệ lao động', 'là', 'Tranh chấp lao động']
+- BLLD_45-2019.D20.K2.c
+  chữ: 'Trường hợp hai bên ký kết hợp đồng lao động mới là hợp đồng lao động xác định thời hạn thì cũng chỉ được ký thêm 01 lần, sau đó nếu người lao động vẫn tiếp tục làm việc thì phải ký kết hợp đồng lao động không xác định thời hạn, trừ hợp đồng lao động đối với người được thuê làm giám đốc trong doanh nghiệp có vốn nhà nước và trường hợp quy định tại khoản 1 Điều 149, khoản 2 Điều 151 và khoản 4 Điều '
+  câu dẫn (BLLD_45-2019.D20.K2): 'Khi hợp đồng lao động quy định tại điểm b khoản 1 Điều này hết hạn mà người lao động vẫn tiếp tục làm việc thì thực hiện như sau:'
+  thiếu (a): bên hai nếu phải quy trường trừ | thiếu (b): hiện quy thực
+  r0240 [compiled] may_sign_only_once_more(X) :- both_parties(X), enter_into_new_definite_term_employment_contract(X), expire(X), continue_to_work(X), applies_d20_k1_b(X), not contract_for_hired_director_in_state_enterprise(X), not blocked(r0240, X).
+    trích: ['hết hạn', 'vẫn tiếp tục làm việc', 'điểm b khoản 1 Điều này', 'ký kết hợp đồng lao động mới là hợp đồng lao động xác định thời hạn', 'chỉ', 'ký thêm 01 lần', 'hợp đồng lao động đối với người được thuê làm giám đốc trong doanh nghiệp có vốn nhà nước']
+  r0241 [compiled] must_enter_into_indefinite_term_employment_contract(X) :- both_parties(X), enter_into_new_definite_term_employment_contract(X), continue_to_work(X), expire(X), continue_to_work(X), applies_d20_k1_b(X), not contract_for_hired_director_in_state_enterprise(X), not blocked(r0241, X).
+    trích: ['hết hạn', 'vẫn tiếp tục làm việc', 'điểm b khoản 1 Điều này', 'ký kết hợp đồng lao động mới là hợp đồng lao động xác định thời hạn', 'vẫn tiếp tục làm việc', 'ký kết hợp đồng lao động không xác định thời hạn', 'hợp đồng lao động đối với người được thuê làm giám đốc trong doanh nghiệp có vốn nhà nước']
+- BLLD_45-2019.D204.K6
+  chữ: 'Khi đã có quyết định hoãn hoặc ngừng đình công của cơ quan có thẩm quyền theo quy định tại Điều 210 của Bộ luật này.'
+  thiếu (a): quy | thiếu (b): -
+  r1730 [compiled] illegal_strike(X) :- have_decision_to_postpone_or_suspend_strike(X), applies_d210(X).
+    trích: ['đã có quyết định hoãn hoặc ngừng đình công của cơ quan có thẩm quyền', 'Điều 210 của Bộ luật này', 'đình công bất hợp pháp']
+- BLLD_45-2019.D205.K2
+  chữ: 'Ủy ban nhân dân cấp tỉnh có nơi làm việc dự kiến đóng cửa;'
+  câu dẫn (BLLD_45-2019.D205): 'Ít nhất 03 ngày làm việc trước ngày đóng cửa tạm thời nơi làm việc, người sử dụng lao động phải niêm yết công khai quyết định đóng cửa tạm thời nơi làm việc tại nơi làm việc và thông báo cho các cơ quan, tổ chức sau đây:'
+  thiếu (a): - | thiếu (b): báo chức công cơ khai ngày nhất niêm phải quan quyết thông thời trước tạm tổ yết ít định
+  r1732 [compiled] must_provincial_peoples_committee_of_closing_workplace(X) :- employer(X).
+    trích: ['Ủy ban nhân dân cấp tỉnh có nơi làm việc dự kiến đóng cửa', 'người sử dụng lao động']
+- BLLD_45-2019.D211
+  chữ: 'Trong thời hạn 12 giờ kể từ khi nhận được thông báo về cuộc đình công không tuân theo quy định tại các điều 200, 201 và 202 của Bộ luật này, Chủ tịch Ủy ban nhân dân cấp huyện chủ trì, chỉ đạo cơ quan chuyên môn về lao động phối hợp với công đoàn cùng cấp, cơ quan, tổ chức có liên quan trực tiếp gặp gỡ người sử dụng lao động và đại diện ban lãnh đạo tổ chức đại diện người lao động tại cơ sở để ngh'
+  thiếu (a): dân huyện trường tịch ủy | thiếu (b): -
+  r1764 [compiled] preside(X) :- chairperson_of_district_peoples_committee(X), within_12_hours_of_noncompliant_strike_notice(X).
+    trích: ['Trong thời hạn 12 giờ kể từ khi nhận được thông báo về cuộc đình công không tuân theo quy định tại các', 'chủ trì']
+  r1765 [compiled] direct_labor_agency_to_meet_parties(X) :- chairperson_of_district_peoples_committee(X), within_12_hours_of_noncompliant_strike_notice(X).
+    trích: ['Trong thời hạn 12 giờ kể từ khi nhận được thông báo về cuộc đình công không tuân theo quy định tại các', 'chỉ đạo cơ quan chuyên môn về lao động phối hợp với công đoàn cùng cấp, cơ quan, tổ chức có liên quan trực tiếp gặp gỡ người sử dụng lao động và đại diện ban lãnh đạo tổ chức đại diện người lao động tại cơ sở']
+  r1766 [compiled] hear_opinions(X) :- within_12_hours_of_noncompliant_strike_notice(X).
+    trích: ['Trong thời hạn 12 giờ kể từ khi nhận được thông báo về cuộc đình công không tuân theo quy định tại các', 'nghe ý kiến']
+  r1767 [compiled] support_parties_find_solutions(X) :- within_12_hours_of_noncompliant_strike_notice(X).
+    trích: ['Trong thời hạn 12 giờ kể từ khi nhận được thông báo về cuộc đình công không tuân theo quy định tại các', 'hỗ trợ các bên tìm biện pháp giải quyết']
+  r1768 [compiled] restore_business_operations_to_normal(X) :- within_12_hours_of_noncompliant_strike_notice(X).
+    trích: ['Trong thời hạn 12 giờ kể từ khi nhận được thông báo về cuộc đình công không tuân theo quy định tại các', 'đưa hoạt động sản xuất, kinh doanh trở lại bình thường']
+  r1769 [compiled] draw_up_minutes(X) :- detect_law_violation(X).
+    trích: ['phát hiện có hành vi vi phạm pháp luật', 'lập biên bản']
+  r1770 [compiled] handle_violators_under_law(X) :- detect_law_violation(X).
+    trích: ['phát hiện có hành vi vi phạm pháp luật', 'tiến hành xử lý', 'cá nhân, tổ chức đã thực hiện hành vi vi phạm pháp luật theo quy định của pháp luật']
+  r1771 [compiled] recommend_competent_authority_to_handle_violators(X) :- detect_law_violation(X).
+    trích: ['phát hiện có hành vi vi phạm pháp luật', 'kiến nghị cơ quan có thẩm quyền xử lý', 'cá nhân, tổ chức đã thực hiện hành vi vi phạm pháp luật theo quy định của pháp luật']
+  r1772 [compiled] guide_parties_in_labor_dispute_settlement(X) :- depending_on_labor_dispute_type(X).
+    trích: ['Đối với các nội dung tranh chấp lao động thì tùy từng loại tranh chấp', 'hướng dẫn', 'các bên tiến hành các thủ tục giải quyết tranh chấp lao động theo quy định của Bộ luật này']
+  r1773 [compiled] support_parties_in_labor_dispute_settlement(X) :- depending_on_labor_dispute_type(X).
+    trích: ['Đối với các nội dung tranh chấp lao động thì tùy từng loại tranh chấp', 'hỗ trợ', 'các bên tiến hành các thủ tục giải quyết tranh chấp lao động theo quy định của Bộ luật này']
+- BLLD_45-2019.D3.K2
+  chữ: 'Người sử dụng lao động là doanh nghiệp, cơ quan, tổ chức, hợp tác xã, hộ gia đình, cá nhân có thuê mướn, sử dụng người lao động làm việc cho mình theo thỏa thuận; trường hợp người sử dụng lao động là cá nhân thì phải có năng lực hành vi dân sự đầy đủ.'
+  câu dẫn (BLLD_45-2019.D3): 'Trong Bộ luật này, các từ ngữ dưới đây được hiểu như sau:'
+  thiếu (a): chức cơ doanh gia hộ hợp nghiệp phải quan trường tác tổ xã đình | thiếu (b): hiểu ngữ được
+  r0005 [compiled] employer(X) :- enterprise_agency_org_coop_household_individual(X), hire_and_employ_to_work_for_oneself(X), under_agreement(X).
+    trích: ['có thuê mướn, sử dụng người lao động làm việc cho mình', 'theo thỏa thuận', 'là', 'Người sử dụng lao động']
+  r0006 [compiled] must_have_full_civil_act_capacity(X) :- employer(X), individual(X).
+    trích: ['là cá nhân', 'có năng lực hành vi dân sự đầy đủ']
+- BLLD_45-2019.D35.K2.d
+  chữ: 'Bị quấy rối tình dục tại nơi làm việc;'
+  câu dẫn (BLLD_45-2019.D35.K2): 'Người lao động có quyền đơn phương chấm dứt hợp đồng lao động không cần báo trước trong trường hợp sau đây:'
+  thiếu (a): - | thiếu (b): có quyền trường
+  r0375 [compiled_child_or] may_unilaterally_terminate_without_advance_notice(X) :- employee(X), sexual_harassment(X), at_workplace(X).
+    trích: ['đơn phương chấm dứt hợp đồng lao động không cần báo trước', 'Bị quấy rối tình dục', 'Người lao động', 'tại nơi làm việc', 'Người lao động']
+- BLLD_45-2019.D35.K2.e
+  chữ: 'Đủ tuổi nghỉ hưu theo quy định tại Điều 169 của Bộ luật này, trừ trường hợp các bên có thỏa thuận khác;'
+  câu dẫn (BLLD_45-2019.D35.K2): 'Người lao động có quyền đơn phương chấm dứt hợp đồng lao động không cần báo trước trong trường hợp sau đây:'
+  thiếu (a): bên quy trường trừ định | thiếu (b): quyền trường
+  r0377 [compiled_child_or] may_unilaterally_terminate_without_advance_notice(X) :- employee(X), reach_retirement_age(X), applies_d169(X), not have_other_agreement(X).
+    trích: ['đơn phương chấm dứt hợp đồng lao động không cần báo trước', 'Đủ tuổi nghỉ hưu', 'Người lao động', 'có thỏa thuận khác', 'Điều 169 của Bộ luật này']
+- BLLD_45-2019.D5.K1.e
+  chữ: 'Đình công;'
+  câu dẫn (BLLD_45-2019.D5.K1): 'Người lao động có các quyền sau đây:'
+  thiếu (a): - | thiếu (b): có quyền
+  r0059 [compiled] may_strike(X) :- employee(X), not blocked(r0059, X).
+    trích: ['Đình công', 'Người lao động']
+- BLLD_45-2019.D58.K1
+  chữ: 'Thực hiện công việc theo hợp đồng lao động đã ký với doanh nghiệp hoạt động cho thuê lại lao động;'
+  câu dẫn (BLLD_45-2019.D58): 'Ngoài các quyền và nghĩa vụ theo quy định tại Điều 5 của Bộ luật này, người lao động thuê lại có các quyền và nghĩa vụ sau đây:'
+  thiếu (a): - | thiếu (b): có nghĩa ngoài quy quyền vụ định
+  r0598 [compiled] must_perform_work(X) :- subleased_employee(X), under_labor_contract_with_subleasing_enterprise(X).
+    trích: ['Thực hiện công việc', 'người lao động thuê lại', 'theo hợp đồng lao động đã ký với doanh nghiệp hoạt động cho thuê lại lao động', 'người lao động thuê lại']
+- BLLD_45-2019.D58.K4
+  chữ: 'Khiếu nại với doanh nghiệp cho thuê lại lao động trong trường hợp bị bên thuê lại lao động vi phạm các thỏa thuận trong hợp đồng cho thuê lại lao động;'
+  câu dẫn (BLLD_45-2019.D58): 'Ngoài các quyền và nghĩa vụ theo quy định tại Điều 5 của Bộ luật này, người lao động thuê lại có các quyền và nghĩa vụ sau đây:'
+  thiếu (a): bên bị doanh nghiệp trường | thiếu (b): có nghĩa ngoài quy quyền vụ định
+  r0603 [compiled] may_lodge_complaint(X) :- subleased_employee(X), violate_labor_sublease_contract(X).
+    trích: ['Khiếu nại', 'người lao động thuê lại', 'vi phạm các thỏa thuận trong hợp đồng cho thuê lại lao động']
+- BLLD_45-2019.D67.K3
+  chữ: 'Bảo đảm việc làm đối với người lao động;'
+  câu dẫn (BLLD_45-2019.D67): 'Các bên thương lượng lựa chọn một hoặc một số nội dung sau để tiến hành thương lượng tập thể:'
+  thiếu (a): lao người đối động | thiếu (b): chọn dung hành lựa nội số thể tiến tập
+  r0681 [compiled] ensure_employment(X) :- bargaining_parties(X).
+    trích: ['Bảo đảm việc làm', 'Các bên thương lượng']
+- BLLD_45-2019.D79.K2
+  chữ: 'Trường hợp quyền, nghĩa vụ và lợi ích của các bên trong hợp đồng lao động đã giao kết trước ngày thỏa ước lao động tập thể có hiệu lực thấp hơn quy định tương ứng của thỏa ước lao động tập thể thì phải thực hiện theo thỏa ước lao động tập thể. Quy định của người sử dụng lao động chưa phù hợp với thỏa ước lao động tập thể thì phải được sửa đổi cho phù hợp; trong thời gian chưa sửa đổi thì thực hiện'
+  thiếu (a): dụng người phải sử trường | thiếu (b): -
+  r0768 [compiled] must_implement_according_to_collective_agreement(X) :- prior_contract_lower_than_collective_agreement(X).
+    trích: ['quyền, nghĩa vụ và lợi ích của các bên trong hợp đồng lao động đã giao kết trước ngày thỏa ước lao động tập thể có hiệu lực thấp hơn quy định tương ứng của thỏa ước lao động tập thể', 'thực hiện theo thỏa ước lao động tập thể']
+  r0769 [compiled] must_amend_to_conform(X) :- employer_regulations(X), -conform_to_collective_bargaining_agreement(X).
+    trích: ['phù hợp với thỏa ước lao động tập thể', 'được sửa đổi cho phù hợp']
+  r0770 [compiled] implement_according_to_corresponding_cba_terms(X) :- during_period_pending_amendment(X).
+    trích: ['trong thời gian chưa sửa đổi', 'thực hiện theo nội dung tương ứng của thỏa ước lao động tập thể']
+- BLLD_45-2019.D92.K3
+  chữ: 'Chính phủ quy định chức năng, nhiệm vụ, cơ cấu tổ chức và hoạt động của Hội đồng tiền lương quốc gia.'
+  thiếu (a): chính chức cơ cấu hoạt nhiệm năng phủ tổ vụ động | thiếu (b): -
+  r0828 [compiled] prescribe_national_wage_council_functions(X) :- government(X).
+    trích: ['quy định', 'của Hội đồng tiền lương quốc gia']
+  r0829 [compiled] prescribe_national_wage_council_tasks(X) :- government(X).
+    trích: ['quy định', 'của Hội đồng tiền lương quốc gia']
+  r0830 [compiled] prescribe_national_wage_council_structure(X) :- government(X).
+    trích: ['quy định', 'của Hội đồng tiền lương quốc gia']
+  r0831 [compiled] prescribe_national_wage_council_activities(X) :- government(X).
+    trích: ['quy định', 'của Hội đồng tiền lương quốc gia']
+
+=== PHÂN LOẠI TAY ===
+(đọc tay 20 đơn vị của MẪU 20 ở trên; viết lại sau khi chạy script, chạy lại script giữ nguyên phần này)
+Lỗi thật (mất ý có nghĩa): 2 rõ + 1 nhẹ
+  D20.K2.c  thật: mất ngoại lệ thứ hai "trừ ... trường hợp quy định tại khoản 1 Điều 149" (luật chỉ có not hợp đồng giám đốc doanh nghiệp nhà nước)
+  D205.K2   thật: mất "ít nhất 03 ngày làm việc trước ngày đóng cửa" và nghĩa vụ niêm yết/thông báo của câu dẫn (thân chỉ có employer)
+  D58.K4    thật nhẹ: mất đối tác "doanh nghiệp cho thuê lại" và bên vi phạm
+Báo nhầm (17/20):
+  D101.K3, D114, D126.K2, D148.K1, D204.K6, D79.K2: chỉ thiếu từ khung/phương thức ("phải", "được", "có thể", "quy định", "trường hợp", "người sử dụng lao động" là chủ thể)
+  D35.K2.d, D35.K2.e, D5.K1.e, D58.K1, D67.K3, D174.K1.g, D179.K1 (câu dẫn thuần: "có quyền", "phải có các nội dung chủ yếu", "bao gồm", "loại"...)
+  D168.K1, D211, D3.K2, D92.K3: nghĩa còn đủ nhưng nằm trong TÊN vị từ/atom (employer_and_employee, chairperson_of_district..., enterprise_agency_org_coop_..., prescribe_..._functions) mà trích 1.6A không chứa chữ đó
+Ước lượng báo nhầm trên mẫu: 17/20 = 85% (khoảng 90% nếu tính D58.K4 là báo đúng nhẹ trừ đi; khoảng tin cậy rất rộng, n=20). Suy ra thô: khoảng 590 trong 694 đơn vị bị báo là báo nhầm, chỉ khoảng 100 (khoảng 15%) có mất ý.
+
+Recall trên 4 lỗi đã biết (đọc tay kết quả mục (i)):
+  D175.K1.b  BÁO ĐÚNG: (b) thiếu thành, lập, tổ, chức, đại, diện, vì... (mất "vì lý do thành lập, gia nhập hoặc hoạt động tổ chức đại diện"; câu dẫn nằm ở D175.K1)
+  D162.K1    BÁO ĐÚNG: (a) thiếu "giúp", "việc", "gia", "đình"
+  D177.K4    KHÔNG bắt được lỗi: chỉ báo (a) "phải"; điều kiện bị mất ("thành viên ban lãnh đạo ... đang trong nhiệm kỳ") NẰM TRONG trích của dòng kết luận nên độ phủ chữ thoả, trong khi thân luật chỉ có employer(X)
+  D18.K2     có bị báo nhưng KHÔNG đúng lý do: (a) thiếu "họ, tên, ngày, năm, sinh, giới, cư, trú..." (danh sách kèm theo); "mùa vụ ... nhóm ... ủy quyền" nằm trong trích của r0211/r0212 nên hợp trích phủ, cổng không thấy; điều kiện bị mất ở r0213 (must_concluded_in_writing chỉ có employment_contract) không bị đơn vị-hợp che
+  => bắt đúng 2/4; kể cả coi D18.K2 là "có báo" thì 3/4 chỉ vì cổng báo gần như mọi đơn vị.
+
+Kết luận đo:
+  1. Trên luật lệ tach2 cổng G4 báo 694/759 đơn vị (91%): không dùng để lọc được. Nguyên nhân chủ yếu: trích 1.6A của tach2 là khoảng ngắn từng dòng (vai trò chủ thể, phương thức "phải/được/cấm", dẫn chiếu "quy định tại" nằm ở tên vị từ chứ không ở trích) nên không đủ phủ chữ. Biểu diễn mới do LLM tự chọn trích có thể khác: đo trên tach2 chỉ cho biết cổng thô ra sao, KHÔNG phản ánh tỉ lệ báo nhầm của biểu diễn mới.
+  2. Hai điểm mù theo cấu trúc, không vá được bằng hư từ: (i) điều kiện nằm trong trích của luật lệ nhưng không có trong thân (D177.K4); (ii) G4(a) lấy HỢP trích của mọi luật lệ cùng đơn vị nên một luật lệ mất điều kiện mà luật lệ khác của đơn vị còn trích chữ đó thì cổng không thấy (D18.K2/r0213). Đây là phép đo "chữ" chứ không phải "chữ nằm trong thân luật lệ".
+  3. Hư từ đề xuất thêm vào HU_TU (chưa sửa module; đo độ nhạy ở trên: bộ A -26, bộ B -33 đơn vị bị báo, vẫn 95%): phương thức "phải", "được", "có", "quyền", "nghĩa", "vụ" (nếu quyết định rằng phương thức đã ở tiền tố phai/duoc/cam của đầu), từ khung câu dẫn "bao", "gồm", "loại", "ngoài", "quy" (trong "quy định tại"), "trường" (trong "trường hợp"). KHÔNG đề xuất "không", "trừ", "nếu", "thể" cũng không nên (mang nghĩa phủ định/ngoại lệ/điều kiện); "người/sử/dụng/lao/động" là chủ thể (vai), thêm là nới G4. "định" và "hợp" cũng không thêm vì trùng "xác định", "hợp đồng".
+  Không có cách nào thêm hư từ làm tỉ lệ báo nhầm xuống mức dùng được trên tach2; vấn đề là độ đầy của trích, không phải danh sách hư từ.

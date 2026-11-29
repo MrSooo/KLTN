@@ -1,0 +1,104 @@
+M3 lần 1: so luật lệ LLM (data/processed/typed_rules/llm_lan1) với gold (data/eval_dev/typed_rules_gold), theo từng đơn vị, lát 8 Điều BLLD_45-2019.
+LƯU Ý: phân loại do một LLM làm, đối chiếu chữ luật (slice_units.json), CHƯA có người duyệt. Cờ: [beo] = khái niệm béo (nhiều điều kiện/trường hợp gói trong một nguyên tử, nghĩa đủ nên xếp khop nhưng không tách được); [tieu_de] = chỉ thiếu điều kiện nằm ở tiêu đề Điều; [cau_dan] = điều kiện nằm ở câu dẫn.
+
+unit_id | nhãn | luật lệ LLM | ghi chú
+D34.K1 | khop | D34.K1#1 | ngoại lệ d177_k4 đúng
+D34.K2 | khop | D34.K2#1 | 
+D34.K3 | khop | D34.K3#1 | 
+D34.K4 | thieu_dieu_kien | D34.K4#1, D34.K4#2, D34.K4#3 | #1 mất "bản án/quyết định đã có hiệu lực" (#2, #3 có, trong nghĩa khái niệm); "không được hưởng án treo hoặc không thuộc trường hợp được trả tự do" chỉ còn ở trong nghĩa của một khái niệm béo bi_ket_an_tu_giam (không phủ định được riêng). Gold đọc "hoặc" thành cả hai phủ định, mơ hồ
+D34.K5 | khop | D34.K5#1 | [beo] bi_truc_xuat gói nước ngoài + bản án có hiệu lực trong nghĩa; không có "làm việc tại VN" (nhẹ). Gold lại thiếu "theo bản án... có hiệu lực" (gold thiếu)
+D34.K6 | khop | D34.K6#1, D34.K6#2, D34.K6#3 | chet gộp "chết" và "tuyên bố đã chết" (gold tách) nhưng nghĩa nêu đủ
+D34.K7 | khop | D34.K7#1, D34.K7#2, D34.K7#3, D34.K7#4, D34.K7#5 | đủ 5 nhánh; "đã chết" gộp trong nsdld_ca_nhan_chet; not nsdld_la_ca_nhan đúng
+D34.K8 | khop | D34.K8#1 | 
+D34.K9 | thieu_dieu_kien | D34.K9#1 | mất hành vi "đơn phương chấm dứt" (không có thuc_hien); dùng duoc(A, ...) (có quyền) làm điều kiện thay cho việc đã thực hiện theo Điều 35
+D34.K10 | thieu_dieu_kien | D34.K10#1 | như D34.K9, với Điều 36 (duoc(C, ...) thay cho hành vi đã thực hiện)
+D34.K11 | khop | D34.K11#1 | [beo] cho_thoi_viec_theo_d42_d43; dẫn chiếu gói vào tên khái niệm
+D34.K12 | khop | D34.K12#1 | [beo] nghĩa nêu nước ngoài + Điều 156
+D34.K13 | khop | D34.K13#1, D34.K13#2 | 
+D35.K1 | thieu_don_vi | (khong_quy_tac) | gold: duoc (quyền) + phai báo trước; LLM xếp khong_quy_tac và quyền chỉ còn trong từng điểm kèm điều kiện báo trước, nên quyền không điều kiện và nghĩa vụ "phải báo trước" của câu dẫn mất
+D35.K1.a | sai_ket_luan | D35.K1.a#1 | lấy "số ngày báo trước >= 45" làm điều kiện của duoc(A, đơn phương chấm dứt); đúng nghĩa là phai(A, báo trước >= 45 ngày) khi đơn phương chấm dứt. Mất toán tử phai
+D35.K1.b | sai_ket_luan | D35.K1.b#1 | như K1.a (>= 30 ngày làm điều kiện, kết luận duoc); khoảng 12-36 tháng đúng
+D35.K1.c | sai_ket_luan | D35.K1.c#1 | như K1.a (>= 3 ngày làm việc làm điều kiện, kết luận duoc); <12 tháng đúng
+D35.K1.d | sai_ket_luan | D35.K1.d#1 | duoc(...) với điều kiện bao_truoc_theo_quy_dinh_chinh_phu; phải là phai(báo trước theo quy định của Chính phủ)
+D35.K2 | khop | (khong_quy_tac) | khong_quy_tac như gold; nhưng vế "không cần báo trước" của câu dẫn không được mang vào các điểm (xem K2.a-g)
+D35.K2.a | sai_ket_luan | D35.K2.a#1 | [gop nhẹ] khái niệm khớp nghĩa "hoặc" hai nhánh; mất vế "không cần báo trước" của câu dẫn: chỉ có duoc(A, đơn phương chấm dứt), không có -phai(A, báo trước) (gold có cả hai); ngoại lệ not ap_dung đúng
+D35.K2.b | sai_ket_luan | D35.K2.b#1 | khái niệm khớp nghĩa; mất vế "không cần báo trước" của câu dẫn: chỉ có duoc(A, đơn phương chấm dứt), không có -phai(A, báo trước) (gold có cả hai); ngoại lệ not ap_dung đúng
+D35.K2.c | sai_ket_luan | D35.K2.c#1 | [beo] 5 hành vi gói một khái niệm (gold tách 5); mất vế "không cần báo trước" của câu dẫn: chỉ có duoc(A, đơn phương chấm dứt), không có -phai(A, báo trước) (gold có cả hai); 
+D35.K2.d | sai_ket_luan | D35.K2.d#1 | "tại nơi làm việc" nằm trong nghĩa; mất vế "không cần báo trước" của câu dẫn: chỉ có duoc(A, đơn phương chấm dứt), không có -phai(A, báo trước) (gold có cả hai); 
+D35.K2.dd | sai_ket_luan | D35.K2.dd#1 | khớp; mất vế "không cần báo trước" của câu dẫn: chỉ có duoc(A, đơn phương chấm dứt), không có -phai(A, báo trước) (gold có cả hai); 
+D35.K2.e | sai_ket_luan | D35.K2.e#1 | ngoại lệ "thỏa thuận khác" đúng; mất vế "không cần báo trước" của câu dẫn: chỉ có duoc(A, đơn phương chấm dứt), không có -phai(A, báo trước) (gold có cả hai); ngoại lệ not ap_dung đúng
+D35.K2.g | sai_ket_luan | D35.K2.g#1 | "ảnh hưởng thực hiện hợp đồng" nằm trong nghĩa; mất vế "không cần báo trước" của câu dẫn: chỉ có duoc(A, đơn phương chấm dứt), không có -phai(A, báo trước) (gold có cả hai); 
+D36.K1 | khop | D36.K1#1 | luật lệ phai(C, xem xét tiếp tục giao kết) từ dòng "Khi sức khỏe... bình phục" lẫn do lỗi tách (ghi_chu gold 14); gold xếp khong_quy_tac. "xem xét" là nghĩa vụ yếu, bất đồng chưa rõ ai đúng, ghi để người duyệt
+D36.K1.a | thua_dieu_kien | D36.K1.a#1 | quy_che_da_tham_khao_y_kien_to_chuc_dai_dien(C) là điều kiện dương vô điều kiện; chữ chỉ đòi tham khảo ý kiến "đối với nơi có tổ chức đại diện": thiếu nhánh không có tổ chức (gold #1 not co_to_chuc...). Thiếu điều kiện theo tiêu chí quy chế thì có trong nghĩa thuong_xuyen_...
+D36.K1.b | khop | D36.K1.b#1, D36.K1.b#2, D36.K1.b#3 | [beo] om_dau_tai_nan_dieu_tri gộp ốm đau/tai nạn + "chưa hồi phục" trong nghĩa; 12/6 tháng, 12-36, <12 + quá nửa thời hạn đúng; ốm đau và tai nạn gộp một luật lệ (gold tách 2)
+D36.K1.c | khop | D36.K1.c#1 | [beo] một khái niệm gói 5 nguyên nhân + "đã tìm mọi biện pháp" + "buộc phải giảm chỗ làm việc"; nghĩa đủ nhưng không tách được từng điều kiện
+D36.K1.d | khop | D36.K1.d#1 | tên khái niệm có "tam_hoan" lệch chữ nhưng nghĩa trỏ Điều 31
+D36.K1.dd | khop | D36.K1.dd#1 | ngoại lệ thỏa thuận khác đúng
+D36.K1.e | khop | D36.K1.e#1 | N >= 5, không lý do chính đáng đúng
+D36.K1.g | khop | D36.K1.g#1 | [beo] nghĩa gói "khi giao kết" + "ảnh hưởng tuyển dụng"
+D36.K2 | thieu_don_vi | (khong_quy_tac) | câu dẫn "khi đơn phương chấm dứt trong trường hợp điểm a,b,c,đ,g khoản 1" (phạm vi áp dụng) mất: LLM xếp khong_quy_tac và các điểm con không có ap_dung(d36_k1_*) (trừ K2.c#2) và không có thuc_hien
+D36.K2.a | sai_ket_luan | D36.K2.a#1 | đã biết, xác nhận: lấy "so_ngay_bao_truoc >= 45" làm điều kiện của phai(C, bao_truoc(H)); đúng là phai(C, báo trước >= 45 ngày). Còn mất phạm vi điểm a,b,c,đ,g [cau_dan]
+D36.K2.b | sai_ket_luan | D36.K2.b#1 | như K2.a (>= 30 làm điều kiện); mất phạm vi [cau_dan]
+D36.K2.c | sai_ket_luan | D36.K2.c#1, D36.K2.c#2 | như K2.a (>= 3 ngày làm việc làm điều kiện); #2 có ap_dung(d36_k1_b) đúng cho "điểm b khoản 1", #1 mất phạm vi [cau_dan]
+D36.K2.d | sai_ket_luan | D36.K2.d#1 | phai(C, bao_truoc(H)) với điều kiện bao_truoc_theo_quy_dinh_chinh_phu: nội dung báo trước thành điều kiện; mất phạm vi [cau_dan]
+D36.K3 | khop | D36.K3#1, D36.K3#2 | sao chép điều kiện điểm d, e thay vì ap_dung(d36_k1_d/e) và không có thuc_hien; kết quả -phai tương đương
+D37.K1 | khop | D37.K1#1 | [beo] nghĩa gói ốm đau/tai nạn/bệnh nghề nghiệp + điều trị/điều dưỡng + cơ sở có thẩm quyền; ngoại lệ d36_k1_b đúng
+D37.K2 | khop | D37.K2#1 | [beo] dang_nghi_hop_phap gói 3 nhánh nghỉ (tên "hợp pháp" lệch chữ luật nhưng nghĩa đủ)
+D37.K3 | khop | D37.K3#1, D37.K3#2, D37.K3#3 | 3 luật lệ; "nữ" nằm ngầm trong mang thai
+D99 | khop | (khong_quy_tac) | khong_quy_tac như gold (câu dẫn); "phải ngừng việc" mang vào phai_ngung_viec ở các Khoản
+D99.K1 | khop | D99.K1#1 | 
+D99.K2 | sai_ket_luan | D99.K2#1, D99.K2#2 | #1 cam(A, tra_luong_ngung_viec(H)) sai toán tử/vai (người đó không được trả lương không phải là bị cấm trả; gold sửa thành -duoc); #2 lấy "luong_khong_thap_hon_toi_thieu" làm điều kiện của duoc(A, ...) thay cho giới hạn dưới của kết luận, và nld_khac_...(A) không gắn với người có lỗi
+D99.K3 | khop | (khong_quy_tac) | khong_quy_tac như câu dẫn thuần; nguyên nhân gói ở ngung_viec_vi_su_co_hoac_khach_quan trong K3.a/b (gold có 7 luật lệ ở K3)
+D99.K3.a | sai_ket_luan | D99.K3.a#1 | phai(C, bảo đảm lương tối thiểu) thành duoc(A, tra_luong_ngung_viec) có điều kiện "luong_khong_thap_hon_toi_thieu(H)" (kết luận thành điều kiện); N =< 14 đúng; [beo] nguyên nhân gói một khái niệm
+D99.K3.b | sai_ket_luan | D99.K3.b#1 | như K3.a; N > 14 đúng; "14 ngày đầu" gói trong luong_14_ngay_dau_khong_thap_hon_toi_thieu làm điều kiện
+D154.K1 | thieu_dieu_kien | D154.K1#1 | [tieu_de] thiếu nld nước ngoài làm việc tại VN (nằm ở tiêu đề Điều 154); [beo] khái niệm gộp chủ sở hữu hoặc thành viên góp vốn + giá trị theo quy định (nghĩa đủ)
+D154.K2 | thieu_dieu_kien | D154.K2#1 | [tieu_de] thiếu nld nước ngoài làm việc tại VN (nằm ở tiêu đề Điều 154); nghĩa đủ (tên "lanh_dao" lệch chữ)
+D154.K3 | thieu_dieu_kien | D154.K3#1 | [tieu_de] thiếu nld nước ngoài làm việc tại VN (nằm ở tiêu đề Điều 154); nghĩa gộp hai nhánh "trưởng VPĐD, dự án" hoặc "chịu trách nhiệm chính" (tên chỉ nêu VPĐD)
+D154.K4 | thieu_dieu_kien | D154.K4#1 | [tieu_de] thiếu nld nước ngoài làm việc tại VN (nằm ở tiêu đề Điều 154); N < 3 tháng + chào bán đúng
+D154.K5 | thieu_dieu_kien | D154.K5#1 | [tieu_de] thiếu nld nước ngoài làm việc tại VN (nằm ở tiêu đề Điều 154); nghĩa đủ cả "ảnh hưởng sản xuất" + chuyên gia không xử lý được
+D154.K6 | thieu_dieu_kien | D154.K6#1 | [tieu_de] thiếu nld nước ngoài làm việc tại VN (nằm ở tiêu đề Điều 154); nghĩa đủ giấy phép hành nghề luật sư (tên "chung_chi" lệch)
+D154.K7 | thieu_dieu_kien | D154.K7#1 | [tieu_de] thiếu nld nước ngoài làm việc tại VN (nằm ở tiêu đề Điều 154); 
+D154.K8 | thieu_dieu_kien | D154.K8#1 | [tieu_de] thiếu nld nước ngoài làm việc tại VN (nằm ở tiêu đề Điều 154); nghĩa đủ
+D154.K9 | khop | (khong_quy_tac) | khong_quy_tac (ủy quyền cho Chính phủ); gold có luật lệ với khái niệm rỗng thuoc_truong_hop_khac_theo_quy_dinh_chinh_phu, không đối chiếu được; gold này đáng ngờ
+D175.K1 | khop | (khong_quy_tac) | khong_quy_tac như câu dẫn; điều kiện "vì lý do thành lập, gia nhập, hoạt động tổ chức đại diện" không mang vào các điểm trừ K1.b#1 và K1.c (có trong tên/nghĩa)
+D175.K1.a | khop | D175.K1.a#1 | [beo] hành vi gói "để được tuyển dụng..."; không mang "vì lý do" nhưng hành vi tự nó là yêu cầu tham gia/không tham gia tổ chức
+D175.K1.b | thieu_dieu_kien | D175.K1.b#1, D175.K1.b#2 | [cau_dan] #2 cam(C, chuyen_lam_cong_viec_khac(H)) cấm chuyển việc vô điều kiện (mất "vì lý do tổ chức đại diện"; chưa chắc đúng nghĩa với mọi lần chuyển việc); #1 có điều kiện trong nghĩa khái niệm béo gói 5 hành vi
+D175.K1.c | khop | D175.K1.c#1 | [beo] khái niệm gói 3 mặt phân biệt đối xử + "vì lý do" trong tên; gold tách 3
+D175.K1.d | khop | D175.K1.d#1 | [beo] nghĩa nêu "liên quan đến công việc nhằm làm suy yếu"
+D175.K2 | gop | D175.K2#1 | một luật lệ cho can_thiep_thao_tung; nghĩa của khái niệm không nêu "hỗ trợ tài chính/biện pháp kinh tế nhằm làm vô hiệu hóa" và "phân biệt đối xử giữa các tổ chức" (gold tách 3 luật lệ); chữ có trong trich nhưng không có trong nghĩa
+D177.K1 | khop | D177.K1#1 | [beo] nghĩa nêu "hoạt động hợp pháp", "thành lập, gia nhập, tham gia"
+D177.K2 | khop | D177.K2#1 | 
+D177.K3 | sai_vai | D177.K3#1, D177.K3#2, D177.K3#3, D177.K3#4 | #2 "hai bên phải báo cáo" chỉ có C (thiếu ban lãnh đạo); #4 "người lao động, ban lãnh đạo có quyền yêu cầu giải quyết" chỉ có A (thiếu ban lãnh đạo, gold có #8); #1, #3 không có điều kiện "khi đơn phương chấm dứt/chuyển việc/sa thải" riêng (chỉ trong nghĩa khái niệm béo); #3 N > 30 vs gold >= 30, chữ "sau 30 ngày" mơ hồ
+D177.K4 | khop | D177.K4#1 | 
+D177.K5 | khop | (khong_quy_tac) | khong_quy_tac như gold
+
+BẢNG ĐẾM THEO NHÃN (tổng 69 đơn vị có chữ; 7 đơn vị chỉ có tiêu đề Điều không tính)
+khop              34   49.3%
+thieu_dieu_kien   12   17.4%
+thua_dieu_kien     1    1.4%
+sai_ket_luan      18   26.1%
+sai_vai            1    1.4%
+sai_so             0    0.0%
+sai_ngoai_le       0    0.0%
+thieu_don_vi       2    2.9%
+gop                1    1.4%
+cờ: [beo] 15 đơn vị; [tieu_de] 8; [cau_dan] 5
+khop chặt (bỏ khop có cờ [beo]): 22/69
+
+BẢNG ĐẾM THEO ĐIỀU
+Dieu | n | khop | thieu_dieu_kien | thua_dieu_kien | sai_ket_luan | sai_vai | sai_so | sai_ngoai_le | thieu_don_vi | gop
+D34 | 13 | 10 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 0
+D35 | 13 | 1 | 0 | 0 | 11 | 0 | 0 | 0 | 1 | 0
+D36 | 14 | 8 | 0 | 1 | 4 | 0 | 0 | 0 | 1 | 0
+D37 | 3 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0
+D99 | 6 | 3 | 0 | 0 | 3 | 0 | 0 | 0 | 0 | 0
+D154 | 9 | 1 | 8 | 0 | 0 | 0 | 0 | 0 | 0 | 0
+D175 | 6 | 4 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 1
+D177 | 5 | 4 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0
+
+Đếm máy (khái niệm, luật lệ): xem m3_count.py ở scratchpad; kết quả:
+
+gold: luat_le 172, khai_niem 142, co_dung_trong_luat_le 138, dung>=2 Dieu (luat le+nguon) 23 = 16%, dung>=2 Dieu (chi luat le) 23 = 16% cua tat ca / 17% cua khai niem co dung
+llm_lan1: luat_le 81, khai_niem 102, co_dung_trong_luat_le 101, dung>=2 Dieu (luat le+nguon) 19 = 19%, dung>=2 Dieu (chi luat le) 14 = 14% cua tat ca / 14% cua khai niem co dung
+llm_lan2 chua co
+llm_lan3 chua co

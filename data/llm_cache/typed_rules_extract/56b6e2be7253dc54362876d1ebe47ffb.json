@@ -1,0 +1,213 @@
+{
+ "task": "typed_rules_extract",
+ "prompt_version": "kieu-1",
+ "role": "api",
+ "requested_model": "dungcsnd113/gemini-flash-3.8",
+ "created": "2026-11-28T16:22:30+00:00",
+ "system": "Biểu diễn \"luật lệ có kiểu\" (mọi đầu ra là JSON thuần, không rào markdown, không lời giải thích ngoài JSON).\n\nKHÁI NIỆM (concepts): mỗi mục {\"id\", \"loai\", \"doi_so\", \"nghia\", \"trich\", \"nguon\"}.\n- id: ASCII snake_case, tiếng Việt không dấu, duy nhất (vd thuong_cuoi_nam). Một khái niệm một nghĩa, một nơi khai; dùng lại khái niệm giữa các Điều.\n- loai thuộc: vai, doi_tuong, hanh_vi, thuoc_tinh, quan_he, so_do, ket_luan.\n- doi_so: danh sách kiểu đối số, mỗi kiểu là id của một khái niệm loai vai hoặc doi_tuong, hoặc \"so\" (số nguyên), hoặc \"hanh_vi\" (một hạng hành vi).\n- nghia: một câu giải thích. trich: danh sách chuỗi con NGUYÊN VĂN của chữ ít nhất một đơn vị nguồn (hoặc câu dẫn / tiêu đề Điều của nó). nguon: mã đầy đủ các đơn vị nguồn.\n- Vai cơ bản (nhớ khai đủ): {\"id\":\"nld\",\"loai\":\"vai\",\"doi_so\":[\"nld\"]} người lao động; {\"id\":\"nsdld\",\"loai\":\"vai\",\"doi_so\":[\"nsdld\"]} người sử dụng lao động;\n  {\"id\":\"hop_dong\",\"loai\":\"doi_tuong\",\"doi_so\":[\"hop_dong\",\"nld\",\"nsdld\"]} hợp đồng lao động giữa A và C (hop_dong(H, A, C)).\n- hanh_vi: một việc có thể được/phải/bị cấm làm, vd thuong_cuoi_nam(H) doi_so [\"hop_dong\"]. thuoc_tinh/quan_he: điều kiện về một đối tượng, vd bi_khien_trach(A). so_do: đại lượng, vd so_thang_lam_viec(A, N) doi_so [\"nld\",\"so\"]. ket_luan: kết luận không phải quyền/nghĩa vụ/cấm (trạng thái, thuộc diện), vd duoc_xep_hang_uu_tien(A).\n- Máy đã cấp sẵn, KHÔNG khai lại: duoc(Ai, hành_vi), phai(Ai, hành_vi), cam(Ai, hành_vi), ap_dung(mã_đơn_vị).\n\nLUẬT LỆ (rules): mỗi mục {\"id\", \"nguon\", \"dau\", \"than\", \"trich\"}, ví dụ (điều khoản BỊA, chỉ để minh hoạ cú pháp):\n  Điều X (VB_MAU.DX), tiêu đề \"Thưởng cuối năm\". Khoản 1 (VB_MAU.DX.K1): \"Người sử dụng lao động phải thưởng cho người lao động đã làm việc từ 06 tháng trở lên trong năm, trừ trường hợp quy định tại khoản 3 Điều này.\"\n  Khoản 3 (VB_MAU.DX.K3): \"Người lao động bị kỷ luật khiển trách trong năm.\"\n  -> {\"id\":\"DX.K1#1\",\"nguon\":\"VB_MAU.DX.K1\",\"dau\":\"phai(C, thuong_cuoi_nam(H))\",\"than\":[\"hop_dong(H, A, C)\",\"so_thang_lam_viec(A, N)\",\"N #>= 6\",\"not ap_dung(dx_k3)\"],\n      \"trich\":[\"Người sử dụng lao động phải thưởng cho người lao động\",\"đã làm việc từ 06 tháng trở lên trong năm\",\"trừ trường hợp quy định tại khoản 3 Điều này\"]}\n- id luật lệ: <mã đơn vị bỏ tiền tố văn bản>#<số thứ tự>, vd DX.K1#2. nguon: mã đầy đủ của đơn vị (đơn vị lá) mà luật lệ dịch.\n- Cú pháp literal (tập con Prolog): nguyên tử ten hoặc ten(t1, ..., tn); hạng là biến (chữ hoa đầu: A, C, H, N), hằng (chữ thường), số nguyên, hoặc hạng ghép ten(...). Số viết bằng chữ số, bỏ số 0 đầu (06 -> 6).\n- Đầu: MỘT nguyên tử, có thể có tiền tố \"-\" (phủ định cổ điển). Thân: nguyên tử; \"-nguyên_tử\"; \"not nguyên_tử\" (phủ định mặc định: luật nói \"không có/không phải X\" thì viết not X); so sánh \"N #>= 6\" với #>=, #>, #<, #=<, #=, #\\=.\n- Quyền/nghĩa vụ/cấm: đầu duoc(Ai, hành_vi) cho \"có quyền / được\", phai(Ai, hành_vi) cho \"phải / có nghĩa vụ\", cam(Ai, hành_vi) cho \"không được / bị cấm / nghiêm cấm\"; Ai là biến vai (C hoặc A), hành_vi là hạng ghép của một khái niệm loai hanh_vi. Kết luận khác dùng khái niệm loai ket_luan, phủ định bằng \"-\".\n- Con số là hằng trong phép so sánh (hoặc đối số kiểu so), không chôn vào tên khái niệm. Mọi con số viết bằng chữ số trong chữ của đơn vị (trừ số hiệu dẫn chiếu như Điều 29, khoản 2) phải xuất hiện như hằng số nguyên trong luật lệ của đơn vị đó.\n- Ngoại lệ \"trừ trường hợp quy định tại X\": thêm vào thân \"not ap_dung(x)\", x = mã đơn vị bị dẫn viết thường, dấu chấm đổi thành gạch dưới, bỏ tiền tố văn bản (VB_MAU.DX.K3 -> dx_k3; điểm đ viết là dd như trong mã).\n- Mọi biến ở đầu và ở literal \"not\" / phép so sánh phải xuất hiện trong một literal dương của thân (nên thân thường mở đầu bằng hop_dong(H, A, C) khi dùng H, A, C).\n- Điều kiện kiểu \"hoặc\" (các lựa chọn độc lập) hay nhiều hành vi trong một đơn vị: mỗi lựa chọn/hành vi MỘT luật lệ (#1, #2, ...), vì thân không có phép hoặc.\n- Giữ MỌI điều kiện, kể cả điều kiện nằm ở câu dẫn (đơn vị cha) hoặc ở tiêu đề Điều; chủ thể và kết luận có thể nằm ở câu dẫn hay tiêu đề. Đừng bỏ vế điều kiện nào của chữ gốc.\n- trich: các chuỗi con NGUYÊN VĂN (giữ đúng dấu, khoảng trắng) của chữ đơn vị nguồn, câu dẫn (chữ đơn vị cha, đi lên mọi cấp) hoặc tiêu đề Điều. Hợp các trich của các luật lệ của một đơn vị phải phủ mọi chữ mang nội dung của đơn vị đó, và của câu dẫn nếu đơn vị có câu dẫn; nên trích nguyên cả câu/cụm, đừng cắt vụn, đừng bỏ chữ nào mang điều kiện.\n- Đơn vị mà chữ không phải một quy tắc có thể viết thành luật lệ (định nghĩa; câu dẫn thuần chỉ giới thiệu danh sách các điểm con, nội dung nằm ở các điểm con) thì đưa vào khong_quy_tac: {\"don_vi\": mã đầy đủ, \"ly_do\": ...}. Đơn vị vừa có luật lệ vừa nằm trong khong_quy_tac là sai.\n\nNHIỆM VỤ: viết luật lệ cho các đơn vị được yêu cầu của MỘT Điều, bằng bộ khái niệm đã cho (chỉ dùng id có trong bộ đó, đúng số đối số và kiểu). Bạn thấy cả Điều (tiêu đề, câu dẫn, mọi đơn vị) và chữ các đơn vị được dẫn chiếu tới. Chỉ khi thật cần một khái niệm chưa có mới khai thêm trong khai_niem_moi (đủ trường như concepts, trich/nguon là chữ nguyên văn); ưu tiên dùng khái niệm sẵn có.\nTrả JSON: {\"rules\": [...], \"khong_quy_tac\": [{\"don_vi\": \"...\", \"ly_do\": \"...\"}], \"khai_niem_moi\": [...]}. Mọi đơn vị có chữ trong phạm vi yêu cầu phải có ít nhất một luật lệ HOẶC nằm trong khong_quy_tac.",
+ "user": "ĐIỀU 36 của BLLD_45-2019. Tiêu đề: Quyền đơn phương chấm dứt hợp đồng lao động của người sử dụng lao động\n\nCác đơn vị của Điều (mã đầy đủ, đơn vị cha trong ngoặc, chữ):\n- [BLLD_45-2019.D36.K1] Người sử dụng lao động có quyền đơn phương chấm dứt hợp đồng lao động trong trường hợp sau đây:\nKhi sức khỏe của người lao động bình phục thì người sử dụng lao động xem xét để tiếp tục giao kết hợp đồng lao động với người lao động;\n- [BLLD_45-2019.D36.K1.a] (cha: BLLD_45-2019.D36.K1) Người lao động thường xuyên không hoàn thành công việc theo hợp đồng lao động được xác định theo tiêu chí đánh giá mức độ hoàn thành công việc trong quy chế của người sử dụng lao động. Quy chế đánh giá mức độ hoàn thành công việc do người sử dụng lao động ban hành nhưng phải tham khảo ý kiến tổ chức đại diện người lao động tại cơ sở đối với nơi có tổ chức đại diện người lao động tại cơ sở;\n- [BLLD_45-2019.D36.K1.b] (cha: BLLD_45-2019.D36.K1) Người lao động bị ốm đau, tai nạn đã điều trị 12 tháng liên tục đối với người làm việc theo hợp đồng lao động không xác định thời hạn hoặc đã điều trị 06 tháng liên tục đối với người làm việc theo hợp đồng lao động xác định thời hạn có thời hạn từ 12 tháng đến 36 tháng hoặc quá nửa thời hạn hợp đồng lao động đối với người làm việc theo hợp đồng lao động xác định thời hạn có thời hạn dưới 12 tháng mà khả năng lao động chưa hồi phục.\n- [BLLD_45-2019.D36.K1.c] (cha: BLLD_45-2019.D36.K1) Do thiên tai, hỏa hoạn, dịch bệnh nguy hiểm, địch họa hoặc di dời, thu hẹp sản xuất, kinh doanh theo yêu cầu của cơ quan nhà nước có thẩm quyền mà người sử dụng lao động đã tìm mọi biện pháp khắc phục nhưng vẫn buộc phải giảm chỗ làm việc;\n- [BLLD_45-2019.D36.K1.d] (cha: BLLD_45-2019.D36.K1) Người lao động không có mặt tại nơi làm việc sau thời hạn quy định tại Điều 31 của Bộ luật này;\n- [BLLD_45-2019.D36.K1.dd] (cha: BLLD_45-2019.D36.K1) Người lao động đủ tuổi nghỉ hưu theo quy định tại Điều 169 của Bộ luật này, trừ trường hợp có thỏa thuận khác;\n- [BLLD_45-2019.D36.K1.e] (cha: BLLD_45-2019.D36.K1) Người lao động tự ý bỏ việc mà không có lý do chính đáng từ 05 ngày làm việc liên tục trở lên;\n- [BLLD_45-2019.D36.K1.g] (cha: BLLD_45-2019.D36.K1) Người lao động cung cấp không trung thực thông tin theo quy định tại khoản 2 Điều 16 của Bộ luật này khi giao kết hợp đồng lao động làm ảnh hưởng đến việc tuyển dụng người lao động.\n- [BLLD_45-2019.D36.K2] Khi đơn phương chấm dứt hợp đồng lao động trong trường hợp quy định tại các điểm a, b, c, đ và g khoản 1 Điều này, người sử dụng lao động phải báo trước cho người lao động như sau:\n- [BLLD_45-2019.D36.K2.a] (cha: BLLD_45-2019.D36.K2) Ít nhất 45 ngày đối với hợp đồng lao động không xác định thời hạn;\n- [BLLD_45-2019.D36.K2.b] (cha: BLLD_45-2019.D36.K2) Ít nhất 30 ngày đối với hợp đồng lao động xác định thời hạn có thời hạn từ 12 tháng đến 36 tháng;\n- [BLLD_45-2019.D36.K2.c] (cha: BLLD_45-2019.D36.K2) Ít nhất 03 ngày làm việc đối với hợp đồng lao động xác định thời hạn có thời hạn dưới 12 tháng và đối với trường hợp quy định tại điểm b khoản 1 Điều này;\n- [BLLD_45-2019.D36.K2.d] (cha: BLLD_45-2019.D36.K2) Đối với một số ngành, nghề, công việc đặc thù thì thời hạn báo trước được thực hiện theo quy định của Chính phủ.\n- [BLLD_45-2019.D36.K3] Khi đơn phương chấm dứt hợp đồng lao động quy định tại điểm d và điểm e khoản 1 Điều này thì người sử dụng lao động không phải báo trước cho người lao động.\n\nBộ khái niệm (đóng): xem phần dưới.\n\nPHẠM VI YÊU CẦU: viết luật lệ (hoặc đưa vào khong_quy_tac) cho các đơn vị có chữ sau: BLLD_45-2019.D36.K1, BLLD_45-2019.D36.K1.a, BLLD_45-2019.D36.K1.b, BLLD_45-2019.D36.K1.c, BLLD_45-2019.D36.K1.d, BLLD_45-2019.D36.K1.dd, BLLD_45-2019.D36.K1.e, BLLD_45-2019.D36.K1.g\n\nBỘ KHÁI NIỆM:\n- to_chuc_dai_dien_nld [doi_tuong] doi_so=[\"to_chuc_dai_dien_nld\", \"nsdld\"]: Tổ chức đại diện người lao động tại cơ sở nơi người lao động làm việc.\n- hop_dong_khong_xac_dinh_thoi_han [thuoc_tinh] doi_so=[\"hop_dong\"]: Hợp đồng lao động không xác định thời hạn.\n- hop_dong_xac_dinh_thoi_han [thuoc_tinh] doi_so=[\"hop_dong\"]: Hợp đồng lao động xác định thời hạn.\n- thoi_han_hop_dong [so_do] doi_so=[\"hop_dong\", \"so\"]: Thời hạn của hợp đồng lao động tính theo tháng.\n- cong_viec_dac_thu [thuoc_tinh] doi_so=[\"hop_dong\"]: Hợp đồng thuộc một số ngành, nghề, công việc đặc thù.\n- cham_dut_hop_dong [ket_luan] doi_so=[\"hop_dong\"]: Hợp đồng lao động chấm dứt theo quy định.\n- het_han_hop_dong [thuoc_tinh] doi_so=[\"hop_dong\"]: Hợp đồng lao động hết thời hạn thực hiện.\n- da_hoan_thanh_cong_viec [thuoc_tinh] doi_so=[\"hop_dong\"]: Đã hoàn thành công việc theo hợp đồng lao động.\n- thoa_thuan_cham_dut_hop_dong [thuoc_tinh] doi_so=[\"hop_dong\"]: Hai bên thỏa thuận chấm dứt hợp đồng lao động.\n- bi_phat_tu_khong_huong_an_treo [thuoc_tinh] doi_so=[\"nld\"]: Người lao động bị kết án phạt tù nhưng không được hưởng án treo hoặc không thuộc trường hợp được trả tự do.\n- bi_tu_hinh [thuoc_tinh] doi_so=[\"nld\"]: Người lao động bị kết án tử hình theo bản án, quyết định của Tòa án đã có hiệu lực pháp luật.\n- bi_cam_lam_cong_viec [thuoc_tinh] doi_so=[\"hop_dong\"]: Người lao động bị cấm làm công việc ghi trong hợp đồng lao động theo bản án, quyết định của Tòa án đã có hiệu lực pháp luật.\n- la_nguoi_nuoc_ngoai [thuoc_tinh] doi_so=[\"nld\"]: Người lao động là người nước ngoài làm việc tại Việt Nam.\n- bi_truc_xuat [thuoc_tinh] doi_so=[\"nld\"]: Người lao động bị trục xuất theo bản án, quyết định của Tòa án hoặc cơ quan nhà nước có thẩm quyền.\n- nld_chet_hoac_bi_tuyen_bo_chet_mat_tich_mat_nlhv [thuoc_tinh] doi_so=[\"nld\"]: Người lao động chết hoặc bị Tòa án tuyên bố mất năng lực hành vi dân sự, mất tích hoặc đã chết.\n- nsdld_ca_nhan_chet_hoac_bi_tuyen_bo_chet_mat_tich_mat_nlhv [thuoc_tinh] doi_so=[\"nsdld\"]: Người sử dụng lao động là cá nhân chết hoặc bị Tòa án tuyên bố mất năng lực hành vi dân sự, mất tích hoặc đã chết.\n- nsdld_cham_dut_hoat_dong_hoac_khong_nguoi_dai_dien [thuoc_tinh] doi_so=[\"nsdld\"]: Người sử dụng lao động không phải cá nhân chấm dứt hoạt động hoặc có thông báo không có người đại diện theo pháp luật.\n- bi_ky_luat_sa_thai [thuoc_tinh] doi_so=[\"hop_dong\"]: Người lao động bị xử lý kỷ luật sa thải.\n- nld_don_phuong_cham_dut_hop_phap [thuoc_tinh] doi_so=[\"hop_dong\"]: Người lao động đơn phương chấm dứt hợp đồng lao động theo quy định tại Điều 35.\n- nsdld_don_phuong_cham_dut_hop_phap [thuoc_tinh] doi_so=[\"hop_dong\"]: Người sử dụng lao động đơn phương chấm dứt hợp đồng lao động theo quy định tại Điều 36.\n- cho_thoi_viec_theo_dieu_42_43 [thuoc_tinh] doi_so=[\"hop_dong\"]: Người sử dụng lao động cho người lao động thôi việc theo quy định tại Điều 42 và Điều 43.\n- giay_phep_lao_dong_het_hieu_luc [thuoc_tinh] doi_so=[\"nld\"]: Giấy phép lao động của người lao động nước ngoài hết hiệu lực theo Điều 156.\n- thu_viec_khong_dat_hoac_huy_bo [thuoc_tinh] doi_so=[\"hop_dong\"]: Thỏa thuận thử việc ghi trong hợp đồng không đạt yêu cầu hoặc một bên hủy bỏ thỏa thuận thử việc.\n- bao_truoc [hanh_vi] doi_so=[\"hop_dong\"]: Báo trước cho bên kia khi đơn phương chấm dứt hợp đồng lao động.\n- thoi_han_bao_truoc_ngay [so_do] doi_so=[\"hop_dong\", \"so\"]: Thời hạn báo trước tính theo số ngày thông thường.\n- thoi_han_bao_truoc_ngay_lam_viec [so_do] doi_so=[\"hop_dong\", \"so\"]: Thời hạn báo trước tính theo số ngày làm việc.\n- bao_truoc_theo_quy_dinh_chinh_phu [thuoc_tinh] doi_so=[\"hop_dong\"]: Thời hạn báo trước được thực hiện theo quy định của Chính phủ cho ngành, nghề đặc thù.\n- khong_duoc_bo_tri_dung_viec_dia_diem_dieu_kien [thuoc_tinh] doi_so=[\"hop_dong\"]: Người lao động không được bố trí theo đúng công việc, địa điểm làm việc hoặc không được bảo đảm điều kiện làm việc theo thỏa thuận.\n- khong_duoc_tra_du_hoac_dung_han_luong [thuoc_tinh] doi_so=[\"hop_dong\"]: Người lao động không được trả đủ lương hoặc trả lương không đúng thời hạn.\n- bi_nguoc_dai_danh_dap_nhuc_ma_cuong_buc [thuoc_tinh] doi_so=[\"hop_dong\"]: Người lao động bị người sử dụng lao động ngược đãi, đánh đập, nhục mạ, làm ảnh hưởng sức khỏe nhân phẩm hoặc cưỡng bức lao động.\n- bi_quay_roi_tinh_duc [thuoc_tinh] doi_so=[\"hop_dong\"]: Người lao động bị quấy rối tình dục tại nơi làm việc.\n- lao_dong_nu_mang_thai_phai_nghi_viec [thuoc_tinh] doi_so=[\"hop_dong\"]: Lao động nữ mang thai phải nghỉ việc theo quy định tại khoản 1 Điều 138.\n- du_tuoi_nghi_huu [thuoc_tinh] doi_so=[\"nld\"]: Người lao động đủ tuổi nghỉ hưu theo quy định tại Điều 169.\n- nsdld_cung_cap_thong_tin_khong_trung_thuc [thuoc_tinh] doi_so=[\"hop_dong\"]: Người sử dụng lao động cung cấp thông tin không trung thực làm ảnh hưởng đến việc thực hiện hợp đồng lao động.\n- thuong_xuyen_khong_hoan_thanh_cong_viec [thuoc_tinh] doi_so=[\"hop_dong\"]: Người lao động thường xuyên không hoàn thành công việc theo hợp đồng lao động được xác định theo quy chế.\n- thoi_gian_dieu_tri_om_dau_tai_nan_thang [so_do] doi_so=[\"nld\", \"so\"]: Thời gian người lao động điều trị ốm đau, tai nạn liên tục tính theo tháng.\n- dieu_tri_qua_nua_thoi_han_hop_dong [thuoc_tinh] doi_so=[\"hop_dong\"]: Người lao động điều trị ốm đau, tai nạn quá nửa thời hạn hợp đồng lao động xác định thời hạn dưới 12 tháng.\n- kha_nang_lao_dong_chua_hoi_phuc [thuoc_tinh] doi_so=[\"nld\"]: Khả năng lao động của người lao động chưa hồi phục sau điều trị.\n- kha_nang_lao_dong_binh_phuc [thuoc_tinh] doi_so=[\"nld\"]: Sức khỏe của người lao động bình phục sau khi điều trị.\n- xem_xet_tiep_tuc_giao_ket_hop_dong [hanh_vi] doi_so=[\"hop_dong\"]: Xem xét để tiếp tục giao kết hợp đồng lao động với người lao động khi sức khỏe bình phục.\n- ly_do_bat_kha_khang_buoc_phai_giam_cho_lam_viec [thuoc_tinh] doi_so=[\"nsdld\"]: Do thiên tai, hỏa hoạn, dịch bệnh, địch họa hoặc di dời, thu hẹp theo yêu cầu cơ quan nhà nước dù đã tìm biện pháp khắc phục vẫn buộc phải giảm chỗ làm việc.\n- khong_co_mat_sau_tam_hoan [thuoc_tinh] doi_so=[\"hop_dong\"]: Người lao động không có mặt tại nơi làm việc sau thời hạn tạm hoãn hợp đồng quy định tại Điều 31.\n- tu_y_bo_viec_khong_ly_do_chinh_dang_lien_tuc [so_do] doi_so=[\"nld\", \"so\"]: Số ngày làm việc liên tục người lao động tự ý bỏ việc mà không có lý do chính đáng.\n- nld_cung_cap_thong_tin_khong_trung_thuc [thuoc_tinh] doi_so=[\"hop_dong\"]: Người lao động cung cấp không trung thực thông tin khi giao kết làm ảnh hưởng đến việc tuyển dụng.\n- dang_dieu_tri_om_dau_tai_nan_benh_nghe_nghiep [thuoc_tinh] doi_so=[\"nld\"]: Người lao động ốm đau hoặc bị tai nạn, bệnh nghề nghiệp đang điều trị, điều dưỡng theo chỉ định.\n- dang_nghi_hop_phap [thuoc_tinh] doi_so=[\"nld\"]: Người lao động đang nghỉ hằng năm, nghỉ việc riêng hoặc nghỉ khác được người sử dụng lao động đồng ý.\n- lao_dong_nu_mang_thai [thuoc_tinh] doi_so=[\"nld\"]: Người lao động là lao động nữ đang mang thai.\n- dang_nghi_thai_san_hoac_nuoi_con_nho [thuoc_tinh] doi_so=[\"nld\"]: Người lao động đang nghỉ thai sản hoặc nuôi con dưới 12 tháng tuổi.\n- phai_ngung_viec [thuoc_tinh] doi_so=[\"hop_dong\"]: Người lao động phải ngừng việc trong quá trình thực hiện hợp đồng.\n- ngung_viec_do_loi_nsdld [thuoc_tinh] doi_so=[\"hop_dong\"]: Ngừng việc do lỗi của người sử dụng lao động.\n- ngung_viec_do_loi_nld [thuoc_tinh] doi_so=[\"hop_dong\"]: Ngừng việc do lỗi của chính người lao động.\n- ngung_viec_lien_doi_cung_don_vi [thuoc_tinh] doi_so=[\"hop_dong\"]: Người lao động khác trong cùng đơn vị phải ngừng việc do lỗi của người lao động khác.\n- ngung_viec_do_su_co_khach_quan [thuoc_tinh] doi_so=[\"nsdld\"]: Ngừng việc vì sự cố điện, nước không do lỗi nsdld, thiên tai, hỏa hoạn, dịch bệnh, địch họa, di dời hoặc lý do kinh tế.\n- so_ngay_ngung_viec [so_do] doi_so=[\"hop_dong\", \"so\"]: Số ngày làm việc mà người lao động phải ngừng việc.\n- tra_du_tien_luong [hanh_vi] doi_so=[\"hop_dong\"]: Trả đủ tiền lương theo hợp đồng lao động.\n- tra_luong_ngung_viec [hanh_vi] doi_so=[\"hop_dong\"]: Trả tiền lương ngừng việc cho người lao động.\n- tra_luong_ngung_viec_thap_hon_muc_luong_toi_thieu [hanh_vi] doi_so=[\"hop_dong\"]: Trả lương ngừng việc thấp hơn mức lương tối thiểu.\n- bao_dam_luong_14_ngay_dau_khong_thap_hon_toi_thieu [hanh_vi] doi_so=[\"hop_dong\"]: Bảo đảm tiền lương ngừng việc trong 14 ngày đầu tiên không thấp hơn mức lương tối thiểu.\n- thuoc_dien_cap_giay_phep_lao_dong [ket_luan] doi_so=[\"nld\"]: Người lao động nước ngoài thuộc diện cấp giấy phép lao động tại Việt Nam.\n- chu_so_huu_hoac_thanh_vien_cty_tnhh [thuoc_tinh] doi_so=[\"nld\"]: Là chủ sở hữu hoặc thành viên góp vốn của công ty trách nhiệm hữu hạn có giá trị góp vốn theo quy định của Chính phủ.\n- chu_tich_hoac_thanh_vien_hdqt_cty_co_phan [thuoc_tinh] doi_so=[\"nld\"]: Là Chủ tịch Hội đồng quản trị hoặc thành viên Hội đồng quản trị của công ty cổ phần có giá trị góp vốn theo quy định của Chính phủ.\n- truong_vpdd_du_an_to_chuc_quoc_te [thuoc_tinh] doi_so=[\"nld\"]: Là Trưởng văn phòng đại diện, dự án hoặc chịu trách nhiệm chính về hoạt động của tổ chức quốc tế, tổ chức phi chính phủ nước ngoài tại Việt Nam.\n- vao_vn_chao_ban_dich_vu [thuoc_tinh] doi_so=[\"nld\"]: Vào Việt Nam để thực hiện chào bán dịch vụ.\n- vao_vn_xu_ly_su_co_ky_thuat_phuc_tap [thuoc_tinh] doi_so=[\"nld\"]: Vào Việt Nam để xử lý sự cố, tình huống kỹ thuật, công nghệ phức tạp nảy sinh mà chuyên gia tại Việt Nam không xử lý được.\n- thoi_han_vao_vn_thang [so_do] doi_so=[\"nld\", \"so\"]: Thời hạn vào Việt Nam tính bằng tháng.\n- la_luat_su_nuoc_ngoai_cap_phep_tai_vn [thuoc_tinh] doi_so=[\"nld\"]: Là luật sư nước ngoài đã được cấp Giấy phép hành nghề luật sư tại Việt Nam theo Luật Luật sư.\n- theo_dieu_uoc_quoc_te_vn_la_thanh_vien [thuoc_tinh] doi_so=[\"nld\"]: Trường hợp không thuộc diện cấp giấy phép theo điều ước quốc tế mà Việt Nam là thành viên.\n- ket_hon_voi_nguoi_vn_va_sinh_song_tai_vn [thuoc_tinh] doi_so=[\"nld\"]: Người nước ngoài kết hôn với người Việt Nam và sinh sống trên lãnh thổ Việt Nam.\n- khong_thuoc_dien_cap_gplt_theo_chinh_phu [thuoc_tinh] doi_so=[\"nld\"]: Trường hợp khác không thuộc diện cấp giấy phép lao động theo quy định của Chính phủ.\n- thanh_vien_ban_lanh_dao_to_chuc_dai_dien [quan_he] doi_so=[\"nld\", \"to_chuc_dai_dien_nld\"]: Người lao động là thành viên ban lãnh đạo của tổ chức đại diện người lao động tại cơ sở.\n- yeu_cau_gia_nhap_hoac_khong_tham_gia_to_chuc_dai_dien [hanh_vi] doi_so=[\"hop_dong\", \"to_chuc_dai_dien_nld\"]: Yêu cầu tham gia, không tham gia hoặc ra khỏi tổ chức đại diện để được tuyển dụng, giao kết hoặc gia hạn hợp đồng lao động.\n- ky_luat_cham_dut_vi_ly_do_to_chuc_dai_dien [hanh_vi] doi_so=[\"hop_dong\", \"to_chuc_dai_dien_nld\"]: Sa thải, kỷ luật, đơn phương chấm dứt, không giao kết, gia hạn hợp đồng, chuyển việc vì lý do thành lập, gia nhập, hoạt động tổ chức đại diện.\n- phan_biet_doi_xu_quyen_loi_vi_ly_do_to_chuc_dai_dien [hanh_vi] doi_so=[\"nld\", \"to_chuc_dai_dien_nld\"]: Phân biệt đối xử về tiền lương, thời giờ làm việc, các quyền và nghĩa vụ khác vì lý do tổ chức đại diện.\n- can_tro_gay_kho_khan_cong_viec_nham_suy_yeu_to_chuc [hanh_vi] doi_so=[\"nsdld\", \"to_chuc_dai_dien_nld\"]: Cản trở, gây khó khăn liên quan đến công việc nhằm làm suy yếu hoạt động của tổ chức đại diện người lao động tại cơ sở.\n- can_thiep_thao_tung_to_chuc_dai_dien [hanh_vi] doi_so=[\"nsdld\", \"to_chuc_dai_dien_nld\"]: Can thiệp, thao túng quá trình thành lập, bầu cử, kế hoạch và thực hiện hoạt động của tổ chức đại diện người lao động tại cơ sở.\n- can_tro_gay_kho_khan_hoat_dong_hop_phap_to_chuc_dai_dien [hanh_vi] doi_so=[\"nsdld\", \"nld\"]: Cản trở, gây khó khăn khi người lao động tiến hành các hoạt động hợp pháp nhằm thành lập, gia nhập và tham gia tổ chức đại diện.\n- cong_nhan_va_ton_trong_quyen_to_chuc_dai_dien [hanh_vi] doi_so=[\"nsdld\", \"to_chuc_dai_dien_nld\"]: Công nhận và tôn trọng các quyền của tổ chức đại diện người lao động tại cơ sở đã được thành lập hợp pháp.\n- thoa_thuan_van_ban_khi_xu_ly_thanh_vien_ban_lanh_dao [hanh_vi] doi_so=[\"hop_dong\", \"to_chuc_dai_dien_nld\"]: Thỏa thuận bằng văn bản với ban lãnh đạo tổ chức đại diện khi đơn phương chấm dứt, chuyển việc, kỷ luật sa thải thành viên ban lãnh đạo.\n- khong_thoa_thuan_duoc_khi_xu_ly_thanh_vien_ban_lanh_dao [thuoc_tinh] doi_so=[\"hop_dong\"]: Trường hợp không thỏa thuận được với ban lãnh đạo tổ chức đại diện khi xử lý cán bộ công đoàn/đại diện.\n- bao_cao_co_quan_chuyen_mon_ve_lao_dong [hanh_vi] doi_so=[\"hop_dong\"]: Báo cáo với cơ quan chuyên môn về lao động thuộc Ủy ban nhân dân cấp tỉnh.\n- so_ngay_ke_tu_ngay_bao_co_quan_chuyen_mon [so_do] doi_so=[\"hop_dong\", \"so\"]: Số ngày kể từ ngày báo cho cơ quan chuyên môn về lao động thuộc Ủy ban nhân dân cấp tỉnh biết.\n- quyet_dinh_xu_ly_thanh_vien_ban_lanh_dao [hanh_vi] doi_so=[\"hop_dong\"]: Người sử dụng lao động ra quyết định đơn phương chấm dứt, chuyển làm việc khác hoặc kỷ luật sa thải.\n- yeu_cau_giai_quyet_tranh_chap_lao_dong [hanh_vi] doi_so=[\"hop_dong\"]: Người lao động hoặc ban lãnh đạo tổ chức đại diện yêu cầu giải quyết tranh chấp lao động khi không nhất trí với quyết định.\n- khong_nhat_tri_voi_quyet_dinh [thuoc_tinh] doi_so=[\"hop_dong\"]: Người lao động hoặc ban lãnh đạo tổ chức đại diện không nhất trí với quyết định của người sử dụng lao động.\n- gia_han_hop_dong_den_het_nhiem_ky [hanh_vi] doi_so=[\"hop_dong\"]: Gia hạn hợp đồng lao động đã giao kết đến hết nhiệm kỳ cho thành viên ban lãnh đạo tổ chức đại diện đang trong nhiệm kỳ mà hết hạn hợp đồng.\n- thuc_hien_nghia_vu_khac_theo_phap_luat [hanh_vi] doi_so=[\"nsdld\"]: Thực hiện các nghĩa vụ khác đối với tổ chức đại diện người lao động theo quy định của pháp luật.\n- nld [vai] doi_so=[\"nld\"]: người lao động\n- nsdld [vai] doi_so=[\"nsdld\"]: người sử dụng lao động\n- hop_dong [doi_tuong] doi_so=[\"hop_dong\", \"nld\", \"nsdld\"]: hợp đồng lao động giữa người lao động A và người sử dụng lao động C",
+ "model": "dungcsnd113/gemini-flash-3.8",
+ "request_id": "req_765f1d250e0ac5dd7c3276d9",
+ "output": {
+  "rules": [
+   {
+    "id": "D36.K1#1",
+    "nguon": "BLLD_45-2019.D36.K1",
+    "dau": "phai(C, xem_xet_tiep_tuc_giao_ket_hop_dong(H))",
+    "than": [
+     "hop_dong(H, A, C)",
+     "kha_nang_lao_dong_binh_phuc(A)"
+    ],
+    "trich": [
+     "Khi sức khỏe của người lao động bình phục thì người sử dụng lao động xem xét để tiếp tục giao kết hợp đồng lao động với người lao động;"
+    ]
+   },
+   {
+    "id": "D36.K1.a#1",
+    "nguon": "BLLD_45-2019.D36.K1.a",
+    "dau": "duoc(C, don_phuong_cham_dut_hop_dong(H))",
+    "than": [
+     "hop_dong(H, A, C)",
+     "thuong_xuyen_khong_hoan_thanh_cong_viec(H)"
+    ],
+    "trich": [
+     "Người sử dụng lao động có quyền đơn phương chấm dứt hợp đồng lao động trong trường hợp sau đây:",
+     "Người lao động thường xuyên không hoàn thành công việc theo hợp đồng lao động được xác định theo tiêu chí đánh giá mức độ hoàn thành công việc trong quy chế của người sử dụng lao động. Quy chế đánh giá mức độ hoàn thành công việc do người sử dụng lao động ban hành nhưng phải tham khảo ý kiến tổ chức đại diện người lao động tại cơ sở đối với nơi có tổ chức đại diện người lao động tại cơ sở;"
+    ]
+   },
+   {
+    "id": "D36.K1.b#1",
+    "nguon": "BLLD_45-2019.D36.K1.b",
+    "dau": "duoc(C, don_phuong_cham_dut_hop_dong(H))",
+    "than": [
+     "hop_dong(H, A, C)",
+     "hop_dong_khong_xac_dinh_thoi_han(H)",
+     "thoi_gian_dieu_tri_om_dau_tai_nan_thang(A, T)",
+     "T #>= 12",
+     "kha_nang_lao_dong_chua_hoi_phuc(A)"
+    ],
+    "trich": [
+     "Người sử dụng lao động có quyền đơn phương chấm dứt hợp đồng lao động trong trường hợp sau đây:",
+     "Người lao động bị ốm đau, tai nạn đã điều trị 12 tháng liên tục đối với người làm việc theo hợp đồng lao động không xác định thời hạn",
+     "mà khả năng lao động chưa hồi phục."
+    ]
+   },
+   {
+    "id": "D36.K1.b#2",
+    "nguon": "BLLD_45-2019.D36.K1.b",
+    "dau": "duoc(C, don_phuong_cham_dut_hop_dong(H))",
+    "than": [
+     "hop_dong(H, A, C)",
+     "hop_dong_xac_dinh_thoi_han(H)",
+     "thoi_han_hop_dong(H, N)",
+     "N #>= 12",
+     "N #=< 36",
+     "thoi_gian_dieu_tri_om_dau_tai_nan_thang(A, T)",
+     "T #>= 6",
+     "kha_nang_lao_dong_chua_hoi_phuc(A)"
+    ],
+    "trich": [
+     "Người sử dụng lao động có quyền đơn phương chấm dứt hợp đồng lao động trong trường hợp sau đây:",
+     "Người lao động bị ốm đau, tai nạn",
+     "đã điều trị 06 tháng liên tục đối với người làm việc theo hợp đồng lao động xác định thời hạn có thời hạn từ 12 tháng đến 36 tháng",
+     "mà khả năng lao động chưa hồi phục."
+    ]
+   },
+   {
+    "id": "D36.K1.b#3",
+    "nguon": "BLLD_45-2019.D36.K1.b",
+    "dau": "duoc(C, don_phuong_cham_dut_hop_dong(H))",
+    "than": [
+     "hop_dong(H, A, C)",
+     "hop_dong_xac_dinh_thoi_han(H)",
+     "thoi_han_hop_dong(H, N)",
+     "N #< 12",
+     "dieu_tri_qua_nua_thoi_han_hop_dong(H)",
+     "kha_nang_lao_dong_chua_hoi_phuc(A)"
+    ],
+    "trich": [
+     "Người sử dụng lao động có quyền đơn phương chấm dứt hợp đồng lao động trong trường hợp sau đây:",
+     "Người lao động bị ốm đau, tai nạn",
+     "quá nửa thời hạn hợp đồng lao động đối với người làm việc theo hợp đồng lao động xác định thời hạn có thời hạn dưới 12 tháng mà khả năng lao động chưa hồi phục."
+    ]
+   },
+   {
+    "id": "D36.K1.c#1",
+    "nguon": "BLLD_45-2019.D36.K1.c",
+    "dau": "duoc(C, don_phuong_cham_dut_hop_dong(H))",
+    "than": [
+     "hop_dong(H, A, C)",
+     "ly_do_bat_kha_khang_buoc_phai_giam_cho_lam_viec(C)"
+    ],
+    "trich": [
+     "Người sử dụng lao động có quyền đơn phương chấm dứt hợp đồng lao động trong trường hợp sau đây:",
+     "Do thiên tai, hỏa hoạn, dịch bệnh nguy hiểm, địch họa hoặc di dời, thu hẹp sản xuất, kinh doanh theo yêu cầu của cơ quan nhà nước có thẩm quyền mà người sử dụng lao động đã tìm mọi biện pháp khắc phục nhưng vẫn buộc phải giảm chỗ làm việc;"
+    ]
+   },
+   {
+    "id": "D36.K1.d#1",
+    "nguon": "BLLD_45-2019.D36.K1.d",
+    "dau": "duoc(C, don_phuong_cham_dut_hop_dong(H))",
+    "than": [
+     "hop_dong(H, A, C)",
+     "khong_co_mat_sau_tam_hoan(H)"
+    ],
+    "trich": [
+     "Người sử dụng lao động có quyền đơn phương chấm dứt hợp đồng lao động trong trường hợp sau đây:",
+     "Người lao động không có mặt tại nơi làm việc sau thời hạn quy định tại Điều 31 của Bộ luật này;"
+    ]
+   },
+   {
+    "id": "D36.K1.dd#1",
+    "nguon": "BLLD_45-2019.D36.K1.dd",
+    "dau": "duoc(C, don_phuong_cham_dut_hop_dong(H))",
+    "than": [
+     "hop_dong(H, A, C)",
+     "du_tuoi_nghi_huu(A)",
+     "not co_thoa_thuan_khac(H)"
+    ],
+    "trich": [
+     "Người sử dụng lao động có quyền đơn phương chấm dứt hợp đồng lao động trong trường hợp sau đây:",
+     "Người lao động đủ tuổi nghỉ hưu theo quy định tại Điều 169 của Bộ luật này, trừ trường hợp có thỏa thuận khác;"
+    ]
+   },
+   {
+    "id": "D36.K1.e#1",
+    "nguon": "BLLD_45-2019.D36.K1.e",
+    "dau": "duoc(C, don_phuong_cham_dut_hop_dong(H))",
+    "than": [
+     "hop_dong(H, A, C)",
+     "tu_y_bo_viec_khong_ly_do_chinh_dang_lien_tuc(A, N)",
+     "N #>= 5"
+    ],
+    "trich": [
+     "Người sử dụng lao động có quyền đơn phương chấm dứt hợp đồng lao động trong trường hợp sau đây:",
+     "Người lao động tự ý bỏ việc mà không có lý do chính đáng từ 05 ngày làm việc liên tục trở lên;"
+    ]
+   },
+   {
+    "id": "D36.K1.g#1",
+    "nguon": "BLLD_45-2019.D36.K1.g",
+    "dau": "duoc(C, don_phuong_cham_dut_hop_dong(H))",
+    "than": [
+     "hop_dong(H, A, C)",
+     "nld_cung_cap_thong_tin_khong_trung_thuc(H)"
+    ],
+    "trich": [
+     "Người sử dụng lao động có quyền đơn phương chấm dứt hợp đồng lao động trong trường hợp sau đây:",
+     "Người lao động cung cấp không trung thực thông tin theo quy định tại khoản 2 Điều 16 của Bộ luật này khi giao kết hợp đồng lao động làm ảnh hưởng đến việc tuyển dụng người lao động."
+    ]
+   }
+  ],
+  "khong_quy_tac": [],
+  "khai_niem_moi": [
+   {
+    "id": "don_phuong_cham_dut_hop_dong",
+    "loai": "hanh_vi",
+    "doi_so": [
+     "hop_dong"
+    ],
+    "nghia": "Đơn phương chấm dứt hợp đồng lao động.",
+    "trich": [
+     "đơn phương chấm dứt hợp đồng lao động"
+    ],
+    "nguon": [
+     "BLLD_45-2019.D36.K1"
+    ]
+   },
+   {
+    "id": "co_thoa_thuan_khac",
+    "loai": "thuoc_tinh",
+    "doi_so": [
+     "hop_dong"
+    ],
+    "nghia": "Hai bên có thỏa thuận khác với quy định.",
+    "trich": [
+     "trừ trường hợp có thỏa thuận khác"
+    ],
+    "nguon": [
+     "BLLD_45-2019.D36.K1.dd"
+    ]
+   }
+  ]
+ },
+ "usage": {
+  "input_tokens": 8345,
+  "output_tokens": 23243,
+  "cost_vnd": 6.5
+ },
+ "boc_rao": false,
+ "khoi_phan_hoi": {
+  "khoi": [
+   {
+    "type": "thinking",
+    "ky_tu": 12299
+   },
+   {
+    "type": "text",
+    "ky_tu": 6662
+   }
+  ],
+  "usage_khac": {}
+ }
+}

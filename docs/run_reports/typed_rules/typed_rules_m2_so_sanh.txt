@@ -1,0 +1,15 @@
+M2 so sanh: KB gold + LLM dich cau hoi (dungcsnd113/gemini-flash-3.8, kieu-1, 3 lan), doi chieu facts gold (mo sau khi co ket qua)
+Diem: lan1 14/16 (chat 12/16), lan2 15/16 (chat 14/16), lan3 13/16 (chat 12/16). Cong du kien: 0 luot truot, 0 lan hoi lai moi lan. Chi phi: 26 VND/lan.
+
+Cau | lan | phi so voi gold | su kien so voi gold | nhan chuan -> ra | nguyen nhan
+B07 | 1 | giong | THIEU lam_viec_tai_viet_nam(a) (cau chi noi "duoc truong nhan vao day"; gold coi la ham y) | bi_bac -> chua_du_can_cu | thieu du kien (ham y)
+B07 | 2 | giong | du (them lam_viec_tai_viet_nam(a)); thieu nsdld/hop_dong khong anh huong | dung | -
+B07 | 3 | SAI PHU DINH: -thuoc_dien_cap_gpld(a) (gold khong co dau -) | THIEU lam_viec_tai_viet_nam(a) | bi_bac -> chua_du_can_cu | sai phu dinh o phi + thieu du kien
+B08 | 1 | giong | THIEU lam_viec_tai_viet_nam(a); THUA hop_dong(h,a,c), nsdld(c) (khong anh huong) | bi_bac -> chua_du_can_cu | thieu du kien (ham y "dang lam cho cong ty luat o TP.HCM")
+B08 | 2 | giong | du | dung | -
+B08 | 3 | SAI PHU DINH: -thuoc_dien_cap_gpld(a) | THIEU lam_viec_tai_viet_nam(a) | bi_bac -> chua_du_can_cu | sai phu dinh o phi + thieu du kien
+B13 | 1 | giong | giong (du 9 su kien, kem thuc_hien) | dung | -
+B13 | 2 | giong | THIEU thuc_hien(c, don_phuong_cham_dut(h)) (cau noi "Cong ty don phuong cham dut") | ket_luan_duoc -> chua_du_can_cu | thieu du kien (hanh vi cua nsdld)
+B13 | 3 | giong (doi ten h -> hd, vo hai) | THIEU thuc_hien(c, don_phuong_cham_dut(hd)) va co_to_chuc_dai_dien_tai_co_so(c) | ket_luan_duoc -> chua_du_can_cu | thieu 2 du kien
+
+Tong ket nguyen nhan: moi cau sai deu do THIEU su kien (4 lan sai thieu lam_viec_tai_viet_nam, 2 lan thieu thuc_hien, 1 lan thieu co_to_chuc_dai_dien_tai_co_so) va 2 lan sai phu dinh o phi (lan3 B07, B08). Khong co ten sai hay so sai. Cac cau khac (13 cau) dung o ca 3 lan hoac cac lan con lai.
