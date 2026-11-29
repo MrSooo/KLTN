@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 # KLTN — Neuro-Symbolic Legal Reasoning
 
 Kho lưu trữ nghiên cứu về suy luận ký hiệu kết hợp nơ-ron cho văn bản luật Việt Nam. Pipeline trích xuất conoscenza từ sách luật, dựng đồ thị kiến thức, biên dịch sang s(CASP), và xác minh tính nhất quán.
@@ -155,4 +154,3 @@ Chỉ ba bước dùng LLM: 1.6A, 1.6B và 2.2. Mọi đề xuất của LLM đi
 
 ## Đóng góp
 Đọc [CONTRIBUTING.md](CONTRIBUTING.md) trước khi sửa mã hoặc tài liệu. Quyết định thiết kế mới ghi vào [docs/decisions.md](docs/decisions.md).
->>>>>>> origin/v3_refactor
