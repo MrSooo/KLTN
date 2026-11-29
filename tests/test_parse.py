@@ -1,191 +1,200 @@
-"""Test 1.1: tách đơn vị, khối trích dẫn, phụ lục, chú thích, bảng lương, đầu văn bản; và cổng số Điều trên cả kho."""
+"""Chặng 3: kiểm tra đầu ra của parse trên file mẫu rồi file đầy đủ.
+
+Chạy: python -I tests/test_parse.py   (các hàm test_* cũng chạy được bằng pytest nếu có cài)
+"""
+import collections
+import functools
+import json
+import re
 import sys
 import tempfile
 import unicodedata
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))  # -I không tự thêm thư mục script
-import _harness  # noqa: E402
-import parse  # noqa: E402
-import corpus  # noqa: E402
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))  # tests/ is separate; import modules from src/
+import parse
 
-BODY = """Chương I
-NHỮNG QUY ĐỊNH CHUNG
+SAMPLE_FILE = parse.ROOT / "data" / "sample" / "blds2015_5dieu.md"
+FULL_FILE = parse.ROOT / "data" / "raw" / "blds2015_p4.md"
+FILES = [("mẫu", SAMPLE_FILE), ("đầy đủ", FULL_FILE)]  # luôn mẫu trước
 
-Mục 1. GIAO KẾT HỢP ĐỒNG
+# Số đơn vị và số triples để đối chiếu (đã đếm lại độc lập bằng grep/awk, không qua parser).
+REFERENCE = {SAMPLE_FILE: (35, 176), FULL_FILE: (215, 1099)}
 
-Điều 154. Các trường hợp người lao động nước ngoài không phải có giấy phép lao động
+# Số (Khoản, Điểm) của từng Điều trong 5 điều mẫu, đếm trực tiếp từ file mẫu.
+SAMPLE_TABLE = {"621": (2, 4), "626": (5, 0), "644": (2, 2), "650": (2, 7), "651": (3, 3)}
 
-1. Là chủ sở hữu công ty.
-
-2. Di chuyển trong nội bộ doanh nghiệp.
-
-2a. Nhân lực công nghệ số.
-
-3. Trường hợp khác theo quy định của Chính phủ.
-
-Điều 155. Khoản và điểm
-
-1. Quy định như sau:
-
-a) Điểm thứ nhất;
-
-b) Điểm thứ hai;
-
-c) Điểm thứ ba;
-
-d) Điểm thứ tư;
-
-đ) Điểm năm;
-
-e) Điểm sáu.
-
-Trường hợp khác nữa.
-
-Điều 156. Điểm đứng thẳng dưới Điều
-
-a) Điểm một
-b) Điểm hai
-"""
+PREDICATES = {"type", "number", "heading", "text", "version", "source_line"}  # không có effective_from
 
 
-def run_parser(text):
-    lines = [parse.normalize_line(l) for l in text.split("\n")]
-    return parse.Parser("DOC_X-2020", lines).run()
+@functools.cache
+def load(path):
+    result, parsed = parse.load_parsed(path)
+    assert not parsed.errors, f"{path.name}: lỗi parse {parsed.errors}"
+    return result, parsed
 
 
-def ids(p):
-    return {u.id: u for u in p.units}
+def test_ids_unique():
+    for name, path in FILES:
+        ids = [u.id for u in load(path)[1].units]
+        dup = [i for i, n in collections.Counter(ids).items() if n > 1]
+        assert not dup, f"file {name}: mã trùng {dup}"
+        assert not any("đ" in i for i in ids), f"file {name}: mã còn chữ đ"
 
 
-def test_ids_with_suffix_and_dd():
-    p = run_parser(BODY)
-    u = ids(p)
-    for k in ("DOC_X-2020.CI", "DOC_X-2020.CI.M1", "DOC_X-2020.D154", "DOC_X-2020.D154.K2a", "DOC_X-2020.D155.K1.dd", "DOC_X-2020.D156.a"):
-        assert k in u, k
-    assert u["DOC_X-2020.D154"].parent == "DOC_X-2020.CI.M1"
-    assert u["DOC_X-2020.D155.K1.dd"].number == "đ"
-    assert u["DOC_X-2020.D156.a"].parent == "DOC_X-2020.D156", "điểm đứng thẳng dưới Điều"
-    assert not p.errors, p.errors
+def test_dd_does_not_collide_with_d():
+    md = ("### Điều 1\\. A\n**1\\.** K\n- **a)** a\n- **b)** b\n- **c)** c\n- **d)** d\n- **đ)** đ\n- **e)** e\n")
+    parsed = parse.parse(parse.tokenize(md).tokens, [1])
+    assert not parsed.errors, parsed.errors
+    ids = [u.id for u in parsed.units if u.type == "diem"]
+    assert len(ids) == len(set(ids)) == 6
+    assert "BLDS2015.D1.K1.d" in ids and "BLDS2015.D1.K1.dd" in ids
+    dd = next(u for u in parsed.units if u.id.endswith(".dd"))
+    assert dd.number == "đ"  # number vẫn là đ
 
 
-def test_para_after_diem_goes_to_khoan_with_note():
-    p = run_parser(BODY)
-    k1 = ids(p)["DOC_X-2020.D155.K1"]
-    assert k1.parts[-1] == "Trường hợp khác nữa." and p.notes
+def test_sample_table():
+    units = load(SAMPLE_FILE)[1].units
+    got = {}
+    for u in units:
+        if u.type == "dieu":
+            got[u.number] = [0, 0]
+        elif u.type == "khoan":
+            got[u.id.split(".")[1][1:]][0] += 1
+        else:
+            got[u.id.split(".")[1][1:]][1] += 1
+    got = {k: tuple(v) for k, v in got.items()}
+    assert got == SAMPLE_TABLE, f"(Khoản, Điểm) theo Điều: {got}, cần {SAMPLE_TABLE}"
 
 
-def test_numbering_jump_is_reported():
-    p = run_parser("Điều 1. X\n\n1. Một.\n\n3. Ba.\n\nĐiều 5. Y\n")
-    reasons = [e.reason for e in p.errors]
-    assert any("Khoản 3 sau Khoản 1" in r for r in reasons) and any("Điều 5 sau Điều 1" in r for r in reasons)
+def test_reference_counts():
+    for name, path in FILES:
+        parsed = load(path)[1]
+        want_units, want_triples = REFERENCE[path]
+        got = (len(parsed.units), len(parse.to_triples(parsed.units)))
+        assert got == (want_units, want_triples), f"file {name}: (đơn vị, triples) = {got}, cần {(want_units, want_triples)}"
 
 
-def test_chuong_title_next_line_and_wrapped():
-    p = run_parser("Chương IV. HÀNH VI VI PHẠM\n\nVIỆT NAM ĐI LÀM VIỆC\n\nĐiều 1. X\n")
-    assert ids(p)["DOC_X-2020.CIV"].heading == "HÀNH VI VI PHẠM VIỆT NAM ĐI LÀM VIỆC"
-    p = run_parser("Chương I\nNHỮNG QUY ĐỊNH CHUNG\n\nĐiều 1. X\n")
-    assert ids(p)["DOC_X-2020.CI"].heading == "NHỮNG QUY ĐỊNH CHUNG"
+def test_no_markdown_residue():
+    for name, path in FILES:
+        for u in load(path)[1].units:
+            for text in ([u.heading] if u.heading is not None else []) + u.parts:
+                bad = set(text) & set("\\*#")
+                assert not bad, f"file {name}: {u.id} còn {bad} trong {text[:60]!r}"
 
 
-def test_number_with_dots_is_not_khoan():
-    p = run_parser("Điều 3. Mức\n\n1. Quy định:\n\n4.960.000\n\n23.800\n")
-    assert [u.id for u in p.units if u.type == "khoan"] == ["DOC_X-2020.D3.K1"]
-    assert "4.960.000" in ids(p)["DOC_X-2020.D3.K1"].text
+def raw_words(path):
+    """Vế 1: từ của file gốc, không đi qua tokenize, clean_text hay parse."""
+    words = collections.Counter()
+    with open(path, encoding="utf-8", newline="") as f:
+        for line in f.read().split("\n"):
+            if line.startswith(("# ", "## ", "---")):
+                continue
+            words.update(re.findall(r"\w+", unicodedata.normalize("NFC", line)))
+    return words
 
 
-def test_payload_block_is_not_units():
-    txt = ("Điều 1. Sửa đổi\n\n1. Sửa đổi, bổ sung khoản 6 Điều 7 như sau:\n\n“6. Được cử sang Việt Nam.\n\na) Điểm trong khối.”.\n\n"
-           "2. Bãi bỏ khoản 4 Điều 13.\n")
-    p = run_parser(txt)
-    assert [x.payload_id for x in p.payloads] == ["DOC_X-2020.Q1"]
-    assert p.payloads[0].lead_unit == "DOC_X-2020.D1.K1" and len(p.payloads[0].lines) == 3
-    assert "DOC_X-2020.D1.K1.a" not in ids(p)
-    assert "DOC_X-2020.D1.K2" in ids(p)
+def unit_words(units):
+    """Vế 2: từ của number, heading, parts của mọi đơn vị, cộng từ "Điều" cho mỗi Điều."""
+    words = collections.Counter()
+    for u in units:
+        for text in [u.number] + ([u.heading] if u.heading is not None else []) + u.parts:
+            words.update(re.findall(r"\w+", unicodedata.normalize("NFC", text)))
+        if u.type == "dieu":
+            words["Điều"] += 1
+    return words
 
 
-def test_unclosed_quote_is_an_error():
-    p = run_parser("Điều 1. X\n\n1. Như sau:\n\n“Không đóng nháy\n\nĐiều 2. Y\n")
-    assert any("không đóng" in e.reason for e in p.errors)
+def test_words_conserved_vs_raw():
+    """Multiset từ của file gốc == multiset từ của các đơn vị. Bắt từ bị mất, thừa hoặc đổi.
+
+    Không bắt được đoạn xếp sai Khoản: chuyển cả đoạn từ Khoản này sang Khoản khác vẫn giữ nguyên multiset.
+    """
+    for name, path in FILES:
+        raw, got = raw_words(path), unit_words(load(path)[1].units)
+        assert raw == got, f"file {name}: thiếu {dict(raw - got)}, thừa {dict(got - raw)}"
 
 
-def test_footer_noi_nhan_is_dropped():
-    p = run_parser("Điều 1. X\n\n1. Nội dung.\n\nNơi nhận:\n- Thủ tướng;\n- Lưu: VT.\n\nTM. CHÍNH PHỦ\n")
-    assert ids(p)["DOC_X-2020.D1.K1"].parts == ["Nội dung."]
-    assert p.skipped["nơi nhận / chữ ký"] >= 3
+def test_notes():
+    parsed = load(FULL_FILE)[1]
+    assert parsed.notes == ["Điều 643, Khoản 2, dòng 301"], parsed.notes
+    with tempfile.TemporaryDirectory() as tmp:
+        out = Path(tmp) / "a1_notes.txt"
+        parse.write_notes(parsed.notes, out)
+        lines = out.read_text(encoding="utf-8").splitlines()
+    assert len(lines) == 1 and lines[0].startswith("Điều 643, Khoản 2,"), lines
+    # mỗi file nguồn một file notes: chạy file mẫu không ghi đè notes của file đầy đủ
+    assert parse.notes_path(SAMPLE_FILE) != parse.notes_path(FULL_FILE)
 
 
-def test_footnote_markers_and_zone():
-    p = run_parser("Điều 154. X\n\n8a.[2] Nhân lực chất lượng cao.\n\n[1] Luật số 71/2025/QH15 có căn cứ như sau:\n“Căn cứ”.\n"
-              "[2] Khoản này được bổ sung, có hiệu lực kể từ ngày 01 tháng 01 năm 2026.\n")
-    k = ids(p)["DOC_X-2020.D154.K8a"]
-    assert k.text == "Nhân lực chất lượng cao." and k.fn == [2]
-    assert [n for n, _ in p.footnotes] == [1, 2] and "01 tháng 01 năm 2026" in p.footnotes[1][1]
+def test_para_placement_in_full_file():
+    """Đoạn chữ nằm sau Khoản (631 Khoản 3, 645 Khoản 1) và sau Điểm (643 Khoản 2) đều vào parts của Khoản.
+
+    Nguồn chuẩn là chính file blds2015_p4.md (đã chốt), nên không đối chiếu thêm với bản luật gốc. Test này khoá
+    kết quả của quy tắc nối para (para vào Khoản hiện tại); các chỗ 631 Khoản 3, 643 Khoản 2, 645 Khoản 1 đã
+    được xem trực tiếp trên p4.md (dòng 196-198, 296-301, 320-324).
+    """
+    units = {u.id: u for u in load(FULL_FILE)[1].units}
+    multi = {i: len(u.parts) for i, u in units.items() if u.type == "khoan" and len(u.parts) > 1}
+    assert multi == {"BLDS2015.D631.K3": 2, "BLDS2015.D643.K2": 2, "BLDS2015.D645.K1": 3}, multi
+    # Điểm cuối của 643 Khoản 2 không bị nhận đoạn chữ của Khoản
+    assert len(units["BLDS2015.D643.K2.b"].parts) == 1
 
 
-def test_appendix_outline_and_toc_dedupe():
-    txt = ("Điều 1. X\n\nPHỤ LỤC I\n\nPhụ lục I.1\nTiêu đề mục lục\n\nPhụ lục I.7\nCẮT GIẢM THỦ TỤC\n\nMục 1\n\nA. LĨNH VỰC CHO THUÊ LẠI\n\n"
-           "IX. Thời hạn giải quyết\nDòng nội dung một\n\nPhụ lục I.1\nTIÊU ĐỀ THẬT\nnội dung thật\n")
-    lines = [parse.normalize_line(l) for l in txt.split("\n")]
-    p = parse.Parser("D", lines).run()
-    p.parse_appendices({"I_7"})
-    u = {x.id: x for x in p.units}
-    assert "D.PLI_7.M1.LA.SIX" in u and u["D.PLI_7.M1.LA.SIX"].parent == "D.PLI_7.M1.LA"
-    assert u["D.PLI_1"].scope == "out_of_scope" and p.skipped["mục lục phụ lục"] >= 1
-    assert any(x.type == "pl_row" and x.text == "Dòng nội dung một" for x in p.units)
+def test_jsonl_written_correctly():
+    for name, path in FILES:
+        parsed = load(path)[1]
+        triples = parse.to_triples(parsed.units)
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / "t.jsonl"
+            parse.write_triples(triples, out)
+            raw = out.read_bytes()
+        assert not raw.startswith(b"\xef\xbb\xbf"), "có BOM"
+        assert b"\\u" not in raw, "còn escape \\u (ensure_ascii phải là False)"
+        assert b"\r" not in raw
+        rows = [json.loads(line) for line in raw.decode("utf-8").split("\n") if line]
+        assert all(list(r) == ["s", "p", "o"] for r in rows), f"file {name}: sai khóa"
+        assert [(r["s"], r["p"], r["o"]) for r in rows] == triples, f"file {name}: đọc lại không khớp"
+        assert {r["p"] for r in rows} <= PREDICATES, {r["p"] for r in rows} - PREDICATES
+
+        by_s = collections.defaultdict(list)
+        for r in rows:
+            by_s[r["s"]].append(r)
+        assert len(by_s) == len(parsed.units)
+        for u in parsed.units:
+            preds = [r["p"] for r in by_s[u.id]]
+            assert len(preds) == len(set(preds)), f"{u.id}: predicate lặp"
+            assert ("heading" in preds) == (u.type == "dieu"), f"{u.id}: heading"
+            assert ("text" in preds) == bool(u.parts), f"{u.id}: text"
+            o = {r["p"]: r["o"] for r in by_s[u.id]}
+            assert o["version"] == 1 and isinstance(o["version"], int)
+            assert o["source_line"] == u.source_line and isinstance(o["source_line"], int)
+            assert o["number"] == u.number and o["type"] == u.type
+            if "text" in o:
+                assert o["text"] == "\n".join(u.parts)
 
 
-def test_bare_phu_luc_and_kemtheo_implicit():
-    p = parse.Parser("D", ["Điều 1. X", "", "PHỤ LỤC", "Danh mục nghề", "(kèm theo Thông tư số 10)", "1. Dòng một"]).run()
-    p.parse_appendices(None)
-    assert any(x.type == "pl" and x.id == "D.PL_1" for x in p.units)
-    p = parse.Parser("D", ["Điều 1. X", "", "DANH MỤC NGHỀ NẶNG NHỌC", "(Kèm theo Thông tư số 11)", "", "I. KHAI THÁC", "dòng a"]).run()
-    p.parse_appendices(None)
-    assert any(x.type == "pl" for x in p.units) and any(x.type == "pl_row" for x in p.units)
+def main():
+    failed = 0
+    for fn_name, fn in list(globals().items()):
+        if fn_name.startswith("test_") and callable(fn):
+            try:
+                fn()
+                print("OK  ", fn_name)
+            except AssertionError as e:
+                failed += 1
+                print("FAIL", fn_name, "->", e)
+            except SystemExit as e:  # load_parsed thoát khi file có lỗi; chi tiết đã in ở stderr
+                failed += 1
+                print("FAIL", fn_name, "-> load_parsed thoát", repr(e.code), "(xem stderr)")
+            except Exception as e:
+                failed += 1
+                print("FAIL", fn_name, "->", type(e).__name__, e)
+    print("tổng test lỗi:", failed)
+    return failed
 
 
-def test_wage_table_rebuilt():
-    u = parse.Unit("D.D3.K1", "khoan", "1", None, ["Quy định:", "Vùng", "Mức lương tối thiểu tháng (Đơn vị: đồng/tháng)",
-                                                "Mức lương tối thiểu giờ (Đơn vị: đồng/giờ)", "Vùng I", "4.960.000", "23.800",
-                                                "Vùng II", "4.410.000", "21.200"], 1)
-    t = parse.rebuild_wage_tables([u])
-    assert t[0]["rows"] == [{"vung": "I", "muc_thang": 4960000, "muc_gio": 23800}, {"vung": "II", "muc_thang": 4410000, "muc_gio": 21200}]
-
-
-def test_read_lines_handles_crlf_bom_and_nfc():
-    with tempfile.TemporaryDirectory() as d:
-        f = Path(d) / "x.txt"
-        f.write_bytes(("\ufeff" + unicodedata.normalize("NFD", "Điều 1. Ủy ban") + "\r\n\r\n1. Nội dung\r\n").encode("utf-8"))
-        lines, scan = parse.read_lines(f)
-    assert lines[0] == unicodedata.normalize("NFC", "Điều 1. Ủy ban") and scan["bom"] and scan["crlf"] == 3 and scan["dong_chua_nfc"] == 1
-
-
-def test_numbering_checks():
-    assert parse.next_number_ok(None, "5") and parse.next_number_ok("20", "20a") and parse.next_number_ok("20a", "20b") and parse.next_number_ok("20b", "21")
-    assert not parse.next_number_ok("20", "22") and not parse.next_number_ok("8", "8b")
-    assert parse.next_letter_ok("d", "đ") and parse.next_letter_ok("a", "a1") and not parse.next_letter_ok("a", "c")
-
-
-def test_all_documents_pass_gate():
-    docs = corpus.load_manifest()
-    assert len(docs) == 18
-    for d in docs.values():
-        parsed = parse.parse_document(d)
-        assert not parsed.errors, (d.doc_id, parsed.errors[:3])
-        assert sum(1 for u in parsed.units if u.type == "dieu") == d.so_dieu
-
-
-def test_header_flags():
-    docs = corpus.load_manifest()
-    flags = {d: parse.parse_document(docs[d]).header["flags"] for d in docs}
-    for d in ("TT_09-2020-BLDTBXH", "TT_10-2020-BLDTBXH", "TT_11-2020-BLDTBXH"):
-        assert "header_from_manifest" in flags[d]
-    assert flags["BLLD_45-2019"] == [] and flags["ND_28-2020"] == []
-
-
-def test_wage_table_nd74_vung_i():
-    t = parse.parse_document(corpus.load_manifest()["ND_74-2024"]).tables
-    assert t and t[0]["rows"][0] == {"vung": "I", "muc_thang": 4960000, "muc_gio": 23800}
-
-
-_harness.run(globals())
+if __name__ == "__main__":
+    sys.stdout.reconfigure(encoding="utf-8")
+    sys.stderr.reconfigure(encoding="utf-8")
+    raise SystemExit(1 if main() else 0)

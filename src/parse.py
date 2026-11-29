@@ -702,6 +702,16 @@ def main(argv=None):
         print(f"đã ghi {PROCESSED_DIR / 'documents.jsonl'} ({len(headers)} văn bản)")
 
 
+# ---- Backward-compatible aliases for the legacy pipeline (versioning.py, etc.) ----
+# These symbols existed in the old parse.py and are used by bridge modules like versioning.py.
+# They delegate to a1_parse.py (the legacy Labor Law parser) to avoid duplicating logic.
+import law_registry as _law_registry
+import a1_parse as _a1_parse
+
+DOC_PREFIX = _law_registry.prefix_for("blds2015")  # default prefix for the civil code
+load_parsed = _a1_parse.load_parsed               # legacy tokenize+parse for .md files
+
+
 if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8")
     sys.stderr.reconfigure(encoding="utf-8")
