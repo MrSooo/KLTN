@@ -2,6 +2,11 @@
 
 Cập nhật lần cuối: 27/11/2026. Nhánh làm việc: `v3_refactor`.
 
+## 00. A64 (28-29/11): thử biểu diễn "luật lệ có kiểu" trên lát 8 Điều, 16 câu
+- Đặc tả `docs/design/typed_rules.md`, mã thử `src/typed_rules.py` (chưa nối `run_all`), báo cáo `docs/run_reports/typed_rules/typed_rules_slice_report.md`, quyết định A64.
+- Trên 16 câu (mốc `tach2` 7/8/7): M1 gold 16/16; M2 gold luật lệ + LLM dịch 14/15/13; M4 KB do LLM dựng 13/16 (1 lần; lần 2 dừng vì tuyến 402 `billing_error`). M3: KB LLM khớp nghĩa gold 34/69 đơn vị (49%), cổng không bắt lỗi nghĩa.
+- Việc tiếp (chờ user): quyết "cụ thể thắng chung" cho `phai/-phai`; chọn hướng sửa tầng trích (trích theo literal, cổng hình dạng nghĩa vụ); chạy lại M4 khi tuyến sống.
+
 ## 0. A63 xong (27/11 20:10): KB `tach2` đã dựng và chấm; luật giữ CHƯA đạt
 - **Điểm 34 câu (sau khi hỏi lại một lần lô 1.9 hỏng, cùng luật cho 3 KB; `docs/run_reports_tach2/a63/diem_34_cau_sau_hoi_lai.txt`):** `tach2` 13/17/14 (TB 14,7; chặt 13/17/14); `tach` (mã hiện tại) 13/13/13 (TB 13,0); `ckey` 15/18/13 (TB 15,3; chặt 14/17/13). Đối chứng (8 câu): `tach2` 4/5/3, `tach` 4/4/4, `ckey` 5/7/2. **Luật giữ (`tach2` hơn `ckey`) KHÔNG đạt** (14,7 < 15,3) dù `ckey` còn thiếu 2 lô (lần 1 lô 002 = B07-B11, lần 3 lô 005; hỏi lại vẫn cụt), tức `ckey` bị tính sai 10 lượt câu mà vẫn cao hơn. `tach2` hơn `tach` 1,7 câu; đối chứng không tụt so với `tach`.
 - Tuyến: 1.6B 193 lượt `dungcsnd113`, 15 lượt `daongocson` (dự phòng); 1.7 62/62 lô `daongocson` (`dungcsnd113` 404 lúc đó); 1.9 cả 9 hộp cát `dungcsnd113` (cùng một model dịch cho 3 KB). 1.6B 2.439/2.441 chữ có tên; 1.7 617 cặp (vượt ngân sách 400, chỉ cảnh báo).
