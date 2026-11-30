@@ -5,7 +5,7 @@ import sys
 from collections import Counter
 
 NEED = 60
-VALID = {"Q1", "Q2", "Q4", "Q5", "Q8", "Q9", "Q10", "Q11", "TT", "MS"}  # TT, MS là tên cũ của Q10, Q11 (bản đánh A70)
+VALID = {"Q1", "Q2", "Q4", "Q5", "Q8", "Q9", "Q10", "Q11", "Q12", "TT", "MS"}  # TT, MS là tên cũ của Q10, Q11 (bản đánh A70)
 THRESHOLD = 0.80
 
 

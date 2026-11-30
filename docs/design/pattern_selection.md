@@ -23,6 +23,7 @@ Trạng thái: **ĐÃ DUYỆT (chủ đề tài 30/11: "duyệt thẻ", A73)**; 
 | Q8 | thuat_ngu, dinh_nghia | | khái niệm loại kết luận |
 | Q10 (sự kiện → trạng thái) | D, S, E | | `trang_thai(D,S) :- E` |
 | Q11 (mức số) | X, cum_so_sanh, N, don_vi | T (mốc), Z | `muc(X,Op,N,don_vi) :- Z` |
+| Q12 (khoảng số, v2 30/11) | X, cum_so_sanh (các chữ "từ", "đến", "đủ", "dưới", "chưa đủ"), N, M, don_vi | T, Z | `khoang(X,N,M,don_vi,kieu) :- Z`, kieu `[]` hay `[)` (máy suy từ cụm so sánh) |
 | `khac` | danh sách khoảng, không ô (A71) | `ghi_chu` | chọn khái niệm (thẻ A3) |
 | `khong_quy_tac` (gồm Q9 cũ: câu dẫn chỉ giới thiệu danh sách) | không | | không |
 
@@ -30,13 +31,13 @@ Mã: Q10, Q11 (đặt ở `QUY_UOC.md`, A72; tên cũ `TT`, `MS` chỉ còn ở 
 
 **Ai làm:** LLM chọn mẫu và khoảng; máy tách, kiểm, lấy chữ. Không người trong vòng (người chỉ duyệt mẫu, mục Số đo).
 
-**Nếu LLM:** tác vụ duy nhất: chọn mẫu và khoảng cho một đơn vị. Prompt `src/prompts/pattern_selection.txt`, phiên bản `chon-mau-2` (hằng `PROMPT_VERSION` trong mã; `chon-mau-1` chưa chạy lần nào, nâng vì đợt làm rõ A78). Quy trình đã làm: thẻ duyệt → prompt diff → duyệt → mã → thử 9 đơn vị qua hộp cát ckey (`deepseek-v4.1-flash`, không `--llm live`), trace ở `docs/run_reports/pattern_selection/trial/`; chạy toàn kho do chủ đề tài chạy ở máy nhà (A78). Suy nghĩ ngầm đặt thấp nhất (AGENT_RULES 4.6). Trần `[ĐỀ XUẤT]`, chốt sau lần thử 5 đơn vị (QD-019): vào ≤ 400 token cách trắng (BLLĐ nay lớn nhất 273, p99 205, 0 đơn vị vượt 400, `[ĐÃ CHẠY]` trên 954 đơn vị có chữ); ra ≤ 1.000 token. Đơn vị vượt trần vào: BỎ khỏi lô, ghi `vuot_tran.tsv`, chạy tiếp phần còn lại (A78: không dừng cả văn bản; không chia giữa đơn vị vì phá "một đơn vị một lời gọi"). Phát hiện cụt bằng `stop_reason` (`llm_client` đã loại mọi giá trị khác `end_turn`); cụt thì hỏi lại đúng một lần, rồi cô lập đơn vị. Trace chỉ ghi tên model (A66), không raw response.
+**Nếu LLM:** tác vụ duy nhất: chọn mẫu và khoảng cho một đơn vị. Prompt `src/prompts/pattern_selection.txt`, phiên bản `chon-mau-3` (30/11: Q12, luật 6-8 sửa, ví dụ 6, từ điển Q11 mở rộng; `chon-mau-2` đã thử 9 đơn vị) (hằng `PROMPT_VERSION` trong mã; `chon-mau-1` chưa chạy lần nào, nâng vì đợt làm rõ A78). Quy trình đã làm: thẻ duyệt → prompt diff → duyệt → mã → thử 9 đơn vị qua hộp cát ckey (`deepseek-v4.1-flash`, không `--llm live`), trace ở `docs/run_reports/pattern_selection/trial/`; chạy toàn kho do chủ đề tài chạy ở máy nhà (A78). Suy nghĩ ngầm đặt thấp nhất (AGENT_RULES 4.6). Trần `[ĐỀ XUẤT]`, chốt sau lần thử 5 đơn vị (QD-019): vào ≤ 400 token cách trắng (BLLĐ nay lớn nhất 273, p99 205, 0 đơn vị vượt 400, `[ĐÃ CHẠY]` trên 954 đơn vị có chữ); ra ≤ 1.000 token. Đơn vị vượt trần vào: BỎ khỏi lô, ghi `vuot_tran.tsv`, chạy tiếp phần còn lại (A78: không dừng cả văn bản; không chia giữa đơn vị vì phá "một đơn vị một lời gọi"). Phát hiện cụt bằng `stop_reason` (`llm_client` đã loại mọi giá trị khác `end_turn`); cụt thì hỏi lại đúng một lần, rồi cô lập đơn vị. Trace chỉ ghi tên model (A66), không raw response.
 
 **Cổng** (tất cả là kiểm HÌNH DẠNG, không kiểm nghĩa; qua cổng KHÔNG có nghĩa là đúng). Thứ tự cố định (A74; cắt Q6/Q7 phải đứng SAU cổng phủ số, vì 11/17 đơn vị Chương III có cạnh Q6 mang chữ số trong cụm, ví dụ "Điều 29"; `[ĐÃ CHẠY]` đếm từ `graph_edges.jsonl`):
 1. JSON đúng lược đồ; `mau` thuộc tập đóng (Q9 không còn là mã LLM chọn); `khong_quy_tac` không đi cùng mẫu khác; `ghi_chu` quá 20 từ thì cắt và cảnh báo.
 2. Khoảng hợp lệ: `dau <= cuoi`, nằm trong chữ, KHÔNG vắt qua hai phần (`nguon` do máy suy); ô bắt buộc có mặt.
-3. Cụm so sánh của Q11 thuộc từ điển; mọi chữ số trong đơn vị rơi vào ít nhất một khoảng (kiểm trên khoảng THÔ của LLM, trước khi cắt), TRỪ số nằm trong dẫn chiếu Điều/khoản/điểm, ngày hay số hiệu văn bản (máy che, A78; 1.2 `refers_to` đã giữ dẫn chiếu). `khong_quy_tac` được miễn cổng này.
-3b. Sở hữu nội dung (A78): câu dẫn (chữ kết thúc ":") chỉ giữ mục khi mọi ô bắt buộc lấy từ [chu] của nó; đơn vị khác chỉ giữ mục khi ít nhất một ô bắt buộc lấy từ [chu] của nó (`khac`: ít nhất một khoảng trong [chu]); mục không qua bị bỏ, ghi `muc_bo` và đếm; bỏ hết thì trạng thái `bo_het`, không tự thành `khong_quy_tac`.
+3. Cụm so sánh của Q11 thuộc từ điển và của Q12 thuộc danh sách khoảng (ô N, M có chữ số); ô E của Q10 không chỉ là "sau đây"/"như sau"; mọi chữ số trong đơn vị rơi vào ít nhất một khoảng (kiểm trên khoảng THÔ của LLM, trước khi cắt), TRỪ số nằm trong dẫn chiếu Điều/khoản/điểm, ngày hay số hiệu văn bản (máy che, A78; 1.2 `refers_to` đã giữ dẫn chiếu). `khong_quy_tac` được miễn cổng này.
+3b. Sở hữu nội dung (A78; 30/11 đổi (b)): câu dẫn (chữ kết thúc ":") chỉ giữ mục khi mọi ô bắt buộc lấy từ [chu] của nó; đơn vị khác giữ mục khi ít nhất một ô bắt buộc HOẶC ô điều kiện (Z, `chi_khi`) lấy từ [chu] của nó (`khac`: ít nhất một khoảng trong [chu]); mục không qua bị bỏ, ghi `muc_bo` và đếm; bỏ hết thì trạng thái `bo_het`, không tự thành `khong_quy_tac`.
 4. Máy cắt phần chồng cụm Q6/Q7 khỏi khoảng (A73).
 5. Ô bắt buộc còn chữ sau khi cắt; không còn thì cô lập đơn vị.
 6. Lấy chữ (cắt dấu câu cuối token).
@@ -56,6 +57,7 @@ Phủ chữ chỉ là số đo, không là cổng. Có phủ định ("không", 
 **Không làm:** chọn khái niệm (thẻ A3), lắp luật lệ (A4), liên kết giữa đơn vị, Q6/Q7, viết chữ prompt, thêm mẫu mới, update engine, sửa `QUY_UOC.md`.
 
 ## Còn mở
+0. (30/11) Danh sách để đợt chỉnh cuối (mẫu mới, cổng, parse, yêu cầu cho thẻ A4): `docs/run_reports/pattern_selection/rasoat_30_11.md` mục "Để đợt cuối". Prompt `chon-mau-3` và `QUY_UOC` v2 đóng băng tới đợt đó.
 1. Trần vào/ra token (`[ĐỀ XUẤT]` 400/1.000): chốt sau lần thử 5 đơn vị (QD-019).
 2. QD-017: nếu muốn phán "đạt" thì cần con số; hiện chỉ báo số.
 3. Chữ prompt: `docs/design/pattern_selection_prompt_draft.md`, chờ chủ đề tài duyệt.

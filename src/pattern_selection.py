@@ -23,10 +23,10 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))  # -I không tự thêm thư mục script
 
 ROOT = Path(__file__).resolve().parent.parent
-PROMPT_VERSION = "chon-mau-2"
+PROMPT_VERSION = "chon-mau-3"
 TOKENIZER_VERSION = "tach-cach-trang-1"
 PROMPT_PATH = ROOT / "src/prompts/pattern_selection.txt"
-PROMPT_SHA256 = "bb32302d2c53da04c14907241f717484a1dba6a8ab2abe67d7ce1274dbfd670d"
+PROMPT_SHA256 = "2cd855628f9d33a781fa6369e81eee27a8625183bbb21ad18142586e9360c8e0"
 DEFAULT_DOC = "BLLD_45-2019"
 PARSE_DIR = ROOT / "data/processed/parse"
 EXC_DIR = ROOT / "data/processed/exceptions_general"
@@ -40,7 +40,7 @@ MAX_TOKENS_IN = 400  # trần vào của thẻ ([ĐỀ XUẤT]): đơn vị vư�
 GATE3_EXEMPT_SLOTLESS = True  # A75/A78: khong_quy_tac không có ô nên miễn cổng phủ số; đổi cờ này để bỏ miễn
 MAX_GHI_CHU_WORDS = 20  # A78: ghi_chu của khac quá số từ này thì cắt và cảnh báo
 PUNCT_END = ".,;:"
-PATTERNS = ("Q1", "Q2", "Q4", "Q5", "Q8", "Q10", "Q11", "khac", "khong_quy_tac")
+PATTERNS = ("Q1", "Q2", "Q4", "Q5", "Q8", "Q10", "Q11", "Q12", "khac", "khong_quy_tac")
 SLOTLESS = ("khong_quy_tac",)
 # mẫu -> (ô bắt buộc, ô tuỳ chọn), đúng bảng của thẻ (Q5: A tuỳ chọn, A65-A73)
 SLOTS = {
@@ -51,10 +51,18 @@ SLOTS = {
     "Q8": (("thuat_ngu", "dinh_nghia"), ()),
     "Q10": (("D", "S", "E"), ()),
     "Q11": (("X", "cum_so_sanh", "N", "don_vi"), ("T", "Z")),
+    "Q12": (("X", "cum_so_sanh", "N", "M", "don_vi"), ("T", "Z")),  # [30/11, chủ đề tài "thêm mẫu này luôn"] khoảng số "từ N đến M"
 }
+CONDITION_SLOTS = ("Z", "chi_khi")  # [30/11, ủy quyền chủ đề tài] luật sở hữu 3b(b): đơn vị con chỉ mang ô điều kiện của chính nó vẫn được giữ
 # Op KHÔNG do LLM chọn; ngoài từ điển thì cổng loại (thẻ, mục Đầu ra)
 COMPARATORS = {"không quá": "<=", "không được quá": "<=", "không vượt quá": "<=", "tối đa": "<=", "trở xuống": "<=",
-               "ít nhất": ">=", "tối thiểu": ">=", "không thấp hơn": ">=", "không ít hơn": ">=", "trở lên": ">=", "đúng": "="}
+               "ít nhất": ">=", "tối thiểu": ">=", "không thấp hơn": ">=", "không ít hơn": ">=", "trở lên": ">=", "đúng": "=",
+               # [30/11] chỉ thêm biến thể mặt chữ của toán tử đã có (rà toàn kho): "từ ... trở lên" ghép từ hai khoảng, token nối bằng một dấu cách
+               "tối đa là": "<=", "nhiều nhất": "<=", "nhiều nhất là": "<=", "tối đa không quá": "<=", "không được vượt quá": "<=",
+               "ít nhất là": ">=", "không được thấp hơn": ">=", "từ trở lên": ">=", "từ đủ trở lên": ">="}
+# Q12: cụm so sánh của khoảng (chữ đã nối bằng một dấu cách, casefold); kiểu "[]" đóng hai đầu, "[)" nửa mở (đến dưới / đến chưa đủ)
+RANGE_COMPARATORS = {"từ đến": "[]", "từ đủ đến": "[]", "từ đến dưới": "[)", "từ đủ đến dưới": "[)", "từ đến chưa đủ": "[)", "từ đủ đến chưa đủ": "[)"}
+Q10_POINTER_E = ("sau đây", "như sau", "sau")  # ô E của Q10 chỉ là con trỏ tới danh sách con, không phải sự kiện
 NUMBER_RE = re.compile(r"\d+(?:[.,]\d+)*")
 
 
@@ -347,6 +355,12 @@ _REF_RE = re.compile(r"(?<!\w)(?:điều|khoản|điểm|mục|chương|tiểu m
 _DATE_RES = (re.compile(r"(?<!\w)ngày\s+\d{1,2}\s+tháng\s+\d{1,2}\s+năm\s+\d{4}(?!\d)", re.IGNORECASE),
              re.compile(r"(?<!\d)\d{1,2}/\d{1,2}/\d{4}(?!\d)"))
 _DOCNO_RE = re.compile(r"(?<!\d)\d+/\d{4}/[A-ZĐ][A-ZĐ0-9]*(?:-[A-ZĐ0-9]+)*")
+# [30/11] che thêm (rà toàn kho; mỗi cái có test): mẫu số, ngày tháng không có năm, năm đứng riêng, số hiệu không có năm, kỳ họp thứ N
+_EXTRA_MASK_RES = (re.compile(r"(?<!\w)mẫu số\s+\S+", re.IGNORECASE),
+                   re.compile(r"(?<!\w)ngày\s+\d{1,2}\s+tháng\s+\d{1,2}(?!\d)", re.IGNORECASE),
+                   re.compile(r"(?<!\w)năm\s+\d{4}(?!\d)", re.IGNORECASE),
+                   re.compile(r"(?<!\d)\d+/[A-ZĐ][A-ZĐ0-9]*(?:-[A-ZĐ0-9]+)+"),
+                   re.compile(r"(?<!\w)kỳ họp thứ\s+\d+", re.IGNORECASE))
 
 
 def masked_tokens(built):
@@ -358,7 +372,7 @@ def masked_tokens(built):
             text += " "
         pos.append((len(text), len(text) + len(t[2]), t[0]))
         text += t[2]
-    spans = [m.span() for r in (_REF_RE, *_DATE_RES, _DOCNO_RE) for m in r.finditer(text)]
+    spans = [m.span() for r in (_REF_RE, *_DATE_RES, _DOCNO_RE, *_EXTRA_MASK_RES) for m in r.finditer(text)]
     return {n for a, b, n in pos if any(a < e and s < b for s, e in spans)}
 
 
@@ -384,11 +398,11 @@ def gate_ownership(built, obj):
             elif cd:  # (a) mọi ô bắt buộc lấy từ khoảng nằm hoàn toàn trong [chu]
                 if any(not all(_in_chu(built, s) for s in m["o"][k]) for k in SLOTS[mau][0]):
                     why = "a"
-            elif not any(_in_chu(built, s) for k in SLOTS[mau][0] for s in m["o"][k]):  # (b)
+            elif not any(_in_chu(built, s) for k in SLOTS[mau][0] + CONDITION_SLOTS for s in m["o"].get(k, [])):  # (b) ô bắt buộc HOẶC ô điều kiện (Z, chi_khi) của [chu]
                 why = "b"
         if why:
             bo.append({"muc": i, "mau": mau, "ly_do": why,
-                       "chu_thich": "câu dẫn: ô bắt buộc không nằm hết trong [chu]" if why == "a" and cd else "không có ô bắt buộc (hay khoảng khac) nào trong [chu]"})
+                       "chu_thich": "câu dẫn: ô bắt buộc không nằm hết trong [chu]" if why == "a" and cd else "không có ô bắt buộc hay ô điều kiện (hay khoảng khac) nào trong [chu]"})
         else:
             keep.append(m)
             idx.append(i)
@@ -407,6 +421,16 @@ def gate_numbers(built, obj):
             if not any(ch.isdigit() for ch in _slot_text(built, m["o"]["N"])):
                 raise GateFail(3, f"mục {i}: ô N không có chữ số")
             ops[i] = COMPARATORS[cmp_]
+        elif m["mau"] == "Q12":
+            cmp_ = strip_end(_slot_text(built, m["o"]["cum_so_sanh"])).casefold()
+            if cmp_ not in RANGE_COMPARATORS:
+                raise GateFail(3, f"mục {i}: cum_so_sanh {cmp_!r} của Q12 ngoài từ điển khoảng")
+            for k in ("N", "M"):
+                if not any(ch.isdigit() for ch in _slot_text(built, m["o"][k])):
+                    raise GateFail(3, f"mục {i}: ô {k} của Q12 không có chữ số")
+            ops[i] = RANGE_COMPARATORS[cmp_]
+        elif m["mau"] == "Q10" and strip_end(_slot_text(built, m["o"]["E"])).casefold() in Q10_POINTER_E:
+            raise GateFail(3, f"mục {i}: ô E của Q10 chỉ là con trỏ {_slot_text(built, m['o']['E'])!r}, không phải sự kiện")
     if GATE3_EXEMPT_SLOTLESS and all(m["mau"] in SLOTLESS for m in obj["muc"]):
         return ops
     covered = {n for m in obj["muc"] for d, c in _all_spans(m) for n in range(d, c + 1)} | masked_tokens(built)
@@ -470,6 +494,12 @@ def gate_required(built, muc):
                     raise GateFail(5, f"mục {i}: cum_so_sanh sau khi cắt ngoài từ điển")
                 if not any(ch.isdigit() for ch in _slot_text(built, m["o"]["N"])):
                     raise GateFail(5, f"mục {i}: ô N sau khi cắt không còn chữ số")
+            if m["mau"] == "Q12":
+                if strip_end(_slot_text(built, m["o"]["cum_so_sanh"])).casefold() not in RANGE_COMPARATORS:
+                    raise GateFail(5, f"mục {i}: cum_so_sanh của Q12 sau khi cắt ngoài từ điển khoảng")
+                for k in ("N", "M"):
+                    if not any(ch.isdigit() for ch in _slot_text(built, m["o"][k])):
+                        raise GateFail(5, f"mục {i}: ô {k} của Q12 sau khi cắt không còn chữ số")
     for m in muc:  # ô tuỳ chọn hết khoảng thì bỏ ô
         if "o" in m:
             m["o"] = {k: v for k, v in m["o"].items() if v}
@@ -489,6 +519,10 @@ def gate_text(built, muc, ops):
             if m["mau"] == "Q11":
                 row["op"] = ops[i]
                 row["N"] = NUMBER_RE.search(_slot_text(built, m["o"]["N"]))[0]
+            elif m["mau"] == "Q12":
+                row["kieu"] = ops[i]
+                row["N"] = NUMBER_RE.search(_slot_text(built, m["o"]["N"]))[0]
+                row["M"] = NUMBER_RE.search(_slot_text(built, m["o"]["M"]))[0]
             out.append(row)
         else:
             out.append({"mau": m["mau"]})

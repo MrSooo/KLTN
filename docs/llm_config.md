@@ -24,7 +24,7 @@ api.provider       = ckey
 api.model          = deepseek-v4.1-flash
 api.base_url       = https://api.xah.io
 api.rpm            = 60
-api.luot_moi_ngay  = 3000
+api.luot_moi_ngay  = 7000
 api.max_output_tokens = 32000
 ckey.ten.model     = deepseek-v4.1-flash
 ckey.hop_cat.model = deepseek-v4.1-flash
@@ -93,7 +93,7 @@ Ghi chú:
 - `ten` không nằm trong `EXTRA_ROLES` của `llm_client.py` vì không có đường gọi API. `api` cũng không, để `run_all --llm live` không đòi khoá ckey.
 - Lần chạy `tach` (A61): 1.6A-v2 (lượt 1 `segments.py`, lượt 2 `clause_roles.py`, gọi API trực tiếp với tuyến chính rồi tuyến dự phòng) và 1.6B qua `sandbox_api`. 1.6B lúc đầu chạy bằng tuyến dự phòng `trikiet2045/gemini-3.8-flash-high` và bị cụt ở trần ~8k token; từ 25/11, 1.6B trở đi dùng `daongocson12022004/gemini-3.8-flash-high` (A61). Tuyến `dungcsnd113/gemini-flash-3.8` mất từ 24/11 (403); `sandbox_api` chỉ nhận một `api.model`. Upstream chưa kiểm.
 - Khoá `ckey.<khoá>` chỉ có hiệu lực khi `KLTN_LLM_RUN=ckey` (`run_all --llm-run ckey`): nó đè `<khoá>` để lần chạy ckey dùng model của ckey cho `ten` và `hop_cat`, còn lần chạy mặc định giữ nguyên (A46).
-- `api.max_output_tokens = 32000`: trần an toàn để lô 1.6A dài không bị cụt (cụt là lỗi, không lưu cache); ở thí điểm 19/11 mỗi lô ra 150 đến 1.400 token. Giá `deepseek-v4.1-flash` ngày 19/11: vào 1.200, ra 4.800 VND mỗi triệu token. `api.rpm = 60` và `api.luot_moi_ngay = 3000` là chặn an toàn của dự án (máy chủ cho 300 request mỗi phút).
+- `api.max_output_tokens = 32000`: trần an toàn để lô 1.6A dài không bị cụt (cụt là lỗi, không lưu cache); ở thí điểm 19/11 mỗi lô ra 150 đến 1.400 token. Giá `deepseek-v4.1-flash` ngày 19/11: vào 1.200, ra 4.800 VND mỗi triệu token. `api.rpm = 60` và `api.luot_moi_ngay = 7000` (nâng từ 3000 ngày 30/11 để chạy 1.6 toàn kho trong một ngày: khoảng 5.280 lượt cộng chạy lại) là chặn an toàn của dự án (máy chủ cho 300 request mỗi phút).
 - `chinh` và `kiem` được giữ là Gemini vì bước 2.2 dùng hai model độc lập kiểm chéo nhau và khoá cache của nó có tên model; đổi `chinh` sang Claude làm `replay` của bước 2.2 hụt cache (A34).
 
 ## Khoá API
