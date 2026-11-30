@@ -36,14 +36,15 @@ EXAMPLES = [
      [{"mau": "Q11", "o": {"X": ["Thời hạn khiếu nại"], "cum_so_sanh": ["không quá"], "N": ["20"], "don_vi": ["ngày"],
                            "T": ["kể từ ngày nhận được quyết định"]}, "op": "<=", "N": "20"}]),
     ("khac", "Tiền thưởng", [], "Tiền thưởng bình quân là trung bình tiền thưởng của 06 tháng liền kề trước thời điểm nghỉ việc.",
-     '{"muc":[{"mau":"khac","khoang":[[3,6],[8,16],[18,21]]}]}',
-     [{"mau": "khac", "khoang": ["Tiền thưởng bình quân", "trung bình tiền thưởng của 06 tháng liền kề", "thời điểm nghỉ việc"]}]),
+     '{"muc":[{"mau":"khac","khoang":[[3,6],[8,16],[18,21]],"ghi_chu":"công thức tính trung bình, không mẫu nào"}]}',
+     [{"mau": "khac", "khoang": ["Tiền thưởng bình quân", "trung bình tiền thưởng của 06 tháng liền kề", "thời điểm nghỉ việc"],
+      "ghi_chu": "công thức tính trung bình, không mẫu nào"}]),
 ]
 
 
 def _prompt_examples():
     """{tên mở đầu: (các dòng [..] dựng sẵn, dòng "Trả lời:")} đọc từ file prompt."""
-    text = ps.PROMPT_PATH.read_text(encoding="utf-8")
+    text = ps.PROMPT_PATH.read_bytes().decode("utf-8")
     out = {}
     for m in re.finditer(r"Ví dụ \d+ \((Q1\+Q2|Q4|Q5|Q11|khac)\b[^\n]*\):\n((?:\[[^\n]*\n)+)Trả lời: ([^\n]*)", text):
         out[m[1]] = (m[2].rstrip("\n"), m[3])
@@ -55,8 +56,8 @@ def _built(td, dan, chu):
 
 
 def test_pattern_selection_prompt_sha256():
-    assert ps.prompt_sha256() == "043e635ddc613261aaf95217d9d4045f59d8def972c8252df72262d3192c33a1" == ps.PROMPT_SHA256
-    assert ps.PROMPT_VERSION == "chon-mau-1" and ps.TOKENIZER_VERSION
+    assert ps.prompt_sha256() == "bb32302d2c53da04c14907241f717484a1dba6a8ab2abe67d7ce1274dbfd670d" == ps.PROMPT_SHA256
+    assert ps.PROMPT_VERSION == "chon-mau-2" and ps.TOKENIZER_VERSION
     ps.check_prompt()
 
 
@@ -105,8 +106,11 @@ def test_pattern_selection_digit_in_q6_phrase_passes_gate3_then_cut():
     assert r["chu_o"] == [{"mau": "Q1", "o": {"A": ["Người lao động"], "X": ["nghỉ việc"]}}]  # Z (tuỳ chọn) hết chữ thì bỏ ô
     # không có cụm Q6 thì cùng đầu ra giữ nguyên Z (cắt chỉ do máy gióng)
     assert ps.run_gates(b, _q1([[9, 20]]))["chu_o"][0]["o"]["Z"] == ["trừ trường hợp quy định tại Điều 29 của Bộ luật này"]
-    # cổng 3 chạy trên khoảng THÔ: LLM không phủ "29" thì bị loại dù cụm Q6 có phủ
-    bad = ps.run_gates(b, _q1([[9, 14]]), Q6_PHRASE)
+    # A78: "29" nằm trong dẫn chiếu "Điều 29" nên không bắt buộc phải có khoảng; cổng 3 vẫn chạy trên khoảng THÔ (số khác vẫn bắt buộc)
+    assert ps.run_gates(b, _q1([[9, 14]]), Q6_PHRASE)["trang_thai"] == "ok"
+    b2 = _built("Hợp đồng", [], "Người lao động được nghỉ việc 5 ngày, trừ trường hợp quy định tại Điều 29.")
+    # 3 Người 4 lao 5 động 6 được 7 nghỉ 8 việc 9 5 10 ngày, 11 trừ ...
+    bad = ps.run_gates(b2, {"muc": [{"mau": "Q1", "o": {"A": [[3, 5]], "X": [[7, 8]], "Z": [[11, 18]]}}]}, [("Q6", "trừ trường hợp quy định tại Điều 29.")])
     assert bad["trang_thai"] == "tu_choi" and bad["cong_truot"] == 3
 
 
@@ -157,7 +161,8 @@ def test_pattern_selection_q11_comparator_outside_dictionary_rejected():
     assert r["trang_thai"] == "tu_choi" and r["cong_truot"] == 3 and "từ điển" in r["ly_do"]
     nonum = {"muc": [{"mau": "Q11", "o": {"X": [[3, 4]], "cum_so_sanh": [[5, 6]], "N": [[8, 8]], "don_vi": [[8, 8]]}}]}
     assert ps.run_gates(b, nonum)["cong_truot"] == 3  # N không có chữ số
-    for cmp_text, op in (("tối đa", "<="), ("ít nhất", ">="), ("Tối thiểu", ">="), ("không thấp hơn", ">="), ("đúng", "=")):
+    for cmp_text, op in (("tối đa", "<="), ("ít nhất", ">="), ("Tối thiểu", ">="), ("không thấp hơn", ">="), ("đúng", "="),
+                         ("không được quá", "<="), ("không vượt quá", "<="), ("trở xuống", "<="), ("không ít hơn", ">="), ("trở lên", ">=")):
         b2 = _built("Mức", [], f"Mức {cmp_text} 5 ngày.")
         k = len(cmp_text.split())  # 1 Mức | 2 Mức, 3..2+k cụm so sánh, 3+k số, 4+k đơn vị
         o = {"muc": [{"mau": "Q11", "o": {"X": [[2, 2]], "cum_so_sanh": [[3, 2 + k]], "N": [[3 + k, 3 + k]], "don_vi": [[4 + k, 4 + k]]}}]}
@@ -172,12 +177,11 @@ def test_pattern_selection_gate_schema():
     assert r["trang_thai"] == "tu_choi" and r["cong_truot"] == 1 and "5" in r["ly_do"]
     assert ps.run_gates(b, four)["trang_thai"] == "ok"
     q1 = {"mau": "Q1", "o": {"A": [[3, 5]], "X": [[6, 6]]}}
-    for q in ("Q9", "khong_quy_tac"):
-        r = ps.run_gates(b, {"muc": [q1, {"mau": q}]})
-        assert r["cong_truot"] == 1 and "không đi cùng" in r["ly_do"], q
+    r = ps.run_gates(b, {"muc": [q1, {"mau": "khong_quy_tac"}]})
+    assert r["cong_truot"] == 1 and "không đi cùng" in r["ly_do"]
     bads = [{"muc": []}, {"muc": [{"mau": "Q3"}]}, {"muc": [{"mau": "Q1", "o": {"A": [[3, 5]]}}]},  # thiếu X
             {"muc": [{"mau": "Q1", "o": {"A": [[3, 5]], "X": [[6, 6]], "W": [[3, 3]]}}]},  # ô lạ
-            {"muc": [{"mau": "Q9", "o": {}}]}, {"muc": [{"mau": "khac", "o": {"A": [[3, 3]]}}]}, {"x": 1}, [], {"muc": [{"mau": "Q1", "o": {"A": [3, 5], "X": [[6, 6]]}}]}]
+            {"muc": [{"mau": "khong_quy_tac", "o": {}}]}, {"muc": [{"mau": "khac", "o": {"A": [[3, 3]]}}]}, {"x": 1}, [], {"muc": [{"mau": "Q1", "o": {"A": [3, 5], "X": [[6, 6]]}}]}]
     for obj in bads:
         assert ps.run_gates(b, obj)["cong_truot"] == 1, obj
     assert ps.run_gates(b, "không phải json")["cong_truot"] == 1
@@ -185,8 +189,9 @@ def test_pattern_selection_gate_schema():
 
 
 def test_pattern_selection_slotless_exempt_flag():
-    b = _built("Chính sách", [], "Nhà nước thực hiện theo Điều 16 và khoản 1 Điều này.")
-    for q in ("Q9", "khong_quy_tac"):
+    b = _built("Chính sách", [], "Nhà nước hỗ trợ 50% chi phí và thực hiện theo Điều 16.")
+    assert ps.SLOTLESS == ("khong_quy_tac",)
+    for q in ("khong_quy_tac",):
         assert ps.GATE3_EXEMPT_SLOTLESS is True
         assert ps.run_gates(b, {"muc": [{"mau": q}]})["trang_thai"] == "ok", q
         old = ps.GATE3_EXEMPT_SLOTLESS
@@ -275,8 +280,12 @@ def test_pattern_selection_xuat_sandbox_dir():
         d = Path(t) / "hc"
         code, _ = _run(["xuat", str(d), "--don-vi"] + units)
         assert code == 0
-        assert (d / "system.txt").read_bytes() == ps.PROMPT_PATH.read_bytes()
+        assert (d / "system.txt").read_bytes() == ps.PROMPT_PATH.read_bytes() and b"\r" not in (d / "system.txt").read_bytes()
+        assert all(b"\r" not in p.read_bytes() for p in (d / "lo").iterdir()) and b"\r" not in (d / "ban_do.tsv").read_bytes()
+        assert not (d / "vuot_tran.tsv").exists()
         assert not (d / "schema.json").exists() and not (d / "out").exists()
+        ch = json.loads((d / "cau_hinh.json").read_text(encoding="utf-8"))  # sandbox_api đòi model này (api.model) cho hộp cát lô độc lập
+        assert ch["model"] == ps.api_model() and ch["effort"] == "khong_co" and b"\r" not in (d / "cau_hinh.json").read_bytes()
         for n, u in enumerate(units, 1):
             assert (d / "lo" / f"{n:03d}.json").read_bytes() == ps.build_unit(DOC, u).user.encode("utf-8")
             assert (d / "lo" / f"{n:03d}.json").read_text(encoding="utf-8") == ps.build_unit(DOC, u).user  # cách sandbox_api đọc
@@ -313,6 +322,182 @@ def test_pattern_selection_nhap_writes_result_and_trace():
         before = (ra / f"pattern_selection_{DOC}.jsonl").read_text(encoding="utf-8")
         _run(["nhap", str(d), "--ra", str(ra)])  # chạy lại: cùng kết quả, không nhân dòng
         assert (ra / f"pattern_selection_{DOC}.jsonl").read_text(encoding="utf-8") == before
+
+
+# ---- A78
+def test_pattern_selection_q9_rejected_as_unknown_code():
+    b = _built("Hợp đồng", [], "Người lao động nghỉ việc.")
+    assert "Q9" not in ps.PATTERNS
+    r = ps.run_gates(b, {"muc": [{"mau": "Q9"}]})
+    assert r["trang_thai"] == "tu_choi" and r["cong_truot"] == 1 and "tập đóng" in r["ly_do"]
+
+
+def test_pattern_selection_q5_chi_khi_slot():
+    b = _built("Làm thêm", [], "Chỉ được làm thêm khi có sự đồng ý.")
+    # 1 Làm 2 thêm | 3 Chỉ 4 được 5 làm 6 thêm 7 khi 8 có 9 sự 10 đồng 11 ý.
+    r = ps.run_gates(b, {"muc": [{"mau": "Q5", "o": {"X": [[5, 6]], "chi_khi": [[8, 11]]}}]})
+    assert r["trang_thai"] == "ok" and r["chu_o"] == [{"mau": "Q5", "o": {"X": ["làm thêm"], "chi_khi": ["có sự đồng ý"]}}]
+    assert ps.run_gates(b, {"muc": [{"mau": "Q5", "o": {"X": [[5, 6]], "chi_khi": [[8, 11]], "W": [[8, 8]]}}]})["cong_truot"] == 1
+    assert ps.run_gates(b, {"muc": [{"mau": "Q1", "o": {"A": [[3, 3]], "X": [[5, 6]], "chi_khi": [[8, 11]]}}]})["cong_truot"] == 1  # chỉ Q5 có chi_khi
+
+
+def test_pattern_selection_ghi_chu_rules():
+    b = _built("Tiền thưởng", [], "Tiền thưởng bình quân là trung bình tiền thưởng.")
+    base = {"mau": "khac", "khoang": [[3, 6]]}
+    r = ps.run_gates(b, {"muc": [dict(base, ghi_chu="ngắn gọn")]})
+    assert r["trang_thai"] == "ok" and r["chu_o"][0]["ghi_chu"] == "ngắn gọn" and r["canh_bao"] == [] and r["muc"][0]["ghi_chu"] == "ngắn gọn"
+    long = " ".join(f"từ{i}" for i in range(25))
+    r = ps.run_gates(b, {"muc": [dict(base, ghi_chu=long)]})
+    assert r["trang_thai"] == "ok" and r["chu_o"][0]["ghi_chu"] == " ".join(f"từ{i}" for i in range(20)) and len(r["canh_bao"]) == 1
+    assert r["parse"]["muc"][0]["ghi_chu"] == long  # đầu ra thô giữ nguyên cho trace
+    assert ps.run_gates(b, {"muc": [dict(base, ghi_chu=" ".join(["x"] * 20))]})["canh_bao"] == []  # đúng 20 từ thì giữ
+    for bad in (5, ["a"], None):
+        r = ps.run_gates(b, {"muc": [dict(base, ghi_chu=bad)]})
+        assert r["trang_thai"] == "ok" and "ghi_chu" not in r["chu_o"][0] and "ghi_chu" not in r["muc"][0] and len(r["canh_bao"]) == 1, bad
+    assert ps.run_gates(b, {"muc": [dict(base, ghi_chu="x", lạ=1)]})["cong_truot"] == 1  # khoá lạ khác vẫn bị loại
+    assert ps.run_gates(b, {"muc": [{"mau": "Q5", "o": {"X": [[3, 6]]}, "ghi_chu": "x"}]})["cong_truot"] == 1  # chỉ khac có ghi_chu
+
+
+def test_pattern_selection_ownership_cau_dan_and_child():
+    # câu dẫn: [chu] kết thúc bằng ":"
+    b = _built("Quyền nghỉ", ["Người lao động có quyền nghỉ ốm:"], "Người lao động nghỉ không cần xin phép:")
+    # 1 Quyền 2 nghỉ | 3 Người 4 lao 5 động 6 có 7 quyền 8 nghỉ 9 ốm: | 10 Người 11 lao 12 động 13 nghỉ 14 không 15 cần 16 xin 17 phép:
+    assert ps.is_cau_dan(b)
+    # (a) Q4 có ô từ cau_dan: bỏ
+    q4 = {"mau": "Q4", "o": {"A": [[3, 5]], "Y": [[16, 17]], "Z": [[13, 13]]}}
+    r = ps.run_gates(b, {"muc": [q4, {"mau": "Q5", "o": {"X": [[13, 17]]}}]})
+    assert r["trang_thai"] == "ok" and [x["mau"] for x in r["muc_bo"]] == ["Q4"] and r["muc_bo"][0]["ly_do"] == "a"
+    assert [m["mau"] for m in r["chu_o"]] == ["Q5"]
+    # câu dẫn có mọi ô bắt buộc trong [chu]: giữ (Z tuỳ chọn ở cau_dan vẫn giữ)
+    ok = {"mau": "Q2", "o": {"A": [[10, 12]], "Y": [[16, 17]], "X": [[7, 8]]}}
+    r = ps.run_gates(b, {"muc": [ok]})
+    assert r["trang_thai"] == "ok" and r["muc_bo"] == []
+    # khong_quy_tac không bị luật sở hữu
+    assert ps.run_gates(b, {"muc": [{"mau": "khong_quy_tac"}]})["trang_thai"] == "ok"
+    # (b) con: mọi ô bắt buộc từ cau_dan, không ô nào từ [chu]
+    c = _built("Quyền nghỉ", ["Người lao động có quyền nghỉ ốm:"], "Có giấy chứng nhận.")
+    # 10 Có 11 giấy 12 chứng 13 nhận.
+    r = ps.run_gates(c, {"muc": [{"mau": "Q1", "o": {"A": [[3, 5]], "X": [[7, 8]], "Z": [[10, 13]]}}, {"mau": "Q5", "o": {"X": [[10, 13]]}}]})
+    assert r["trang_thai"] == "ok" and [(x["mau"], x["ly_do"]) for x in r["muc_bo"]] == [("Q1", "b")] and [m["mau"] for m in r["chu_o"]] == ["Q5"]
+    # (b) con có ít nhất một ô bắt buộc từ [chu]: giữ
+    r = ps.run_gates(c, {"muc": [{"mau": "Q1", "o": {"A": [[3, 5]], "X": [[10, 13]]}}]})
+    assert r["trang_thai"] == "ok" and r["muc_bo"] == []
+    # chỉ số Q11 vẫn đúng sau khi bỏ mục đứng trước
+    d = _built("Mức", ["Người lao động có quyền nghỉ ốm:"], "Nghỉ tối đa 5 ngày.")
+    # 1 Mức | 2 Người 3 lao 4 động 5 có 6 quyền 7 nghỉ 8 ốm: | 9 Nghỉ 10 tối 11 đa 12 5 13 ngày.
+    q11 = {"mau": "Q11", "o": {"X": [[9, 9]], "cum_so_sanh": [[10, 11]], "N": [[12, 12]], "don_vi": [[13, 13]]}}
+    r = ps.run_gates(d, {"muc": [{"mau": "Q1", "o": {"A": [[2, 4]], "X": [[7, 7]]}}, q11]})
+    assert r["trang_thai"] == "ok" and len(r["muc_bo"]) == 1 and r["chu_o"][0]["op"] == "<=" and r["chu_o"][0]["N"] == "5"
+
+
+def test_pattern_selection_ownership_all_dropped_is_bo_het():
+    c = _built("Quyền nghỉ", ["Người lao động có quyền nghỉ ốm:"], "Có giấy chứng nhận.")
+    r = ps.run_gates(c, {"muc": [{"mau": "Q1", "o": {"A": [[3, 5]], "X": [[7, 8]]}}]})
+    assert r["trang_thai"] == "bo_het" and r["muc"] == [] and r["chu_o"] == [] and [x["ly_do"] for x in r["muc_bo"]] == ["b"]
+    assert r["cong_truot"] is None and r["cong"][-1] == {"cong": 3, "dat": True}
+
+
+def test_pattern_selection_ownership_khac_needs_span_in_chu():
+    c = _built("Quyền nghỉ", ["Người lao động có quyền nghỉ ốm:"], "Có giấy chứng nhận.")
+    r = ps.run_gates(c, {"muc": [{"mau": "khac", "khoang": [[3, 5]]}]})
+    assert r["trang_thai"] == "bo_het" and r["muc_bo"][0]["mau"] == "khac"
+    r = ps.run_gates(c, {"muc": [{"mau": "khac", "khoang": [[3, 5], [10, 13]]}]})  # ít nhất một khoảng trong [chu]
+    assert r["trang_thai"] == "ok" and r["muc_bo"] == []
+    cd = _built("Quyền nghỉ", ["Người lao động có quyền nghỉ ốm:"], "Nghỉ trong các trường hợp sau:")
+    assert ps.run_gates(cd, {"muc": [{"mau": "khac", "khoang": [[3, 5]]}]})["muc_bo"][0]["ly_do"] == "a"  # câu dẫn
+    assert ps.run_gates(cd, {"muc": [{"mau": "khac", "khoang": [[10, 12]]}]})["trang_thai"] == "ok"
+
+
+def test_pattern_selection_exempt_flag_only_for_khong_quy_tac():
+    b = _built("Chính sách", [], "Nhà nước thực hiện theo Điều 16 và 50% số giờ.")
+    # 3 Nhà 4 nước 5 thực 6 hiện 7 theo 8 Điều 9 16 10 và 11 50% 12 số 13 giờ.  ("16" được che; "50%" vẫn bắt buộc)
+    assert ps.run_gates(b, {"muc": [{"mau": "khong_quy_tac"}]})["trang_thai"] == "ok"
+    old = ps.GATE3_EXEMPT_SLOTLESS
+    ps.GATE3_EXEMPT_SLOTLESS = False
+    try:
+        r = ps.run_gates(b, {"muc": [{"mau": "khong_quy_tac"}]})
+    finally:
+        ps.GATE3_EXEMPT_SLOTLESS = old
+    assert r["cong_truot"] == 3 and r["ly_do"].endswith("[11]"), r["ly_do"]
+    # mẫu có ô không được miễn dù cờ bật: thiếu 50% thì loại
+    assert ps.run_gates(b, {"muc": [{"mau": "Q5", "o": {"X": [[3, 7]]}}]})["cong_truot"] == 3
+
+
+def test_pattern_selection_gate3_masks_references_dates_docnos():
+    cases = [("Thực hiện theo Điều 35, 36 và 37 của Bộ luật.", True),
+             ("Thực hiện theo khoản 4 Điều 97 của Bộ luật.", True),
+             ("Thực hiện theo các khoản 1, 2, 3 Điều 34 của Bộ luật.", True),
+             ("Thực hiện từ ngày 18 tháng 6 năm 2012 trở đi.", True),
+             ("Thực hiện từ 18/06/2012 trở đi.", True),
+             ("Thực hiện theo Luật số 45/2019/QH14 hiện hành.", True),
+             ("Thực hiện theo Thông tư 11/2013/TT-BLĐTBXH hiện hành.", True),
+             ("Thực hiện theo điểm a khoản 1 Điều 5 của Luật.", True),
+             ("Thực hiện tối thiểu 50% số giờ làm việc.", False),
+             ("Thực hiện theo Điều 35 và 50% số giờ làm việc.", False)]
+    for chu, masked in cases:
+        b = _built("Tiêu đề", [], chu)
+        covered = ps.masked_tokens(b)
+        digits = [t[0] for t in b.chu if any(ch.isdigit() for ch in t[2])]
+        assert digits, chu
+        assert (set(digits) <= covered) == masked, (chu, digits, covered)
+        r = ps.run_gates(b, {"muc": [{"mau": "khac", "khoang": [[3, 4]]}]})  # chỉ phủ hai chữ đầu, không phủ số nào
+        assert (r["cong_truot"] == 3) == (not masked), (chu, r["cong_truot"], r["ly_do"])
+    b = _built("Tiêu đề", [], "Thực hiện tối thiểu 50% số giờ làm việc.")
+    # 3 Thực 4 hiện 5 tối 6 thiểu 7 50% 8 số: số ngoài dẫn chiếu vẫn bắt buộc, phủ thì qua
+    assert ps.run_gates(b, {"muc": [{"mau": "khac", "khoang": [[3, 6]]}]})["cong_truot"] == 3
+    assert ps.run_gates(b, {"muc": [{"mau": "khac", "khoang": [[3, 8]]}]})["trang_thai"] == "ok"
+
+
+def test_pattern_selection_list_units_skips_nodes_not_under_dieu():
+    doc = "ND_90-2019"
+    units, skipped = ps.list_units_ex(doc)
+    nodes = ps.load_nodes(doc)
+    assert skipped > 0 and ps.list_units(doc) == units
+    rest = [s for s, a in nodes.items() if "text" in a and s not in set(units)]
+    assert len(rest) == skipped and any(".PL_1.R1" in s for s in rest), rest[:3]
+    for u in units[:200]:
+        assert ps.build_unit(doc, u).total > 0  # không ném lỗi "không nằm dưới Điều nào"
+    assert ps.load_nodes(doc) is ps.load_nodes(doc)  # lru_cache
+
+
+def test_pattern_selection_xuat_over_ceiling_does_not_stop():
+    units = ["D16.K2", "D25.K1", "D35.K1", "D50"]
+    sizes = {u: ps.build_unit(DOC, u).total for u in units}
+    cap = sorted(sizes.values())[1]  # các đơn vị lớn hơn trần bị loại
+    old = ps.MAX_TOKENS_IN
+    ps.MAX_TOKENS_IN = cap
+    try:
+        with tempfile.TemporaryDirectory() as t:
+            d = Path(t) / "hc"
+            code, out = _run(["xuat", str(d), "--don-vi"] + units)
+            over = [(f"{DOC}.{u}", n) for u, n in sizes.items() if n > cap]
+            kept = [u for u in units if sizes[u] <= cap]
+            assert code == 0 and over and kept
+            tsv = (d / "vuot_tran.tsv").read_bytes()
+            assert b"\r" not in tsv
+            assert [tuple(x.split("\t")) for x in tsv.decode("utf-8").splitlines()] == [(u, str(n)) for u, n in over]
+            rows = [r.split("\t")[1] for r in (d / "ban_do.tsv").read_text(encoding="utf-8").splitlines()]
+            assert rows == [f"{DOC}.{u}" for u in kept] and len(list((d / "lo").iterdir())) == len(kept)
+            assert f"vượt trần {cap} âm tiết, đã loại khỏi hộp cát: {len(over)}" in out
+    finally:
+        ps.MAX_TOKENS_IN = old
+
+
+def test_pattern_selection_nhap_summary_and_no_cr():
+    units = ["D50", "D16.K2"]
+    with tempfile.TemporaryDirectory() as t:
+        d, ra = Path(t) / "hc", Path(t) / "ra"
+        _run(["xuat", str(d), "--don-vi"] + units)
+        (d / "out").mkdir()
+        good = {"muc": [{"mau": "Q1", "o": {"A": [[11, 14]], "X": [[16, 24]]}}]}
+        (d / "out" / "001.json").write_text(json.dumps(good, ensure_ascii=False), encoding="utf-8")
+        (d / "out" / "002.json").write_text(json.dumps({"muc": [{"mau": "Q9"}]}), encoding="utf-8")
+        (d / "nhat_ky.tsv").write_text("001\tmodel-thu\thigh\n002\tmodel-thu\thigh\n", encoding="utf-8")
+        code, out = _run(["nhap", str(d), "--ra", str(ra)])
+        assert code == 0 and "'ok': 1, 'tu_choi': 1, 'co_lap': 0, 'bo_het': 0" in out and "1/2 = 50.0%" in out and "model-thu" in out, out
+        assert "tổng 0 (a câu dẫn: 0, b" in out
+        for p in [ra / f"pattern_selection_{DOC}.jsonl"] + list((ra / "traces").iterdir()):
+            assert b"\r" not in p.read_bytes(), p
 
 
 if __name__ == "__main__":

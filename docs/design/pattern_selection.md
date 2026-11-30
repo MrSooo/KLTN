@@ -12,31 +12,31 @@ Trạng thái: **ĐÃ DUYỆT (chủ đề tài 30/11: "duyệt thẻ", A73)**; 
 - Cụm của Q6/Q7 do máy lấy lúc biên dịch: bước 1.5 chung (`exceptions_general_conditions_<doc>.jsonl` và cạnh `exception_of` nguồn `exceptions_general` trong `graph_edges.jsonl`) và 1.3 (`delegation_clauses.jsonl`, trường `phrase`). [ĐÃ CHẠY, đọc báo cáo] `exceptions_explicit_edges_BLLD_45-2019.jsonl` rỗng là đúng thiết kế: 45 trigger, 0 vào hai quy tắc tường minh, 45 chuyển sang ngoại lệ chung. Máy gióng cụm đó với khoảng âm tiết. Nếu một khoảng LLM chọn (thường là ô Z, điều kiện) chứa luôn cụm "trừ trường hợp quy định tại …" hay "theo quy định của Chính phủ" thì ngoại lệ bị mã hoá hai lần (một lần trong Z, một lần là `not ap_dung` của Q6 lúc biên dịch). Chủ đề tài chốt "cắt" (A73): máy CẮT phần chồng khỏi khoảng, giữ phần còn lại (khoảng có thể tách thành hai); mẫu và các ô khác giữ nguyên; chỉ khi một ô BẮT BUỘC mất hết chữ thì đơn vị trượt cổng và bị cô lập (không tự thành `khac`).  `[CHƯA ĐO]` việc gióng cụm trên dữ liệu thật.
 
 **Đầu ra** (mỗi dòng của kết quả một đơn vị; trường nào cũng có bước sau dùng):
-`{ma_don_vi, muc: [{mau, o: {ten_o: [[dau, cuoi], ...]}}], ...}` (`khac`: `khoang: [[dau, cuoi], ...]`). Tối đa **4** mục (chủ đề tài chốt, A72; trần 3 sát: trong mẫu 60 dòng có 42 dòng 1 mã, 12 dòng 2 mã, 6 dòng 3 mã, không dòng 4, `..._agent_goc.tsv`, `[ĐÃ CHẠY]`).
+`{ma_don_vi, muc: [{mau, o: {ten_o: [[dau, cuoi], ...]}}], ...}` (`khac`: `khoang: [[dau, cuoi], ...]` và `ghi_chu` tuỳ chọn, tối đa 20 từ, chỉ để người duyệt, A78). Tối đa **4** mục (chủ đề tài chốt, A72; trần 3 sát: trong mẫu 60 dòng có 42 dòng 1 mã, 12 dòng 2 mã, 6 dòng 3 mã, không dòng 4, `..._agent_goc.tsv`, `[ĐÃ CHẠY]`).
 
 | Mẫu | Ô bắt buộc | Ô tuỳ chọn | Bước sau dùng |
 |---|---|---|---|
 | Q1 | A (chủ thể), X (hành vi) | Z (điều kiện) | lắp `duoc(A,X) :- Z` |
 | Q2 | A, Y (nghĩa vụ) | X (hành vi kích hoạt), Z | lắp `phai(A,Y) :- thuc_hien(A,X), Z` |
 | Q4 | A, Y, Z | | `-phai(A,Y) :- Z` |
-| Q5 | X `[chờ xác nhận]` | A, Z (hay "chỉ được X khi Y") | `cam(A,X) :- Z` ("cấm X" không có chủ thể) |
-| Q9 | không | | không (nội dung ở đơn vị con) `[chờ xác nhận]` |
+| Q5 | X | A, Z, `chi_khi` (Y của "chỉ được X khi Y") | `cam(A,X) :- Z, not chi_khi` ("cấm X" không có chủ thể) |
 | Q8 | thuat_ngu, dinh_nghia | | khái niệm loại kết luận |
 | Q10 (sự kiện → trạng thái) | D, S, E | | `trang_thai(D,S) :- E` |
 | Q11 (mức số) | X, cum_so_sanh, N, don_vi | T (mốc), Z | `muc(X,Op,N,don_vi) :- Z` |
-| `khac` | danh sách khoảng, không ô (A71) | ghi chú | chọn khái niệm (thẻ A3) |
-| `khong_quy_tac` | không | | không |
+| `khac` | danh sách khoảng, không ô (A71) | `ghi_chu` | chọn khái niệm (thẻ A3) |
+| `khong_quy_tac` (gồm Q9 cũ: câu dẫn chỉ giới thiệu danh sách) | không | | không |
 
-Mã: Q10, Q11 (đặt ở `QUY_UOC.md`, A72; tên cũ `TT`, `MS` chỉ còn ở bản đánh mẫu A70). `Op` KHÔNG do LLM chọn: máy ánh xạ `cum_so_sanh` qua từ điển cố định ("không quá", "tối đa" → `<=`; "ít nhất", "tối thiểu", "không thấp hơn" → `>=`; "đúng" → `=`); ngoài từ điển thì cổng loại. `N` do máy đọc chữ số trong khoảng.
+Mã: Q10, Q11 (đặt ở `QUY_UOC.md`, A72; tên cũ `TT`, `MS` chỉ còn ở bản đánh mẫu A70). `Op` KHÔNG do LLM chọn: máy ánh xạ `cum_so_sanh` qua từ điển cố định ("không quá", "không được quá", "không vượt quá", "tối đa", "trở xuống" → `<=`; "ít nhất", "tối thiểu", "không thấp hơn", "không ít hơn", "trở lên" → `>=`; "đúng" → `=`); ngoài từ điển thì cổng loại. `N` do máy đọc chữ số trong khoảng.
 
 **Ai làm:** LLM chọn mẫu và khoảng; máy tách, kiểm, lấy chữ. Không người trong vòng (người chỉ duyệt mẫu, mục Số đo).
 
-**Nếu LLM:** tác vụ duy nhất: chọn mẫu và khoảng cho một đơn vị. Prompt `<đường dẫn chưa tạo>`, phiên bản dự kiến `chon-mau-1`; **chưa soạn chữ**. Quy trình: thẻ này duyệt → agent soạn prompt dưới dạng diff → chủ đề tài duyệt → viết mã → thử 5 đơn vị qua hộp cát ckey (`deepseek-v4.1-flash`, không `--llm live`), in trace, chờ chủ đề tài đọc → mới chạy cả Chương III. Suy nghĩ ngầm đặt thấp nhất (AGENT_RULES 4.6). Trần `[ĐỀ XUẤT]`, chốt sau lần thử 5 đơn vị (QD-019): vào ≤ 400 token cách trắng (BLLĐ nay lớn nhất 273, p99 205, 0 đơn vị vượt 400, `[ĐÃ CHẠY]` trên 954 đơn vị có chữ); ra ≤ 1.000 token. Đơn vị vượt trần vào: DỪNG và báo (không chia giữa đơn vị, vì phá "một đơn vị một lời gọi"). Phát hiện cụt bằng `stop_reason` (`llm_client` đã loại mọi giá trị khác `end_turn`); cụt thì hỏi lại đúng một lần, rồi cô lập đơn vị. Trace chỉ ghi tên model (A66), không raw response.
+**Nếu LLM:** tác vụ duy nhất: chọn mẫu và khoảng cho một đơn vị. Prompt `src/prompts/pattern_selection.txt`, phiên bản `chon-mau-2` (hằng `PROMPT_VERSION` trong mã; `chon-mau-1` chưa chạy lần nào, nâng vì đợt làm rõ A78). Quy trình đã làm: thẻ duyệt → prompt diff → duyệt → mã → thử 9 đơn vị qua hộp cát ckey (`deepseek-v4.1-flash`, không `--llm live`), trace ở `docs/run_reports/pattern_selection/trial/`; chạy toàn kho do chủ đề tài chạy ở máy nhà (A78). Suy nghĩ ngầm đặt thấp nhất (AGENT_RULES 4.6). Trần `[ĐỀ XUẤT]`, chốt sau lần thử 5 đơn vị (QD-019): vào ≤ 400 token cách trắng (BLLĐ nay lớn nhất 273, p99 205, 0 đơn vị vượt 400, `[ĐÃ CHẠY]` trên 954 đơn vị có chữ); ra ≤ 1.000 token. Đơn vị vượt trần vào: BỎ khỏi lô, ghi `vuot_tran.tsv`, chạy tiếp phần còn lại (A78: không dừng cả văn bản; không chia giữa đơn vị vì phá "một đơn vị một lời gọi"). Phát hiện cụt bằng `stop_reason` (`llm_client` đã loại mọi giá trị khác `end_turn`); cụt thì hỏi lại đúng một lần, rồi cô lập đơn vị. Trace chỉ ghi tên model (A66), không raw response.
 
 **Cổng** (tất cả là kiểm HÌNH DẠNG, không kiểm nghĩa; qua cổng KHÔNG có nghĩa là đúng). Thứ tự cố định (A74; cắt Q6/Q7 phải đứng SAU cổng phủ số, vì 11/17 đơn vị Chương III có cạnh Q6 mang chữ số trong cụm, ví dụ "Điều 29"; `[ĐÃ CHẠY]` đếm từ `graph_edges.jsonl`):
-1. JSON đúng lược đồ; `mau` thuộc tập đóng; `khong_quy_tac`, Q9 không đi cùng mẫu khác.
+1. JSON đúng lược đồ; `mau` thuộc tập đóng (Q9 không còn là mã LLM chọn); `khong_quy_tac` không đi cùng mẫu khác; `ghi_chu` quá 20 từ thì cắt và cảnh báo.
 2. Khoảng hợp lệ: `dau <= cuoi`, nằm trong chữ, KHÔNG vắt qua hai phần (`nguon` do máy suy); ô bắt buộc có mặt.
-3. Cụm so sánh của Q11 thuộc từ điển; mọi chữ số trong đơn vị rơi vào ít nhất một khoảng (kiểm trên khoảng THÔ của LLM, trước khi cắt).
+3. Cụm so sánh của Q11 thuộc từ điển; mọi chữ số trong đơn vị rơi vào ít nhất một khoảng (kiểm trên khoảng THÔ của LLM, trước khi cắt), TRỪ số nằm trong dẫn chiếu Điều/khoản/điểm, ngày hay số hiệu văn bản (máy che, A78; 1.2 `refers_to` đã giữ dẫn chiếu). `khong_quy_tac` được miễn cổng này.
+3b. Sở hữu nội dung (A78): câu dẫn (chữ kết thúc ":") chỉ giữ mục khi mọi ô bắt buộc lấy từ [chu] của nó; đơn vị khác chỉ giữ mục khi ít nhất một ô bắt buộc lấy từ [chu] của nó (`khac`: ít nhất một khoảng trong [chu]); mục không qua bị bỏ, ghi `muc_bo` và đếm; bỏ hết thì trạng thái `bo_het`, không tự thành `khong_quy_tac`.
 4. Máy cắt phần chồng cụm Q6/Q7 khỏi khoảng (A73).
 5. Ô bắt buộc còn chữ sau khi cắt; không còn thì cô lập đơn vị.
 6. Lấy chữ (cắt dấu câu cuối token).
@@ -44,7 +44,7 @@ Phủ chữ chỉ là số đo, không là cổng. Có phủ định ("không", 
 
 **Khi trượt:** đơn vị trượt bị cô lập (không vào bước lắp), ghi lý do cổng; báo tỉ lệ. Dừng và hỏi khi trượt cổng > 20%, cụt > 10%, hoặc tuyến lỗi quá 2 lần liên tiếp (AGENT_RULES mục 10).
 
-**Số đo** (ghi trước khi chạy, ba lần chạy trên Chương III, báo cả ba số):
+**Số đo** (A78: MỘT lần chạy toàn kho do chủ đề tài chạy ở máy nhà; đo nhiễu ba lần và duyệt mẫu bằng người thuộc đợt sau khi có KB, cùng đợt sửa prompt và thêm mẫu duy nhất; AGENT_RULES 6.2 vì thế được hoãn có chủ đích, báo mọi số là "một lần chạy"):
 - tỉ lệ trượt cổng, tỉ lệ cụt, tỉ lệ `khac` (chỉ BÁO, không dừng vì `khac` vẫn đóng góp khái niệm, A71-A72); số khoảng bị cắt vì chồng Q6/Q7; chi phí token.
 - nghĩa: người duyệt mẫu có seed, xem (chữ đơn vị, mẫu, chữ của từng ô), đánh sai/đúng; tỉ lệ sai là số đo nghĩa của bước QD-017: chủ đề tài chọn "sai càng thấp càng tốt", CHƯA có con số ngưỡng (A72): báo số, không có phán "đạt/không đạt"; muốn phán thì phải có số đặt trước khi chạy (AGENT_RULES 6.1).
 - Bảng 69 dòng ở A70 do LLM nháp, người duyệt: chủ đề tài chốt chỉ dùng THAM KHẢO, "không là chân lý" (A72); không làm chuẩn độ chính xác, không dùng để sửa prompt theo từng câu (AGENT_RULES 2.3).

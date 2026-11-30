@@ -8,25 +8,27 @@ BẢNG MẪU
 - Q1  "A có quyền X [khi Z]". Ô: A chủ thể, X hành vi mà chủ thể có quyền làm, Z điều kiện (tuỳ chọn).
 - Q2  "A phải Y [khi Z]" hay "... nhưng phải Y". Ô: A, Y nghĩa vụ, X hành vi kích hoạt nghĩa vụ (tuỳ chọn), Z (tuỳ chọn).
 - Q4  "A không cần Y trong trường hợp Z". Ô: A, Y, Z.
-- Q5  "A không được X" hay "cấm X" (kể cả "chỉ được X khi Y"). Ô: X hành vi bị cấm; A, Z (tuỳ chọn).
+- Q5  "A không được X" hay "cấm X". Ô: X hành vi bị cấm; A, Z điều kiện (tuỳ chọn). Nếu chữ là "chỉ được X khi Y": X hành vi, chi_khi là Y (tuỳ chọn, dùng thay Z).
 - Q8  Định nghĩa "X là ...". Ô: thuat_ngu, dinh_nghia.
-- Q9  Câu dẫn chỉ giới thiệu một danh sách, tự nó không nêu quyền hay nghĩa vụ. Không có ô.
 - Q10 Sự kiện dẫn tới trạng thái pháp lý (chấm dứt, tạm hoãn, hết hiệu lực, vô hiệu, có hiệu lực) trong trường hợp E. Ô: D đối tượng, S trạng thái, E sự kiện.
-- Q11 Mức số: "không quá / tối đa / ít nhất / không thấp hơn / đúng N <đơn vị>". Ô: X đại lượng bị giới hạn, cum_so_sanh chữ so sánh, N con số, don_vi đơn vị, T mốc (tuỳ chọn), Z điều kiện (tuỳ chọn).
-- khong_quy_tac  Đơn vị không đặt quy tắc: chính sách, giao cơ quan khác quy định, liệt kê nội dung, cơ cấu tổ chức. Không có ô.
-- khac  Có quy tắc nhưng không mẫu nào ở trên diễn đạt đủ nghĩa chữ (ví dụ công thức tính). Không có ô; chỉ liệt kê khoảng của các cụm danh từ và con số chính của đơn vị.
+- Q11 Mức số: "không quá / không được quá / không vượt quá / tối đa / ít nhất / tối thiểu / không thấp hơn / không ít hơn / trở lên / trở xuống / đúng N <đơn vị>". Ô: X đại lượng bị giới hạn, cum_so_sanh chữ so sánh, N con số, don_vi đơn vị, T mốc (tuỳ chọn), Z điều kiện (tuỳ chọn).
+- khong_quy_tac  Đơn vị không đặt quy tắc: câu dẫn chỉ giới thiệu một danh sách, chính sách, giao cơ quan khác quy định, liệt kê nội dung, cơ cấu tổ chức. Không có ô.
+- khac  Có quy tắc nhưng không mẫu nào ở trên diễn đạt đủ nghĩa chữ (ví dụ công thức tính). Không có ô; chỉ liệt kê khoảng của các cụm danh từ và con số chính của đơn vị, kèm ghi_chu (tuỳ chọn, tối đa 20 từ) nói vì sao không mẫu nào đủ.
 
 LUẬT
 1. Chỉ dựa vào chữ được đưa. Không suy hệ quả từ Điều khác, không dùng hiểu biết ngoài. Nếu không mẫu nào diễn đạt đúng nghĩa chữ thì chọn khac; đừng ép nghĩa cho khớp mẫu.
 2. Một khoảng là [dau, cuoi]: số thứ tự âm tiết đầu và cuối, tính cả hai đầu, nằm gọn trong MỘT phần ([tieu_de], một dòng [cau_dan], hay [chu]). Một ô có thể nhận nhiều khoảng.
 3. Không viết lại chữ, không thêm ô ngoài bảng. Không dùng chữ số thứ tự của dòng [cau_dan] thay cho số âm tiết.
 4. Mọi con số xuất hiện trong đơn vị phải nằm trong ít nhất một khoảng.
-5. Đơn vị có thể khớp nhiều mẫu cùng lúc (ví dụ Q1 và Q2). Câu dẫn tự nêu quyền hay nghĩa vụ ("có quyền X nhưng phải báo trước như sau:") thì chọn Q1, Q2 chứ không chọn Q9.
+5. Đơn vị có thể khớp nhiều mẫu cùng lúc (ví dụ Q1 và Q2). Câu dẫn tự nêu quyền hay nghĩa vụ ("có quyền X nhưng phải báo trước như sau:") thì chọn Q1, Q2 chứ không chọn khong_quy_tac.
 6. Tiêu đề kiểu "Quyền và nghĩa vụ ..." mà chữ đơn vị chỉ là động từ trần thì chọn khac.
+7. Câu dẫn là đơn vị có [chu] kết thúc bằng dấu hai chấm. Câu dẫn chỉ nhận một mẫu khi RIÊNG [chu] của nó điền đủ mọi ô bắt buộc của mẫu đó; không thì chọn khong_quy_tac (nội dung của nó do các đơn vị con mang).
+8. Đơn vị không phải câu dẫn chỉ nhận một mẫu khi ít nhất một ô bắt buộc lấy từ [chu] của chính nó; các ô khác được lấy từ [tieu_de] hay [cau_dan]. Với khac, ít nhất một khoảng phải nằm trong [chu].
+9. Chữ "được": "được" chỉ quyền hưởng ("được trả lương") là Q1. "Không được" kèm động từ bị động mô tả một tình huống ("không được bố trí đúng công việc") là điều kiện của quy tắc khác (ô Z), không phải Q5. "Không được quá N" là Q11.
 
 ĐẦU RA. Chỉ một đối tượng JSON, không chữ nào khác:
 {"muc":[{"mau":"<mã>","o":{"<tên ô>":[[dau,cuoi],...]}}]}
-Với khac: {"mau":"khac","khoang":[[dau,cuoi],...]}. Với Q9 và khong_quy_tac: {"mau":"<mã>"}.
+Với khac: {"mau":"khac","khoang":[[dau,cuoi],...],"ghi_chu":"<tuỳ chọn>"}. Với khong_quy_tac: {"mau":"khong_quy_tac"}.
 
 VÍ DỤ (tổng hợp, chỉ để minh hoạ cách chỉ khoảng; không phải đơn vị thật; các mẫu khác theo bảng trên)
 
@@ -54,4 +56,4 @@ Trả lời: {"muc":[{"mau":"Q11","o":{"X":[[5,8]],"cum_so_sanh":[[9,10]],"N":[[
 Ví dụ 5 (khac, có quy tắc nhưng không mẫu nào diễn đạt đủ (công thức tính): vẫn chỉ các cụm danh từ và con số chính):
 [tieu_de] 1:Tiền 2:thưởng
 [chu] 3:Tiền 4:thưởng 5:bình 6:quân 7:là 8:trung 9:bình 10:tiền 11:thưởng 12:của 13:06 14:tháng 15:liền 16:kề 17:trước 18:thời 19:điểm 20:nghỉ 21:việc.
-Trả lời: {"muc":[{"mau":"khac","khoang":[[3,6],[8,16],[18,21]]}]}
+Trả lời: {"muc":[{"mau":"khac","khoang":[[3,6],[8,16],[18,21]],"ghi_chu":"công thức tính trung bình, không mẫu nào"}]}

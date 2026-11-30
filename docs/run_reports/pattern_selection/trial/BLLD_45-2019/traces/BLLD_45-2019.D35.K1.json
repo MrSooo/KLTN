@@ -1,0 +1,127 @@
+{
+ "ma_don_vi": "BLLD_45-2019.D35.K1",
+ "prompt_version": "chon-mau-2",
+ "tokenizer_version": "tach-cach-trang-1",
+ "model": "deepseek-v4.1-flash",
+ "dau_vao": "[tieu_de] 1:Quyền 2:đơn 3:phương 4:chấm 5:dứt 6:hợp 7:đồng 8:lao 9:động 10:của 11:người 12:lao 13:động\n[chu] 14:Người 15:lao 16:động 17:có 18:quyền 19:đơn 20:phương 21:chấm 22:dứt 23:hợp 24:đồng 25:lao 26:động 27:nhưng 28:phải 29:báo 30:trước 31:cho 32:người 33:sử 34:dụng 35:lao 36:động 37:như 38:sau:",
+ "dau_ra_tho": {
+  "muc": [
+   {
+    "mau": "Q1",
+    "o": {
+     "A": [
+      [
+       14,
+       16
+      ]
+     ],
+     "X": [
+      [
+       19,
+       26
+      ]
+     ]
+    }
+   },
+   {
+    "mau": "Q2",
+    "o": {
+     "A": [
+      [
+       14,
+       16
+      ]
+     ],
+     "Y": [
+      [
+       28,
+       36
+      ]
+     ],
+     "X": [
+      [
+       19,
+       26
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ "parse": {
+  "muc": [
+   {
+    "mau": "Q1",
+    "o": {
+     "A": [
+      [
+       14,
+       16
+      ]
+     ],
+     "X": [
+      [
+       19,
+       26
+      ]
+     ]
+    }
+   },
+   {
+    "mau": "Q2",
+    "o": {
+     "A": [
+      [
+       14,
+       16
+      ]
+     ],
+     "Y": [
+      [
+       28,
+       36
+      ]
+     ],
+     "X": [
+      [
+       19,
+       26
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ "cong": [
+  {
+   "cong": 1,
+   "dat": true
+  },
+  {
+   "cong": 2,
+   "dat": true
+  },
+  {
+   "cong": 3,
+   "dat": true
+  },
+  {
+   "cong": 4,
+   "dat": true
+  },
+  {
+   "cong": 5,
+   "dat": true
+  },
+  {
+   "cong": 6,
+   "dat": true
+  }
+ ],
+ "gion": [],
+ "khong_gion": [],
+ "da_cat": [],
+ "muc_bo": [],
+ "canh_bao": [],
+ "trang_thai": "ok"
+}

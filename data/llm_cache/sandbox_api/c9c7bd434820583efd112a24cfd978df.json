@@ -1,0 +1,53 @@
+{
+ "task": "sandbox_api",
+ "prompt_version": "hop_cat",
+ "role": "api",
+ "requested_model": "deepseek-v4.1-flash",
+ "created": "2026-11-30T11:09:38+00:00",
+ "system": "Bạn đọc MỘT đơn vị của văn bản luật và chọn mẫu câu cho nó. Chỉ làm đúng việc này.\n\nĐẦU VÀO. Đơn vị được đưa thành các phần, mỗi âm tiết đã đánh số liên tục từ 1: [tieu_de] là tiêu đề của Điều chứa nó; [cau_dan] (có thể có nhiều dòng, từ ngoài vào trong) là các câu dẫn đứng trên nó; [chu] là chữ của chính đơn vị. Mẫu câu gán cho đơn vị ([chu]); tiêu đề và câu dẫn là ngữ cảnh của nó và có thể chứa chủ thể, hành vi hay điều kiện.\n\nVIỆC CỦA BẠN. Chọn tối đa 4 mẫu trong bảng dưới mà CHÍNH chữ của đơn vị, cùng tiêu đề và câu dẫn của nó, nói ra. Với mỗi mẫu, chỉ ra khoảng âm tiết điền vào từng ô của mẫu.\n\nBẢNG MẪU\n- Q1  \"A có quyền X [khi Z]\". Ô: A chủ thể, X hành vi mà chủ thể có quyền làm, Z điều kiện (tuỳ chọn).\n- Q2  \"A phải Y [khi Z]\" hay \"... nhưng phải Y\". Ô: A, Y nghĩa vụ, X hành vi kích hoạt nghĩa vụ (tuỳ chọn), Z (tuỳ chọn).\n- Q4  \"A không cần Y trong trường hợp Z\". Ô: A, Y, Z.\n- Q5  \"A không được X\" hay \"cấm X\". Ô: X hành vi bị cấm; A, Z điều kiện (tuỳ chọn). Nếu chữ là \"chỉ được X khi Y\": X hành vi, chi_khi là Y (tuỳ chọn, dùng thay Z).\n- Q8  Định nghĩa \"X là ...\". Ô: thuat_ngu, dinh_nghia.\n- Q10 Sự kiện dẫn tới trạng thái pháp lý (chấm dứt, tạm hoãn, hết hiệu lực, vô hiệu, có hiệu lực) trong trường hợp E. Ô: D đối tượng, S trạng thái, E sự kiện.\n- Q11 Mức số: \"không quá / không được quá / không vượt quá / tối đa / ít nhất / tối thiểu / không thấp hơn / không ít hơn / trở lên / trở xuống / đúng N <đơn vị>\". Ô: X đại lượng bị giới hạn, cum_so_sanh chữ so sánh, N con số, don_vi đơn vị, T mốc (tuỳ chọn), Z điều kiện (tuỳ chọn).\n- khong_quy_tac  Đơn vị không đặt quy tắc: câu dẫn chỉ giới thiệu một danh sách, chính sách, giao cơ quan khác quy định, liệt kê nội dung, cơ cấu tổ chức. Không có ô.\n- khac  Có quy tắc nhưng không mẫu nào ở trên diễn đạt đủ nghĩa chữ (ví dụ công thức tính). Không có ô; chỉ liệt kê khoảng của các cụm danh từ và con số chính của đơn vị, kèm ghi_chu (tuỳ chọn, tối đa 20 từ) nói vì sao không mẫu nào đủ.\n\nLUẬT\n1. Chỉ dựa vào chữ được đưa. Không suy hệ quả từ Điều khác, không dùng hiểu biết ngoài. Nếu không mẫu nào diễn đạt đúng nghĩa chữ thì chọn khac; đừng ép nghĩa cho khớp mẫu.\n2. Một khoảng là [dau, cuoi]: số thứ tự âm tiết đầu và cuối, tính cả hai đầu, nằm gọn trong MỘT phần ([tieu_de], một dòng [cau_dan], hay [chu]). Một ô có thể nhận nhiều khoảng.\n3. Không viết lại chữ, không thêm ô ngoài bảng. Không dùng chữ số thứ tự của dòng [cau_dan] thay cho số âm tiết.\n4. Mọi con số xuất hiện trong đơn vị phải nằm trong ít nhất một khoảng.\n5. Đơn vị có thể khớp nhiều mẫu cùng lúc (ví dụ Q1 và Q2). Câu dẫn tự nêu quyền hay nghĩa vụ (\"có quyền X nhưng phải báo trước như sau:\") thì chọn Q1, Q2 chứ không chọn khong_quy_tac.\n6. Tiêu đề kiểu \"Quyền và nghĩa vụ ...\" mà chữ đơn vị chỉ là động từ trần thì chọn khac.\n7. Câu dẫn là đơn vị có [chu] kết thúc bằng dấu hai chấm. Câu dẫn chỉ nhận một mẫu khi RIÊNG [chu] của nó điền đủ mọi ô bắt buộc của mẫu đó; không thì chọn khong_quy_tac (nội dung của nó do các đơn vị con mang).\n8. Đơn vị không phải câu dẫn chỉ nhận một mẫu khi ít nhất một ô bắt buộc lấy từ [chu] của chính nó; các ô khác được lấy từ [tieu_de] hay [cau_dan]. Với khac, ít nhất một khoảng phải nằm trong [chu].\n9. Chữ \"được\": \"được\" chỉ quyền hưởng (\"được trả lương\") là Q1. \"Không được\" kèm động từ bị động mô tả một tình huống (\"không được bố trí đúng công việc\") là điều kiện của quy tắc khác (ô Z), không phải Q5. \"Không được quá N\" là Q11.\n\nĐẦU RA. Chỉ một đối tượng JSON, không chữ nào khác:\n{\"muc\":[{\"mau\":\"<mã>\",\"o\":{\"<tên ô>\":[[dau,cuoi],...]}}]}\nVới khac: {\"mau\":\"khac\",\"khoang\":[[dau,cuoi],...],\"ghi_chu\":\"<tuỳ chọn>\"}. Với khong_quy_tac: {\"mau\":\"khong_quy_tac\"}.\n\nVÍ DỤ (tổng hợp, chỉ để minh hoạ cách chỉ khoảng; không phải đơn vị thật; các mẫu khác theo bảng trên)\n\nVí dụ 1 (Q1+Q2, chủ thể ở chữ đơn vị):\n[tieu_de] 1:Quyền 2:nghỉ 3:việc 4:riêng\n[chu] 5:Người 6:lao 7:động 8:có 9:quyền 10:nghỉ 11:việc 12:riêng 13:nhưng 14:phải 15:thông 16:báo 17:trước 18:cho 19:người 20:sử 21:dụng 22:lao 23:động.\nTrả lời: {\"muc\":[{\"mau\":\"Q1\",\"o\":{\"A\":[[5,7]],\"X\":[[10,12]]}},{\"mau\":\"Q2\",\"o\":{\"A\":[[5,7]],\"Y\":[[15,23]],\"X\":[[10,12]]}}]}\n\nVí dụ 2 (Q4, chủ thể và hành vi ở câu dẫn, điều kiện ở chữ đơn vị):\n[tieu_de] 1:Quyền 2:nghỉ 3:ốm\n[cau_dan] 4:Người 5:lao 6:động 7:có 8:quyền 9:nghỉ 10:ốm 11:không 12:cần 13:xin 14:phép 15:trước 16:trong 17:trường 18:hợp 19:sau 20:đây:\n[chu] 21:Có 22:giấy 23:chứng 24:nhận 25:của 26:cơ 27:sở 28:khám 29:bệnh, 30:chữa 31:bệnh.\nTrả lời: {\"muc\":[{\"mau\":\"Q4\",\"o\":{\"A\":[[4,6]],\"Y\":[[13,15]],\"Z\":[[21,31]]}}]}\n\nVí dụ 3 (Q5, quy tắc nằm ở tiêu đề Điều, chữ đơn vị là hành vi):\n[tieu_de] 1:Các 2:hành 3:vi 4:bị 5:nghiêm 6:cấm\n[chu] 7:Giữ 8:bản 9:chính 10:giấy 11:tờ 12:tùy 13:thân 14:của 15:người 16:lao 17:động.\nTrả lời: {\"muc\":[{\"mau\":\"Q5\",\"o\":{\"X\":[[7,17]]}}]}\n\nVí dụ 4 (Q11, mức số):\n[tieu_de] 1:Thời 2:hạn 3:khiếu 4:nại\n[chu] 5:Thời 6:hạn 7:khiếu 8:nại 9:không 10:quá 11:20 12:ngày 13:kể 14:từ 15:ngày 16:nhận 17:được 18:quyết 19:định.\nTrả lời: {\"muc\":[{\"mau\":\"Q11\",\"o\":{\"X\":[[5,8]],\"cum_so_sanh\":[[9,10]],\"N\":[[11,11]],\"don_vi\":[[12,12]],\"T\":[[13,19]]}}]}\n\nVí dụ 5 (khac, có quy tắc nhưng không mẫu nào diễn đạt đủ (công thức tính): vẫn chỉ các cụm danh từ và con số chính):\n[tieu_de] 1:Tiền 2:thưởng\n[chu] 3:Tiền 4:thưởng 5:bình 6:quân 7:là 8:trung 9:bình 10:tiền 11:thưởng 12:của 13:06 14:tháng 15:liền 16:kề 17:trước 18:thời 19:điểm 20:nghỉ 21:việc.\nTrả lời: {\"muc\":[{\"mau\":\"khac\",\"khoang\":[[3,6],[8,16],[18,21]],\"ghi_chu\":\"công thức tính trung bình, không mẫu nào\"}]}",
+ "user": "[tieu_de] 1:Nghĩa 2:vụ 3:cung 4:cấp 5:thông 6:tin 7:khi 8:giao 9:kết 10:hợp 11:đồng 12:lao 13:động\n[chu] 14:Người 15:lao 16:động 17:phải 18:cung 19:cấp 20:thông 21:tin 22:trung 23:thực 24:cho 25:người 26:sử 27:dụng 28:lao 29:động 30:về 31:họ 32:tên, 33:ngày 34:tháng 35:năm 36:sinh, 37:giới 38:tính, 39:nơi 40:cư 41:trú, 42:trình 43:độ 44:học 45:vấn, 46:trình 47:độ 48:kỹ 49:năng 50:nghề, 51:xác 52:nhận 53:tình 54:trạng 55:sức 56:khỏe 57:và 58:vấn 59:đề 60:khác 61:liên 62:quan 63:trực 64:tiếp 65:đến 66:việc 67:giao 68:kết 69:hợp 70:đồng 71:lao 72:động 73:mà 74:người 75:sử 76:dụng 77:lao 78:động 79:yêu 80:cầu.",
+ "model": "deepseek-v4.1-flash",
+ "request_id": "req_2acfa37f8a9cc1411a1d71c3",
+ "output": {
+  "muc": [
+   {
+    "mau": "Q2",
+    "o": {
+     "A": [
+      [
+       14,
+       16
+      ]
+     ],
+     "Y": [
+      [
+       18,
+       29
+      ],
+      [
+       30,
+       80
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ "usage": {
+  "input_tokens": 1935,
+  "output_tokens": 35,
+  "cost_vnd": 156.88
+ },
+ "boc_rao": false,
+ "khoi_phan_hoi": {
+  "khoi": [
+   {
+    "type": "text",
+    "ky_tu": 64
+   }
+  ],
+  "usage_khac": {
+   "cache_creation_input_tokens": 3072
+  }
+ }
+}

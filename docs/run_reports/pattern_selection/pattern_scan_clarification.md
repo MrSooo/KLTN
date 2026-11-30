@@ -1,6 +1,6 @@
 # QUY_UOC v1: làm rõ (không thêm mẫu)
 
-Trạng thái: **ĐỀ XUẤT, chờ chủ đề tài duyệt một lần** (30/11, sau khi advisor rà bộ quy ước). Tài liệu tạm: sau khi duyệt, nội dung chuyển vào `.claude/QUY_UOC.md` (mục làm rõ + dòng lịch sử), thẻ `pattern_selection.md`, prompt và mã; rồi xoá file này. Mọi trích dẫn dưới đây chép từ file gốc; chưa có LLM nào chạy với prompt này.
+Trạng thái: **ĐÃ DUYỆT ở A78 ("vá A"), nội dung đã chuyển vào `.claude/QUY_UOC.md` mục 4b**; file này giữ lại làm báo cáo quét toàn kho (mục 6 đến 8). Trạng thái cũ: ĐỀ XUẤT, chờ chủ đề tài duyệt một lần (30/11, sau khi advisor rà bộ quy ước). Tài liệu tạm: sau khi duyệt, nội dung chuyển vào `.claude/QUY_UOC.md` (mục làm rõ + dòng lịch sử), thẻ `pattern_selection.md`, prompt và mã; rồi xoá file này. Mọi trích dẫn dưới đây chép từ file gốc; chưa có LLM nào chạy với prompt này.
 
 ## 1. Câu dẫn: ai giữ nội dung của nó? (chặn lần thử)
 - `QUY_UOC.md` nguyên tắc 1: "Mỗi đơn vị chỉ mã hoá điều chính chữ của nó nói, kể cả câu dẫn và tiêu đề Điều của nó." Đọc theo chữ thì con cái mã hoá lại luật của câu dẫn.

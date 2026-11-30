@@ -1,0 +1,168 @@
+{
+ "ma_don_vi": "BLLD_45-2019.D35.K2.a",
+ "prompt_version": "chon-mau-2",
+ "tokenizer_version": "tach-cach-trang-1",
+ "model": "deepseek-v4.1-flash",
+ "dau_vao": "[tieu_de] 1:Quyền 2:đơn 3:phương 4:chấm 5:dứt 6:hợp 7:đồng 8:lao 9:động 10:của 11:người 12:lao 13:động\n[cau_dan] 14:Người 15:lao 16:động 17:có 18:quyền 19:đơn 20:phương 21:chấm 22:dứt 23:hợp 24:đồng 25:lao 26:động 27:không 28:cần 29:báo 30:trước 31:trong 32:trường 33:hợp 34:sau 35:đây:\n[chu] 36:Không 37:được 38:bố 39:trí 40:theo 41:đúng 42:công 43:việc, 44:địa 45:điểm 46:làm 47:việc 48:hoặc 49:không 50:được 51:bảo 52:đảm 53:điều 54:kiện 55:làm 56:việc 57:theo 58:thỏa 59:thuận, 60:trừ 61:trường 62:hợp 63:quy 64:định 65:tại 66:Điều 67:29 68:của 69:Bộ 70:luật 71:này;",
+ "dau_ra_tho": {
+  "muc": [
+   {
+    "mau": "Q4",
+    "o": {
+     "A": [
+      [
+       14,
+       16
+      ]
+     ],
+     "Y": [
+      [
+       29,
+       30
+      ]
+     ],
+     "Z": [
+      [
+       36,
+       71
+      ]
+     ]
+    }
+   },
+   {
+    "mau": "Q1",
+    "o": {
+     "A": [
+      [
+       14,
+       16
+      ]
+     ],
+     "X": [
+      [
+       19,
+       26
+      ]
+     ],
+     "Z": [
+      [
+       36,
+       71
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ "parse": {
+  "muc": [
+   {
+    "mau": "Q4",
+    "o": {
+     "A": [
+      [
+       14,
+       16
+      ]
+     ],
+     "Y": [
+      [
+       29,
+       30
+      ]
+     ],
+     "Z": [
+      [
+       36,
+       71
+      ]
+     ]
+    }
+   },
+   {
+    "mau": "Q1",
+    "o": {
+     "A": [
+      [
+       14,
+       16
+      ]
+     ],
+     "X": [
+      [
+       19,
+       26
+      ]
+     ],
+     "Z": [
+      [
+       36,
+       71
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ "cong": [
+  {
+   "cong": 1,
+   "dat": true
+  },
+  {
+   "cong": 2,
+   "dat": true
+  },
+  {
+   "cong": 3,
+   "dat": true
+  },
+  {
+   "cong": 4,
+   "dat": true
+  },
+  {
+   "cong": 5,
+   "dat": true
+  },
+  {
+   "cong": 6,
+   "dat": true
+  }
+ ],
+ "gion": [
+  {
+   "loai": "Q6",
+   "cum": "trừ trường hợp quy định tại Điều 29 của Bộ luật này",
+   "dau": 60,
+   "cuoi": 71
+  }
+ ],
+ "khong_gion": [],
+ "da_cat": [
+  {
+   "muc": 0,
+   "o": "Z",
+   "truoc": [
+    36,
+    71
+   ],
+   "sau": [
+    [
+     36,
+     59
+    ]
+   ]
+  }
+ ],
+ "muc_bo": [
+  {
+   "muc": 1,
+   "mau": "Q1",
+   "ly_do": "b",
+   "chu_thich": "không có ô bắt buộc (hay khoảng khac) nào trong [chu]"
+  }
+ ],
+ "canh_bao": [],
+ "trang_thai": "ok"
+}

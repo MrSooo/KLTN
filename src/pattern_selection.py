@@ -23,10 +23,10 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))  # -I không tự thêm thư mục script
 
 ROOT = Path(__file__).resolve().parent.parent
-PROMPT_VERSION = "chon-mau-1"
+PROMPT_VERSION = "chon-mau-2"
 TOKENIZER_VERSION = "tach-cach-trang-1"
 PROMPT_PATH = ROOT / "src/prompts/pattern_selection.txt"
-PROMPT_SHA256 = "043e635ddc613261aaf95217d9d4045f59d8def972c8252df72262d3192c33a1"
+PROMPT_SHA256 = "bb32302d2c53da04c14907241f717484a1dba6a8ab2abe67d7ce1274dbfd670d"
 DEFAULT_DOC = "BLLD_45-2019"
 PARSE_DIR = ROOT / "data/processed/parse"
 EXC_DIR = ROOT / "data/processed/exceptions_general"
@@ -35,23 +35,25 @@ OUT_DIR = ROOT / "data/processed/pattern_selection"
 REPORT_DIR = ROOT / "docs/run_reports/pattern_selection"
 
 MAX_MUC = 4  # chủ đề tài chốt ở A72
-MAX_TOKENS_IN = 400  # trần vào của thẻ ([ĐỀ XUẤT], chốt sau lần thử 5 đơn vị): vượt thì DỪNG và báo, không chia đơn vị
-GATE3_EXEMPT_SLOTLESS = True  # A75 [ĐỀ XUẤT AGENT, chờ chủ đề tài]: Q9/khong_quy_tac không có ô nên miễn cổng phủ số; đổi cờ này để bỏ miễn
+MAX_TOKENS_IN = 400  # trần vào của thẻ ([ĐỀ XUẤT]): đơn vị vượt bị loại khỏi hộp cát và ghi vào vuot_tran.tsv (A78), không chia đơn vị
+GATE3_EXEMPT_SLOTLESS = True  # A75/A78: khong_quy_tac không có ô nên miễn cổng phủ số; đổi cờ này để bỏ miễn
+MAX_GHI_CHU_WORDS = 20  # A78: ghi_chu của khac quá số từ này thì cắt và cảnh báo
 PUNCT_END = ".,;:"
-PATTERNS = ("Q1", "Q2", "Q4", "Q5", "Q8", "Q9", "Q10", "Q11", "khac", "khong_quy_tac")
-SLOTLESS = ("Q9", "khong_quy_tac")
+PATTERNS = ("Q1", "Q2", "Q4", "Q5", "Q8", "Q10", "Q11", "khac", "khong_quy_tac")
+SLOTLESS = ("khong_quy_tac",)
 # mẫu -> (ô bắt buộc, ô tuỳ chọn), đúng bảng của thẻ (Q5: A tuỳ chọn, A65-A73)
 SLOTS = {
     "Q1": (("A", "X"), ("Z",)),
     "Q2": (("A", "Y"), ("X", "Z")),
     "Q4": (("A", "Y", "Z"), ()),
-    "Q5": (("X",), ("A", "Z")),
+    "Q5": (("X",), ("A", "Z", "chi_khi")),
     "Q8": (("thuat_ngu", "dinh_nghia"), ()),
     "Q10": (("D", "S", "E"), ()),
     "Q11": (("X", "cum_so_sanh", "N", "don_vi"), ("T", "Z")),
 }
 # Op KHÔNG do LLM chọn; ngoài từ điển thì cổng loại (thẻ, mục Đầu ra)
-COMPARATORS = {"không quá": "<=", "tối đa": "<=", "ít nhất": ">=", "tối thiểu": ">=", "không thấp hơn": ">=", "đúng": "="}
+COMPARATORS = {"không quá": "<=", "không được quá": "<=", "không vượt quá": "<=", "tối đa": "<=", "trở xuống": "<=",
+               "ít nhất": ">=", "tối thiểu": ">=", "không thấp hơn": ">=", "không ít hơn": ">=", "trở lên": ">=", "đúng": "="}
 NUMBER_RE = re.compile(r"\d+(?:[.,]\d+)*")
 
 
@@ -136,11 +138,31 @@ def under(nodes, s, anc):
     return False
 
 
-def list_units(doc, chuong=None):
-    """Đơn vị = mọi nút có `text` (A70), theo thứ tự tài liệu; có chuong thì chỉ nút thuộc chương đó."""
+def list_units_ex(doc, chuong=None):
+    """Đơn vị = nút có `text` nằm dưới (hoặc chính là) một nút type=dieu (A70, A78), theo thứ tự tài liệu; có chuong thì chỉ nút thuộc chương đó.
+    Nút có chữ mà không dưới Điều nào (hàng Phụ lục kiểu ND_90-2019.PL_1.R1) bị bỏ qua. -> (đơn vị, số nút bị bỏ)."""
     nodes = load_nodes(doc)
     anc = f"{doc}.{chuong}" if chuong else None
-    return [s for s, a in nodes.items() if "text" in a and (anc is None or under(nodes, s, anc))]
+    units, skipped = [], 0
+    for s, a in nodes.items():
+        if "text" not in a or (anc is not None and not under(nodes, s, anc)):
+            continue
+        t, seen, ok = s, set(), False
+        while t in nodes and t not in seen:
+            seen.add(t)
+            if nodes[t].get("type") == "dieu":
+                ok = True
+                break
+            t = nodes[t].get("parent")
+        if ok:
+            units.append(s)
+        else:
+            skipped += 1
+    return units, skipped
+
+
+def list_units(doc, chuong=None):
+    return list_units_ex(doc, chuong)[0]
 
 
 def build_unit(doc, uid):
@@ -267,8 +289,8 @@ def gate_schema(obj):
             if set(m) != {"mau"}:
                 raise GateFail(1, f"mục {i}: {mau} không có ô")
         elif mau == "khac":
-            if set(m) != {"mau", "khoang"} or not _spans_shape(m["khoang"]):
-                raise GateFail(1, f"mục {i}: khac cần đúng khoang: [[dau,cuoi],...] không rỗng")
+            if set(m) - {"ghi_chu"} != {"mau", "khoang"} or not _spans_shape(m["khoang"]):
+                raise GateFail(1, f"mục {i}: khac cần đúng khoang: [[dau,cuoi],...] không rỗng (và ghi_chu tuỳ chọn)")
         else:
             if set(m) != {"mau", "o"} or not isinstance(m["o"], dict):
                 raise GateFail(1, f"mục {i}: {mau} cần đúng o: {{ô: [[dau,cuoi],...]}}")
@@ -283,7 +305,7 @@ def gate_schema(obj):
                 if not _spans_shape(v):
                     raise GateFail(1, f"mục {i}: ô {k} phải là danh sách khoảng [[dau,cuoi],...] không rỗng")
     if any(m["mau"] in SLOTLESS for m in muc) and len(muc) > 1:
-        raise GateFail(1, "Q9/khong_quy_tac không đi cùng mẫu khác")
+        raise GateFail(1, "khong_quy_tac không đi cùng mẫu khác")
 
 
 # ---- cổng 2: khoảng hợp lệ
@@ -299,7 +321,77 @@ def gate_spans(built, obj):
                 raise GateFail(2, f"mục {i}: khoảng {s} vắt qua hai phần")
 
 
+def normalize_ghi_chu(obj, warns):
+    """A78: ghi_chu của khac chỉ để lưu. Quá MAX_GHI_CHU_WORDS từ thì cắt; không phải chuỗi thì bỏ khoá; cả hai chỉ cảnh báo, không loại đơn vị.
+    -> bản sao đã chuẩn hoá (obj gốc, là đầu ra thô của LLM, giữ nguyên)."""
+    out = {"muc": []}
+    for i, m in enumerate(obj["muc"]):
+        m2 = dict(m)
+        if "ghi_chu" in m2:
+            g = m2["ghi_chu"]
+            if not isinstance(g, str):
+                del m2["ghi_chu"]
+                warns.append(f"mục {i}: ghi_chu không phải chuỗi, đã bỏ")
+            elif len(g.split()) > MAX_GHI_CHU_WORDS:
+                m2["ghi_chu"] = " ".join(g.split()[:MAX_GHI_CHU_WORDS])
+                warns.append(f"mục {i}: ghi_chu quá {MAX_GHI_CHU_WORDS} từ, đã cắt")
+        out["muc"].append(m2)
+    return out
+
+
 # ---- cổng 3: cụm so sánh Q11 và phủ số (trên khoảng THÔ)
+_REF_ITEM = r"(?:\d+(?:\.\d+)*[a-zđ]?|[a-zđ])(?![\w%])"
+_REF_RE = re.compile(r"(?<!\w)(?:điều|khoản|điểm|mục|chương|tiểu mục|phụ lục|phần)\s+" + _REF_ITEM + r"(?:\s*(?:,|và|hoặc)\s*" + _REF_ITEM + r")*",
+                     re.IGNORECASE)
+_DATE_RES = (re.compile(r"(?<!\w)ngày\s+\d{1,2}\s+tháng\s+\d{1,2}\s+năm\s+\d{4}(?!\d)", re.IGNORECASE),
+             re.compile(r"(?<!\d)\d{1,2}/\d{1,2}/\d{4}(?!\d)"))
+_DOCNO_RE = re.compile(r"(?<!\d)\d+/\d{4}/[A-ZĐ][A-ZĐ0-9]*(?:-[A-ZĐ0-9]+)*")
+
+
+def masked_tokens(built):
+    """A78: số âm tiết ([chu]) có chữ số nhưng nằm trong dẫn chiếu Điều/khoản/..., ngày hay số hiệu văn bản thì không bắt buộc phải nằm trong khoảng nào.
+    Regex chạy trên chữ [chu] (token nối bằng một dấu cách); token nào chạm vùng che thì miễn."""
+    text, pos = "", []
+    for t in built.chu:
+        if text:
+            text += " "
+        pos.append((len(text), len(text) + len(t[2]), t[0]))
+        text += t[2]
+    spans = [m.span() for r in (_REF_RE, *_DATE_RES, _DOCNO_RE) for m in r.finditer(text)]
+    return {n for a, b, n in pos if any(a < e and s < b for s, e in spans)}
+
+
+def _in_chu(built, span):
+    return built.names[built.table[span[0] - 1][1]] == "chu"
+
+
+def is_cau_dan(built):
+    """Câu dẫn = đơn vị có [chu] kết thúc bằng dấu hai chấm (A78)."""
+    return bool(built.chu) and built.chu[-1][2].rstrip().endswith(":")
+
+
+def gate_ownership(built, obj):
+    """A78, luật sở hữu nội dung, kiểm sau cổng phủ số, trước cắt Q6/Q7, trên khoảng thô. -> (obj chỉ còn mục giữ, chỉ số cũ của mục giữ, muc_bo)."""
+    cd = is_cau_dan(built)
+    keep, idx, bo = [], [], []
+    for i, m in enumerate(obj["muc"]):
+        mau, why = m["mau"], None
+        if mau not in SLOTLESS:
+            if mau == "khac":
+                if not any(_in_chu(built, s) for s in m["khoang"]):
+                    why = "a" if cd else "b"
+            elif cd:  # (a) mọi ô bắt buộc lấy từ khoảng nằm hoàn toàn trong [chu]
+                if any(not all(_in_chu(built, s) for s in m["o"][k]) for k in SLOTS[mau][0]):
+                    why = "a"
+            elif not any(_in_chu(built, s) for k in SLOTS[mau][0] for s in m["o"][k]):  # (b)
+                why = "b"
+        if why:
+            bo.append({"muc": i, "mau": mau, "ly_do": why,
+                       "chu_thich": "câu dẫn: ô bắt buộc không nằm hết trong [chu]" if why == "a" and cd else "không có ô bắt buộc (hay khoảng khac) nào trong [chu]"})
+        else:
+            keep.append(m)
+            idx.append(i)
+    return {"muc": keep}, idx, bo
 def _slot_text(built, spans):
     return " ".join(built.text_of(d, c) for d, c in spans)
 
@@ -316,7 +408,7 @@ def gate_numbers(built, obj):
             ops[i] = COMPARATORS[cmp_]
     if GATE3_EXEMPT_SLOTLESS and all(m["mau"] in SLOTLESS for m in obj["muc"]):
         return ops
-    covered = {n for m in obj["muc"] for d, c in _all_spans(m) for n in range(d, c + 1)}
+    covered = {n for m in obj["muc"] for d, c in _all_spans(m) for n in range(d, c + 1)} | masked_tokens(built)
     miss = [t[0] for t in built.chu if any(ch.isdigit() for ch in t[2]) and t[0] not in covered]
     if miss:
         raise GateFail(3, f"token có chữ số của [chu] không nằm trong khoảng nào: {miss}")
@@ -387,7 +479,10 @@ def gate_text(built, muc, ops):
     out = []
     for i, m in enumerate(muc):
         if m["mau"] == "khac":
-            out.append({"mau": "khac", "khoang": [built.text_of(d, c) for d, c in m["khoang"]]})
+            row = {"mau": "khac", "khoang": [built.text_of(d, c) for d, c in m["khoang"]]}
+            if "ghi_chu" in m:
+                row["ghi_chu"] = m["ghi_chu"]  # chỉ lưu, không dùng ở đâu khác (A78)
+            out.append(row)
         elif "o" in m:
             row = {"mau": m["mau"], "o": {k: [built.text_of(d, c) for d, c in v] for k, v in m["o"].items()}}
             if m["mau"] == "Q11":
@@ -403,7 +498,7 @@ def run_gates(built, raw, phrases=None):
     """Chạy cổng theo thứ tự A74 cho một đầu ra của LLM (đối tượng hoặc chuỗi). Tất định.
     -> dict: trang_thai ok|tu_choi|co_lap, cong_truot, ly_do, cong (kết quả từng cổng), muc (đã cắt), chu_o, da_cat, canh_bao, khong_gion, parse."""
     res = {"ma_don_vi": built.unit, "trang_thai": "ok", "cong_truot": None, "ly_do": "", "cong": [], "muc": [], "chu_o": [], "da_cat": [],
-           "canh_bao": [], "khong_gion": [], "gion": [], "parse": None}
+           "canh_bao": [], "khong_gion": [], "gion": [], "parse": None, "muc_bo": []}
     covered, res["gion"], res["khong_gion"] = align_phrases(built, phrases or [])
 
     def gate(k, fn, *a):
@@ -422,8 +517,14 @@ def run_gates(built, raw, phrases=None):
             raise GateFail(1, str(e)) from e
         res["parse"] = obj
         gate(1, gate_schema, obj)
+        obj = normalize_ghi_chu(obj, res["canh_bao"])  # từ đây là bản sao; res["parse"] giữ đầu ra thô
         gate(2, gate_spans, built, obj)
         ops = gate(3, gate_numbers, built, obj)
+        obj, idx, res["muc_bo"] = gate_ownership(built, obj)
+        if not obj["muc"]:
+            res["trang_thai"] = "bo_het"
+            return res
+        ops = {new: ops[old] for new, old in enumerate(idx) if old in ops}
         muc, res["da_cat"] = gate(4, gate_cut, obj, covered)
         res["muc"] = muc
         gate(5, gate_required, built, muc)
@@ -443,9 +544,23 @@ def run_gates(built, raw, phrases=None):
 
 # ---------------------------------------------------------------- CLI: xuat
 def _sel_units(doc, ids, chuong):
+    """-> (đơn vị, số nút có chữ bị bỏ vì không dưới Điều nào; 0 khi chọn bằng --don-vi)."""
     if ids:
-        return [full_id(doc, u) for u in ids]
-    return list_units(doc, chuong)
+        return [full_id(doc, u) for u in ids], 0
+    return list_units_ex(doc, chuong)
+
+
+def _write_text(path, text):
+    with open(path, "w", encoding="utf-8", newline="\n") as f:  # không bao giờ CRLF, kể cả trên Windows
+        f.write(text)
+
+
+def api_model():
+    """Model của vai `api` (khoá `api.model` trong docs/llm_config.md), đọc bằng regex để không phụ thuộc llm_client."""
+    m = re.search(r"^api\.model\s*=\s*(\S+)", (ROOT / "docs/llm_config.md").read_text(encoding="utf-8"), re.M)
+    if not m:
+        raise SystemExit("LỖI: không thấy khoá api.model trong docs/llm_config.md")
+    return m.group(1)
 
 
 def cmd_xuat(a):
@@ -453,21 +568,29 @@ def cmd_xuat(a):
     d = Path(a.thu_muc)
     if d.exists() and any(d.iterdir()):
         raise SystemExit(f"LỖI: {d} đã có file; không ghi đè, dùng thư mục trống")
-    units = _sel_units(a.doc, a.don_vi, a.chuong)
+    units, skipped = _sel_units(a.doc, a.don_vi, a.chuong)
     if not units:
         raise SystemExit("LỖI: không có đơn vị nào")
     built = [build_unit(a.doc, u) for u in units]
-    over = [(b.unit, b.total) for b in built if b.total > MAX_TOKENS_IN]
-    if over:
-        raise SystemExit(f"DỪNG: đơn vị vượt trần vào {MAX_TOKENS_IN} âm tiết: {over}; không chia giữa đơn vị, không ghi gì")
+    over = [(b.unit, b.total) for b in built if b.total > MAX_TOKENS_IN]  # A78: loại khỏi hộp cát, không dừng cả văn bản
+    built = [b for b in built if b.total <= MAX_TOKENS_IN]
+    if not built:
+        raise SystemExit(f"LỖI: mọi đơn vị đều vượt trần vào {MAX_TOKENS_IN} âm tiết ({len(over)})")
     (d / "lo").mkdir(parents=True, exist_ok=True)
-    shutil.copyfile(PROMPT_PATH, d / "system.txt")  # nguyên văn, từng byte
+    (d / "system.txt").write_bytes(prompt_bytes())  # nguyên văn, từng byte (không qua text mode: không bao giờ ra CRLF)
     rows = []
     for n, b in enumerate(built, 1):
         (d / "lo" / f"{n:03d}.json").write_bytes(b.user.encode("utf-8"))  # KHÔNG bọc JSON: sandbox_api đọc read_text và gửi nguyên văn
         rows.append(f"{n:03d}\t{b.unit}\t{TOKENIZER_VERSION}")
-    (d / "ban_do.tsv").write_bytes(("\n".join(rows) + "\n").encode("utf-8"))
+    _write_text(d / "ban_do.tsv", "\n".join(rows) + "\n")
+    # sandbox_api (expected_model) đòi cau_hinh.json cho hộp cát lô độc lập; thiếu thì nó đòi hop_cat.model của cấu hình (Sonnet) và dừng
+    _write_text(d / "cau_hinh.json", json.dumps({"model": api_model(), "effort": "khong_co"}, ensure_ascii=False) + "\n")
+    if over:
+        _write_text(d / "vuot_tran.tsv", "".join(f"{u}\t{n}\n" for u, n in over))
     print(f"đã dựng {len(built)} lô ở {d} (không có schema.json, không có out/); chạy: python -I src/sandbox_api.py {d}")
+    print(f"vượt trần {MAX_TOKENS_IN} âm tiết, đã loại khỏi hộp cát: {len(over)}" + (" (xem vuot_tran.tsv)" if over else ""))
+    if not a.don_vi:
+        print(f"nút có chữ không dưới Điều nào, bị bỏ qua: {skipped}")
     return 0
 
 
@@ -523,22 +646,28 @@ def cmd_nhap(a):
     for r, b, raw, model in results:
         trace = {"ma_don_vi": b.unit, "prompt_version": PROMPT_VERSION, "tokenizer_version": TOKENIZER_VERSION, "model": model,
                  "dau_vao": b.user, "dau_ra_tho": raw, "parse": r["parse"], "cong": r["cong"], "gion": r["gion"], "khong_gion": r["khong_gion"],
-                 "da_cat": r["da_cat"], "trang_thai": r["trang_thai"]}
-        (ra / "traces" / f"{b.unit}.json").write_bytes((json.dumps(trace, ensure_ascii=False, indent=1) + "\n").encode("utf-8"))
+                 "da_cat": r["da_cat"], "muc_bo": r["muc_bo"], "canh_bao": r["canh_bao"], "trang_thai": r["trang_thai"]}
+        _write_text(ra / "traces" / f"{b.unit}.json", json.dumps(trace, ensure_ascii=False, indent=1) + "\n")
     out_file = ra / f"pattern_selection_{doc}.jsonl"
     old = {}
     if out_file.exists():  # gộp theo mã đơn vị: nhập một phần không làm mất dòng của lần nhập trước
         for line in out_file.read_text(encoding="utf-8").splitlines():
             old[json.loads(line)["ma_don_vi"]] = line
     for r, _, _, _ in results:
-        row = {k: r[k] for k in ("ma_don_vi", "trang_thai", "cong_truot", "ly_do", "muc", "chu_o", "da_cat", "canh_bao", "khong_gion", "lo",
+        row = {k: r[k] for k in ("ma_don_vi", "trang_thai", "cong_truot", "ly_do", "muc", "chu_o", "da_cat", "canh_bao", "muc_bo", "khong_gion", "lo",
                                  "prompt_version", "tokenizer_version")}
         old[r["ma_don_vi"]] = json.dumps(row, ensure_ascii=False)
-    out_file.write_bytes("".join(old[k] + "\n" for k in sorted(old)).encode("utf-8"))  # write_bytes: Python 3.9 chưa có newline= ở write_text
-    cnt = {}
+    _write_text(out_file, "".join(old[k] + "\n" for k in sorted(old)))
+    cnt = {k: 0 for k in ("ok", "tu_choi", "co_lap", "bo_het")}
+    bo = {"a": 0, "b": 0}
     for r, _, _, _ in results:
         cnt[r["trang_thai"]] = cnt.get(r["trang_thai"], 0) + 1
+        for x in r["muc_bo"]:
+            bo[x["ly_do"]] += 1
     print(f"đã nhập {len(results)}/{len(rows)} lô: {cnt}; thiếu out/: {missing}; ghi {out_file}")
+    print(f"trượt cổng (tu_choi/tổng): {cnt['tu_choi']}/{len(results)} = {cnt['tu_choi'] / len(results):.1%}" if results else "trượt cổng: không có lô nào")
+    print(f"mục bị bỏ theo luật sở hữu nội dung: tổng {bo['a'] + bo['b']} (a câu dẫn: {bo['a']}, b không có ô bắt buộc từ [chu]: {bo['b']})")
+    print(f"model (nhat_ky.tsv): {sorted(set(m for _, _, _, m in results if m)) or 'không có'}")
     for r, _, _, _ in results:
         if r["trang_thai"] != "ok":
             print(f"  {r['lo']} {r['ma_don_vi']}: {r['trang_thai']} (cổng {r['cong_truot']}): {r['ly_do']}")
@@ -551,7 +680,7 @@ def cmd_nhap(a):
 def measure_alignment(doc, chuong=None):
     """Đo gióng cụm Q6/Q7 vào âm tiết [chu] trên mọi đơn vị (không cần LLM). -> (các dòng báo cáo)."""
     phrases = load_phrases(doc)
-    units = list_units(doc, chuong)
+    units, skipped = list_units_ex(doc, chuong)
     tot = {"Q6": [0, 0], "Q7": [0, 0]}  # [gióng được, không]
     miss_ex, q6_digit_units, units_with = [], 0, {"Q6": 0, "Q7": 0}
     for u in units:
@@ -572,7 +701,7 @@ def measure_alignment(doc, chuong=None):
             q6_digit_units += 1
     lines = [f"Đo gióng cụm Q6/Q7 (không LLM), doc {doc}, {'chương ' + chuong if chuong else 'cả văn bản'}; bộ tách {TOKENIZER_VERSION}",
              f"Nguồn Q6: exceptions_general_edges_{doc}.jsonl (cạnh exception_of, evidence, o trong {doc}); nguồn Q7: delegation_clauses.jsonl (phrase)",
-             f"Số đơn vị có chữ: {len(units)}"]
+             f"Số đơn vị có chữ (dưới Điều): {len(units)}; nút có chữ không dưới Điều nào, bị bỏ qua: {skipped}"]
     for k in ("Q6", "Q7"):
         g, m = tot[k]
         lines.append(f"{k}: {g + m} cụm ở {units_with[k]} đơn vị; gióng được {g}, không gióng được {m}")
@@ -588,7 +717,7 @@ def cmd_do_gion(a):
     text = "\n".join(lines) + "\n"
     print(text, end="")
     REPORT_DIR.mkdir(parents=True, exist_ok=True)
-    (REPORT_DIR / f"pattern_selection_alignment_{a.doc}.txt").write_bytes(text.encode("utf-8"))
+    _write_text(REPORT_DIR / f"pattern_selection_alignment_{a.doc}.txt", text)
     return 0
 
 
