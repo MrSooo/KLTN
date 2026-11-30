@@ -285,7 +285,7 @@ def test_pattern_selection_xuat_sandbox_dir():
         assert not (d / "vuot_tran.tsv").exists()
         assert not (d / "schema.json").exists() and not (d / "out").exists()
         ch = json.loads((d / "cau_hinh.json").read_text(encoding="utf-8"))  # sandbox_api đòi model này (api.model) cho hộp cát lô độc lập
-        assert ch["model"] == ps.api_model() and ch["effort"] == "khong_co" and b"\r" not in (d / "cau_hinh.json").read_bytes()
+        assert ch["model"] == ps.api_model() and ch["effort"] == "khong_co" and ch["nhiet_do"] == ps.NHIET_DO == 0 and b"\r" not in (d / "cau_hinh.json").read_bytes()
         for n, u in enumerate(units, 1):
             assert (d / "lo" / f"{n:03d}.json").read_bytes() == ps.build_unit(DOC, u).user.encode("utf-8")
             assert (d / "lo" / f"{n:03d}.json").read_text(encoding="utf-8") == ps.build_unit(DOC, u).user  # cách sandbox_api đọc

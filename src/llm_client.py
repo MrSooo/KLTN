@@ -158,10 +158,14 @@ def models_accepted(cfg, nominal):
     return {nominal} | ({du_phong} if du_phong else set())
 
 
-def cache_key(model, task, prompt_version, payload, system="", schema=None):
+def cache_key(model, task, prompt_version, payload, system="", schema=None, temperature=None):
     """Khoá cache = sha256 của (model, tác vụ, phiên bản prompt, đầu vào, chữ system, lược đồ): sửa prompt hay lược đồ mà quên đổi
-    phiên bản vẫn không dùng nhầm phản hồi cũ."""
-    raw = json.dumps([model, task, prompt_version, payload, system, schema], ensure_ascii=False, sort_keys=True)
+    phiên bản vẫn không dùng nhầm phản hồi cũ. temperature (30/11, nhánh ckey) chỉ vào khoá khi KHÁC None: lượt không đặt nó giữ nguyên
+    khoá cũ (replay cũ còn trúng); lượt đặt nó (vd 0) có bản ghi riêng."""
+    parts = [model, task, prompt_version, payload, system, schema]
+    if temperature is not None:
+        parts.append({"temperature": temperature})
+    raw = json.dumps(parts, ensure_ascii=False, sort_keys=True)
     return hashlib.sha256(raw.encode("utf-8")).hexdigest()[:32]
 
 
@@ -220,8 +224,9 @@ class Client:
         if move:
             path.unlink()
 
-    def ask(self, task, prompt_version, system, user, schema, role="chinh", payload=None, validate=None, label=None):
+    def ask(self, task, prompt_version, system, user, schema, role="chinh", payload=None, validate=None, label=None, temperature=None):
         """Trả dict đã lưu {model, output, usage, ...}. payload (mặc định = user) dùng để tính khoá cache. label chỉ để ghi log tiến độ (vd "lô 3/13"), không vào khoá cache.
+        temperature (30/11): chỉ nhánh ckey gửi nó lên máy chủ; nhánh Anthropic báo 400 nên đặt nó cho vai Anthropic là LLMError. Có giá trị thì vào khoá cache và vào bản ghi.
         validate(output) ném ValueError nếu đầu ra không hợp lệ: phản hồi MỚI không hợp lệ không vào cache chính (xem InvalidOutput); phản hồi đã lưu mà
         nay không qua kiểm (kiểm chặt hơn sau này) bị chuyển sang _rejected/ và coi như chưa có."""
         if self.mode == "off":
@@ -229,7 +234,9 @@ class Client:
         model = self.cfg[f"{role}.model"]
         # Khoá cache KHÔNG chứa nhà cung cấp hay chế độ suy nghĩ (thêm vào sẽ đổi khoá của mọi bản ghi cũ, vỡ replay 2.2): tên model đã phân biệt hai nhà cung cấp.
         # Hệ quả: đổi chế độ suy nghĩ của vai trich (xem _call_anthropic) mà KHÔNG nâng prompt_version của tác vụ thì cache cũ bị dùng lại âm thầm.
-        key = cache_key(model, task, prompt_version, payload if payload is not None else user, system, schema)
+        if temperature is not None and provider_of(self.cfg, role) != "ckey":
+            raise LLMError(f"temperature chỉ nhận ở nhánh ckey, vai {role} không phải ckey")
+        key = cache_key(model, task, prompt_version, payload if payload is not None else user, system, schema, temperature)
         path = self.cache_dir / task / f"{key}.json"
         if path.exists():
             record = json.loads(path.read_text(encoding="utf-8"))
@@ -250,7 +257,7 @@ class Client:
         began = time.monotonic()
         with _Heartbeat(self.log, tag):
             if provider_of(self.cfg, role) == "ckey":
-                result = self._call_ckey(model, system, user, self.cfg.get(f"{role}.max_output_tokens", self.cfg["max_output_tokens"]))
+                result = self._call_ckey(model, system, user, self.cfg.get(f"{role}.max_output_tokens", self.cfg["max_output_tokens"]), temperature)
             elif provider_of(self.cfg, role) == "anthropic":
                 result = self._call_anthropic(model, system, user, schema, self.cfg.get(f"{role}.max_output_tokens", self.cfg["max_output_tokens"]),
                                               self.cfg[f"{role}.thinking"])
@@ -263,6 +270,8 @@ class Client:
         record = {"task": task, "prompt_version": prompt_version, "role": role, "requested_model": model,
                   "created": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
                   "system": system, "user": user, **result}
+        if temperature is not None:
+            record["temperature"] = temperature
         reason = self._invalid(validate, result["output"])
         if reason is not None:
             self._quarantine(path, record, reason, move=False)
@@ -386,7 +395,7 @@ class Client:
         return {"model": getattr(response, "model", None) or model, "request_id": getattr(response, "_request_id", None) or getattr(response, "id", None),
                 "output": output, "usage": {k: getattr(usage, k, None) for k in ("input_tokens", "output_tokens")}}
 
-    def _call_ckey(self, model, system, user, max_tokens):
+    def _call_ckey(self, model, system, user, max_tokens, temperature=None):
         """Một lời gọi tới máy chủ ckey theo giao thức Anthropic Messages (A46), bằng urllib. Khác nhánh Anthropic:
         - không gửi thinking, output_config (lược đồ): máy chủ đổi sang model khác (Gemini) nên các trường riêng của Anthropic không chắc
           được giữ; lược đồ chỉ nằm trong chữ lời nhắc, cổng `nhap` của từng bước kiểm hình đầu ra như khi phiên Claude Code làm;
@@ -397,8 +406,10 @@ class Client:
         if not key:
             raise LLMUnavailable("chưa có khoá ckey; đặt biến môi trường CKEY_API_KEY bằng `setx` ở terminal riêng rồi mở terminal mới")
         # [27/11, user] stream (SSE): chữ về dần nên cổng ckey không thấy kết nối im suốt lượt dài; cách truyền không vào khoá cache
-        body = json.dumps({"model": model, "max_tokens": max_tokens, "system": system, "messages": [{"role": "user", "content": user}],
-                           "stream": True}, ensure_ascii=False).encode("utf-8")
+        payload = {"model": model, "max_tokens": max_tokens, "system": system, "messages": [{"role": "user", "content": user}], "stream": True}
+        if temperature is not None:  # 30/11: chỉ gửi khi được đặt; không đặt thì thân yêu cầu y như trước
+            payload["temperature"] = temperature
+        body = json.dumps(payload, ensure_ascii=False).encode("utf-8")
         req = urllib.request.Request(self.cfg[f"{API_ROLE}.base_url"].rstrip("/") + "/v1/messages", data=body, method="POST",
                                      headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json", "anthropic-version": "2023-06-01",
                                               "User-Agent": USER_AGENT})

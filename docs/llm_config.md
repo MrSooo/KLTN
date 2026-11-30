@@ -72,7 +72,7 @@ tach2.hoi_dap.model = dungcsnd113/gemini-flash-3.8
 tach2.api.model_du_phong = daongocson12022004/gemini-3.8-flash-high
 tach.api.model_du_phong = daongocson12022004/gemini-3.8-flash-high
 ckey.api.model_du_phong = daongocson12022004/gemini-3.8-flash-high
-temperature        = (không đặt: dùng mặc định của server)
+temperature        = (không đặt: dùng mặc định của server; NGOẠI LỆ bước 1.6 mẫu câu: `cau_hinh.json` của hộp cát ghi `nhiet_do` = 0, nhánh ckey gửi `temperature: 0`, vào khoá cache và bản ghi; xem docs/decisions.md 30/11)
 thinking           = (không đặt)
 max_output_tokens  = 32000
 ```

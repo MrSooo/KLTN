@@ -44,6 +44,8 @@ Phủ chữ chỉ là số đo, không là cổng. Có phủ định ("không", 
 
 **Khi trượt:** đơn vị trượt bị cô lập (không vào bước lắp), ghi lý do cổng; báo tỉ lệ. Dừng và hỏi khi trượt cổng > 20%, cụt > 10%, hoặc tuyến lỗi quá 2 lần liên tiếp (AGENT_RULES mục 10).
 
+**Nhiệt độ** (30/11, chủ đề tài): mọi lượt 1.6 ở `temperature = 0` (`NHIET_DO` trong `pattern_selection.py`, ghi vào `cau_hinh.json`; vào khoá cache và bản ghi). Giảm dao động, không bảo đảm giống nhau từng bit và không sửa lỗi nghĩa hệ thống.
+
 **Số đo** (A78: MỘT lần chạy toàn kho do chủ đề tài chạy ở máy nhà; đo nhiễu ba lần và duyệt mẫu bằng người thuộc đợt sau khi có KB, cùng đợt sửa prompt và thêm mẫu duy nhất; AGENT_RULES 6.2 vì thế được hoãn có chủ đích, báo mọi số là "một lần chạy"):
 - tỉ lệ trượt cổng, tỉ lệ cụt, tỉ lệ `khac` (chỉ BÁO, không dừng vì `khac` vẫn đóng góp khái niệm, A71-A72); số khoảng bị cắt vì chồng Q6/Q7; chi phí token.
 - nghĩa: người duyệt mẫu có seed, xem (chữ đơn vị, mẫu, chữ của từng ô), đánh sai/đúng; tỉ lệ sai là số đo nghĩa của bước QD-017: chủ đề tài chọn "sai càng thấp càng tốt", CHƯA có con số ngưỡng (A72): báo số, không có phán "đạt/không đạt"; muốn phán thì phải có số đặt trước khi chạy (AGENT_RULES 6.1).

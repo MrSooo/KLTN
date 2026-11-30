@@ -66,6 +66,9 @@ class Runner:
         # [THÊM, A54] lần chạy lặp: nhãn chỉ vào khoá cache (llm_client.cache_key), không vào chữ gửi đi, nên lời nhắc không đổi;
         # mỗi lần lặp là một bản ghi riêng, bản ghi của lần chạy trước không bị cất hay ghi đè (đo nhiễu, luật sửa lỗi A54).
         self.tag = PROMPT_TAG if lan is None else f"{PROMPT_TAG}#lan{lan}"
+        # [30/11] nhiệt độ của hộp cát: cau_hinh.json["nhiet_do"] (do bước dựng hộp cát ghi); thiếu thì không gửi (như trước). Vào khoá cache qua llm_client.
+        f = self.d / "cau_hinh.json"
+        self.nhiet_do = json.loads(f.read_text(encoding="utf-8")).get("nhiet_do") if f.exists() else None
         self.system = (self.d / "system.txt").read_text(encoding="utf-8")
         schema = self.d / "schema.json"
         if schema.exists():  # hộp cát 1.6B, sổ vị từ: HUONG_DAN cho subagent đọc cả schema.json, mà system.txt chỉ nói "đúng lược đồ đã cho"
@@ -121,7 +124,8 @@ class Runner:
             raise
 
     def _goi(self, n):
-        return self.client.ask(TASK, self.tag, self.system, self.user(n), None, role=llm_client.API_ROLE, validate=is_object, label=f"lô {n:03d}")
+        return self.client.ask(TASK, self.tag, self.system, self.user(n), None, role=llm_client.API_ROLE, validate=is_object, label=f"lô {n:03d}",
+                               temperature=self.nhiet_do)
 
     def _sang_du_phong(self, e, goi_bang):
         """Lời gọi bằng `goi_bang` lỗi tuyến: nếu đó là tuyến chính thì chuyển cả bộ chạy sang tuyến dự phòng (luồng khác chuyển rồi thì
@@ -168,7 +172,7 @@ class Runner:
 
     def forget(self, n):
         """Cất bản ghi cache của lô n sang _rejected/ để lần gọi sau hỏi lại model (dùng khi tiep.py báo SAI HÌNH: đọc lại cache sẽ sai y hệt)."""
-        key = llm_client.cache_key(self.model, TASK, self.tag, self.user(n), self.system, None)
+        key = llm_client.cache_key(self.model, TASK, self.tag, self.user(n), self.system, None, self.nhiet_do)
         path = self.client.cache_dir / TASK / f"{key}.json"
         if path.exists():
             self.client._quarantine(path, json.loads(path.read_text(encoding="utf-8")), "tiep.py báo sai hình")

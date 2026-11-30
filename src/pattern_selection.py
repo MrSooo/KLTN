@@ -34,6 +34,7 @@ DELEGATION_FILE = ROOT / "data/processed/delegation/delegation_clauses.jsonl"
 OUT_DIR = ROOT / "data/processed/pattern_selection"
 REPORT_DIR = ROOT / "docs/run_reports/pattern_selection"
 
+NHIET_DO = 0  # [30/11, chủ đề tài chọn sau khi đo] nhiệt độ gửi ở mọi lượt 1.6; ghi vào cau_hinh.json, vào khoá cache và vào bản ghi
 MAX_MUC = 4  # chủ đề tài chốt ở A72
 MAX_TOKENS_IN = 400  # trần vào của thẻ ([ĐỀ XUẤT]): đơn vị vượt bị loại khỏi hộp cát và ghi vào vuot_tran.tsv (A78), không chia đơn vị
 GATE3_EXEMPT_SLOTLESS = True  # A75/A78: khong_quy_tac không có ô nên miễn cổng phủ số; đổi cờ này để bỏ miễn
@@ -584,7 +585,7 @@ def cmd_xuat(a):
         rows.append(f"{n:03d}\t{b.unit}\t{TOKENIZER_VERSION}")
     _write_text(d / "ban_do.tsv", "\n".join(rows) + "\n")
     # sandbox_api (expected_model) đòi cau_hinh.json cho hộp cát lô độc lập; thiếu thì nó đòi hop_cat.model của cấu hình (Sonnet) và dừng
-    _write_text(d / "cau_hinh.json", json.dumps({"model": api_model(), "effort": "khong_co"}, ensure_ascii=False) + "\n")
+    _write_text(d / "cau_hinh.json", json.dumps({"model": api_model(), "effort": "khong_co", "nhiet_do": NHIET_DO}, ensure_ascii=False) + "\n")
     if over:
         _write_text(d / "vuot_tran.tsv", "".join(f"{u}\t{n}\n" for u, n in over))
     print(f"đã dựng {len(built)} lô ở {d} (không có schema.json, không có out/); chạy: python -I src/sandbox_api.py {d}")

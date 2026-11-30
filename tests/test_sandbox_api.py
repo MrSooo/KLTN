@@ -429,5 +429,47 @@ def test_runner_falls_back_once_to_the_spare_route_and_logs_it():
         assert r._sang_du_phong(e, "m-api") and not r._sang_du_phong(e, "m-du-phong")
 
 
+def test_temperature_is_sent_keyed_and_recorded_only_when_set():
+    """[30/11] temperature chỉ nhánh ckey; không đặt thì thân và khoá y như cũ; đặt thì vào thân, khoá riêng và bản ghi."""
+    assert llm.cache_key("m", "t", "v", "u", "s", None) == llm.cache_key("m", "t", "v", "u", "s", None, None)  # khoá cũ không đổi
+    assert llm.cache_key("m", "t", "v", "u", "s", None, 0) != llm.cache_key("m", "t", "v", "u", "s", None)
+    assert llm.cache_key("m", "t", "v", "u", "s", None, 0) != llm.cache_key("m", "t", "v", "u", "s", None, 0.2)
+    with tempfile.TemporaryDirectory() as t, env_key():
+        sent = []
+        c = client(t, [reply('{"x": 1}'), reply('{"x": 2}')], sent)
+        r0 = c.ask("t", "v", "s", "u", None, role="api")
+        r1 = c.ask("t", "v", "s", "u", None, role="api", temperature=0)
+        assert "temperature" not in sent[0][2] and sent[1][2]["temperature"] == 0 and sent[1][2]["stream"] is True
+        assert "temperature" not in r0 and r1["temperature"] == 0 and r0["output"] != r1["output"]  # hai bản ghi riêng
+        assert c.ask("t", "v", "s", "u", None, role="api", temperature=0)["output"] == {"x": 2} and len(sent) == 2  # lần sau đọc cache
+    with tempfile.TemporaryDirectory() as t, env_key():  # vai không phải ckey (nhánh Anthropic báo 400): từ chối trước khi gọi
+        cfg = dict(CFG, **{"chinh.provider": "anthropic"})
+        c = llm.Client("live", cfg, cache_dir=Path(t) / "cache", usage_path=Path(t) / "cache" / "_usage.json", today="2026-11-19", sleep=lambda s: None)
+        try:
+            c.ask("t", "v", "s", "u", None, role="chinh", temperature=0)
+        except llm.LLMError as e:
+            assert "ckey" in str(e)
+        else:
+            raise AssertionError("phải từ chối")
+
+
+def test_runner_reads_temperature_from_cau_hinh_and_forget_finds_its_record():
+    with tempfile.TemporaryDirectory() as t, env_key():
+        d = lot_dir(t, n=1)
+        (d / "cau_hinh.json").write_text(json.dumps({"model": "m-api", "effort": "khong_co", "nhiet_do": 0}), encoding="utf-8")
+        sent = []
+        r = sandbox_api.Runner(d, client(t, [reply('{"a": 1}')], sent))
+        rec = r.ask(1)
+        assert sent[0][2]["temperature"] == 0 and rec["temperature"] == 0
+        files = list((Path(t) / "cache" / sandbox_api.TASK).glob("*.json"))
+        assert len(files) == 1
+        r.forget(1)  # cùng khoá (có temperature) nên cất được bản ghi
+        assert not list((Path(t) / "cache" / sandbox_api.TASK).glob("*.json")) and (Path(t) / "cache" / sandbox_api.TASK / "_rejected" / files[0].name).exists()
+        d2 = lot_dir(Path(t) / "x", n=1)  # không có nhiet_do: không gửi
+        sent2 = []
+        sandbox_api.Runner(d2, client(Path(t) / "x", [reply('{"a": 1}')], sent2)).ask(1)
+        assert "temperature" not in sent2[0][2]
+
+
 if __name__ == "__main__":
     _harness.run(globals())
