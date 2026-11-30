@@ -1,0 +1,36 @@
+{
+ "task": "concept_selection",
+ "prompt_version": "chon-khai-niem-2",
+ "role": "api",
+ "requested_model": "deepseek-v4.1-flash",
+ "created": "2026-11-30T18:00:38+00:00",
+ "system": "Bạn gắn các cụm chữ của một đơn vị luật tiếng Việt vào khái niệm đã có.\n\nĐầu vào gồm chữ của đơn vị rồi một danh sách CỤM, mỗi cụm có các ỨNG VIÊN đánh số từ 1.\nVới mỗi cụm, chọn số thứ tự của ứng viên mang ĐÚNG NGHĨA với cụm trong đơn vị này, hoặc 0 nếu không ứng viên nào đúng nghĩa.\nĐÚNG NGHĨA là cụm và ứng viên cùng chỉ MỘT thứ, thay chỗ cho nhau mà câu luật không đổi nghĩa. Ứng viên rộng hơn, hẹp hơn, chỉ là một phần, hoặc chỉ có liên quan thì chọn 0.\nVí dụ chọn 0: cụm \"có mặt tại nơi làm việc\", ứng viên \"làm việc\" (hẹp hơn). Cụm \"năng suất lao động\", ứng viên \"nâng cao năng suất lao động\" (một bên là đại lượng, một bên là hành động).\nVí dụ chọn: cụm \"người lao động\", ứng viên \"người lao động là\" (cùng một thứ).\nChỉ dựa vào chữ được đưa. Cùng chữ nhưng khác nghĩa thì chọn 0. Đừng chọn ứng viên chỉ vì chung vài chữ.\n\nĐầu ra: chỉ một đối tượng JSON, không chữ nào khác: {\"chon\":[<số cho cụm 1>, <số cho cụm 2>, ...]}\nSố phần tử đúng bằng số cụm.\n",
+ "user": "[don_vi] Thỏa ước lao động tập thể doanh nghiệp có hiệu lực áp dụng đối với người sử dụng lao động và toàn bộ người lao động của doanh nghiệp. Thỏa ước lao động tập thể ngành và thỏa ước lao động tập thể có nhiều doanh nghiệp có hiệu lực áp dụng đối với toàn bộ người sử dụng lao động và người lao động của các doanh nghiệp tham gia thỏa ước lao động tập thể.\n[cum 1, cum_khac] Thỏa ước lao động tập thể doanh nghiệp có hiệu lực áp dụng đối với người sử dụng lao động và toàn bộ người lao động của doanh nghiệp\n  1. thỏa ước lao động tập thể có nhiều doanh nghiệp tham gia được ký kết\n  2. giải quyết theo thỏa ước lao động tập thể đang áp dụng\n  3. sử dụng người lao động thuê lại được cung cấp bởi doanh nghiệp không có giấy phép hoạt động cho thuê lại lao động\n  4. đối với công việc của người quản lý doanh nghiệp theo quy định của luật doanh nghiệp luật quản lý sử dụng vốn nhà nước đầu tư vào sản xuất kinh doanh tại doanh nghiệp\n  5. đạt tỷ lệ thành viên tối thiểu trên tổng số người lao động trong doanh nghiệp\n  6. với doanh nghiệp cho thuê lại lao động để giao kết hợp đồng lao động với bên thuê lại lao động\n  7. có yêu cầu của các bên thương lượng tập thể có nhiều doanh nghiệp theo quy định tại điều 73 của bộ luật này\n  8. vi phạm kỷ luật lao động cho doanh nghiệp cho thuê lại lao động\n[cum 2, cum_khac] Thỏa ước lao động tập thể ngành và thỏa ước lao động tập thể có nhiều doanh nghiệp có hiệu lực áp dụng đối với toàn bộ người sử dụng lao động và người lao động của các doanh nghiệp tham gia thỏa ước lao động tập thể\n  1. thỏa ước lao động tập thể có nhiều doanh nghiệp tham gia được ký kết\n  2. giải quyết theo thỏa ước lao động tập thể đang áp dụng\n  3. thương lượng tập thể có nhiều doanh nghiệp tham gia\n  4. các bên thương lượng tập thể có nhiều doanh nghiệp tham gia có\n  5. có yêu cầu của các bên thương lượng tập thể có nhiều doanh nghiệp theo quy định tại điều 73 của bộ luật này\n  6. khi nhận được yêu cầu của các bên thương lượng tập thể có nhiều doanh nghiệp tham gia\n  7. sử dụng người lao động thuê lại được cung cấp bởi doanh nghiệp không có giấy phép hoạt động cho thuê lại lao động\n  8. tập nghề để làm việc cho người sử dụng lao động\n  9. thực hiện hợp đồng lao động thỏa ước lao động tập thể và thỏa thuận hợp pháp khác\n  10. trường hợp không có thỏa ước lao động tập thể thì thực hiện theo quy định của pháp luật\n",
+ "model": "deepseek-v4.1-flash",
+ "request_id": "req_429d9e6b0d3121ad9d15fac0",
+ "output": {
+  "chon": [
+   0,
+   0
+  ]
+ },
+ "usage": {
+  "input_tokens": 1127,
+  "output_tokens": 9,
+  "cost_vnd": 154.8
+ },
+ "boc_rao": false,
+ "khoi_phan_hoi": {
+  "khoi": [
+   {
+    "type": "text",
+    "ky_tu": 14
+   }
+  ],
+  "usage_khac": {
+   "cache_creation_input_tokens": 1024,
+   "cache_read_input_tokens": 256
+  }
+ },
+ "temperature": 0
+}

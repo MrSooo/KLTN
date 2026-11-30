@@ -1,0 +1,42 @@
+{
+ "task": "concept_selection",
+ "prompt_version": "chon-khai-niem-2",
+ "role": "api",
+ "requested_model": "deepseek-v4.1-flash",
+ "created": "2026-11-30T18:03:32+00:00",
+ "system": "Bạn gắn các cụm chữ của một đơn vị luật tiếng Việt vào khái niệm đã có.\n\nĐầu vào gồm chữ của đơn vị rồi một danh sách CỤM, mỗi cụm có các ỨNG VIÊN đánh số từ 1.\nVới mỗi cụm, chọn số thứ tự của ứng viên mang ĐÚNG NGHĨA với cụm trong đơn vị này, hoặc 0 nếu không ứng viên nào đúng nghĩa.\nĐÚNG NGHĨA là cụm và ứng viên cùng chỉ MỘT thứ, thay chỗ cho nhau mà câu luật không đổi nghĩa. Ứng viên rộng hơn, hẹp hơn, chỉ là một phần, hoặc chỉ có liên quan thì chọn 0.\nVí dụ chọn 0: cụm \"có mặt tại nơi làm việc\", ứng viên \"làm việc\" (hẹp hơn). Cụm \"năng suất lao động\", ứng viên \"nâng cao năng suất lao động\" (một bên là đại lượng, một bên là hành động).\nVí dụ chọn: cụm \"người lao động\", ứng viên \"người lao động là\" (cùng một thứ).\nChỉ dựa vào chữ được đưa. Cùng chữ nhưng khác nghĩa thì chọn 0. Đừng chọn ứng viên chỉ vì chung vài chữ.\n\nĐầu ra: chỉ một đối tượng JSON, không chữ nào khác: {\"chon\":[<số cho cụm 1>, <số cho cụm 2>, ...]}\nSố phần tử đúng bằng số cụm.\n",
+ "user": "[don_vi] Lao động nữ trong thời gian hành kinh được nghỉ mỗi ngày 30 phút, trong thời gian nuôi con dưới 12 tháng tuổi được nghỉ mỗi ngày 60 phút trong thời gian làm việc. Thời gian nghỉ vẫn được hưởng đủ tiền lương theo hợp đồng lao động.\n[cum 1, chu_the] Lao động nữ\n  1. lao động nữ mang thai phải nghỉ việc theo quy định tại khoản 1 điều 138 của bộ luật này\n  2. người lao động nữ mang thai\n  3. lao động nữ mang thai theo quy định tại điều 138 của bộ luật này\n  4. người lao động\n  5. việc tuyển dụng lao động\n  6. đối với người lao động\n  7. thực hiện nội quy lao động\n  8. nội quy lao động\n[cum 2, hanh_vi] được nghỉ mỗi ngày 30 phút\n  1. nghỉ ít\n  2. nghỉ 03 ngày\n  3. nghỉ 01 ngày\n  4. nghỉ ít nhất 24 giờ liên tục\n  5. nghỉ không hưởng lương 01 ngày\n  6. nghỉ làm việc hưởng nguyên lương\n  7. nghỉ không hưởng lương\n  8. nghỉ tính bình quân\n[cum 3, dieu_kien] trong thời gian hành kinh\n  1. trong thời gian bị tạm đình chỉ công việc\n  2. làm việc không trọn thời gian\n  3. thời gian\n  4. trong thời gian học nghề tập nghề nếu\n  5. trong thời hạn 30 ngày làm việc\n  6. hết thời hạn tạm đình chỉ công việc\n  7. tính là thời gian làm việc có hưởng lương\n  8. thời hạn tạm đình chỉ công việc\n[cum 4, hanh_vi] được nghỉ mỗi ngày 60 phút\n  1. nghỉ ít\n  2. nghỉ 01 ngày\n  3. nghỉ ít nhất 24 giờ liên tục\n  4. nghỉ 03 ngày\n  5. nghỉ không hưởng lương 01 ngày\n  6. nghỉ tính bình quân\n  7. nghỉ làm việc hưởng nguyên lương\n  8. nghỉ không hưởng lương\n[cum 5, dieu_kien] trong thời gian nuôi con dưới 12 tháng tuổi\n  1. người lao động nữ mang thai người lao động nghỉ thai sản nuôi con dưới 12 tháng tuổi\n  2. người lao động đang nghỉ thai sản hoặc nuôi con dưới 12 tháng tuổi\n  3. người lao động làm việc chưa đủ 12 tháng\n  4. từ đủ 18 tuổi\n  5. nếu hết thời hiệu hoặc còn thời hiệu nhưng không đủ 60 ngày\n  6. từ đủ 18 tuổi trở lên\n  7. đủ 15 tuổi đến chưa đủ 18 tuổi\n  8. làm việc đủ 12 tháng cho một người sử dụng lao động\n[cum 6, chu_the] Thời gian nghỉ\n  1. thời giờ làm việc thời giờ nghỉ ngơi\n  2. thời gian\n  3. thời giờ nghỉ ngơi làm thêm giờ nghỉ giữa ca\n  4. nghỉ ít\n  5. nghỉ làm việc hưởng nguyên lương\n  6. thời gian thử việc\n  7. thời giờ làm việc bình thường\n  8. nghỉ bù ngày nghỉ hằng tuần\n  9. ngoài thời gian nghỉ quy định tại khoản 1 điều này\n[cum 7, hanh_vi] vẫn được hưởng đủ tiền lương\n  1. hưởng lương\n  2. hưởng lương và quyền lợi ích\n  3. nghỉ việc riêng mà vẫn hưởng nguyên lương\n  4. căn cứ vào tiền lương đã thỏa thuận năng suất lao động và chất lượng thực hiện công việc\n  5. tạm ứng tiền lương\n  6. chỉ được khấu trừ tiền lương\n  7. hưởng lương phù hợp với trình độ kỹ năng nghề trên cơ sở thỏa thuận với người sử dụng lao động\n  8. người lao động còn được trả thêm 20 tiền lương\n[cum 8, dieu_kien] theo hợp đồng lao động\n  1. theo hợp đồng lao động như sau\n  2. theo hợp đồng lao động để chấm dứt hợp đồng lao động\n  3. hợp đồng lao động\n  4. hợp đồng lao động do\n  5. giao kết hợp đồng lao động\n  6. giá trị như hợp đồng lao động\n  7. hợp đồng lao động còn thời hạn\n  8. phụ lục hợp đồng lao động\n  9. đã hoàn thành công việc theo hợp đồng lao động\n  10. bồi thường cho người sử dụng lao động nửa tháng tiền lương theo hợp đồng lao động và một khoản tiền tương ứng với tiền lương theo hợp đồng lao động trong những ngày không báo trước\n",
+ "model": "deepseek-v4.1-flash",
+ "request_id": "req_be3712008ff410945d9612fd",
+ "output": {
+  "chon": [
+   4,
+   0,
+   0,
+   0,
+   2,
+   2,
+   1,
+   3
+  ]
+ },
+ "usage": {
+  "input_tokens": 1401,
+  "output_tokens": 21,
+  "cost_vnd": 155.39
+ },
+ "boc_rao": false,
+ "khoi_phan_hoi": {
+  "khoi": [
+   {
+    "type": "text",
+    "ky_tu": 26
+   }
+  ],
+  "usage_khac": {
+   "cache_creation_input_tokens": 1536,
+   "cache_read_input_tokens": 256
+  }
+ },
+ "temperature": 0
+}

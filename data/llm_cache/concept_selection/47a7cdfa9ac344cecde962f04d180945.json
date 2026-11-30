@@ -1,0 +1,36 @@
+{
+ "task": "concept_selection",
+ "prompt_version": "chon-khai-niem-2",
+ "role": "api",
+ "requested_model": "deepseek-v4.1-flash",
+ "created": "2026-11-30T17:57:58+00:00",
+ "system": "Bạn gắn các cụm chữ của một đơn vị luật tiếng Việt vào khái niệm đã có.\n\nĐầu vào gồm chữ của đơn vị rồi một danh sách CỤM, mỗi cụm có các ỨNG VIÊN đánh số từ 1.\nVới mỗi cụm, chọn số thứ tự của ứng viên mang ĐÚNG NGHĨA với cụm trong đơn vị này, hoặc 0 nếu không ứng viên nào đúng nghĩa.\nĐÚNG NGHĨA là cụm và ứng viên cùng chỉ MỘT thứ, thay chỗ cho nhau mà câu luật không đổi nghĩa. Ứng viên rộng hơn, hẹp hơn, chỉ là một phần, hoặc chỉ có liên quan thì chọn 0.\nVí dụ chọn 0: cụm \"có mặt tại nơi làm việc\", ứng viên \"làm việc\" (hẹp hơn). Cụm \"năng suất lao động\", ứng viên \"nâng cao năng suất lao động\" (một bên là đại lượng, một bên là hành động).\nVí dụ chọn: cụm \"người lao động\", ứng viên \"người lao động là\" (cùng một thứ).\nChỉ dựa vào chữ được đưa. Cùng chữ nhưng khác nghĩa thì chọn 0. Đừng chọn ứng viên chỉ vì chung vài chữ.\n\nĐầu ra: chỉ một đối tượng JSON, không chữ nào khác: {\"chon\":[<số cho cụm 1>, <số cho cụm 2>, ...]}\nSố phần tử đúng bằng số cụm.\n",
+ "user": "[don_vi] Phải bồi thường cho người sử dụng lao động nửa tháng tiền lương theo hợp đồng lao động và một khoản tiền tương ứng với tiền lương theo hợp đồng lao động trong những ngày không báo trước.\n[cum 1, hanh_vi] Phải bồi thường cho người sử dụng lao động nửa tháng tiền lương theo hợp đồng lao động và một khoản tiền tương ứng với tiền lương theo hợp đồng lao động trong những ngày không báo trước\n  1. đơn phương chấm dứt hợp đồng lao động\n  2. người sử dụng lao động\n  3. trong thời hạn 15 ngày kể từ ngày hết thời hạn tạm hoãn thực hiện hợp đồng lao động\n  4. hợp đồng lao động\n  5. buộc người lao động thực hiện hợp đồng lao động để trả nợ cho người sử dụng lao động\n  6. giá trị như hợp đồng lao động\n  7. giao kết hợp đồng lao động\n  8. lợi dụng danh nghĩa dạy nghề tập nghề để trục lợi bóc lột sức lao động hoặc lôi kéo dụ dỗ ép buộc người học nghề người tập nghề vào hoạt động trái pháp luật\n[cum 2, dieu_kien] khi đơn phương chấm dứt hợp đồng lao động trái pháp luật\n  1. đơn phương chấm dứt hợp đồng lao động\n  2. sử dụng lao động chưa thành niên trái pháp luật\n  3. quản lý lao động đúng pháp luật\n  4. lợi dụng danh nghĩa dạy nghề tập nghề để trục lợi bóc lột sức lao động hoặc lôi kéo dụ dỗ ép buộc người học nghề người tập nghề vào hoạt động trái pháp luật\n  5. pháp luật không cấm\n  6. người lao động làm việc có liên quan trực tiếp đến bí mật kinh doanh bí mật công nghệ theo quy định của pháp luật\n  7. hợp đồng lao động\n  8. khen thưởng và xử lý vi phạm kỷ luật lao động\n  9. chấm dứt\n",
+ "model": "deepseek-v4.1-flash",
+ "request_id": "req_90e2ffb84c1c981954527315",
+ "output": {
+  "chon": [
+   0,
+   1
+  ]
+ },
+ "usage": {
+  "input_tokens": 849,
+  "output_tokens": 9,
+  "cost_vnd": 154.6
+ },
+ "boc_rao": false,
+ "khoi_phan_hoi": {
+  "khoi": [
+   {
+    "type": "text",
+    "ky_tu": 14
+   }
+  ],
+  "usage_khac": {
+   "cache_creation_input_tokens": 768,
+   "cache_read_input_tokens": 256
+  }
+ },
+ "temperature": 0
+}

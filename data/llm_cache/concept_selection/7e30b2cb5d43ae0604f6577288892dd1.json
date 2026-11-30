@@ -1,0 +1,36 @@
+{
+ "task": "concept_selection",
+ "prompt_version": "chon-khai-niem-2",
+ "role": "api",
+ "requested_model": "deepseek-v4.1-flash",
+ "created": "2026-11-30T18:06:14+00:00",
+ "system": "Bạn gắn các cụm chữ của một đơn vị luật tiếng Việt vào khái niệm đã có.\n\nĐầu vào gồm chữ của đơn vị rồi một danh sách CỤM, mỗi cụm có các ỨNG VIÊN đánh số từ 1.\nVới mỗi cụm, chọn số thứ tự của ứng viên mang ĐÚNG NGHĨA với cụm trong đơn vị này, hoặc 0 nếu không ứng viên nào đúng nghĩa.\nĐÚNG NGHĨA là cụm và ứng viên cùng chỉ MỘT thứ, thay chỗ cho nhau mà câu luật không đổi nghĩa. Ứng viên rộng hơn, hẹp hơn, chỉ là một phần, hoặc chỉ có liên quan thì chọn 0.\nVí dụ chọn 0: cụm \"có mặt tại nơi làm việc\", ứng viên \"làm việc\" (hẹp hơn). Cụm \"năng suất lao động\", ứng viên \"nâng cao năng suất lao động\" (một bên là đại lượng, một bên là hành động).\nVí dụ chọn: cụm \"người lao động\", ứng viên \"người lao động là\" (cùng một thứ).\nChỉ dựa vào chữ được đưa. Cùng chữ nhưng khác nghĩa thì chọn 0. Đừng chọn ứng viên chỉ vì chung vài chữ.\n\nĐầu ra: chỉ một đối tượng JSON, không chữ nào khác: {\"chon\":[<số cho cụm 1>, <số cho cụm 2>, ...]}\nSố phần tử đúng bằng số cụm.\n",
+ "user": "[don_vi] Tiếp nhận hỗ trợ kỹ thuật của cơ quan, tổ chức đăng ký hoạt động hợp pháp tại Việt Nam nhằm tìm hiểu pháp luật về lao động; về trình tự, thủ tục thành lập tổ chức đại diện người lao động và việc tiến hành các hoạt động đại diện trong quan hệ lao động sau khi được cấp đăng ký.\n[cum 1, cum_khac] Tiếp nhận hỗ trợ kỹ thuật của cơ quan, tổ chức đăng ký hoạt động hợp pháp tại Việt Nam nhằm tìm hiểu pháp luật về lao động\n  1. giám sát việc thi hành quy định của pháp luật về lao động\n  2. thực hiện hợp đồng lao động thỏa ước lao động tập thể và thỏa thuận hợp pháp khác\n  3. thể ủy quyền cho cơ quan chuyên môn về lao động thuộc ủy ban nhân dân cấp huyện thực hiện việc đăng ký nội quy lao động\n  4. bảo đảm quyền và lợi ích hợp pháp của người sử dụng lao động\n  5. thành lập gia nhập hoạt động trong tổ chức đại diện người sử dụng lao động tổ chức nghề nghiệp và tổ chức khác theo quy định của pháp luật\n  6. việc thực hiện hợp đồng lao động thỏa ước lao động tập thể nội quy lao động quy chế và cam kết thỏa thuận khác tại nơi làm việc\n  7. nộp hồ sơ đăng ký nội quy lao động\n  8. thiết lập cơ chế và thực hiện đối thoại trao đổi với người lao động và tổ chức đại diện người lao động thực hiện quy chế dân chủ ở cơ sở tại nơi làm việc\n[cum 2, cum_khac] về trình tự, thủ tục thành lập tổ chức đại diện người lao động và việc tiến hành các hoạt động đại diện trong quan hệ lao động sau khi được cấp đăng ký\n  1. chỉ được thực hiện sau khi tham khảo ý kiến của tổ chức đại diện người lao động tại cơ sở mà người lao động đang bị xem xét tạm đình chỉ công việc là thành viên\n  2. điều kiện phương tiện hoạt động của tổ chức đại diện người lao động\n  3. đã hoàn thành công việc theo hợp đồng lao động\n  4. người sử dụng lao động kế tiếp và tổ chức đại diện người lao động\n  5. yêu cầu tổ chức đại diện người lao động thương lượng với mục đích ký kết thỏa ước lao động tập thể\n  6. trường hợp doanh nghiệp có nhiều tổ chức đại diện người lao động tại cơ sở đáp ứng quy định tại khoản 1 điều này\n  7. thiết lập cơ chế và thực hiện đối thoại trao đổi với người lao động và tổ chức đại diện người lao động thực hiện quy chế dân chủ ở cơ sở tại nơi làm việc\n  8. tiếp tục thực hiện hợp đồng lao động đã giao kết đối\n",
+ "model": "deepseek-v4.1-flash",
+ "request_id": "req_0d03e5d67b75103ce5b33bc9",
+ "output": {
+  "chon": [
+   0,
+   0
+  ]
+ },
+ "usage": {
+  "input_tokens": 1102,
+  "output_tokens": 9,
+  "cost_vnd": 154.77
+ },
+ "boc_rao": false,
+ "khoi_phan_hoi": {
+  "khoi": [
+   {
+    "type": "text",
+    "ky_tu": 14
+   }
+  ],
+  "usage_khac": {
+   "cache_creation_input_tokens": 1024,
+   "cache_read_input_tokens": 256
+  }
+ },
+ "temperature": 0
+}

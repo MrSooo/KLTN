@@ -1,0 +1,38 @@
+{
+ "task": "concept_selection",
+ "prompt_version": "chon-khai-niem-2",
+ "role": "api",
+ "requested_model": "deepseek-v4.1-flash",
+ "created": "2026-11-30T17:59:21+00:00",
+ "system": "Bạn gắn các cụm chữ của một đơn vị luật tiếng Việt vào khái niệm đã có.\n\nĐầu vào gồm chữ của đơn vị rồi một danh sách CỤM, mỗi cụm có các ỨNG VIÊN đánh số từ 1.\nVới mỗi cụm, chọn số thứ tự của ứng viên mang ĐÚNG NGHĨA với cụm trong đơn vị này, hoặc 0 nếu không ứng viên nào đúng nghĩa.\nĐÚNG NGHĨA là cụm và ứng viên cùng chỉ MỘT thứ, thay chỗ cho nhau mà câu luật không đổi nghĩa. Ứng viên rộng hơn, hẹp hơn, chỉ là một phần, hoặc chỉ có liên quan thì chọn 0.\nVí dụ chọn 0: cụm \"có mặt tại nơi làm việc\", ứng viên \"làm việc\" (hẹp hơn). Cụm \"năng suất lao động\", ứng viên \"nâng cao năng suất lao động\" (một bên là đại lượng, một bên là hành động).\nVí dụ chọn: cụm \"người lao động\", ứng viên \"người lao động là\" (cùng một thứ).\nChỉ dựa vào chữ được đưa. Cùng chữ nhưng khác nghĩa thì chọn 0. Đừng chọn ứng viên chỉ vì chung vài chữ.\n\nĐầu ra: chỉ một đối tượng JSON, không chữ nào khác: {\"chon\":[<số cho cụm 1>, <số cho cụm 2>, ...]}\nSố phần tử đúng bằng số cụm.\n",
+ "user": "[don_vi] Người sử dụng lao động tuyển người vào học nghề, tập nghề để làm việc cho mình thì không phải đăng ký hoạt động giáo dục nghề nghiệp; không được thu học phí; phải ký hợp đồng đào tạo theo quy định của Luật Giáo dục nghề nghiệp.\n[cum 1, hanh_vi] không phải đăng ký hoạt động giáo dục nghề nghiệp\n  1. không phải là cá nhân chấm dứt hoạt động hoặc bị cơ quan chuyên môn về đăng ký kinh doanh thuộc ủy ban nhân dân cấp tỉnh ra thông báo không có người đại diện theo pháp luật người được ủy quyền thực hiện quyền và nghĩa vụ của người đại diện theo pháp luật\n  2. hợp đồng lao động không xác định thời hạn\n  3. sử dụng người lao động thuê lại được cung cấp bởi doanh nghiệp không có giấy phép hoạt động cho thuê lại lao động\n  4. trở thành hợp đồng lao động không xác định\n  5. hợp đồng cho thuê lại lao động không được có những thỏa thuận về\n  6. sử dụng lao động chưa qua đào tạo hoặc chưa có chứng chỉ kỹ năng nghề quốc gia đối với nghề công việc phải sử dụng lao động đã được đào tạo hoặc phải có chứng chỉ kỹ năng nghề quốc gia\n  7. trường hợp người sử dụng lao động không phải là cá nhân bị cơ quan chuyên môn về đăng ký kinh doanh thuộc ủy ban nhân dân cấp tỉnh ra thông báo không có người đại diện theo pháp luật người được ủy quyền thực hiện quyền và nghĩa vụ của người đại diện theo pháp luật theo quy định tại khoản 7 điều 34 của bộ luật này thì thời điểm chấm dứt hợp đồng lao động tính từ ngày ra thông báo\n  8. người làm việc không có quan hệ lao động\n[cum 2, hanh_vi] tuyển người vào học nghề, tập nghề để làm việc\n  1. để tuyển dụng chính thức người lao động thuê lại làm việc cho mình\n  2. tạo điều kiện thuận lợi đối với hoạt động tạo việc làm tự tạo việc làm dạy nghề và học nghề để có việc làm\n  3. lợi dụng danh nghĩa dạy nghề tập nghề để trục lợi bóc lột sức lao động hoặc lôi kéo dụ dỗ ép buộc người học nghề người tập nghề vào hoạt động trái pháp luật\n  4. trường hợp có chỗ làm việc mới thì ưu tiên đào tạo lại người lao động để tiếp tục sử\n  5. trước khi nhận người lao động vào làm việc\n  6. nơi làm việc\n  7. bên thuê lại lao động\n  8. tự do lựa chọn việc làm nơi làm việc nghề nghiệp học nghề nâng cao trình độ nghề nghiệp\n[cum 3, hanh_vi] được thu học phí\n  1. trả chi phí cho\n[cum 4, hanh_vi] phải ký hợp đồng đào tạo theo quy định\n  1. hợp đồng đã giao kết theo\n  2. hợp đồng lao động do\n  3. hợp đồng lao động\n  4. giao kết hợp đồng lao động với\n  5. hoàn trả cho người sử dụng lao động chi phí đào tạo quy định tại điều 62 của bộ luật này\n  6. ưu đãi đối với người lao động có trình độ chuyên môn kỹ thuật cao đáp ứng yêu cầu của cách mạng công nghiệp sự nghiệp công nghiệp hóa hiện đại hóa đất nước\n  7. với trường hợp thỏa thuận thử việc trong hợp đồng lao động\n  8. trường hợp thỏa thuận nội dung thử việc ghi trong hợp đồng lao động mà thử việc không đạt yêu cầu hoặc một bên hủy bỏ thỏa thuận thử việc\n",
+ "model": "deepseek-v4.1-flash",
+ "request_id": "req_ef8a1be4f917d514218eb8fa",
+ "output": {
+  "chon": [
+   0,
+   0,
+   0,
+   0
+  ]
+ },
+ "usage": {
+  "input_tokens": 1302,
+  "output_tokens": 13,
+  "cost_vnd": 155
+ },
+ "boc_rao": false,
+ "khoi_phan_hoi": {
+  "khoi": [
+   {
+    "type": "text",
+    "ky_tu": 18
+   }
+  ],
+  "usage_khac": {
+   "cache_creation_input_tokens": 1280,
+   "cache_read_input_tokens": 256
+  }
+ },
+ "temperature": 0
+}

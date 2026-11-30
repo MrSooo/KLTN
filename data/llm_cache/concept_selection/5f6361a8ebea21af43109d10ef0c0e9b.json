@@ -1,0 +1,38 @@
+{
+ "task": "concept_selection",
+ "prompt_version": "chon-khai-niem-2",
+ "role": "api",
+ "requested_model": "deepseek-v4.1-flash",
+ "created": "2026-11-30T18:02:38+00:00",
+ "system": "Bạn gắn các cụm chữ của một đơn vị luật tiếng Việt vào khái niệm đã có.\n\nĐầu vào gồm chữ của đơn vị rồi một danh sách CỤM, mỗi cụm có các ỨNG VIÊN đánh số từ 1.\nVới mỗi cụm, chọn số thứ tự của ứng viên mang ĐÚNG NGHĨA với cụm trong đơn vị này, hoặc 0 nếu không ứng viên nào đúng nghĩa.\nĐÚNG NGHĨA là cụm và ứng viên cùng chỉ MỘT thứ, thay chỗ cho nhau mà câu luật không đổi nghĩa. Ứng viên rộng hơn, hẹp hơn, chỉ là một phần, hoặc chỉ có liên quan thì chọn 0.\nVí dụ chọn 0: cụm \"có mặt tại nơi làm việc\", ứng viên \"làm việc\" (hẹp hơn). Cụm \"năng suất lao động\", ứng viên \"nâng cao năng suất lao động\" (một bên là đại lượng, một bên là hành động).\nVí dụ chọn: cụm \"người lao động\", ứng viên \"người lao động là\" (cùng một thứ).\nChỉ dựa vào chữ được đưa. Cùng chữ nhưng khác nghĩa thì chọn 0. Đừng chọn ứng viên chỉ vì chung vài chữ.\n\nĐầu ra: chỉ một đối tượng JSON, không chữ nào khác: {\"chon\":[<số cho cụm 1>, <số cho cụm 2>, ...]}\nSố phần tử đúng bằng số cụm.\n",
+ "user": "[don_vi] Nội quy lao động có hiệu lực sau 15 ngày kể từ ngày cơ quan nhà nước có thẩm quyền quy định tại Điều 119 của Bộ luật này nhận được đầy đủ hồ sơ đăng ký nội quy lao động. Trường hợp người sử dụng lao động sử dụng dưới 10 người lao động ban hành nội quy lao động bằng văn bản thì hiệu lực do người sử dụng lao động quyết định trong nội quy lao động.\n[cum 1, dieu_kien] sau 15 ngày kể từ ngày cơ quan nhà nước có thẩm quyền quy định tại Điều 119 của Bộ luật này nhận được đầy đủ hồ sơ đăng ký nội quy lao động\n  1. trong thời hạn 15 ngày kể từ ngày hết thời hạn tạm hoãn thực hiện hợp đồng lao động\n  2. trong thời gian tạm hoãn thực hiện hợp đồng lao động\n  3. trong thời hạn 90 ngày trước ngày thỏa ước lao động tập thể hết hạn\n  4. hợp đồng lao động còn thời hạn\n  5. hết thời hạn 30 ngày kể từ ngày hợp đồng lao động hết hạn mà hai bên không ký kết hợp đồng lao động mới\n  6. ít nhất 03 ngày làm việc đối với hợp đồng lao động xác định thời hạn có thời hạn dưới 12 tháng và đối với trường hợp quy định tại điểm b khoản 1 điều này\n  7. đã hoàn thành công việc theo hợp đồng lao động\n  8. hợp đồng lao động không xác định thời hạn\n[cum 2, cum_khac] Trường hợp người sử dụng lao động sử dụng dưới 10 người\n  1. trong trường hợp người sử dụng lao động không thể giải quyết được việc làm mà phải cho người lao động thôi việc\n  2. người sử dụng lao động\n  3. sử dụng người lao động làm thêm\n  4. người sử dụng lao động trả lương\n  5. sử dụng người lao động làm thêm giờ\n  6. mà người sử dụng lao động yêu cầu\n  7. sử dụng lao động thuê lại\n  8. mức trung bình bảo đảm số đông người lao động thực hiện được mà\n[cum 3, cum_khac] ban hành nội quy lao động bằng văn bản thì\n  1. giao kết bằng văn bản\n  2. thông báo bằng văn bản\n  3. giao kết bằng văn bản và có hiệu lực như giao kết với từng người lao động\n  4. giữ bản chính giấy tờ tùy thân văn bằng chứng chỉ của người lao động\n  5. thông báo bằng văn bản và phải được bên kia đồng ý\n  6. thực hiện nội quy lao động\n  7. thực hiện phương án sử dụng lao động đã được thông qua\n  8. lập cập nhật quản lý sử dụng sổ quản lý lao động bằng bản giấy hoặc bản điện tử\n  9. nội quy lao động\n[cum 4, cum_khac] hiệu lực do người sử dụng lao động quyết định trong nội quy lao động\n  1. do người sử dụng lao động quyết định\n  2. quy định của người sử dụng lao động\n  3. tham gia quản lý theo nội quy của người sử dụng lao động\n  4. do phía người sử dụng lao động chi\n  5. quyền nghĩa vụ và lợi ích của người lao động được giải quyết theo quy định của pháp luật\n  6. xây dựng và thực hiện phương án sử dụng lao động theo quy định\n  7. do lỗi của người sử dụng lao động\n  8. thực hiện phương án sử dụng lao động đã được thông qua\n  9. nội quy lao động\n",
+ "model": "deepseek-v4.1-flash",
+ "request_id": "req_a691e6202c27ac2d0daae814",
+ "output": {
+  "chon": [
+   0,
+   0,
+   0,
+   1
+  ]
+ },
+ "usage": {
+  "input_tokens": 1247,
+  "output_tokens": 13,
+  "cost_vnd": 155.01
+ },
+ "boc_rao": false,
+ "khoi_phan_hoi": {
+  "khoi": [
+   {
+    "type": "text",
+    "ky_tu": 18
+   }
+  ],
+  "usage_khac": {
+   "cache_creation_input_tokens": 1280,
+   "cache_read_input_tokens": 256
+  }
+ },
+ "temperature": 0
+}

@@ -1,0 +1,37 @@
+{
+ "task": "concept_selection",
+ "prompt_version": "chon-khai-niem-2",
+ "role": "api",
+ "requested_model": "deepseek-v4.1-flash",
+ "created": "2026-11-30T17:59:36+00:00",
+ "system": "Bạn gắn các cụm chữ của một đơn vị luật tiếng Việt vào khái niệm đã có.\n\nĐầu vào gồm chữ của đơn vị rồi một danh sách CỤM, mỗi cụm có các ỨNG VIÊN đánh số từ 1.\nVới mỗi cụm, chọn số thứ tự của ứng viên mang ĐÚNG NGHĨA với cụm trong đơn vị này, hoặc 0 nếu không ứng viên nào đúng nghĩa.\nĐÚNG NGHĨA là cụm và ứng viên cùng chỉ MỘT thứ, thay chỗ cho nhau mà câu luật không đổi nghĩa. Ứng viên rộng hơn, hẹp hơn, chỉ là một phần, hoặc chỉ có liên quan thì chọn 0.\nVí dụ chọn 0: cụm \"có mặt tại nơi làm việc\", ứng viên \"làm việc\" (hẹp hơn). Cụm \"năng suất lao động\", ứng viên \"nâng cao năng suất lao động\" (một bên là đại lượng, một bên là hành động).\nVí dụ chọn: cụm \"người lao động\", ứng viên \"người lao động là\" (cùng một thứ).\nChỉ dựa vào chữ được đưa. Cùng chữ nhưng khác nghĩa thì chọn 0. Đừng chọn ứng viên chỉ vì chung vài chữ.\n\nĐầu ra: chỉ một đối tượng JSON, không chữ nào khác: {\"chon\":[<số cho cụm 1>, <số cho cụm 2>, ...]}\nSố phần tử đúng bằng số cụm.\n",
+ "user": "[don_vi] Khuyến khích người sử dụng lao động và người lao động hoặc tổ chức đại diện người lao động tiến hành đối thoại ngoài những trường hợp quy định tại khoản 2 Điều này.\n[cum 1, cum_khac] người sử dụng lao động và người lao động\n  1. người sử dụng lao động\n  2. người sử dụng lao động cho người lao động thôi việc\n  3. nhà nước người sử dụng lao động và xã hội\n  4. người sử dụng lao động trả lương\n  5. người sử dụng lao động đồng ý\n  6. người sử dụng lao động là cá nhân\n  7. người lao động\n  8. người sử dụng lao động kế tiếp\n  9. không muốn nhận lại người lao động và người lao động đồng ý\n  10. người sử dụng lao động đã giữ của người lao động\n[cum 2, cum_khac] tiến hành đối thoại ngoài\n  1. xác lập qua đối thoại thương lượng thỏa thuận theo\n[cum 3, cum_khac] những trường hợp quy định tại khoản 2 Điều này\n  1. trong trường hợp quy định tại các điểm a b c đ và g khoản 1 điều này\n  2. trong trường hợp này\n  3. trường hợp hai bên không thỏa thuận được\n  4. trong trường hợp sau đây\n  5. đủ các điều kiện theo quy định của bộ luật này\n  6. nội dung quy định tại các điểm a b c đ g và h khoản 1 điều 21 của bộ luật này\n  7. ký hợp đồng đào tạo theo quy định\n  8. làm thành 02\n",
+ "model": "deepseek-v4.1-flash",
+ "request_id": "req_04dbf85104c7bd404d1df250",
+ "output": {
+  "chon": [
+   0,
+   0,
+   0
+  ]
+ },
+ "usage": {
+  "input_tokens": 739,
+  "output_tokens": 11,
+  "cost_vnd": 154.6
+ },
+ "boc_rao": false,
+ "khoi_phan_hoi": {
+  "khoi": [
+   {
+    "type": "text",
+    "ky_tu": 16
+   }
+  ],
+  "usage_khac": {
+   "cache_creation_input_tokens": 640,
+   "cache_read_input_tokens": 256
+  }
+ },
+ "temperature": 0
+}

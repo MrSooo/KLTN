@@ -1,0 +1,36 @@
+{
+ "task": "concept_selection",
+ "prompt_version": "chon-khai-niem-2",
+ "role": "api",
+ "requested_model": "deepseek-v4.1-flash",
+ "created": "2026-11-30T18:06:25+00:00",
+ "system": "Bạn gắn các cụm chữ của một đơn vị luật tiếng Việt vào khái niệm đã có.\n\nĐầu vào gồm chữ của đơn vị rồi một danh sách CỤM, mỗi cụm có các ỨNG VIÊN đánh số từ 1.\nVới mỗi cụm, chọn số thứ tự của ứng viên mang ĐÚNG NGHĨA với cụm trong đơn vị này, hoặc 0 nếu không ứng viên nào đúng nghĩa.\nĐÚNG NGHĨA là cụm và ứng viên cùng chỉ MỘT thứ, thay chỗ cho nhau mà câu luật không đổi nghĩa. Ứng viên rộng hơn, hẹp hơn, chỉ là một phần, hoặc chỉ có liên quan thì chọn 0.\nVí dụ chọn 0: cụm \"có mặt tại nơi làm việc\", ứng viên \"làm việc\" (hẹp hơn). Cụm \"năng suất lao động\", ứng viên \"nâng cao năng suất lao động\" (một bên là đại lượng, một bên là hành động).\nVí dụ chọn: cụm \"người lao động\", ứng viên \"người lao động là\" (cùng một thứ).\nChỉ dựa vào chữ được đưa. Cùng chữ nhưng khác nghĩa thì chọn 0. Đừng chọn ứng viên chỉ vì chung vài chữ.\n\nĐầu ra: chỉ một đối tượng JSON, không chữ nào khác: {\"chon\":[<số cho cụm 1>, <số cho cụm 2>, ...]}\nSố phần tử đúng bằng số cụm.\n",
+ "user": "[don_vi] Tranh chấp lao động là tranh chấp về quyền và nghĩa vụ, lợi ích phát sinh giữa các bên trong quá trình xác lập, thực hiện hoặc chấm dứt quan hệ lao động; tranh chấp giữa các tổ chức đại diện người lao động với nhau; tranh chấp phát sinh từ quan hệ có liên quan trực tiếp đến quan hệ lao động. Các loại tranh chấp lao động bao gồm:\n[cum 1, thuat_ngu] Tranh chấp lao động\n  1. trong khi đang giải quyết tranh chấp lao động\n  2. cưỡng bức lao động\n  3. đơn phương chấm dứt hợp đồng lao động\n  4. tranh chấp lao động cá nhân khi\n  5. kỷ luật lao động\n  6. giao kết hợp đồng lao động\n  7. tham gia giải quyết tranh chấp lao động đình công\n  8. phụ lục hợp đồng lao động\n  9. quyền yêu cầu giải quyết tranh chấp lao động tập thể\n  10. tiến hành thủ tục giải quyết tranh chấp lao động theo quy định của bộ luật này\n  11. cơ chế phương thức phòng ngừa giải quyết tranh chấp lao động\n[cum 2, cum_khac] Các loại tranh chấp lao động bao gồm\n  1. tham gia giải quyết tranh chấp lao động đình công\n  2. các chế độ khuyến khích đối với người lao động\n  3. thời hiệu xử lý kỷ luật lao động là\n  4. quyền yêu cầu giải quyết tranh chấp lao động tập thể\n  5. cơ chế phương thức phòng ngừa giải quyết tranh chấp lao động\n  6. kỷ luật lao động\n  7. quan hệ lao động bao\n  8. phân biệt đối xử đối với người lao động thành viên ban lãnh đạo của tổ chức đại diện người lao động tại cơ sở vì lý do thành lập gia nhập hoặc hoạt động tổ chức đại diện người lao động bao gồm\n  9. bao gồm\n",
+ "model": "deepseek-v4.1-flash",
+ "request_id": "req_5a71c5c80ef1ce87357c1ffa",
+ "output": {
+  "chon": [
+   0,
+   9
+  ]
+ },
+ "usage": {
+  "input_tokens": 821,
+  "output_tokens": 9,
+  "cost_vnd": 154.6
+ },
+ "boc_rao": false,
+ "khoi_phan_hoi": {
+  "khoi": [
+   {
+    "type": "text",
+    "ky_tu": 14
+   }
+  ],
+  "usage_khac": {
+   "cache_creation_input_tokens": 768,
+   "cache_read_input_tokens": 256
+  }
+ },
+ "temperature": 0
+}

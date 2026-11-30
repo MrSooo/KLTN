@@ -1,0 +1,35 @@
+{
+ "task": "concept_selection",
+ "prompt_version": "chon-khai-niem-2",
+ "role": "api",
+ "requested_model": "deepseek-v4.1-flash",
+ "created": "2026-11-30T18:02:25+00:00",
+ "system": "Bạn gắn các cụm chữ của một đơn vị luật tiếng Việt vào khái niệm đã có.\n\nĐầu vào gồm chữ của đơn vị rồi một danh sách CỤM, mỗi cụm có các ỨNG VIÊN đánh số từ 1.\nVới mỗi cụm, chọn số thứ tự của ứng viên mang ĐÚNG NGHĨA với cụm trong đơn vị này, hoặc 0 nếu không ứng viên nào đúng nghĩa.\nĐÚNG NGHĨA là cụm và ứng viên cùng chỉ MỘT thứ, thay chỗ cho nhau mà câu luật không đổi nghĩa. Ứng viên rộng hơn, hẹp hơn, chỉ là một phần, hoặc chỉ có liên quan thì chọn 0.\nVí dụ chọn 0: cụm \"có mặt tại nơi làm việc\", ứng viên \"làm việc\" (hẹp hơn). Cụm \"năng suất lao động\", ứng viên \"nâng cao năng suất lao động\" (một bên là đại lượng, một bên là hành động).\nVí dụ chọn: cụm \"người lao động\", ứng viên \"người lao động là\" (cùng một thứ).\nChỉ dựa vào chữ được đưa. Cùng chữ nhưng khác nghĩa thì chọn 0. Đừng chọn ứng viên chỉ vì chung vài chữ.\n\nĐầu ra: chỉ một đối tượng JSON, không chữ nào khác: {\"chon\":[<số cho cụm 1>, <số cho cụm 2>, ...]}\nSố phần tử đúng bằng số cụm.\n",
+ "user": "[don_vi] Các hành vi vi phạm kỷ luật lao động của người lao động và các hình thức xử lý kỷ luật lao động;\n[cum 1, cum_khac] Các hành vi vi phạm kỷ luật lao động của người lao động và các hình thức xử lý kỷ luật lao động\n  1. xử lý kỷ luật lao động đối với người lao động vi phạm kỷ luật lao động\n  2. khen thưởng và xử lý vi phạm kỷ luật lao động\n  3. chứng cứ về hành vi vi phạm kỷ luật\n  4. xây dựng và thực hiện phương án sử dụng lao động theo quy định\n  5. thực hiện phương án sử dụng lao động đã được thông qua\n  6. tiến hành thủ tục giải quyết tranh chấp lao động theo quy định của bộ luật này\n  7. giám sát việc thi hành quy định của pháp luật về lao động\n  8. người lao động bị xử lý kỷ luật sa thải\n  9. lao động của người lao động thuê lại để xem xét xử lý kỷ luật lao động\n  10. vi phạm kỷ luật lao động cho doanh nghiệp cho thuê lại lao động\n  11. khi bên thuê lại lao động trả lại người lao động do vi phạm kỷ luật lao động\n",
+ "model": "deepseek-v4.1-flash",
+ "request_id": "req_038b83f2263edc55cc4c6bb5",
+ "output": {
+  "chon": [
+   0
+  ]
+ },
+ "usage": {
+  "input_tokens": 655,
+  "output_tokens": 7,
+  "cost_vnd": 154.6
+ },
+ "boc_rao": false,
+ "khoi_phan_hoi": {
+  "khoi": [
+   {
+    "type": "text",
+    "ky_tu": 12
+   }
+  ],
+  "usage_khac": {
+   "cache_creation_input_tokens": 512,
+   "cache_read_input_tokens": 256
+  }
+ },
+ "temperature": 0
+}

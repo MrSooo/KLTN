@@ -1,0 +1,36 @@
+{
+ "task": "concept_selection",
+ "prompt_version": "chon-khai-niem-2",
+ "role": "api",
+ "requested_model": "deepseek-v4.1-flash",
+ "created": "2026-11-30T18:02:45+00:00",
+ "system": "Bạn gắn các cụm chữ của một đơn vị luật tiếng Việt vào khái niệm đã có.\n\nĐầu vào gồm chữ của đơn vị rồi một danh sách CỤM, mỗi cụm có các ỨNG VIÊN đánh số từ 1.\nVới mỗi cụm, chọn số thứ tự của ứng viên mang ĐÚNG NGHĨA với cụm trong đơn vị này, hoặc 0 nếu không ứng viên nào đúng nghĩa.\nĐÚNG NGHĨA là cụm và ứng viên cùng chỉ MỘT thứ, thay chỗ cho nhau mà câu luật không đổi nghĩa. Ứng viên rộng hơn, hẹp hơn, chỉ là một phần, hoặc chỉ có liên quan thì chọn 0.\nVí dụ chọn 0: cụm \"có mặt tại nơi làm việc\", ứng viên \"làm việc\" (hẹp hơn). Cụm \"năng suất lao động\", ứng viên \"nâng cao năng suất lao động\" (một bên là đại lượng, một bên là hành động).\nVí dụ chọn: cụm \"người lao động\", ứng viên \"người lao động là\" (cùng một thứ).\nChỉ dựa vào chữ được đưa. Cùng chữ nhưng khác nghĩa thì chọn 0. Đừng chọn ứng viên chỉ vì chung vài chữ.\n\nĐầu ra: chỉ một đối tượng JSON, không chữ nào khác: {\"chon\":[<số cho cụm 1>, <số cho cụm 2>, ...]}\nSố phần tử đúng bằng số cụm.\n",
+ "user": "[don_vi] Đang chờ kết quả của cơ quan có thẩm quyền điều tra xác minh và kết luận đối với hành vi vi phạm được quy định tại khoản 1 và khoản 2 Điều 125 của Bộ luật này;\n[cum 1, hanh_vi] xử lý kỷ luật lao động\n  1. xử lý kỷ luật lao động đối với người lao động vi phạm kỷ luật lao động\n  2. khen thưởng và xử lý vi phạm kỷ luật lao động\n  3. lao động của người lao động thuê lại để xem xét xử lý kỷ luật lao động\n  4. người lao động bị xử lý kỷ luật sa thải\n  5. khi hợp đồng lao động chấm dứt theo quy định của bộ luật này\n  6. quản lý lao động đúng pháp luật\n  7. chấp hành kỷ luật lao động nội quy lao động tuân theo sự quản lý điều hành giám sát của người sử dụng lao động\n  8. thực hiện nội quy lao động\n[cum 2, dieu_kien] Đang chờ kết quả của cơ quan có thẩm quyền điều tra xác minh và kết luận đối với hành vi vi phạm được quy định tại khoản 1 và khoản 2 Điều 125 của Bộ luật này\n  1. khen thưởng và xử lý vi phạm kỷ luật lao động\n  2. khi bên thuê lại lao động trả lại người lao động do vi phạm kỷ luật lao động\n  3. một bên cho rằng bên kia thực hiện không đầy đủ hoặc vi phạm thỏa ước lao động tập thể\n  4. chưa hết thời hạn quy định tại khoản 2 điều 70 của bộ luật này nhưng\n  5. ngoài quy định tại khoản 1 và khoản 2 điều này\n  6. chứng cứ về hành vi vi phạm kỷ luật\n  7. đã hết thời hạn quy định tại khoản 2 điều 70 của bộ luật này mà các bên không đạt được thỏa thuận\n  8. đại diện ủy ban nhân dân cấp tỉnh\n",
+ "model": "deepseek-v4.1-flash",
+ "request_id": "req_0aa5f0f726c7c02b56381c2a",
+ "output": {
+  "chon": [
+   0,
+   0
+  ]
+ },
+ "usage": {
+  "input_tokens": 819,
+  "output_tokens": 9,
+  "cost_vnd": 154.6
+ },
+ "boc_rao": false,
+ "khoi_phan_hoi": {
+  "khoi": [
+   {
+    "type": "text",
+    "ky_tu": 14
+   }
+  ],
+  "usage_khac": {
+   "cache_creation_input_tokens": 768,
+   "cache_read_input_tokens": 256
+  }
+ },
+ "temperature": 0
+}

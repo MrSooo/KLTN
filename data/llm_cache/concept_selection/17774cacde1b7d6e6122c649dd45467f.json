@@ -1,0 +1,38 @@
+{
+ "task": "concept_selection",
+ "prompt_version": "chon-khai-niem-2",
+ "role": "api",
+ "requested_model": "deepseek-v4.1-flash",
+ "created": "2026-11-30T17:56:51+00:00",
+ "system": "Bạn gắn các cụm chữ của một đơn vị luật tiếng Việt vào khái niệm đã có.\n\nĐầu vào gồm chữ của đơn vị rồi một danh sách CỤM, mỗi cụm có các ỨNG VIÊN đánh số từ 1.\nVới mỗi cụm, chọn số thứ tự của ứng viên mang ĐÚNG NGHĨA với cụm trong đơn vị này, hoặc 0 nếu không ứng viên nào đúng nghĩa.\nĐÚNG NGHĨA là cụm và ứng viên cùng chỉ MỘT thứ, thay chỗ cho nhau mà câu luật không đổi nghĩa. Ứng viên rộng hơn, hẹp hơn, chỉ là một phần, hoặc chỉ có liên quan thì chọn 0.\nVí dụ chọn 0: cụm \"có mặt tại nơi làm việc\", ứng viên \"làm việc\" (hẹp hơn). Cụm \"năng suất lao động\", ứng viên \"nâng cao năng suất lao động\" (một bên là đại lượng, một bên là hành động).\nVí dụ chọn: cụm \"người lao động\", ứng viên \"người lao động là\" (cùng một thứ).\nChỉ dựa vào chữ được đưa. Cùng chữ nhưng khác nghĩa thì chọn 0. Đừng chọn ứng viên chỉ vì chung vài chữ.\n\nĐầu ra: chỉ một đối tượng JSON, không chữ nào khác: {\"chon\":[<số cho cụm 1>, <số cho cụm 2>, ...]}\nSố phần tử đúng bằng số cụm.\n",
+ "user": "[don_vi] Trong thời gian thử việc, mỗi bên có quyền hủy bỏ hợp đồng thử việc hoặc hợp đồng lao động đã giao kết mà không cần báo trước và không phải bồi thường.\n[cum 1, chu_the] mỗi bên\n  1. mọi người\n[cum 2, hanh_vi] quyền hủy bỏ hợp đồng thử việc\n  1. pháp luật không cấm\n  2. thực hiện hợp đồng lao động thỏa ước lao động tập thể và thỏa thuận hợp pháp khác\n[cum 3, dieu_kien] Trong thời gian thử việc\n  1. có việc làm\n[cum 4, hanh_vi] không phải bồi thường\n  1. người làm việc không có quan hệ lao động\n  2. việc phân biệt loại trừ hoặc ưu tiên xuất phát từ yêu cầu đặc thù của công việc và các hành vi duy trì bảo vệ việc làm cho người lao động dễ bị tổn thương thì không bị xem là phân biệt đối xử\n  3. ở bất kỳ nơi nào mà\n  4. làm việc cho bất kỳ người sử dụng lao động nào\n  5. không bị phân biệt đối xử cưỡng bức lao động quấy rối tình dục tại nơi làm việc\n",
+ "model": "deepseek-v4.1-flash",
+ "request_id": "req_10ccfede1100df2791191390",
+ "output": {
+  "chon": [
+   0,
+   0,
+   0,
+   0
+  ]
+ },
+ "usage": {
+  "input_tokens": 631,
+  "output_tokens": 13,
+  "cost_vnd": 154.6
+ },
+ "boc_rao": false,
+ "khoi_phan_hoi": {
+  "khoi": [
+   {
+    "type": "text",
+    "ky_tu": 18
+   }
+  ],
+  "usage_khac": {
+   "cache_creation_input_tokens": 512,
+   "cache_read_input_tokens": 256
+  }
+ },
+ "temperature": 0
+}

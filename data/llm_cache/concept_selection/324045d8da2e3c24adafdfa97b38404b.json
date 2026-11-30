@@ -1,0 +1,35 @@
+{
+ "task": "concept_selection",
+ "prompt_version": "chon-khai-niem-2",
+ "role": "api",
+ "requested_model": "deepseek-v4.1-flash",
+ "created": "2026-11-30T18:07:33+00:00",
+ "system": "Bạn gắn các cụm chữ của một đơn vị luật tiếng Việt vào khái niệm đã có.\n\nĐầu vào gồm chữ của đơn vị rồi một danh sách CỤM, mỗi cụm có các ỨNG VIÊN đánh số từ 1.\nVới mỗi cụm, chọn số thứ tự của ứng viên mang ĐÚNG NGHĨA với cụm trong đơn vị này, hoặc 0 nếu không ứng viên nào đúng nghĩa.\nĐÚNG NGHĨA là cụm và ứng viên cùng chỉ MỘT thứ, thay chỗ cho nhau mà câu luật không đổi nghĩa. Ứng viên rộng hơn, hẹp hơn, chỉ là một phần, hoặc chỉ có liên quan thì chọn 0.\nVí dụ chọn 0: cụm \"có mặt tại nơi làm việc\", ứng viên \"làm việc\" (hẹp hơn). Cụm \"năng suất lao động\", ứng viên \"nâng cao năng suất lao động\" (một bên là đại lượng, một bên là hành động).\nVí dụ chọn: cụm \"người lao động\", ứng viên \"người lao động là\" (cùng một thứ).\nChỉ dựa vào chữ được đưa. Cùng chữ nhưng khác nghĩa thì chọn 0. Đừng chọn ứng viên chỉ vì chung vài chữ.\n\nĐầu ra: chỉ một đối tượng JSON, không chữ nào khác: {\"chon\":[<số cho cụm 1>, <số cho cụm 2>, ...]}\nSố phần tử đúng bằng số cụm.\n",
+ "user": "[don_vi] Trường hợp các bên lựa chọn giải quyết tranh chấp thông qua Hội đồng trọng tài lao động theo quy định tại Điều này thì trong thời gian Hội đồng trọng tài lao động đang tiến hành giải quyết tranh chấp, các bên không được đồng thời yêu cầu Tòa án giải quyết.\n[cum 1, dieu_kien] Trường hợp các bên lựa chọn giải quyết tranh chấp thông qua Hội đồng trọng tài lao động theo quy định tại Điều này thì trong thời gian Hội đồng trọng tài lao động đang tiến hành giải quyết tranh chấp\n  1. trường hợp một trong các bên không thi hành quyết định giải quyết tranh chấp của ban trọng tài lao động\n  2. trường hợp các bên tranh chấp cùng lựa chọn một trọng tài viên để giải quyết tranh chấp lao động\n  3. quyền lựa chọn một trong các phương thức sau để giải quyết tranh chấp\n  4. trong khi đang giải quyết tranh chấp lao động\n  5. có quyền yêu cầu hội đồng trọng tài lao động hoặc tòa án giải quyết\n  6. trường hợp thỏa ước lao động tập thể có nhiều doanh nghiệp được tiến hành thông qua hội đồng thương lượng tập thể thì được ký kết bởi chủ tịch hội đồng thương lượng tập thể và đại diện hợp pháp của các bên thương lượng\n  7. việc giải quyết tranh chấp lao động\n  8. của các bên trong suốt quá trình giải quyết tranh chấp lao động\n  9. hội đồng trọng tài lao động\n  10. thời hiệu yêu cầu hội đồng trọng tài lao động giải quyết tranh chấp lao động cá nhân là\n  11. yêu cầu hội đồng trọng tài lao động giải quyết theo quy định tại điều 189 của bộ luật này\n",
+ "model": "deepseek-v4.1-flash",
+ "request_id": "req_cdf27a407e173a648a2c9329",
+ "output": {
+  "chon": [
+   4
+  ]
+ },
+ "usage": {
+  "input_tokens": 822,
+  "output_tokens": 7,
+  "cost_vnd": 154.6
+ },
+ "boc_rao": false,
+ "khoi_phan_hoi": {
+  "khoi": [
+   {
+    "type": "text",
+    "ky_tu": 12
+   }
+  ],
+  "usage_khac": {
+   "cache_creation_input_tokens": 768,
+   "cache_read_input_tokens": 256
+  }
+ },
+ "temperature": 0
+}

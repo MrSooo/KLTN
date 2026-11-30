@@ -1,0 +1,40 @@
+{
+ "task": "concept_selection",
+ "prompt_version": "chon-khai-niem-1",
+ "role": "api",
+ "requested_model": "deepseek-v4.1-flash",
+ "created": "2026-11-30T17:27:33+00:00",
+ "system": "Bạn gắn các cụm chữ của một đơn vị luật tiếng Việt vào khái niệm đã có.\n\nĐầu vào gồm chữ của đơn vị rồi một danh sách CỤM, mỗi cụm có các ỨNG VIÊN đánh số từ 1.\nVới mỗi cụm, chọn số thứ tự của ứng viên mang ĐÚNG NGHĨA với cụm trong đơn vị này, hoặc 0 nếu không ứng viên nào đúng nghĩa.\nChỉ dựa vào chữ được đưa. Cùng chữ nhưng khác nghĩa thì chọn 0. Đừng chọn ứng viên chỉ vì chung vài chữ.\n\nĐầu ra: chỉ một đối tượng JSON, không chữ nào khác: {\"chon\":[<số cho cụm 1>, <số cho cụm 2>, ...]}\nSố phần tử đúng bằng số cụm.\n",
+ "user": "[don_vi] Trong thời hạn 15 ngày kể từ ngày hết thời hạn tạm hoãn thực hiện hợp đồng lao động, người lao động phải có mặt tại nơi làm việc và người sử dụng lao động phải nhận người lao động trở lại làm công việc theo hợp đồng lao động đã giao kết nếu hợp đồng lao động còn thời hạn, trừ trường hợp hai bên có thỏa thuận hoặc pháp luật có quy định khác.\n[cum 1, hanh_vi] phải có mặt tại nơi làm việc\n  1. nơi làm việc là\n  2. đóng cửa tạm thời nơi làm việc\n  3. ở bất kỳ nơi nào mà\n  4. làm việc\n  5. người làm việc không có quan hệ lao động\n  6. quấy rối tình dục tại nơi làm việc\n  7. người làm việc không có quan hệ lao động là\n  8. quấy rối tình dục tại nơi làm việc là\n[cum 2, dieu_kien] Trong thời hạn 15 ngày kể từ ngày hết thời hạn tạm hoãn thực hiện hợp đồng lao động\n  1. đơn phương chấm dứt hợp đồng lao động\n  2. thực hiện hợp đồng lao động thỏa ước lao động tập thể và thỏa thuận hợp pháp khác\n  3. việc tuyển dụng lao động\n  4. chấp hành kỷ luật lao động nội quy lao động tuân theo sự quản lý điều hành giám sát của người sử dụng lao động\n  5. cưỡng bức lao động là\n  6. người sử dụng lao động\n  7. có khả năng lao động đều\n  8. khen thưởng và xử lý vi phạm kỷ luật lao động\n[cum 3, hanh_vi] phải nhận người lao động trở lại làm công việc theo hợp đồng lao động đã giao kết\n  1. người lao động\n  2. người lao động là\n  3. quan hệ lao động là\n  4. quan hệ lao động\n  5. đào tạo đào tạo lại bồi dưỡng nâng cao trình độ kỹ năng nghề nhằm duy trì chuyển đổi nghề nghiệp việc làm cho người lao động\n  6. đơn phương chấm dứt hợp đồng lao động\n  7. người sử dụng lao động\n  8. người lao động nước ngoài làm việc tại việt nam\n[cum 4, dieu_kien] Trong thời hạn 15 ngày kể từ ngày hết thời hạn tạm hoãn thực hiện hợp đồng lao động\n  1. đơn phương chấm dứt hợp đồng lao động\n  2. thực hiện hợp đồng lao động thỏa ước lao động tập thể và thỏa thuận hợp pháp khác\n  3. việc tuyển dụng lao động\n  4. chấp hành kỷ luật lao động nội quy lao động tuân theo sự quản lý điều hành giám sát của người sử dụng lao động\n  5. cưỡng bức lao động là\n  6. người sử dụng lao động\n  7. có khả năng lao động đều\n  8. khen thưởng và xử lý vi phạm kỷ luật lao động\n[cum 5, hanh_vi] phải có mặt tại nơi làm việc\n  1. nơi làm việc là\n  2. đóng cửa tạm thời nơi làm việc\n  3. ở bất kỳ nơi nào mà\n  4. làm việc\n  5. người làm việc không có quan hệ lao động\n  6. quấy rối tình dục tại nơi làm việc\n  7. người làm việc không có quan hệ lao động là\n  8. quấy rối tình dục tại nơi làm việc là\n[cum 6, hanh_vi] phải nhận người lao động trở lại làm công việc theo hợp đồng lao động đã giao kết\n  1. người lao động\n  2. người lao động là\n  3. quan hệ lao động là\n  4. quan hệ lao động\n  5. đào tạo đào tạo lại bồi dưỡng nâng cao trình độ kỹ năng nghề nhằm duy trì chuyển đổi nghề nghiệp việc làm cho người lao động\n  6. đơn phương chấm dứt hợp đồng lao động\n  7. người sử dụng lao động\n  8. người lao động nước ngoài làm việc tại việt nam\n[cum 7, dieu_kien] nếu hợp đồng lao động còn thời hạn\n  1. đơn phương chấm dứt hợp đồng lao động\n  2. việc tuyển dụng lao động\n  3. có khả năng lao động đều\n  4. quan hệ lao động\n  5. quan hệ lao động bao\n  6. thực hiện hợp đồng lao động thỏa ước lao động tập thể và thỏa thuận hợp pháp khác\n  7. sử dụng lao động chưa qua đào tạo hoặc chưa có chứng chỉ kỹ năng nghề quốc gia đối với nghề công việc phải sử dụng lao động đã được đào tạo hoặc phải có chứng chỉ kỹ năng nghề quốc gia\n  8. quan hệ lao động là\n",
+ "model": "deepseek-v4.1-flash",
+ "request_id": "req_5d03b91b5ff3347676b29035",
+ "output": {
+  "chon": [
+   4,
+   0,
+   0,
+   0,
+   4,
+   0,
+   0
+  ]
+ },
+ "usage": {
+  "input_tokens": 1333,
+  "output_tokens": 19,
+  "cost_vnd": 155.2
+ },
+ "boc_rao": false,
+ "khoi_phan_hoi": {
+  "khoi": [
+   {
+    "type": "text",
+    "ky_tu": 24
+   }
+  ],
+  "usage_khac": {
+   "cache_creation_input_tokens": 1664
+  }
+ },
+ "temperature": 0
+}

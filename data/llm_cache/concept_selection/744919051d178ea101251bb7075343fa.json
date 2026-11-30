@@ -1,0 +1,39 @@
+{
+ "task": "concept_selection",
+ "prompt_version": "chon-khai-niem-2",
+ "role": "api",
+ "requested_model": "deepseek-v4.1-flash",
+ "created": "2026-11-30T18:08:31+00:00",
+ "system": "Bạn gắn các cụm chữ của một đơn vị luật tiếng Việt vào khái niệm đã có.\n\nĐầu vào gồm chữ của đơn vị rồi một danh sách CỤM, mỗi cụm có các ỨNG VIÊN đánh số từ 1.\nVới mỗi cụm, chọn số thứ tự của ứng viên mang ĐÚNG NGHĨA với cụm trong đơn vị này, hoặc 0 nếu không ứng viên nào đúng nghĩa.\nĐÚNG NGHĨA là cụm và ứng viên cùng chỉ MỘT thứ, thay chỗ cho nhau mà câu luật không đổi nghĩa. Ứng viên rộng hơn, hẹp hơn, chỉ là một phần, hoặc chỉ có liên quan thì chọn 0.\nVí dụ chọn 0: cụm \"có mặt tại nơi làm việc\", ứng viên \"làm việc\" (hẹp hơn). Cụm \"năng suất lao động\", ứng viên \"nâng cao năng suất lao động\" (một bên là đại lượng, một bên là hành động).\nVí dụ chọn: cụm \"người lao động\", ứng viên \"người lao động là\" (cùng một thứ).\nChỉ dựa vào chữ được đưa. Cùng chữ nhưng khác nghĩa thì chọn 0. Đừng chọn ứng viên chỉ vì chung vài chữ.\n\nĐầu ra: chỉ một đối tượng JSON, không chữ nào khác: {\"chon\":[<số cho cụm 1>, <số cho cụm 2>, ...]}\nSố phần tử đúng bằng số cụm.\n",
+ "user": "[don_vi] Chấm dứt hợp đồng lao động hoặc xử lý kỷ luật lao động đối với người lao động, người lãnh đạo đình công hoặc điều động người lao động, người lãnh đạo đình công sang làm công việc khác, đi làm việc ở nơi khác vì lý do chuẩn bị đình công hoặc tham gia đình công.\n[cum 1, cum_khac] Chấm dứt hợp đồng lao động\n  1. đơn phương chấm dứt hợp đồng lao động\n  2. theo hợp đồng lao động để chấm dứt hợp đồng lao động\n  3. hợp đồng lao động\n  4. quyền đơn phương chấm dứt hợp đồng lao động\n  5. trường hợp tạm hoãn thực hiện hợp đồng lao động\n  6. giao kết hợp đồng lao động\n  7. hợp đồng lao động do\n  8. trong thời gian tạm hoãn thực hiện hợp đồng lao động\n  9. chấm dứt\n  10. đơn phương chấm dứt hợp đồng lao động trái pháp luật\n  11. trường hợp người sử dụng lao động không phải là cá nhân chấm dứt hoạt động thì thời điểm chấm dứt hợp đồng lao động tính từ thời điểm có thông báo chấm dứt hoạt động\n  12. thông báo bằng văn bản cho người lao động về việc chấm dứt hợp đồng lao động\n[cum 2, cum_khac] người lãnh đạo đình công hoặc điều động người lao động\n  1. tổ chức và lãnh đạo đình công theo\n  2. người lao động ban lãnh đạo của tổ chức đại diện người lao động tại cơ sở\n  3. cho toàn bộ thành viên ban lãnh đạo của tổ chức đại diện người lao động\n  4. thành viên ban lãnh đạo là người lao động việt nam đang làm việc tại doanh nghiệp\n  5. dân chủ công bằng văn minh và nâng cao trách nhiệm xã hội\n  6. người sử dụng lao động kế tiếp và tổ chức đại diện người lao động\n  7. người lao động là thành viên của tổ chức đại diện người lao động\n  8. đối với người lao động\n[cum 3, cum_khac] người lãnh đạo đình công sang làm công việc khác\n  1. chuyển sang làm công việc khác so với hợp đồng lao động\n  2. trọng tài viên lao động khác\n  3. tổ chức và lãnh đạo đình công theo\n  4. ban lãnh đạo do thành viên của tổ chức của người lao động tại doanh nghiệp bầu\n  5. thành viên ban lãnh đạo là người lao động việt nam đang làm việc tại doanh nghiệp\n  6. dân chủ công bằng văn minh và nâng cao trách nhiệm xã hội\n  7. đơn phương chấm dứt hợp đồng lao động chuyển làm công việc khác kỷ luật sa thải đối với người lao động là thành viên ban lãnh đạo của tổ chức đại diện người lao động tại cơ sở\n  8. người sử dụng lao động kế tiếp và tổ chức đại diện người lao động\n[cum 4, cum_khac] đi làm việc ở nơi khác\n  1. đối thoại tại nơi làm việc\n  2. nơi làm việc\n  3. có mặt tại nơi làm việc\n  4. làm việc ở các nơi sau đây\n  5. đối với công việc khác\n  6. giao việc làm tại nhà\n  7. công việc và địa điểm làm việc\n  8. làm việc\n[cum 5, cum_khac] vì lý do chuẩn bị đình công hoặc tham gia đình công\n  1. khi có yêu cầu giải quyết tranh chấp lao động\n  2. trước khi bị đình chỉ công việc\n  3. trước khi yêu cầu hội đồng trọng tài lao động hoặc tòa án giải quyết\n  4. có lý do cho rằng người đó có thể không vô tư hoặc không khách quan\n  5. doanh nghiệp tổ chức đối tác phía việt nam hoặc tổ chức nước ngoài tại việt nam sử dụng lao động là người nước ngoài chấm dứt hoạt động\n  6. trực tiếp hoặc tham gia lao động\n  7. vì sự kiện bất khả kháng trở ngại khách quan hoặc lý do khác\n  8. đối với một hành vi vi phạm kỷ luật lao động\n  9. đình công\n",
+ "model": "deepseek-v4.1-flash",
+ "request_id": "req_5fc0c7320982ccaee3e52aa0",
+ "output": {
+  "chon": [
+   9,
+   8,
+   1,
+   4,
+   9
+  ]
+ },
+ "usage": {
+  "input_tokens": 1383,
+  "output_tokens": 15,
+  "cost_vnd": 155.23
+ },
+ "boc_rao": false,
+ "khoi_phan_hoi": {
+  "khoi": [
+   {
+    "type": "text",
+    "ky_tu": 20
+   }
+  ],
+  "usage_khac": {
+   "cache_creation_input_tokens": 1536,
+   "cache_read_input_tokens": 256
+  }
+ },
+ "temperature": 0
+}

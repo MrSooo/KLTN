@@ -1,0 +1,36 @@
+{
+ "task": "concept_selection",
+ "prompt_version": "chon-khai-niem-2",
+ "role": "api",
+ "requested_model": "deepseek-v4.1-flash",
+ "created": "2026-11-30T18:04:08+00:00",
+ "system": "Bạn gắn các cụm chữ của một đơn vị luật tiếng Việt vào khái niệm đã có.\n\nĐầu vào gồm chữ của đơn vị rồi một danh sách CỤM, mỗi cụm có các ỨNG VIÊN đánh số từ 1.\nVới mỗi cụm, chọn số thứ tự của ứng viên mang ĐÚNG NGHĨA với cụm trong đơn vị này, hoặc 0 nếu không ứng viên nào đúng nghĩa.\nĐÚNG NGHĨA là cụm và ứng viên cùng chỉ MỘT thứ, thay chỗ cho nhau mà câu luật không đổi nghĩa. Ứng viên rộng hơn, hẹp hơn, chỉ là một phần, hoặc chỉ có liên quan thì chọn 0.\nVí dụ chọn 0: cụm \"có mặt tại nơi làm việc\", ứng viên \"làm việc\" (hẹp hơn). Cụm \"năng suất lao động\", ứng viên \"nâng cao năng suất lao động\" (một bên là đại lượng, một bên là hành động).\nVí dụ chọn: cụm \"người lao động\", ứng viên \"người lao động là\" (cùng một thứ).\nChỉ dựa vào chữ được đưa. Cùng chữ nhưng khác nghĩa thì chọn 0. Đừng chọn ứng viên chỉ vì chung vài chữ.\n\nĐầu ra: chỉ một đối tượng JSON, không chữ nào khác: {\"chon\":[<số cho cụm 1>, <số cho cụm 2>, ...]}\nSố phần tử đúng bằng số cụm.\n",
+ "user": "[don_vi] Sòng bạc, quán bar, vũ trường, phòng hát karaoke, khách sạn, nhà nghỉ, cơ sở tắm hơi, cơ sở xoa bóp; điểm kinh doanh xổ số, dịch vụ trò chơi điện tử;\n[cum 1, hanh_vi] Sòng bạc, quán bar, vũ trường, phòng hát karaoke, khách sạn, nhà nghỉ, cơ sở tắm hơi, cơ sở xoa bóp; điểm kinh doanh xổ số, dịch vụ trò chơi điện tử\n  1. phòng thương mại và công nghiệp việt nam liên minh hợp tác xã việt nam và các tổ chức đại diện của người sử dụng lao động khác\n  2. đóng cửa tạm thời nơi làm việc\n  3. trường hợp tạm hoãn thực hiện hợp đồng lao động\n[cum 2, dieu_kien] từ đủ 15 tuổi đến chưa đủ 18 tuổi\n  1. đủ 15 tuổi đến chưa đủ 18 tuổi\n  2. từ đủ 18 tuổi\n  3. từ đủ 18 tuổi trở lên\n  4. người chưa đủ 15 tuổi\n  5. đủ 14 tuổi trở lên\n  6. đủ 14 tuổi\n  7. người lao động từ đủ 18 tuổi trở lên\n  8. nhóm người lao động từ đủ 18 tuổi trở lên\n",
+ "model": "deepseek-v4.1-flash",
+ "request_id": "req_be8f1207112537ac95c9cdc3",
+ "output": {
+  "chon": [
+   0,
+   1
+  ]
+ },
+ "usage": {
+  "input_tokens": 621,
+  "output_tokens": 9,
+  "cost_vnd": 154.6
+ },
+ "boc_rao": false,
+ "khoi_phan_hoi": {
+  "khoi": [
+   {
+    "type": "text",
+    "ky_tu": 14
+   }
+  ],
+  "usage_khac": {
+   "cache_creation_input_tokens": 512,
+   "cache_read_input_tokens": 256
+  }
+ },
+ "temperature": 0
+}

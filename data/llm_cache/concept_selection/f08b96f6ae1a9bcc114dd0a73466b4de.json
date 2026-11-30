@@ -1,0 +1,39 @@
+{
+ "task": "concept_selection",
+ "prompt_version": "chon-khai-niem-2",
+ "role": "api",
+ "requested_model": "deepseek-v4.1-flash",
+ "created": "2026-11-30T18:01:40+00:00",
+ "system": "Bạn gắn các cụm chữ của một đơn vị luật tiếng Việt vào khái niệm đã có.\n\nĐầu vào gồm chữ của đơn vị rồi một danh sách CỤM, mỗi cụm có các ỨNG VIÊN đánh số từ 1.\nVới mỗi cụm, chọn số thứ tự của ứng viên mang ĐÚNG NGHĨA với cụm trong đơn vị này, hoặc 0 nếu không ứng viên nào đúng nghĩa.\nĐÚNG NGHĨA là cụm và ứng viên cùng chỉ MỘT thứ, thay chỗ cho nhau mà câu luật không đổi nghĩa. Ứng viên rộng hơn, hẹp hơn, chỉ là một phần, hoặc chỉ có liên quan thì chọn 0.\nVí dụ chọn 0: cụm \"có mặt tại nơi làm việc\", ứng viên \"làm việc\" (hẹp hơn). Cụm \"năng suất lao động\", ứng viên \"nâng cao năng suất lao động\" (một bên là đại lượng, một bên là hành động).\nVí dụ chọn: cụm \"người lao động\", ứng viên \"người lao động là\" (cùng một thứ).\nChỉ dựa vào chữ được đưa. Cùng chữ nhưng khác nghĩa thì chọn 0. Đừng chọn ứng viên chỉ vì chung vài chữ.\n\nĐầu ra: chỉ một đối tượng JSON, không chữ nào khác: {\"chon\":[<số cho cụm 1>, <số cho cụm 2>, ...]}\nSố phần tử đúng bằng số cụm.\n",
+ "user": "[don_vi] Bảo đảm số giờ làm thêm của người lao động không quá 50% số giờ làm việc bình thường trong 01 ngày; trường hợp áp dụng quy định thời giờ làm việc bình thường theo tuần thì tổng số giờ làm việc bình thường và số giờ làm thêm không quá 12 giờ trong 01 ngày; không quá 40 giờ trong 01 tháng;\n[cum 1, hanh_vi] Bảo đảm số giờ làm thêm của người lao động không quá 50% số giờ làm việc bình thường trong\n  1. người lao động làm việc không trọn thời gian\n  2. mức trung bình bảo đảm số đông người lao động thực hiện được mà\n  3. làm thêm giờ được trả lương tính\n  4. không phải kéo dài thời giờ làm việc bình thường\n  5. đã làm việc thường xuyên cho mình từ đủ 12 tháng trở lên mà bị mất việc làm theo quy định tại khoản 11 điều 34 của bộ luật này\n  6. làm việc không trọn thời gian\n  7. bảo đảm việc làm đối với người lao động\n  8. tổng thời gian người lao động đã làm việc thực tế cho người sử dụng lao động\n[cum 2, hanh_vi] làm thêm giờ\n  1. làm thêm giờ vào ban đêm\n  2. làm thêm giờ được trả lương tính\n  3. làm thêm giờ theo quy định của bộ luật này\n  4. thời giờ nghỉ ngơi làm thêm giờ nghỉ giữa ca\n  5. sửa đổi thời\n  6. thời gian\n  7. thời giờ làm việc thời giờ nghỉ ngơi\n  8. sửa đổi bổ sung\n[cum 3, dieu_kien] khi đáp ứng đầy đủ các yêu cầu sau đây\n  1. thể yêu cầu\n  2. có yêu cầu của một hoặc các bên\n  3. không đáp ứng yêu cầu như đã thỏa thuận\n  4. trường hợp thử việc đạt yêu cầu\n  5. bảo đảm điều kiện sau đây\n  6. trường hợp không có yêu cầu\n  7. yêu cầu sửa đổi bổ sung\n  8. có đủ sức khỏe phù hợp với yêu cầu học nghề tập nghề\n[cum 4, dai_luong] số giờ làm thêm\n  1. làm thêm giờ vào ban đêm\n  2. làm thêm giờ được trả lương tính\n  3. thời giờ nghỉ ngơi làm thêm giờ nghỉ giữa ca\n  4. sửa đổi thời\n  5. sửa đổi bổ sung\n  6. thời gian\n  7. thời giờ làm việc thời giờ nghỉ ngơi\n  8. làm thêm giờ theo quy định của bộ luật này\n[cum 5, dai_luong] tổng số giờ làm việc bình thường và số giờ làm thêm\n  1. tính là thời gian làm việc có hưởng lương\n  2. làm thêm giờ được trả lương tính\n  3. mức lao động và thời giờ làm việc\n  4. thời giờ làm việc thời giờ nghỉ ngơi\n  5. không phải kéo dài thời giờ làm việc bình thường\n  6. làm việc không trọn thời gian\n  7. thời giờ nghỉ ngơi làm thêm giờ nghỉ giữa ca\n  8. đã làm việc thường xuyên cho mình từ đủ 12 tháng trở lên mà bị mất việc làm theo quy định tại khoản 11 điều 34 của bộ luật này\n",
+ "model": "deepseek-v4.1-flash",
+ "request_id": "req_b48ca7b75991b4ec7090a4c3",
+ "output": {
+  "chon": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ]
+ },
+ "usage": {
+  "input_tokens": 1117,
+  "output_tokens": 15,
+  "cost_vnd": 154.96
+ },
+ "boc_rao": false,
+ "khoi_phan_hoi": {
+  "khoi": [
+   {
+    "type": "text",
+    "ky_tu": 20
+   }
+  ],
+  "usage_khac": {
+   "cache_creation_input_tokens": 1152,
+   "cache_read_input_tokens": 256
+  }
+ },
+ "temperature": 0
+}

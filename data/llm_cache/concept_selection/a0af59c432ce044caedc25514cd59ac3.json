@@ -1,0 +1,37 @@
+{
+ "task": "concept_selection",
+ "prompt_version": "chon-khai-niem-2",
+ "role": "api",
+ "requested_model": "deepseek-v4.1-flash",
+ "created": "2026-11-30T18:03:32+00:00",
+ "system": "Bạn gắn các cụm chữ của một đơn vị luật tiếng Việt vào khái niệm đã có.\n\nĐầu vào gồm chữ của đơn vị rồi một danh sách CỤM, mỗi cụm có các ỨNG VIÊN đánh số từ 1.\nVới mỗi cụm, chọn số thứ tự của ứng viên mang ĐÚNG NGHĨA với cụm trong đơn vị này, hoặc 0 nếu không ứng viên nào đúng nghĩa.\nĐÚNG NGHĨA là cụm và ứng viên cùng chỉ MỘT thứ, thay chỗ cho nhau mà câu luật không đổi nghĩa. Ứng viên rộng hơn, hẹp hơn, chỉ là một phần, hoặc chỉ có liên quan thì chọn 0.\nVí dụ chọn 0: cụm \"có mặt tại nơi làm việc\", ứng viên \"làm việc\" (hẹp hơn). Cụm \"năng suất lao động\", ứng viên \"nâng cao năng suất lao động\" (một bên là đại lượng, một bên là hành động).\nVí dụ chọn: cụm \"người lao động\", ứng viên \"người lao động là\" (cùng một thứ).\nChỉ dựa vào chữ được đưa. Cùng chữ nhưng khác nghĩa thì chọn 0. Đừng chọn ứng viên chỉ vì chung vài chữ.\n\nĐầu ra: chỉ một đối tượng JSON, không chữ nào khác: {\"chon\":[<số cho cụm 1>, <số cho cụm 2>, ...]}\nSố phần tử đúng bằng số cụm.\n",
+ "user": "[don_vi] Trường hợp tạm hoãn thực hiện hợp đồng lao động, thời gian tạm hoãn do người lao động thỏa thuận với người sử dụng lao động nhưng tối thiểu phải bằng thời gian do cơ sở khám bệnh, chữa bệnh có thẩm quyền chỉ định tạm nghỉ. Trường hợp không có chỉ định của cơ sở khám bệnh, chữa bệnh có thẩm quyền về thời gian tạm nghỉ thì hai bên thỏa thuận về thời gian tạm hoãn thực hiện hợp đồng lao động.\n[cum 1, cum_khac] Trường hợp tạm hoãn thực hiện hợp đồng lao động\n  1. trong thời gian tạm hoãn thực hiện hợp đồng lao động\n  2. hợp đồng lao động\n  3. hợp đồng lao động do\n  4. với trường hợp thỏa thuận thử việc trong hợp đồng lao động\n  5. trường hợp thỏa thuận nội dung thử việc ghi trong hợp đồng lao động mà thử việc không đạt yêu cầu hoặc một bên hủy bỏ thỏa thuận thử việc\n  6. giao kết hợp đồng lao động\n  7. nội dung thử việc ghi trong hợp đồng lao động\n  8. thỏa thuận trong hợp đồng lao động\n  9. trong thời hạn 15 ngày kể từ ngày hết thời hạn tạm hoãn thực hiện hợp đồng lao động\n[cum 2, cum_khac] thời gian tạm hoãn do người lao động thỏa thuận với người sử dụng lao động nhưng tối thiểu phải bằng thời gian do cơ sở khám bệnh, chữa bệnh có thẩm quyền chỉ định tạm nghỉ\n  1. trong thời gian tạm hoãn thực hiện hợp đồng lao động\n  2. người lao động ốm đau hoặc bị tai nạn bệnh nghề nghiệp đang điều trị điều dưỡng theo chỉ định của cơ sở khám bệnh chữa bệnh có thẩm quyền\n  3. thông báo rõ thời hạn làm tạm thời và bố trí công việc phù hợp với sức khỏe giới tính của người lao động\n  4. người lao động bị ốm đau tai nạn đã điều trị 12 tháng liên tục đối với người làm việc theo hợp đồng lao động không xác định thời hạn hoặc đã điều trị 06 tháng liên tục đối với người làm việc theo hợp đồng lao động xác định thời hạn có thời hạn từ 12 tháng đến 36 tháng hoặc quá nửa thời hạn hợp đồng lao động đối với người làm việc theo hợp đồng lao động xác định thời hạn có thời hạn dưới 12 tháng mà khả năng lao động chưa hồi phục\n  5. hợp đồng lao động không xác định thời hạn\n  6. thời hạn của hợp đồng lao động\n  7. trường hợp người sử dụng lao động không phải là cá nhân chấm dứt hoạt động thì thời điểm chấm dứt hợp đồng lao động tính từ thời điểm có thông báo chấm dứt hoạt động\n  8. thời gian làm việc đã được người sử dụng lao động chi trả trợ cấp thôi việc trợ cấp mất việc làm\n[cum 3, cum_khac] Trường hợp không có chỉ định của cơ sở khám bệnh, chữa bệnh có thẩm quyền về thời gian tạm nghỉ thì hai bên thỏa thuận về thời gian tạm hoãn thực hiện hợp đồng lao động\n  1. trong thời gian tạm hoãn thực hiện hợp đồng lao động\n  2. hợp đồng lao động không xác định thời hạn\n  3. thời hạn của hợp đồng lao động\n  4. với trường hợp thỏa thuận thử việc trong hợp đồng lao động\n  5. hợp đồng lao động do\n  6. hết thời hạn 30 ngày kể từ ngày hợp đồng lao động hết hạn mà hai bên không ký kết hợp đồng lao động mới\n  7. trong thời hạn 15 ngày kể từ ngày hết thời hạn tạm hoãn thực hiện hợp đồng lao động\n  8. hợp đồng lao động xác định thời hạn\n",
+ "model": "deepseek-v4.1-flash",
+ "request_id": "req_abfb8e6e30c358378e0bae5f",
+ "output": {
+  "chon": [
+   0,
+   0,
+   0
+  ]
+ },
+ "usage": {
+  "input_tokens": 1344,
+  "output_tokens": 11,
+  "cost_vnd": 155.07
+ },
+ "boc_rao": false,
+ "khoi_phan_hoi": {
+  "khoi": [
+   {
+    "type": "text",
+    "ky_tu": 16
+   }
+  ],
+  "usage_khac": {
+   "cache_creation_input_tokens": 1408,
+   "cache_read_input_tokens": 256
+  }
+ },
+ "temperature": 0
+}

@@ -1,0 +1,39 @@
+{
+ "task": "concept_selection",
+ "prompt_version": "chon-khai-niem-2",
+ "role": "api",
+ "requested_model": "deepseek-v4.1-flash",
+ "created": "2026-11-30T18:07:10+00:00",
+ "system": "Bạn gắn các cụm chữ của một đơn vị luật tiếng Việt vào khái niệm đã có.\n\nĐầu vào gồm chữ của đơn vị rồi một danh sách CỤM, mỗi cụm có các ỨNG VIÊN đánh số từ 1.\nVới mỗi cụm, chọn số thứ tự của ứng viên mang ĐÚNG NGHĨA với cụm trong đơn vị này, hoặc 0 nếu không ứng viên nào đúng nghĩa.\nĐÚNG NGHĨA là cụm và ứng viên cùng chỉ MỘT thứ, thay chỗ cho nhau mà câu luật không đổi nghĩa. Ứng viên rộng hơn, hẹp hơn, chỉ là một phần, hoặc chỉ có liên quan thì chọn 0.\nVí dụ chọn 0: cụm \"có mặt tại nơi làm việc\", ứng viên \"làm việc\" (hẹp hơn). Cụm \"năng suất lao động\", ứng viên \"nâng cao năng suất lao động\" (một bên là đại lượng, một bên là hành động).\nVí dụ chọn: cụm \"người lao động\", ứng viên \"người lao động là\" (cùng một thứ).\nChỉ dựa vào chữ được đưa. Cùng chữ nhưng khác nghĩa thì chọn 0. Đừng chọn ứng viên chỉ vì chung vài chữ.\n\nĐầu ra: chỉ một đối tượng JSON, không chữ nào khác: {\"chon\":[<số cho cụm 1>, <số cho cụm 2>, ...]}\nSố phần tử đúng bằng số cụm.\n",
+ "user": "[don_vi] Trên cơ sở đồng thuận, các bên tranh chấp có quyền yêu cầu Hội đồng trọng tài lao động giải quyết tranh chấp trong trường hợp quy định tại khoản 7 Điều 188 của Bộ luật này. Khi yêu cầu Hội đồng trọng tài lao động giải quyết tranh chấp, các bên không được đồng thời yêu cầu Tòa án giải quyết, trừ trường hợp quy định tại khoản 4 Điều này.\n[cum 1, chu_the] các bên tranh chấp có\n  1. các bên có\n  2. để giải quyết tranh chấp như\n  3. các bên\n  4. trường hợp các bên tranh chấp cùng lựa chọn một trọng tài viên để giải quyết tranh chấp lao động\n  5. của các bên trong suốt quá trình giải quyết tranh chấp lao động\n  6. bao gồm số lượng ngang nhau do các bên đề cử cụ thể như sau\n  7. do các bên lựa chọn\n  8. tôn trọng quyền và lợi ích của hai bên tranh chấp\n  9. tranh chấp lao động\n[cum 2, hanh_vi] quyền yêu cầu Hội đồng trọng tài lao động giải quyết tranh chấp\n  1. quyền yêu cầu giải quyết tranh chấp lao động tập thể\n  2. khi có yêu cầu giải quyết tranh chấp lao động\n  3. cơ quan tiếp nhận yêu cầu giải quyết tranh chấp lao động có\n  4. hội đồng trọng tài lao động\n  5. tổ chức đại diện người lao động có quyền yêu cầu thương lượng tập thể đồng ý\n  6. do cơ quan tổ chức cá nhân có thẩm quyền giải quyết tranh chấp lao động tiến hành\n  7. quyền tuyên bố hợp đồng lao động vô hiệu\n  8. việc giải quyết tranh chấp lao động\n  9. thư ký hội đồng trọng tài lao động thực hiện nhiệm vụ thường trực của hội đồng trọng tài lao động\n  10. trách nhiệm chuyển yêu cầu đến hòa giải viên lao động đối với trường hợp bắt buộc phải qua thủ tục hòa giải lao động chuyển đến hội đồng trọng tài trong trường hợp yêu cầu hội đồng trọng tài giải quyết hoặc hướng dẫn gửi đến tòa án để giải quyết\n[cum 3, dieu_kien] trong trường hợp quy định tại khoản 7 Điều 188 của Bộ luật này\n  1. theo quy định tại điều 107 của bộ luật này\n  2. theo quy định tại các điều 189 193 và 197 của bộ luật này\n  3. theo quy định tại các điều 172 173 và 174 của bộ luật này\n  4. khi hết thời gian quy định tại khoản 4 điều 122 của bộ luật này\n  5. quy định của bộ luật này\n  6. theo quy định của bộ luật này\n  7. theo quy định tại khoản 1 điều 113 của bộ luật này\n  8. có vụ việc quy định tại điểm a khoản 1 điều 36 các điều 42 44 93 104 118 và khoản 1 điều 128 của bộ luật này\n[cum 4, hanh_vi] đồng thời yêu cầu Tòa án giải quyết\n  1. trách nhiệm chuyển yêu cầu đến hòa giải viên lao động đối với trường hợp bắt buộc phải qua thủ tục hòa giải lao động chuyển đến hội đồng trọng tài trong trường hợp yêu cầu hội đồng trọng tài giải quyết hoặc hướng dẫn gửi đến tòa án để giải quyết\n  2. khi có yêu cầu giải quyết tranh chấp lao động\n  3. thể yêu cầu\n  4. quyền yêu cầu giải\n  5. cùng xem xét giải quyết\n  6. không giải quyết được\n  7. cơ quan tiếp nhận yêu cầu giải quyết tranh chấp lao động có\n  8. quyền yêu cầu thương lượng\n[cum 5, chu_the] các bên không\n  1. các bên có\n  2. các bên\n  3. không\n  4. mỗi bên\n  5. một bên\n  6. hai bên\n  7. không thành\n  8. không tính\n",
+ "model": "deepseek-v4.1-flash",
+ "request_id": "req_0bcd1c0462b7118219f4c639",
+ "output": {
+  "chon": [
+   3,
+   1,
+   0,
+   0,
+   2
+  ]
+ },
+ "usage": {
+  "input_tokens": 1305,
+  "output_tokens": 15,
+  "cost_vnd": 155.15
+ },
+ "boc_rao": false,
+ "khoi_phan_hoi": {
+  "khoi": [
+   {
+    "type": "text",
+    "ky_tu": 20
+   }
+  ],
+  "usage_khac": {
+   "cache_creation_input_tokens": 1408,
+   "cache_read_input_tokens": 256
+  }
+ },
+ "temperature": 0
+}

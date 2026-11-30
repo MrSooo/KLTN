@@ -1,0 +1,42 @@
+{
+ "task": "concept_selection",
+ "prompt_version": "chon-khai-niem-2",
+ "role": "api",
+ "requested_model": "deepseek-v4.1-flash",
+ "created": "2026-11-30T17:57:59+00:00",
+ "system": "Bạn gắn các cụm chữ của một đơn vị luật tiếng Việt vào khái niệm đã có.\n\nĐầu vào gồm chữ của đơn vị rồi một danh sách CỤM, mỗi cụm có các ỨNG VIÊN đánh số từ 1.\nVới mỗi cụm, chọn số thứ tự của ứng viên mang ĐÚNG NGHĨA với cụm trong đơn vị này, hoặc 0 nếu không ứng viên nào đúng nghĩa.\nĐÚNG NGHĨA là cụm và ứng viên cùng chỉ MỘT thứ, thay chỗ cho nhau mà câu luật không đổi nghĩa. Ứng viên rộng hơn, hẹp hơn, chỉ là một phần, hoặc chỉ có liên quan thì chọn 0.\nVí dụ chọn 0: cụm \"có mặt tại nơi làm việc\", ứng viên \"làm việc\" (hẹp hơn). Cụm \"năng suất lao động\", ứng viên \"nâng cao năng suất lao động\" (một bên là đại lượng, một bên là hành động).\nVí dụ chọn: cụm \"người lao động\", ứng viên \"người lao động là\" (cùng một thứ).\nChỉ dựa vào chữ được đưa. Cùng chữ nhưng khác nghĩa thì chọn 0. Đừng chọn ứng viên chỉ vì chung vài chữ.\n\nĐầu ra: chỉ một đối tượng JSON, không chữ nào khác: {\"chon\":[<số cho cụm 1>, <số cho cụm 2>, ...]}\nSố phần tử đúng bằng số cụm.\n",
+ "user": "[don_vi] Phải nhận người lao động trở lại làm việc theo hợp đồng lao động đã giao kết; phải trả tiền lương, đóng bảo hiểm xã hội, bảo hiểm y tế, bảo hiểm thất nghiệp trong những ngày người lao động không được làm việc và phải trả thêm cho người lao động một khoản tiền ít nhất bằng 02 tháng tiền lương theo hợp đồng lao động. Sau khi được nhận lại làm việc, người lao động hoàn trả cho người sử dụng lao động các khoản tiền trợ cấp thôi việc, trợ cấp mất việc làm nếu đã nhận của người sử dụng lao động. Trường hợp không còn vị trí, công việc đã giao kết trong hợp đồng lao động mà người lao động vẫn muốn làm việc thì hai bên thỏa thuận để sửa đổi, bổ sung hợp đồng lao động. Trường hợp vi phạm quy định về thời hạn báo trước quy định tại khoản 2 Điều 36 của Bộ luật này thì phải trả một khoản tiền tương ứng với tiền lương theo hợp đồng lao động trong những ngày không báo trước.\n[cum 1, hanh_vi] Phải nhận người lao động trở lại làm việc theo hợp đồng lao động đã giao kết; phải trả tiền lương, đóng bảo hiểm xã hội, bảo hiểm y tế, bảo hiểm thất nghiệp trong những ngày người lao động không được làm việc và phải trả thêm cho người lao động một khoản tiền ít nhất bằng 02 tháng tiền lương theo hợp đồng lao động\n  1. nhận người lao động trở lại làm công việc theo hợp đồng lao động đã giao kết\n  2. buộc người lao động thực hiện hợp đồng lao động để trả nợ cho người sử dụng lao động\n  3. hợp đồng lao động\n  4. giữ nguyên tiền lương của công việc cũ\n  5. hợp đồng lao động do\n  6. đơn phương chấm dứt hợp đồng lao động\n  7. cung cấp thông tin trung thực cho người lao động về công việc địa điểm làm việc điều kiện làm việc thời giờ làm việc thời giờ nghỉ ngơi an toàn vệ sinh lao động tiền lương hình thức trả lương bảo hiểm xã hội bảo hiểm y tế bảo hiểm thất nghiệp quy định về bảo vệ bí mật kinh doanh bảo vệ bí mật công nghệ và vấn đề khác liên quan trực tiếp đến việc giao kết hợp đồng lao động\n  8. hết thời hạn 30 ngày kể từ ngày hợp đồng lao động hết hạn mà hai bên không ký kết hợp đồng lao động mới\n  9. việc tham gia bảo hiểm xã hội bảo hiểm y tế bảo hiểm thất nghiệp được thực hiện theo quy định của pháp luật về bảo hiểm xã hội bảo hiểm y tế bảo hiểm thất nghiệp và an toàn vệ sinh lao động\n[cum 2, dieu_kien] khi đơn phương chấm dứt hợp đồng lao động trái pháp luật\n  1. đơn phương chấm dứt hợp đồng lao động\n  2. sử dụng lao động chưa thành niên trái pháp luật\n  3. quản lý lao động đúng pháp luật\n  4. lợi dụng danh nghĩa dạy nghề tập nghề để trục lợi bóc lột sức lao động hoặc lôi kéo dụ dỗ ép buộc người học nghề người tập nghề vào hoạt động trái pháp luật\n  5. pháp luật không cấm\n  6. người lao động làm việc có liên quan trực tiếp đến bí mật kinh doanh bí mật công nghệ theo quy định của pháp luật\n  7. hợp đồng lao động\n  8. khen thưởng và xử lý vi phạm kỷ luật lao động\n  9. chấm dứt\n[cum 3, hanh_vi] hoàn trả cho người sử dụng lao động các khoản tiền trợ cấp thôi việc, trợ cấp mất việc làm nếu đã nhận của người sử dụng lao động\n  1. buộc người lao động thực hiện hợp đồng lao động để trả nợ cho người sử dụng lao động\n  2. đơn phương chấm dứt hợp đồng lao động\n  3. người sử dụng lao động\n  4. bảo đảm quyền và lợi ích hợp pháp của người sử dụng lao động\n  5. khen thưởng và xử lý vi phạm kỷ luật lao động\n  6. yêu cầu người lao động phải thực hiện biện pháp bảo đảm bằng tiền hoặc tài sản khác cho việc thực hiện hợp đồng lao động\n  7. trở thành hợp đồng lao động không xác định\n  8. hỗ trợ duy trì chuyển đổi nghề nghiệp việc làm cho người lao động\n[cum 4, dieu_kien] Sau khi được nhận lại làm việc\n  1. trước khi nhận người lao động vào làm việc\n  2. nhận người lao động trở lại làm công việc theo hợp đồng lao động đã giao kết\n  3. có mặt tại nơi làm việc\n  4. trả lương theo công việc mới\n  5. có việc làm\n  6. tiền lương theo công việc mới\n  7. việc làm\n  8. từ chối làm việc\n[cum 5, chu_the] hai bên\n  1. hai bên thỏa thuận được\n  2. mỗi bên\n  3. không\n  4. do hai bên thỏa thuận\n  5. do hai bên thỏa thuận nhưng\n  6. mọi người\n  7. có mặt tại nơi làm việc\n  8. bằng\n  9. kể từ ngày hai bên giao kết\n  10. trường hợp hai bên không thỏa thuận được\n[cum 6, hanh_vi] thỏa thuận để sửa đổi, bổ sung hợp đồng lao động\n  1. sửa đổi bổ sung một số điều khoản của hợp đồng lao động\n  2. việc sửa đổi bổ sung nội dung hợp đồng lao động được tiến hành\n  3. hợp đồng lao động\n  4. trường hợp phụ lục hợp đồng lao động sửa đổi bổ sung một số điều khoản của hợp đồng lao động thì phải ghi rõ nội dung điều khoản sửa đổi bổ sung và thời điểm có hiệu lực\n  5. ủy quyền lại cho người khác giao kết hợp đồng lao động\n  6. thực hiện hợp đồng lao động thỏa ước lao động tập thể và thỏa thuận hợp pháp khác\n  7. giao kết hợp đồng lao động\n  8. hợp đồng lao động do\n  9. yêu cầu sửa đổi bổ sung\n[cum 7, dieu_kien] Trường hợp không còn vị trí, công việc đã giao kết trong hợp đồng lao động mà người lao động vẫn muốn làm việc thì\n  1. nhận người lao động trở lại làm công việc theo hợp đồng lao động đã giao kết\n  2. tạm thời chuyển người lao động làm công việc khác so với hợp đồng lao động quy định tại khoản 1 điều này\n  3. người làm việc không có quan hệ lao động\n  4. chuyển sang làm công việc khác so với hợp đồng lao động\n  5. người lao động làm việc không trọn thời gian\n  6. hợp đồng lao động không xác định thời hạn\n  7. trở thành hợp đồng lao động không xác định\n  8. hợp đồng lao động còn thời hạn\n[cum 8, hanh_vi] phải trả một khoản tiền tương ứng với tiền lương theo hợp đồng lao động trong những ngày không báo trước\n  1. giữ nguyên tiền lương của công việc cũ\n  2. đơn phương chấm dứt hợp đồng lao động\n  3. yêu cầu người lao động phải thực hiện biện pháp bảo đảm bằng tiền hoặc tài sản khác cho việc thực hiện hợp đồng lao động\n  4. trở thành hợp đồng lao động không xác định\n  5. trong thời hạn 15 ngày kể từ ngày hết thời hạn tạm hoãn thực hiện hợp đồng lao động\n  6. sửa đổi bổ sung một số điều khoản của hợp đồng lao động\n  7. trường hợp phụ lục hợp đồng lao động sửa đổi bổ sung một số điều khoản của hợp đồng lao động thì phải ghi rõ nội dung điều khoản sửa đổi bổ sung và thời điểm có hiệu lực\n  8. cần báo trước\n",
+ "model": "deepseek-v4.1-flash",
+ "request_id": "req_4a1ca33917e3a03dc9d537c4",
+ "output": {
+  "chon": [
+   1,
+   0,
+   0,
+   2,
+   0,
+   1,
+   0,
+   0
+  ]
+ },
+ "usage": {
+  "input_tokens": 2377,
+  "output_tokens": 21,
+  "cost_vnd": 156.22
+ },
+ "boc_rao": false,
+ "khoi_phan_hoi": {
+  "khoi": [
+   {
+    "type": "text",
+    "ky_tu": 26
+   }
+  ],
+  "usage_khac": {
+   "cache_creation_input_tokens": 2688,
+   "cache_read_input_tokens": 256
+  }
+ },
+ "temperature": 0
+}

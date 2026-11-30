@@ -1,0 +1,37 @@
+{
+ "task": "concept_selection",
+ "prompt_version": "chon-khai-niem-2",
+ "role": "api",
+ "requested_model": "deepseek-v4.1-flash",
+ "created": "2026-11-30T18:04:40+00:00",
+ "system": "Bạn gắn các cụm chữ của một đơn vị luật tiếng Việt vào khái niệm đã có.\n\nĐầu vào gồm chữ của đơn vị rồi một danh sách CỤM, mỗi cụm có các ỨNG VIÊN đánh số từ 1.\nVới mỗi cụm, chọn số thứ tự của ứng viên mang ĐÚNG NGHĨA với cụm trong đơn vị này, hoặc 0 nếu không ứng viên nào đúng nghĩa.\nĐÚNG NGHĨA là cụm và ứng viên cùng chỉ MỘT thứ, thay chỗ cho nhau mà câu luật không đổi nghĩa. Ứng viên rộng hơn, hẹp hơn, chỉ là một phần, hoặc chỉ có liên quan thì chọn 0.\nVí dụ chọn 0: cụm \"có mặt tại nơi làm việc\", ứng viên \"làm việc\" (hẹp hơn). Cụm \"năng suất lao động\", ứng viên \"nâng cao năng suất lao động\" (một bên là đại lượng, một bên là hành động).\nVí dụ chọn: cụm \"người lao động\", ứng viên \"người lao động là\" (cùng một thứ).\nChỉ dựa vào chữ được đưa. Cùng chữ nhưng khác nghĩa thì chọn 0. Đừng chọn ứng viên chỉ vì chung vài chữ.\n\nĐầu ra: chỉ một đối tượng JSON, không chữ nào khác: {\"chon\":[<số cho cụm 1>, <số cho cụm 2>, ...]}\nSố phần tử đúng bằng số cụm.\n",
+ "user": "[don_vi] Vào Việt Nam với thời hạn dưới 03 tháng để xử lý sự cố, tình huống kỹ thuật, công nghệ phức tạp nảy sinh làm ảnh hưởng hoặc có nguy cơ ảnh hưởng tới sản xuất, kinh doanh mà các chuyên gia Việt Nam và các chuyên gia nước ngoài hiện đang ở Việt Nam không xử lý được.\n[cum 1, cum_khac] Vào Việt Nam với thời hạn dưới 03 tháng\n  1. đối với công việc theo mùa vụ công việc nhất định có thời hạn dưới 12 tháng\n  2. ngày 02 tháng 9 dương lịch và 01 ngày liền kề trước hoặc sau\n  3. ít nhất 03 ngày làm việc đối với hợp đồng lao động xác định thời hạn có thời hạn dưới 12 tháng và đối với trường hợp quy định tại điểm b khoản 1 điều này\n  4. trong thời hạn 07 ngày\n  5. thời hạn cho thuê lại lao động\n  6. đã nghỉ ít nhất được 04 tháng\n  7. trong thời hạn 30 ngày làm việc\n  8. xét giảm thời hạn\n[cum 2, cum_khac] xử lý sự cố, tình huống kỹ thuật, công nghệ phức tạp nảy sinh làm ảnh hưởng hoặc có nguy cơ ảnh hưởng tới sản xuất, kinh doanh mà\n  1. không được làm ảnh hưởng đến hoạt động sản xuất kinh doanh bình thường của\n  2. do hậu quả thời tiết thiên tai hỏa hoạn địch họa thiếu điện thiếu nguyên liệu sự cố kỹ thuật của dây chuyền sản xuất\n  3. bị người sử dụng lao động ngược đãi đánh đập hoặc có lời nói hành vi nhục mạ hành vi làm ảnh hưởng đến sức khỏe nhân phẩm danh dự bị cưỡng bức lao động\n  4. làm mất dụng cụ thiết bị tài sản của người sử dụng lao động hoặc tài sản khác do người sử dụng lao động giao hoặc tiêu hao vật tư quá định mức cho phép\n  5. sản xuất kinh doanh cồn rượu bia thuốc lá chất tác động đến tinh thần hoặc chất gây nghiện khác\n  6. mở rộng phạm vi áp dụng một phần hoặc toàn bộ thỏa ước đó đối với các doanh nghiệp cùng ngành nghề lĩnh vực trong khu công nghiệp khu kinh tế khu chế xuất khu công nghệ cao\n  7. thay đổi quy trình công nghệ máy móc thiết bị sản xuất kinh doanh gắn với ngành nghề sản xuất kinh doanh của người sử dụng lao động\n  8. trong trường hợp doanh nghiệp hợp tác xã bị chấm dứt hoạt động bị giải thể phá sản\n[cum 3, cum_khac] các chuyên gia Việt Nam và các chuyên gia nước ngoài hiện đang ở Việt Nam không xử lý được\n  1. không áp dụng thử việc\n  2. không được xử lý kỷ luật lao động\n  3. không được từ chối\n  4. việc thực hiện hợp đồng lao động thỏa ước lao động tập thể nội quy lao động quy chế và cam kết thỏa thuận khác tại nơi làm việc\n  5. việc giao kết hợp đồng thử việc\n  6. chỉ được thực hiện sau khi tham khảo ý kiến của tổ chức đại diện người lao động tại cơ sở mà người lao động đang bị xem xét tạm đình chỉ công việc là thành viên\n  7. chỉ được tiến hành nếu được các bên đồng ý\n  8. có nhu cầu sử dụng lao động trình độ chuyên môn kỹ thuật cao\n",
+ "model": "deepseek-v4.1-flash",
+ "request_id": "req_4a5ddd5c0c6a2c14a6d43364",
+ "output": {
+  "chon": [
+   0,
+   0,
+   0
+  ]
+ },
+ "usage": {
+  "input_tokens": 1214,
+  "output_tokens": 11,
+  "cost_vnd": 154.97
+ },
+ "boc_rao": false,
+ "khoi_phan_hoi": {
+  "khoi": [
+   {
+    "type": "text",
+    "ky_tu": 16
+   }
+  ],
+  "usage_khac": {
+   "cache_creation_input_tokens": 1280,
+   "cache_read_input_tokens": 256
+  }
+ },
+ "temperature": 0
+}

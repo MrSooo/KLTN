@@ -1,0 +1,39 @@
+{
+ "task": "concept_selection",
+ "prompt_version": "chon-khai-niem-2",
+ "role": "api",
+ "requested_model": "deepseek-v4.1-flash",
+ "created": "2026-11-30T18:08:25+00:00",
+ "system": "Bạn gắn các cụm chữ của một đơn vị luật tiếng Việt vào khái niệm đã có.\n\nĐầu vào gồm chữ của đơn vị rồi một danh sách CỤM, mỗi cụm có các ỨNG VIÊN đánh số từ 1.\nVới mỗi cụm, chọn số thứ tự của ứng viên mang ĐÚNG NGHĨA với cụm trong đơn vị này, hoặc 0 nếu không ứng viên nào đúng nghĩa.\nĐÚNG NGHĨA là cụm và ứng viên cùng chỉ MỘT thứ, thay chỗ cho nhau mà câu luật không đổi nghĩa. Ứng viên rộng hơn, hẹp hơn, chỉ là một phần, hoặc chỉ có liên quan thì chọn 0.\nVí dụ chọn 0: cụm \"có mặt tại nơi làm việc\", ứng viên \"làm việc\" (hẹp hơn). Cụm \"năng suất lao động\", ứng viên \"nâng cao năng suất lao động\" (một bên là đại lượng, một bên là hành động).\nVí dụ chọn: cụm \"người lao động\", ứng viên \"người lao động là\" (cùng một thứ).\nChỉ dựa vào chữ được đưa. Cùng chữ nhưng khác nghĩa thì chọn 0. Đừng chọn ứng viên chỉ vì chung vài chữ.\n\nĐầu ra: chỉ một đối tượng JSON, không chữ nào khác: {\"chon\":[<số cho cụm 1>, <số cho cụm 2>, ...]}\nSố phần tử đúng bằng số cụm.\n",
+ "user": "[don_vi] Người lao động không tham gia đình công nhưng phải ngừng việc vì lý do đình công thì được trả lương ngừng việc theo quy định tại khoản 2 Điều 99 của Bộ luật này và các quyền lợi khác theo quy định của pháp luật về lao động.\n[cum 1, hanh_vi] được trả lương ngừng việc\n  1. tiền lương để tính trợ cấp mất việc làm là\n  2. hai bên thỏa thuận về tiền lương ngừng việc như sau\n  3. làm thêm giờ được trả lương tính\n  4. trả lương theo công việc mới\n  5. trả trợ cấp mất việc làm cho người lao động\n  6. không được trả đủ lương hoặc trả lương không đúng thời hạn\n  7. không phải trả lương\n  8. trả trợ cấp mất việc làm\n[cum 2, dieu_kien] không tham gia đình công nhưng phải ngừng việc vì lý do đình công thì\n  1. từ chối làm việc\n  2. giao việc cho người giúp việc gia đình không theo hợp đồng lao động\n  3. không phải trả lương\n  4. không\n  5. không được từ chối\n  6. nghỉ không hưởng lương\n  7. không được gây khó khăn cản trở hoặc can thiệp vào quá trình tổ chức đại diện người lao động thảo luận lấy ý kiến người lao động\n  8. người làm việc không có quan hệ lao động\n  9. đình công\n[cum 3, hanh_vi] phải ngừng việc\n  1. việc cho thôi việc\n  2. bị thôi việc\n  3. thay việc\n  4. có việc làm\n  5. làm việc\n  6. nhận trợ cấp mất việc làm\n  7. nếu hết thời hiệu hoặc còn thời hiệu nhưng không đủ 60 ngày\n  8. trả trợ cấp mất việc làm\n  9. hai bên thỏa thuận về tiền lương ngừng việc như sau\n[cum 4, dieu_kien] vì lý do đình công thì\n  1. trong trường hợp vì lý do kinh tế mà nhiều người lao động có nguy cơ mất việc làm phải thôi việc\n  2. người quản lý doanh nghiệp của công ty\n  3. ghi vào nội quy lao động\n  4. với lao động nữ\n  5. biết lý do khấu trừ tiền lương\n  6. nghỉ việc riêng mà vẫn hưởng nguyên lương\n  7. nguy cơ yêu cầu của công việc để người lao động lựa chọn\n  8. khi nhận được yêu cầu của các bên thương lượng tập thể có nhiều doanh nghiệp tham gia\n  9. đình công\n[cum 5, cum_khac] theo quy định tại khoản 2 Điều 99 của Bộ luật này và các quyền lợi khác theo quy định của pháp luật về lao động\n  1. theo quy định của pháp luật\n  2. quyền nghĩa vụ và lợi ích của người lao động được giải quyết theo quy định của pháp luật\n  3. các quyền khác theo quy định của pháp luật\n  4. có sự khác nhau trong việc hiểu và thực hiện quy định của pháp luật về lao động\n  5. trường hợp quy định của pháp luật thay đổi dẫn đến thỏa ước lao động tập thể không còn phù hợp với quy định của pháp luật\n  6. giám sát việc thi hành quy định của pháp luật về lao động\n  7. nếu nội dung nội quy lao động có quy định trái với pháp luật\n  8. tuân theo quy định của pháp luật việt nam pháp luật nước sở tại\n  9. theo quy định của bộ luật này\n  10. quy định của bộ luật này\n",
+ "model": "deepseek-v4.1-flash",
+ "request_id": "req_e416c5f59e1a1e7e626d66fc",
+ "output": {
+  "chon": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ]
+ },
+ "usage": {
+  "input_tokens": 1211,
+  "output_tokens": 15,
+  "cost_vnd": 155.06
+ },
+ "boc_rao": false,
+ "khoi_phan_hoi": {
+  "khoi": [
+   {
+    "type": "text",
+    "ky_tu": 20
+   }
+  ],
+  "usage_khac": {
+   "cache_creation_input_tokens": 1280,
+   "cache_read_input_tokens": 256
+  }
+ },
+ "temperature": 0
+}

@@ -1,0 +1,37 @@
+{
+ "task": "concept_selection",
+ "prompt_version": "chon-khai-niem-2",
+ "role": "api",
+ "requested_model": "deepseek-v4.1-flash",
+ "created": "2026-11-30T18:06:06+00:00",
+ "system": "Bạn gắn các cụm chữ của một đơn vị luật tiếng Việt vào khái niệm đã có.\n\nĐầu vào gồm chữ của đơn vị rồi một danh sách CỤM, mỗi cụm có các ỨNG VIÊN đánh số từ 1.\nVới mỗi cụm, chọn số thứ tự của ứng viên mang ĐÚNG NGHĨA với cụm trong đơn vị này, hoặc 0 nếu không ứng viên nào đúng nghĩa.\nĐÚNG NGHĨA là cụm và ứng viên cùng chỉ MỘT thứ, thay chỗ cho nhau mà câu luật không đổi nghĩa. Ứng viên rộng hơn, hẹp hơn, chỉ là một phần, hoặc chỉ có liên quan thì chọn 0.\nVí dụ chọn 0: cụm \"có mặt tại nơi làm việc\", ứng viên \"làm việc\" (hẹp hơn). Cụm \"năng suất lao động\", ứng viên \"nâng cao năng suất lao động\" (một bên là đại lượng, một bên là hành động).\nVí dụ chọn: cụm \"người lao động\", ứng viên \"người lao động là\" (cùng một thứ).\nChỉ dựa vào chữ được đưa. Cùng chữ nhưng khác nghĩa thì chọn 0. Đừng chọn ứng viên chỉ vì chung vài chữ.\n\nĐầu ra: chỉ một đối tượng JSON, không chữ nào khác: {\"chon\":[<số cho cụm 1>, <số cho cụm 2>, ...]}\nSố phần tử đúng bằng số cụm.\n",
+ "user": "[don_vi] Tổ chức đại diện người lao động tại cơ sở và người sử dụng lao động thỏa thuận về thời gian tăng thêm so với thời gian tối thiểu quy định tại khoản 2 Điều này và cách thức sử dụng thời gian làm việc của thành viên ban lãnh đạo của tổ chức đại diện người lao động tại cơ sở phù hợp với điều kiện thực tế.\n[cum 1, cum_khac] và người sử dụng lao động thỏa\n  1. người sử dụng lao động\n  2. người sử dụng lao động cho người lao động thôi việc\n  3. người sử dụng lao động và người lao động\n  4. người sử dụng lao động trả lương\n  5. người sử dụng lao động đồng ý\n  6. do phía người sử dụng lao động chi\n  7. người sử dụng lao động là cá nhân\n  8. người sử dụng lao động kế tiếp\n  9. quy định của người sử dụng lao động\n[cum 2, cum_khac] thuận về thời gian tăng thêm so với thời gian tối thiểu quy định tại khoản 2 Điều này và cách thức sử dụng thời gian làm việc của\n  1. tổ chức làm thêm giờ theo quy định tại khoản 3 điều này\n  2. trong thời gian chưa sửa đổi thì thực hiện theo nội dung tương ứng của thỏa ước lao động tập thể\n  3. trong thời gian tiến hành sửa đổi bổ sung thỏa ước lao động tập thể\n  4. tổng số giờ làm việc bình thường và số giờ làm thêm\n  5. mức lao động và thời giờ làm việc\n  6. ngoài thời gian nghỉ quy định tại khoản 1 điều này\n  7. áp dụng rộng rãi chế độ làm việc theo thời gian biểu\n  8. trong thời hạn quy định tại khoản 1 và khoản 2 điều này\n  9. thời gian\n[cum 3, cum_khac] thành viên ban lãnh đạo của tổ chức đại diện người lao động tại cơ sở phù hợp với điều kiện thực tế\n  1. cơ sở đối với nơi có tổ chức đại diện người lao động tại cơ sở\n  2. tổ chức đại diện người lao động tại cơ sở\n  3. văn bản góp ý của tổ chức đại diện người lao động tại cơ sở đối với nơi có tổ chức đại diện người lao động tại cơ sở\n  4. tham khảo ý kiến tổ chức đại diện người lao động tại cơ sở đối với nơi có tổ chức đại diện người lao động tại cơ sở\n  5. người lao động là thành viên của tổ chức đại diện người lao động\n  6. tại cơ sở mà người lao động đang bị xử lý kỷ luật là thành viên\n  7. điều kiện phương tiện hoạt động của tổ chức đại diện người lao động\n  8. đại diện bên người lao động\n  9. đối với thỏa ước lao động tập thể ngành đối tượng lấy ý kiến bao gồm toàn bộ thành viên ban lãnh đạo của các tổ chức đại diện người lao động tại các doanh nghiệp tham gia thương lượng\n",
+ "model": "deepseek-v4.1-flash",
+ "request_id": "req_aaedc6253e594c2c25f232d1",
+ "output": {
+  "chon": [
+   1,
+   0,
+   0
+  ]
+ },
+ "usage": {
+  "input_tokens": 1126,
+  "output_tokens": 11,
+  "cost_vnd": 154.86
+ },
+ "boc_rao": false,
+ "khoi_phan_hoi": {
+  "khoi": [
+   {
+    "type": "text",
+    "ky_tu": 16
+   }
+  ],
+  "usage_khac": {
+   "cache_creation_input_tokens": 1152,
+   "cache_read_input_tokens": 256
+  }
+ },
+ "temperature": 0
+}

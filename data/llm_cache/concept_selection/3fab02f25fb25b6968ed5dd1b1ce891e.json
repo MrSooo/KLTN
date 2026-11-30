@@ -1,0 +1,36 @@
+{
+ "task": "concept_selection",
+ "prompt_version": "chon-khai-niem-2",
+ "role": "api",
+ "requested_model": "deepseek-v4.1-flash",
+ "created": "2026-11-30T17:57:40+00:00",
+ "system": "Bạn gắn các cụm chữ của một đơn vị luật tiếng Việt vào khái niệm đã có.\n\nĐầu vào gồm chữ của đơn vị rồi một danh sách CỤM, mỗi cụm có các ỨNG VIÊN đánh số từ 1.\nVới mỗi cụm, chọn số thứ tự của ứng viên mang ĐÚNG NGHĨA với cụm trong đơn vị này, hoặc 0 nếu không ứng viên nào đúng nghĩa.\nĐÚNG NGHĨA là cụm và ứng viên cùng chỉ MỘT thứ, thay chỗ cho nhau mà câu luật không đổi nghĩa. Ứng viên rộng hơn, hẹp hơn, chỉ là một phần, hoặc chỉ có liên quan thì chọn 0.\nVí dụ chọn 0: cụm \"có mặt tại nơi làm việc\", ứng viên \"làm việc\" (hẹp hơn). Cụm \"năng suất lao động\", ứng viên \"nâng cao năng suất lao động\" (một bên là đại lượng, một bên là hành động).\nVí dụ chọn: cụm \"người lao động\", ứng viên \"người lao động là\" (cùng một thứ).\nChỉ dựa vào chữ được đưa. Cùng chữ nhưng khác nghĩa thì chọn 0. Đừng chọn ứng viên chỉ vì chung vài chữ.\n\nĐầu ra: chỉ một đối tượng JSON, không chữ nào khác: {\"chon\":[<số cho cụm 1>, <số cho cụm 2>, ...]}\nSố phần tử đúng bằng số cụm.\n",
+ "user": "[don_vi] Người sử dụng lao động có quyền đơn phương chấm dứt hợp đồng lao động trong trường hợp sau đây:\n[cum 1, hanh_vi] quyền đơn phương chấm dứt hợp đồng lao động\n  1. đơn phương chấm dứt hợp đồng lao động\n  2. ủy quyền lại cho người khác giao kết hợp đồng lao động\n  3. hợp đồng lao động do\n  4. người được ủy quyền giao kết hợp đồng lao động\n  5. hợp đồng lao động\n  6. giá trị như hợp đồng lao động\n  7. trong thời gian tạm hoãn thực hiện hợp đồng lao động\n  8. trở thành hợp đồng lao động không xác định\n  9. chấm dứt\n[cum 2, dieu_kien] trong trường hợp sau đây\n  1. trong trường hợp này\n  2. trường hợp hai bên không thỏa thuận được\n  3. trường hợp vi phạm\n  4. hai bên thỏa thuận được\n  5. không\n  6. bảo đảm điều kiện sau đây\n  7. trước ít\n  8. trường hợp hai bên thỏa thuận bằng tên gọi khác nhưng có nội dung thể hiện về việc làm có trả công tiền lương và sự quản lý điều hành giám sát của một bên thì được coi là hợp đồng lao động\n",
+ "model": "deepseek-v4.1-flash",
+ "request_id": "req_24b9f7679e4b7641bf6bad74",
+ "output": {
+  "chon": [
+   1,
+   1
+  ]
+ },
+ "usage": {
+  "input_tokens": 658,
+  "output_tokens": 9,
+  "cost_vnd": 154.6
+ },
+ "boc_rao": false,
+ "khoi_phan_hoi": {
+  "khoi": [
+   {
+    "type": "text",
+    "ky_tu": 14
+   }
+  ],
+  "usage_khac": {
+   "cache_creation_input_tokens": 512,
+   "cache_read_input_tokens": 256
+  }
+ },
+ "temperature": 0
+}

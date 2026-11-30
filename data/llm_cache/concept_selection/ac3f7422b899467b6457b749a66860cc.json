@@ -1,0 +1,37 @@
+{
+ "task": "concept_selection",
+ "prompt_version": "chon-khai-niem-2",
+ "role": "api",
+ "requested_model": "deepseek-v4.1-flash",
+ "created": "2026-11-30T18:05:47+00:00",
+ "system": "Bạn gắn các cụm chữ của một đơn vị luật tiếng Việt vào khái niệm đã có.\n\nĐầu vào gồm chữ của đơn vị rồi một danh sách CỤM, mỗi cụm có các ỨNG VIÊN đánh số từ 1.\nVới mỗi cụm, chọn số thứ tự của ứng viên mang ĐÚNG NGHĨA với cụm trong đơn vị này, hoặc 0 nếu không ứng viên nào đúng nghĩa.\nĐÚNG NGHĨA là cụm và ứng viên cùng chỉ MỘT thứ, thay chỗ cho nhau mà câu luật không đổi nghĩa. Ứng viên rộng hơn, hẹp hơn, chỉ là một phần, hoặc chỉ có liên quan thì chọn 0.\nVí dụ chọn 0: cụm \"có mặt tại nơi làm việc\", ứng viên \"làm việc\" (hẹp hơn). Cụm \"năng suất lao động\", ứng viên \"nâng cao năng suất lao động\" (một bên là đại lượng, một bên là hành động).\nVí dụ chọn: cụm \"người lao động\", ứng viên \"người lao động là\" (cùng một thứ).\nChỉ dựa vào chữ được đưa. Cùng chữ nhưng khác nghĩa thì chọn 0. Đừng chọn ứng viên chỉ vì chung vài chữ.\n\nĐầu ra: chỉ một đối tượng JSON, không chữ nào khác: {\"chon\":[<số cho cụm 1>, <số cho cụm 2>, ...]}\nSố phần tử đúng bằng số cụm.\n",
+ "user": "[don_vi] Trường hợp tổ chức của người lao động tại doanh nghiệp gia nhập Công đoàn Việt Nam thì thực hiện theo quy định của Luật Công đoàn.\n[cum 1, cum_khac] Trường hợp tổ chức của người lao động tại doanh nghiệp gia\n  1. trường hợp doanh nghiệp có nhiều tổ chức đại diện người lao động tại cơ sở đáp ứng quy định tại khoản 1 điều này\n  2. đạt tỷ lệ thành viên tối thiểu trên tổng số người lao động trong doanh nghiệp\n  3. đối với thỏa ước lao động tập thể có nhiều doanh nghiệp đối tượng lấy ý kiến bao gồm toàn bộ người lao động tại các doanh nghiệp tham gia thương lượng hoặc toàn bộ thành viên ban lãnh đạo của các tổ chức đại diện người lao động tại các doanh nghiệp tham gia thương lượng\n  4. đối với người lao động\n  5. trường hợp thỏa ước lao động tập thể doanh nghiệp thỏa ước lao động tập thể có nhiều doanh nghiệp\n  6. trong trường hợp hợp đồng lao động của người lao động thuê lại với doanh nghiệp cho thuê lại lao động chưa chấm dứt\n  7. đối với thỏa ước lao động tập thể ngành đối tượng lấy ý kiến bao gồm toàn bộ thành viên ban lãnh đạo của các tổ chức đại diện người lao động tại các doanh nghiệp tham gia thương lượng\n  8. không có thỏa thuận cụ thể về trách nhiệm bồi thường tai nạn lao động bệnh nghề nghiệp của người lao động thuê lại với doanh nghiệp cho thuê lại lao động\n[cum 2, cum_khac] nhập Công đoàn Việt Nam\n  1. công dân việt nam\n  2. công đoàn tham\n  3. hội đồng tiền lương quốc gia\n  4. nhà nước khuyến khích doanh nghiệp cơ quan tổ chức cá nhân tìm kiếm và mở rộng thị trường lao động để đưa người lao động việt nam đi làm việc ở nước ngoài\n  5. hội đồng thương lượng tập thể\n  6. ủy ban nhân dân cấp tỉnh quyết định thành lập hội đồng thương lượng tập thể để tổ chức việc thương lượng tập thể\n[cum 3, cum_khac] thực hiện theo quy định của Luật Công đoàn\n  1. thực hiện theo thỏa ước lao động tập thể\n  2. đủ các điều kiện theo quy định của bộ luật này\n  3. bắt buộc theo quy định tại\n  4. thực hiện nội quy lao động\n  5. tiến hành thủ tục giải quyết tranh chấp lao động theo quy định của bộ luật này\n  6. xây dựng và thực hiện phương án sử dụng lao động theo quy định\n  7. chỉ được tiến hành nếu được các bên đồng ý\n  8. khi hợp đồng lao động chấm dứt theo quy định của bộ luật này\n  9. công đoàn tham\n",
+ "model": "deepseek-v4.1-flash",
+ "request_id": "req_cc256a7b808d9007b7a68d71",
+ "output": {
+  "chon": [
+   0,
+   0,
+   0
+  ]
+ },
+ "usage": {
+  "input_tokens": 1088,
+  "output_tokens": 11,
+  "cost_vnd": 154.8
+ },
+ "boc_rao": false,
+ "khoi_phan_hoi": {
+  "khoi": [
+   {
+    "type": "text",
+    "ky_tu": 16
+   }
+  ],
+  "usage_khac": {
+   "cache_creation_input_tokens": 1024,
+   "cache_read_input_tokens": 256
+  }
+ },
+ "temperature": 0
+}

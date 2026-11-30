@@ -1,0 +1,36 @@
+{
+ "task": "concept_selection",
+ "prompt_version": "chon-khai-niem-2",
+ "role": "api",
+ "requested_model": "deepseek-v4.1-flash",
+ "created": "2026-11-30T18:07:16+00:00",
+ "system": "Bạn gắn các cụm chữ của một đơn vị luật tiếng Việt vào khái niệm đã có.\n\nĐầu vào gồm chữ của đơn vị rồi một danh sách CỤM, mỗi cụm có các ỨNG VIÊN đánh số từ 1.\nVới mỗi cụm, chọn số thứ tự của ứng viên mang ĐÚNG NGHĨA với cụm trong đơn vị này, hoặc 0 nếu không ứng viên nào đúng nghĩa.\nĐÚNG NGHĨA là cụm và ứng viên cùng chỉ MỘT thứ, thay chỗ cho nhau mà câu luật không đổi nghĩa. Ứng viên rộng hơn, hẹp hơn, chỉ là một phần, hoặc chỉ có liên quan thì chọn 0.\nVí dụ chọn 0: cụm \"có mặt tại nơi làm việc\", ứng viên \"làm việc\" (hẹp hơn). Cụm \"năng suất lao động\", ứng viên \"nâng cao năng suất lao động\" (một bên là đại lượng, một bên là hành động).\nVí dụ chọn: cụm \"người lao động\", ứng viên \"người lao động là\" (cùng một thứ).\nChỉ dựa vào chữ được đưa. Cùng chữ nhưng khác nghĩa thì chọn 0. Đừng chọn ứng viên chỉ vì chung vài chữ.\n\nĐầu ra: chỉ một đối tượng JSON, không chữ nào khác: {\"chon\":[<số cho cụm 1>, <số cho cụm 2>, ...]}\nSố phần tử đúng bằng số cụm.\n",
+ "user": "[don_vi] Trường hợp hết thời hạn quy định tại khoản 2 Điều này mà Ban trọng tài lao động không được thành lập hoặc hết thời hạn quy định tại khoản 3 Điều này mà Ban trọng tài lao động không ra quyết định giải quyết tranh chấp thì các bên có quyền yêu cầu Tòa án giải quyết.\n[cum 1, hanh_vi] quyền yêu cầu Tòa án giải quyết\n  1. quyền yêu cầu giải\n  2. quyền yêu cầu giải quyết tranh chấp lao động tập thể\n  3. quyền quyết định\n  4. quyền yêu cầu thương lượng\n  5. quyền tuyên bố\n  6. trách nhiệm chuyển yêu cầu đến hòa giải viên lao động đối với trường hợp bắt buộc phải qua thủ tục hòa giải lao động chuyển đến hội đồng trọng tài trong trường hợp yêu cầu hội đồng trọng tài giải quyết hoặc hướng dẫn gửi đến tòa án để giải quyết\n  7. khi có yêu cầu giải quyết tranh chấp lao động\n  8. yêu cầu cơ quan nhà nước có thẩm quyền giải quyết tranh chấp theo\n[cum 2, dieu_kien] Trường hợp hết thời hạn quy định tại khoản 2 Điều này mà Ban trọng tài lao động không được thành lập hoặc hết thời hạn quy định tại khoản 3 Điều này mà Ban trọng tài lao động không ra quyết định giải quyết tranh chấp thì\n  1. khi hợp đồng lao động quy định tại điểm b khoản 1 điều này hết hạn\n  2. ít nhất 03 ngày làm việc đối với hợp đồng lao động xác định thời hạn có thời hạn dưới 12 tháng và đối với trường hợp quy định tại điểm b khoản 1 điều này\n  3. quyết định của ban trọng tài lao động\n  4. đã hết thời hạn quy định tại khoản 2 điều 70 của bộ luật này mà các bên không đạt được thỏa thuận\n  5. trong thời hạn quy định tại khoản 1 và khoản 2 điều này\n  6. quyết định thành lập ban trọng tài lao động\n  7. khi đề cử trọng tài viên lao động theo quy định tại khoản 2 điều này\n  8. những trường hợp quy định tại khoản 2 điều này\n",
+ "model": "deepseek-v4.1-flash",
+ "request_id": "req_9aa2d5140244319b50ef8be6",
+ "output": {
+  "chon": [
+   1,
+   0
+  ]
+ },
+ "usage": {
+  "input_tokens": 914,
+  "output_tokens": 9,
+  "cost_vnd": 154.62
+ },
+ "boc_rao": false,
+ "khoi_phan_hoi": {
+  "khoi": [
+   {
+    "type": "text",
+    "ky_tu": 14
+   }
+  ],
+  "usage_khac": {
+   "cache_creation_input_tokens": 896,
+   "cache_read_input_tokens": 256
+  }
+ },
+ "temperature": 0
+}

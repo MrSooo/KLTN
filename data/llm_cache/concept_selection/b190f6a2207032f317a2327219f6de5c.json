@@ -1,0 +1,40 @@
+{
+ "task": "concept_selection",
+ "prompt_version": "chon-khai-niem-2",
+ "role": "api",
+ "requested_model": "deepseek-v4.1-flash",
+ "created": "2026-11-30T18:05:10+00:00",
+ "system": "Bạn gắn các cụm chữ của một đơn vị luật tiếng Việt vào khái niệm đã có.\n\nĐầu vào gồm chữ của đơn vị rồi một danh sách CỤM, mỗi cụm có các ỨNG VIÊN đánh số từ 1.\nVới mỗi cụm, chọn số thứ tự của ứng viên mang ĐÚNG NGHĨA với cụm trong đơn vị này, hoặc 0 nếu không ứng viên nào đúng nghĩa.\nĐÚNG NGHĨA là cụm và ứng viên cùng chỉ MỘT thứ, thay chỗ cho nhau mà câu luật không đổi nghĩa. Ứng viên rộng hơn, hẹp hơn, chỉ là một phần, hoặc chỉ có liên quan thì chọn 0.\nVí dụ chọn 0: cụm \"có mặt tại nơi làm việc\", ứng viên \"làm việc\" (hẹp hơn). Cụm \"năng suất lao động\", ứng viên \"nâng cao năng suất lao động\" (một bên là đại lượng, một bên là hành động).\nVí dụ chọn: cụm \"người lao động\", ứng viên \"người lao động là\" (cùng một thứ).\nChỉ dựa vào chữ được đưa. Cùng chữ nhưng khác nghĩa thì chọn 0. Đừng chọn ứng viên chỉ vì chung vài chữ.\n\nĐầu ra: chỉ một đối tượng JSON, không chữ nào khác: {\"chon\":[<số cho cụm 1>, <số cho cụm 2>, ...]}\nSố phần tử đúng bằng số cụm.\n",
+ "user": "[don_vi] Hai bên thỏa thuận trong hợp đồng lao động về hình thức trả lương, kỳ hạn trả lương, thời giờ làm việc hằng ngày, chỗ ở.\n[cum 1, cum_khac] Hai bên thỏa thuận\n  1. hai bên thỏa thuận được\n  2. do hai bên thỏa thuận\n  3. do hai bên thỏa thuận nhưng\n  4. hai bên\n  5. có thể thỏa thuận\n  6. trường hợp hai bên không thỏa thuận được\n  7. hai bên thỏa thuận về tiền lương ngừng việc như sau\n  8. thỏa thuận trong hợp đồng lao động\n[cum 2, cum_khac] trong hợp đồng lao động về\n  1. hợp đồng lao động\n  2. nội dung của hợp đồng lao động\n  3. hợp đồng lao động do\n  4. phụ lục hợp đồng lao động\n  5. giao kết hợp đồng lao động với\n  6. giá trị như hợp đồng lao động\n  7. thỏa thuận trong hợp đồng lao động\n  8. giao kết hợp đồng lao động\n[cum 3, cum_khac] hình thức trả lương\n  1. hình thức trả lương thời hạn trả lương\n  2. thỏa thuận về hình thức trả lương\n  3. trả lương theo công việc mới\n  4. mỗi lần trả lương\n  5. làm thêm giờ được trả lương tính\n  6. trả lại số tiền lương đã tạm ứng\n  7. biết lý do khấu trừ tiền lương\n  8. tiền lương\n[cum 4, cum_khac] kỳ hạn trả lương\n  1. hình thức trả lương thời hạn trả lương\n  2. kéo dài thời hạn nâng lương\n  3. thời hạn cho thuê lại lao động\n  4. thời hạn của hợp đồng lao động\n  5. không được trả đủ lương hoặc trả lương không đúng thời hạn\n  6. hết thời hạn tạm đình chỉ công việc\n  7. mỗi lần trả lương\n  8. hết hạn hợp đồng lao động\n[cum 5, cum_khac] thời giờ làm việc hằng ngày\n  1. thời giờ làm việc thời giờ nghỉ ngơi\n  2. giờ làm việc ban đêm\n  3. thời giờ làm việc bình thường\n  4. làm việc vào ban đêm\n  5. làm việc không trọn thời gian\n  6. tính là thời gian làm việc có hưởng lương\n  7. công việc phải thường trực 24 24 giờ\n  8. đóng cửa tạm thời nơi làm việc\n  9. có quyền thỏa thuận với người sử dụng lao động về việc rút ngắn thời giờ làm việc hằng ngày hoặc áp dụng chế độ làm việc không trọn thời gian\n  10. mức lao động và thời giờ làm việc\n[cum 6, cum_khac] chỗ ở\n  1. nơi làm việc\n  2. ở bất kỳ nơi nào mà\n  3. hai bên\n  4. có mặt tại nơi làm việc\n  5. căn cứ vào\n  6. bồi thường trong\n  7. niêm yết ở những nơi cần thiết tại nơi làm việc\n  8. sòng bạc quán bar vũ trường phòng hát karaoke khách sạn nhà nghỉ cơ sở tắm hơi cơ sở xoa bóp điểm kinh doanh xổ số dịch vụ trò chơi điện tử\n",
+ "model": "deepseek-v4.1-flash",
+ "request_id": "req_2b146b46e359273335c2ef0d",
+ "output": {
+  "chon": [
+   8,
+   7,
+   2,
+   1,
+   9,
+   0
+  ]
+ },
+ "usage": {
+  "input_tokens": 1081,
+  "output_tokens": 17,
+  "cost_vnd": 155.02
+ },
+ "boc_rao": false,
+ "khoi_phan_hoi": {
+  "khoi": [
+   {
+    "type": "text",
+    "ky_tu": 22
+   }
+  ],
+  "usage_khac": {
+   "cache_creation_input_tokens": 1152,
+   "cache_read_input_tokens": 256
+  }
+ },
+ "temperature": 0
+}

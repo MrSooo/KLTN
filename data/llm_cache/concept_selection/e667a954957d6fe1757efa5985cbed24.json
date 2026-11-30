@@ -1,0 +1,35 @@
+{
+ "task": "concept_selection",
+ "prompt_version": "chon-khai-niem-2",
+ "role": "api",
+ "requested_model": "deepseek-v4.1-flash",
+ "created": "2026-11-30T17:55:59+00:00",
+ "system": "Bạn gắn các cụm chữ của một đơn vị luật tiếng Việt vào khái niệm đã có.\n\nĐầu vào gồm chữ của đơn vị rồi một danh sách CỤM, mỗi cụm có các ỨNG VIÊN đánh số từ 1.\nVới mỗi cụm, chọn số thứ tự của ứng viên mang ĐÚNG NGHĨA với cụm trong đơn vị này, hoặc 0 nếu không ứng viên nào đúng nghĩa.\nĐÚNG NGHĨA là cụm và ứng viên cùng chỉ MỘT thứ, thay chỗ cho nhau mà câu luật không đổi nghĩa. Ứng viên rộng hơn, hẹp hơn, chỉ là một phần, hoặc chỉ có liên quan thì chọn 0.\nVí dụ chọn 0: cụm \"có mặt tại nơi làm việc\", ứng viên \"làm việc\" (hẹp hơn). Cụm \"năng suất lao động\", ứng viên \"nâng cao năng suất lao động\" (một bên là đại lượng, một bên là hành động).\nVí dụ chọn: cụm \"người lao động\", ứng viên \"người lao động là\" (cùng một thứ).\nChỉ dựa vào chữ được đưa. Cùng chữ nhưng khác nghĩa thì chọn 0. Đừng chọn ứng viên chỉ vì chung vài chữ.\n\nĐầu ra: chỉ một đối tượng JSON, không chữ nào khác: {\"chon\":[<số cho cụm 1>, <số cho cụm 2>, ...]}\nSố phần tử đúng bằng số cụm.\n",
+ "user": "[don_vi] Lập, cập nhật, quản lý, sử dụng sổ quản lý lao động bằng bản giấy hoặc bản điện tử và xuất trình khi cơ quan nhà nước có thẩm quyền yêu cầu.\n[cum 1, hanh_vi] Lập, cập nhật, quản lý, sử dụng sổ quản lý lao động bằng bản giấy hoặc bản điện tử và\n  1. sử dụng lao động chưa qua đào tạo hoặc chưa có chứng chỉ kỹ năng nghề quốc gia đối với nghề công việc phải sử dụng lao động đã được đào tạo hoặc phải có chứng chỉ kỹ năng nghề quốc gia\n  2. chấp hành kỷ luật lao động nội quy lao động tuân theo sự quản lý điều hành giám sát của người sử dụng lao động\n  3. tham gia quản lý theo nội quy của người sử dụng lao động\n  4. người sử dụng lao động\n  5. cưỡng bức lao động\n  6. tuyển dụng bố trí quản lý điều hành giám sát lao động\n  7. sử dụng lao động chưa thành niên trái pháp luật\n  8. người sử dụng lao động là cá nhân\n[cum 2, hanh_vi] xuất trình khi cơ quan nhà nước có thẩm quyền yêu cầu\n  1. sự hỗ trợ của cơ quan nhà nước có thẩm quyền\n  2. yêu cầu và tham gia đối thoại thực hiện quy chế dân chủ thương lượng tập thể với người sử dụng lao động và được tham vấn tại nơi làm việc để bảo vệ quyền và lợi ích hợp pháp chính đáng của mình\n  3. cùng với cơ quan nhà nước có thẩm quyền hỗ trợ xây dựng quan hệ lao động tiến bộ hài hòa và ổn định\n  4. thiết lập cơ chế và thực hiện đối thoại trao đổi với người lao động và tổ chức đại diện người lao động thực hiện quy chế dân chủ ở cơ sở tại nơi làm việc\n  5. cơ quan tổ chức cá nhân khác\n  6. có năng lực hành vi dân sự đầy đủ\n  7. dân chủ công bằng văn minh và nâng cao trách nhiệm xã hội\n  8. ưu đãi đối với người lao động có trình độ chuyên môn kỹ thuật cao đáp ứng yêu cầu của cách mạng công nghiệp sự nghiệp công nghiệp hóa hiện đại hóa đất nước\n",
+ "model": "deepseek-v4.1-flash",
+ "request_id": "req_1111561755aaeaf8df375cea",
+ "output": {
+  "chon": [
+   0,
+   0
+  ]
+ },
+ "usage": {
+  "input_tokens": 919,
+  "output_tokens": 9,
+  "cost_vnd": 154.63
+ },
+ "boc_rao": false,
+ "khoi_phan_hoi": {
+  "khoi": [
+   {
+    "type": "text",
+    "ky_tu": 14
+   }
+  ],
+  "usage_khac": {
+   "cache_creation_input_tokens": 1152
+  }
+ },
+ "temperature": 0
+}

@@ -1,0 +1,35 @@
+{
+ "task": "concept_selection",
+ "prompt_version": "chon-khai-niem-2",
+ "role": "api",
+ "requested_model": "deepseek-v4.1-flash",
+ "created": "2026-11-30T18:08:26+00:00",
+ "system": "Bạn gắn các cụm chữ của một đơn vị luật tiếng Việt vào khái niệm đã có.\n\nĐầu vào gồm chữ của đơn vị rồi một danh sách CỤM, mỗi cụm có các ỨNG VIÊN đánh số từ 1.\nVới mỗi cụm, chọn số thứ tự của ứng viên mang ĐÚNG NGHĨA với cụm trong đơn vị này, hoặc 0 nếu không ứng viên nào đúng nghĩa.\nĐÚNG NGHĨA là cụm và ứng viên cùng chỉ MỘT thứ, thay chỗ cho nhau mà câu luật không đổi nghĩa. Ứng viên rộng hơn, hẹp hơn, chỉ là một phần, hoặc chỉ có liên quan thì chọn 0.\nVí dụ chọn 0: cụm \"có mặt tại nơi làm việc\", ứng viên \"làm việc\" (hẹp hơn). Cụm \"năng suất lao động\", ứng viên \"nâng cao năng suất lao động\" (một bên là đại lượng, một bên là hành động).\nVí dụ chọn: cụm \"người lao động\", ứng viên \"người lao động là\" (cùng một thứ).\nChỉ dựa vào chữ được đưa. Cùng chữ nhưng khác nghĩa thì chọn 0. Đừng chọn ứng viên chỉ vì chung vài chữ.\n\nĐầu ra: chỉ một đối tượng JSON, không chữ nào khác: {\"chon\":[<số cho cụm 1>, <số cho cụm 2>, ...]}\nSố phần tử đúng bằng số cụm.\n",
+ "user": "[don_vi] Cản trở việc thực hiện quyền đình công hoặc kích động, lôi kéo, ép buộc người lao động đình công; cản trở người lao động không tham gia đình công đi làm việc.\n[cum 1, hanh_vi] Cản trở việc thực hiện quyền đình công hoặc kích động, lôi kéo, ép buộc người lao động đình công; cản trở người lao động không tham gia đình công đi làm việc\n  1. có quyền hủy bỏ việc đơn phương chấm dứt hợp đồng lao động\n  2. không được ép buộc người lao động chi tiêu lương vào việc mua hàng hóa sử dụng dịch vụ của người sử dụng lao động hoặc của đơn vị khác mà người sử dụng lao động chỉ\n  3. không được xử lý kỷ luật lao động\n  4. để thay thế người lao động đang trong thời gian thực hiện quyền đình công giải quyết tranh chấp lao động\n  5. cản trở gây khó khăn khi người lao động tiến hành các hoạt động hợp pháp nhằm thành lập gia nhập và tham gia các hoạt động của tổ chức đại diện người lao động tại cơ sở\n  6. người lao động bị xử lý kỷ luật kéo dài thời hạn nâng lương hoặc cách chức mà tái phạm trong thời gian chưa xóa kỷ luật\n  7. giao việc cho người giúp việc gia đình không theo hợp đồng lao động\n  8. làm mất dụng cụ thiết bị tài sản của người sử dụng lao động hoặc tài sản khác do người sử dụng lao động giao hoặc tiêu hao vật tư quá định mức cho phép\n  9. đình công\n",
+ "model": "deepseek-v4.1-flash",
+ "request_id": "req_66c74175384bfb59290dc547",
+ "output": {
+  "chon": [
+   0
+  ]
+ },
+ "usage": {
+  "input_tokens": 768,
+  "output_tokens": 7,
+  "cost_vnd": 154.6
+ },
+ "boc_rao": false,
+ "khoi_phan_hoi": {
+  "khoi": [
+   {
+    "type": "text",
+    "ky_tu": 12
+   }
+  ],
+  "usage_khac": {
+   "cache_creation_input_tokens": 640,
+   "cache_read_input_tokens": 256
+  }
+ },
+ "temperature": 0
+}

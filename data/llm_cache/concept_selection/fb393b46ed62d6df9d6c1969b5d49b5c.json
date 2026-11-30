@@ -1,0 +1,38 @@
+{
+ "task": "concept_selection",
+ "prompt_version": "chon-khai-niem-2",
+ "role": "api",
+ "requested_model": "deepseek-v4.1-flash",
+ "created": "2026-11-30T18:02:25+00:00",
+ "system": "Bạn gắn các cụm chữ của một đơn vị luật tiếng Việt vào khái niệm đã có.\n\nĐầu vào gồm chữ của đơn vị rồi một danh sách CỤM, mỗi cụm có các ỨNG VIÊN đánh số từ 1.\nVới mỗi cụm, chọn số thứ tự của ứng viên mang ĐÚNG NGHĨA với cụm trong đơn vị này, hoặc 0 nếu không ứng viên nào đúng nghĩa.\nĐÚNG NGHĨA là cụm và ứng viên cùng chỉ MỘT thứ, thay chỗ cho nhau mà câu luật không đổi nghĩa. Ứng viên rộng hơn, hẹp hơn, chỉ là một phần, hoặc chỉ có liên quan thì chọn 0.\nVí dụ chọn 0: cụm \"có mặt tại nơi làm việc\", ứng viên \"làm việc\" (hẹp hơn). Cụm \"năng suất lao động\", ứng viên \"nâng cao năng suất lao động\" (một bên là đại lượng, một bên là hành động).\nVí dụ chọn: cụm \"người lao động\", ứng viên \"người lao động là\" (cùng một thứ).\nChỉ dựa vào chữ được đưa. Cùng chữ nhưng khác nghĩa thì chọn 0. Đừng chọn ứng viên chỉ vì chung vài chữ.\n\nĐầu ra: chỉ một đối tượng JSON, không chữ nào khác: {\"chon\":[<số cho cụm 1>, <số cho cụm 2>, ...]}\nSố phần tử đúng bằng số cụm.\n",
+ "user": "[don_vi] Người sử dụng lao động phải ban hành nội quy lao động, nếu sử dụng từ 10 người lao động trở lên thì nội quy lao động phải bằng văn bản.\n[cum 1, hanh_vi] phải ban hành nội quy lao động\n  1. nội quy lao động\n  2. thực hiện nội quy lao động\n  3. ghi vào nội quy lao động\n  4. bảo đảm việc làm đối với người lao động\n  5. do phía người sử dụng lao động chi\n  6. hợp đồng lao động\n  7. đối với người lao động\n  8. quy định của người sử dụng lao động\n[cum 2, dieu_kien] nếu sử dụng từ 10 người lao động trở lên\n  1. sử dụng người lao động làm thêm\n  2. sử dụng người lao động làm thêm giờ\n  3. người sử dụng lao động\n  4. do phía người sử dụng lao động chi\n  5. người sử dụng lao động trả lương\n  6. người sử dụng lao động và người lao động\n  7. do lỗi của người sử dụng lao động\n  8. người lao động còn được trả thêm 20 tiền lương\n[cum 3, hanh_vi] phải bằng văn bản\n  1. giao kết bằng văn bản\n  2. thông báo bằng văn bản\n  3. thông báo bằng văn bản và phải được bên kia đồng ý\n  4. giao kết bằng văn bản và có hiệu lực như giao kết với từng người lao động\n  5. giữ bản chính giấy tờ tùy thân văn bằng chứng chỉ của người lao động\n  6. bằng\n  7. quyền thỏa thuận bằng văn bản với người lao động về\n  8. khi có sự đồng ý bằng văn bản của người đại diện theo pháp luật của người đó\n  9. thông báo bằng văn bản cho người lao động về việc chấm dứt hợp đồng lao động\n[cum 4, dai_luong] 10 người lao động\n  1. người lao động\n  2. đối với người lao động\n  3. người lao động còn được trả thêm 20 tiền lương\n  4. bên thuê lại lao động\n  5. lấy ý kiến của toàn bộ người lao động\n  6. số lượng và danh sách người lao động nghỉ hưu\n  7. có trên 50 người lao động của doanh nghiệp biểu quyết tán\n  8. thêm cho người lao động nhưng\n",
+ "model": "deepseek-v4.1-flash",
+ "request_id": "req_018a67f58431f3a0ca8f990d",
+ "output": {
+  "chon": [
+   0,
+   0,
+   0,
+   1
+  ]
+ },
+ "usage": {
+  "input_tokens": 913,
+  "output_tokens": 13,
+  "cost_vnd": 154.71
+ },
+ "boc_rao": false,
+ "khoi_phan_hoi": {
+  "khoi": [
+   {
+    "type": "text",
+    "ky_tu": 18
+   }
+  ],
+  "usage_khac": {
+   "cache_creation_input_tokens": 896,
+   "cache_read_input_tokens": 256
+  }
+ },
+ "temperature": 0
+}

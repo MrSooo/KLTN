@@ -1,0 +1,37 @@
+{
+ "task": "concept_selection",
+ "prompt_version": "chon-khai-niem-2",
+ "role": "api",
+ "requested_model": "deepseek-v4.1-flash",
+ "created": "2026-11-30T18:00:31+00:00",
+ "system": "Bạn gắn các cụm chữ của một đơn vị luật tiếng Việt vào khái niệm đã có.\n\nĐầu vào gồm chữ của đơn vị rồi một danh sách CỤM, mỗi cụm có các ỨNG VIÊN đánh số từ 1.\nVới mỗi cụm, chọn số thứ tự của ứng viên mang ĐÚNG NGHĨA với cụm trong đơn vị này, hoặc 0 nếu không ứng viên nào đúng nghĩa.\nĐÚNG NGHĨA là cụm và ứng viên cùng chỉ MỘT thứ, thay chỗ cho nhau mà câu luật không đổi nghĩa. Ứng viên rộng hơn, hẹp hơn, chỉ là một phần, hoặc chỉ có liên quan thì chọn 0.\nVí dụ chọn 0: cụm \"có mặt tại nơi làm việc\", ứng viên \"làm việc\" (hẹp hơn). Cụm \"năng suất lao động\", ứng viên \"nâng cao năng suất lao động\" (một bên là đại lượng, một bên là hành động).\nVí dụ chọn: cụm \"người lao động\", ứng viên \"người lao động là\" (cùng một thứ).\nChỉ dựa vào chữ được đưa. Cùng chữ nhưng khác nghĩa thì chọn 0. Đừng chọn ứng viên chỉ vì chung vài chữ.\n\nĐầu ra: chỉ một đối tượng JSON, không chữ nào khác: {\"chon\":[<số cho cụm 1>, <số cho cụm 2>, ...]}\nSố phần tử đúng bằng số cụm.\n",
+ "user": "[don_vi] Thời gian, địa điểm và cách thức lấy ý kiến biểu quyết đối với dự thảo thỏa ước lao động tập thể do tổ chức đại diện người lao động quyết định nhưng không được làm ảnh hưởng đến hoạt động sản xuất, kinh doanh bình thường của doanh nghiệp tham gia thương lượng. Người sử dụng lao động không được gây khó khăn, cản trở hoặc can thiệp vào quá trình tổ chức đại diện người lao động lấy ý kiến biểu quyết về dự thảo thỏa ước.\n[cum 1, hanh_vi] không được làm ảnh hưởng đến hoạt động sản xuất, kinh doanh bình thường của doanh nghiệp tham gia thương lượng\n  1. không được làm ảnh hưởng đến hoạt động sản xuất kinh doanh bình thường của\n  2. trong trường hợp doanh nghiệp hợp tác xã bị chấm dứt hoạt động bị giải thể phá sản\n  3. trường hợp thương lượng tập thể có nhiều doanh nghiệp tham gia thì đại diện thương lượng do các bên thương lượng quyết định trên cơ sở tự nguyện thỏa thuận\n  4. không được gây khó khăn cản trở hoặc can thiệp vào quá trình tổ chức đại diện người lao động thảo luận lấy ý kiến người lao động\n  5. hoạt động sản xuất kinh doanh thu hút nhiều lao động\n  6. người sử dụng lao động cung cấp thông tin không trung thực theo quy định tại khoản 1 điều 16 của bộ luật này làm ảnh hưởng đến việc thực hiện hợp đồng lao động\n  7. không phải đăng ký hoạt động giáo dục nghề nghiệp\n  8. không có thỏa thuận cụ thể về trách nhiệm bồi thường tai nạn lao động bệnh nghề nghiệp của người lao động thuê lại với doanh nghiệp cho thuê lại lao động\n[cum 2, chu_the] do tổ chức đại diện người lao động quyết\n  1. tổ chức đại diện người lao động\n  2. tổ chức đại diện người sử dụng lao động\n  3. đại diện bên người lao động\n  4. yêu cầu của người lao động tổ chức đại diện người lao động đối với người sử dụng lao động\n  5. người lao động là thành viên của tổ chức đại diện người lao động\n  6. tổ chức đại diện người lao động tại cơ sở\n  7. tham khảo ý kiến tổ chức đại diện người lao động tại cơ sở đối với nơi có tổ chức đại diện người lao động tại cơ sở\n  8. điều kiện phương tiện hoạt động của tổ chức đại diện người lao động\n[cum 3, hanh_vi] được gây khó khăn, cản trở hoặc can thiệp vào quá trình tổ chức đại diện người lao động lấy ý kiến biểu quyết về dự thảo thỏa ước\n  1. không được gây khó khăn cản trở hoặc can thiệp vào quá trình tổ chức đại diện người lao động thảo luận lấy ý kiến người lao động\n  2. yêu cầu tổ chức đại diện người lao động thương lượng với mục đích ký kết thỏa ước lao động tập thể\n  3. có khả năng lao động đều\n  4. tham khảo ý kiến tổ chức đại diện người lao động tại cơ sở đối với nơi có tổ chức đại diện người lao động tại cơ sở\n  5. quyền tổ chức thảo luận lấy ý kiến người lao động về nội dung cách thức tiến hành và kết quả của quá trình thương lượng tập thể\n  6. mối quan hệ giữa người sử dụng lao động và tổ chức đại diện người lao động\n  7. để thay thế người lao động đang trong thời gian thực hiện quyền đình công giải quyết tranh chấp lao động\n  8. tổ chức đại diện người lao động có quyền yêu cầu thương lượng tập thể đồng ý\n",
+ "model": "deepseek-v4.1-flash",
+ "request_id": "req_9d259e682090ad96440650bb",
+ "output": {
+  "chon": [
+   1,
+   1,
+   1
+  ]
+ },
+ "usage": {
+  "input_tokens": 1363,
+  "output_tokens": 11,
+  "cost_vnd": 155.02
+ },
+ "boc_rao": false,
+ "khoi_phan_hoi": {
+  "khoi": [
+   {
+    "type": "text",
+    "ky_tu": 16
+   }
+  ],
+  "usage_khac": {
+   "cache_creation_input_tokens": 1408,
+   "cache_read_input_tokens": 256
+  }
+ },
+ "temperature": 0
+}

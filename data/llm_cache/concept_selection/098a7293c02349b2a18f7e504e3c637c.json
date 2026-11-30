@@ -1,0 +1,36 @@
+{
+ "task": "concept_selection",
+ "prompt_version": "chon-khai-niem-2",
+ "role": "api",
+ "requested_model": "deepseek-v4.1-flash",
+ "created": "2026-11-30T17:59:05+00:00",
+ "system": "Bạn gắn các cụm chữ của một đơn vị luật tiếng Việt vào khái niệm đã có.\n\nĐầu vào gồm chữ của đơn vị rồi một danh sách CỤM, mỗi cụm có các ỨNG VIÊN đánh số từ 1.\nVới mỗi cụm, chọn số thứ tự của ứng viên mang ĐÚNG NGHĨA với cụm trong đơn vị này, hoặc 0 nếu không ứng viên nào đúng nghĩa.\nĐÚNG NGHĨA là cụm và ứng viên cùng chỉ MỘT thứ, thay chỗ cho nhau mà câu luật không đổi nghĩa. Ứng viên rộng hơn, hẹp hơn, chỉ là một phần, hoặc chỉ có liên quan thì chọn 0.\nVí dụ chọn 0: cụm \"có mặt tại nơi làm việc\", ứng viên \"làm việc\" (hẹp hơn). Cụm \"năng suất lao động\", ứng viên \"nâng cao năng suất lao động\" (một bên là đại lượng, một bên là hành động).\nVí dụ chọn: cụm \"người lao động\", ứng viên \"người lao động là\" (cùng một thứ).\nChỉ dựa vào chữ được đưa. Cùng chữ nhưng khác nghĩa thì chọn 0. Đừng chọn ứng viên chỉ vì chung vài chữ.\n\nĐầu ra: chỉ một đối tượng JSON, không chữ nào khác: {\"chon\":[<số cho cụm 1>, <số cho cụm 2>, ...]}\nSố phần tử đúng bằng số cụm.\n",
+ "user": "[don_vi] Thỏa thuận với người lao động thuê lại về làm việc vào ban đêm, làm thêm giờ theo quy định của Bộ luật này.\n[cum 1, cum_khac] Thỏa thuận với người lao động thuê lại về làm việc vào ban đêm\n  1. nhận người lao động trở lại làm công việc theo hợp đồng lao động đã giao kết\n  2. đã hoàn thành công việc theo hợp đồng lao động\n  3. đối với người lao động được thuê làm giám đốc trong doanh nghiệp có vốn nhà nước\n  4. doanh nghiệp hoạt động cho thuê lại lao động để tuyển dụng lao động\n  5. liền kề theo hợp đồng lao động trước khi người lao động thôi việc\n  6. nội dung của hợp đồng lao động\n  7. trở thành hợp đồng lao động không xác định\n  8. người lao động làm việc không trọn thời gian\n[cum 2, cum_khac] làm thêm giờ theo quy định của Bộ luật này\n  1. khi hợp đồng lao động chấm dứt theo quy định của bộ luật này\n  2. đủ tuổi nghỉ hưu theo quy định tại điều 169 của bộ luật này\n  3. người lao động đủ tuổi nghỉ hưu theo quy định tại điều 169 của bộ luật này\n  4. xây dựng phương án sử dụng lao động theo quy định tại điều 44 của bộ luật này\n  5. lao động nữ mang thai theo quy định tại điều 138 của bộ luật này\n  6. trả theo quy định\n  7. xây dựng và thực hiện phương án sử dụng lao động theo quy định tại điều 44 của bộ luật này\n  8. lao động nữ mang thai phải nghỉ việc theo quy định tại khoản 1 điều 138 của bộ luật này\n",
+ "model": "deepseek-v4.1-flash",
+ "request_id": "req_ff7a63ca17c3dbb646a86fc3",
+ "output": {
+  "chon": [
+   0,
+   0
+  ]
+ },
+ "usage": {
+  "input_tokens": 785,
+  "output_tokens": 9,
+  "cost_vnd": 154.6
+ },
+ "boc_rao": false,
+ "khoi_phan_hoi": {
+  "khoi": [
+   {
+    "type": "text",
+    "ky_tu": 14
+   }
+  ],
+  "usage_khac": {
+   "cache_creation_input_tokens": 640,
+   "cache_read_input_tokens": 256
+  }
+ },
+ "temperature": 0
+}

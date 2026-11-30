@@ -1,0 +1,36 @@
+{
+ "task": "concept_selection",
+ "prompt_version": "chon-khai-niem-2",
+ "role": "api",
+ "requested_model": "deepseek-v4.1-flash",
+ "created": "2026-11-30T17:58:12+00:00",
+ "system": "Bạn gắn các cụm chữ của một đơn vị luật tiếng Việt vào khái niệm đã có.\n\nĐầu vào gồm chữ của đơn vị rồi một danh sách CỤM, mỗi cụm có các ỨNG VIÊN đánh số từ 1.\nVới mỗi cụm, chọn số thứ tự của ứng viên mang ĐÚNG NGHĨA với cụm trong đơn vị này, hoặc 0 nếu không ứng viên nào đúng nghĩa.\nĐÚNG NGHĨA là cụm và ứng viên cùng chỉ MỘT thứ, thay chỗ cho nhau mà câu luật không đổi nghĩa. Ứng viên rộng hơn, hẹp hơn, chỉ là một phần, hoặc chỉ có liên quan thì chọn 0.\nVí dụ chọn 0: cụm \"có mặt tại nơi làm việc\", ứng viên \"làm việc\" (hẹp hơn). Cụm \"năng suất lao động\", ứng viên \"nâng cao năng suất lao động\" (một bên là đại lượng, một bên là hành động).\nVí dụ chọn: cụm \"người lao động\", ứng viên \"người lao động là\" (cùng một thứ).\nChỉ dựa vào chữ được đưa. Cùng chữ nhưng khác nghĩa thì chọn 0. Đừng chọn ứng viên chỉ vì chung vài chữ.\n\nĐầu ra: chỉ một đối tượng JSON, không chữ nào khác: {\"chon\":[<số cho cụm 1>, <số cho cụm 2>, ...]}\nSố phần tử đúng bằng số cụm.\n",
+ "user": "[don_vi] Người lao động bị thôi việc thì được nhận trợ cấp mất việc làm theo quy định tại Điều 47 của Bộ luật này.\n[cum 1, hanh_vi] được nhận trợ cấp mất việc làm\n  1. nhận người lao động trở lại làm công việc theo hợp đồng lao động đã giao kết\n  2. có việc làm\n  3. làm việc không trọn thời gian\n  4. giữ nguyên tiền lương của công việc cũ\n  5. từ chối làm việc\n  6. lợi dụng danh nghĩa dạy nghề tập nghề để trục lợi bóc lột sức lao động hoặc lôi kéo dụ dỗ ép buộc người học nghề người tập nghề vào hoạt động trái pháp luật\n  7. không thấp hơn mức lương tối\n  8. người làm việc không có quan hệ lao động\n[cum 2, dieu_kien] bị thôi việc thì\n  1. có việc làm\n  2. từ chối làm việc\n  3. làm việc\n  4. việc làm\n  5. không bị phân biệt đối xử cưỡng bức lao động quấy rối tình dục tại nơi làm việc\n  6. cưỡng bức lao động\n  7. đối với một công việc\n  8. có nguy cơ rõ ràng đe dọa trực tiếp đến tính mạng sức khỏe trong quá trình thực hiện công việc\n",
+ "model": "deepseek-v4.1-flash",
+ "request_id": "req_6a353f483e1c94d64cc6837a",
+ "output": {
+  "chon": [
+   0,
+   0
+  ]
+ },
+ "usage": {
+  "input_tokens": 658,
+  "output_tokens": 9,
+  "cost_vnd": 154.6
+ },
+ "boc_rao": false,
+ "khoi_phan_hoi": {
+  "khoi": [
+   {
+    "type": "text",
+    "ky_tu": 14
+   }
+  ],
+  "usage_khac": {
+   "cache_creation_input_tokens": 512,
+   "cache_read_input_tokens": 256
+  }
+ },
+ "temperature": 0
+}

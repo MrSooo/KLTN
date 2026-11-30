@@ -1,0 +1,36 @@
+{
+ "task": "concept_selection",
+ "prompt_version": "chon-khai-niem-2",
+ "role": "api",
+ "requested_model": "deepseek-v4.1-flash",
+ "created": "2026-11-30T18:04:48+00:00",
+ "system": "Bạn gắn các cụm chữ của một đơn vị luật tiếng Việt vào khái niệm đã có.\n\nĐầu vào gồm chữ của đơn vị rồi một danh sách CỤM, mỗi cụm có các ỨNG VIÊN đánh số từ 1.\nVới mỗi cụm, chọn số thứ tự của ứng viên mang ĐÚNG NGHĨA với cụm trong đơn vị này, hoặc 0 nếu không ứng viên nào đúng nghĩa.\nĐÚNG NGHĨA là cụm và ứng viên cùng chỉ MỘT thứ, thay chỗ cho nhau mà câu luật không đổi nghĩa. Ứng viên rộng hơn, hẹp hơn, chỉ là một phần, hoặc chỉ có liên quan thì chọn 0.\nVí dụ chọn 0: cụm \"có mặt tại nơi làm việc\", ứng viên \"làm việc\" (hẹp hơn). Cụm \"năng suất lao động\", ứng viên \"nâng cao năng suất lao động\" (một bên là đại lượng, một bên là hành động).\nVí dụ chọn: cụm \"người lao động\", ứng viên \"người lao động là\" (cùng một thứ).\nChỉ dựa vào chữ được đưa. Cùng chữ nhưng khác nghĩa thì chọn 0. Đừng chọn ứng viên chỉ vì chung vài chữ.\n\nĐầu ra: chỉ một đối tượng JSON, không chữ nào khác: {\"chon\":[<số cho cụm 1>, <số cho cụm 2>, ...]}\nSố phần tử đúng bằng số cụm.\n",
+ "user": "[don_vi] Hợp đồng trong các lĩnh vực là cơ sở phát sinh giấy phép lao động hết thời hạn hoặc chấm dứt.\n[cum 1, dieu_kien] Hợp đồng trong các lĩnh vực là cơ sở phát sinh\n  1. hợp đồng đào tạo nghề\n  2. hợp đồng lao động\n  3. ký hợp đồng đào tạo theo quy định\n  4. thành lập cơ sở giáo dục nghề nghiệp hoặc mở lớp đào tạo nghề tại nơi làm việc để đào tạo đào tạo lại bồi dưỡng nâng cao trình độ kỹ năng nghề cho người lao động\n  5. hợp đồng lao động do\n  6. có các chi nhánh đơn vị cơ sở sản xuất kinh doanh đặt ở nhiều địa bàn khác nhau\n  7. ký kết hợp đồng đào tạo nghề\n  8. phối hợp với cơ sở giáo dục nghề nghiệp đào tạo các trình độ sơ cấp trung cấp cao đẳng và các chương trình đào tạo nghề nghiệp khác theo quy định\n[cum 2, dieu_kien] hết thời hạn hoặc chấm dứt\n  1. hết thời hạn tạm đình chỉ công việc\n  2. chấm dứt\n  3. nếu hết thời hiệu hoặc còn thời hiệu nhưng không đủ 60 ngày\n  4. thời hạn tạm đình chỉ công việc\n  5. hết thời hạn học nghề tập nghề\n  6. thời hạn tập nghề\n  7. thời hạn bảo\n  8. xét giảm thời hạn\n",
+ "model": "deepseek-v4.1-flash",
+ "request_id": "req_9ed15ea14c0f84658bab9627",
+ "output": {
+  "chon": [
+   2,
+   2
+  ]
+ },
+ "usage": {
+  "input_tokens": 687,
+  "output_tokens": 9,
+  "cost_vnd": 154.6
+ },
+ "boc_rao": false,
+ "khoi_phan_hoi": {
+  "khoi": [
+   {
+    "type": "text",
+    "ky_tu": 14
+   }
+  ],
+  "usage_khac": {
+   "cache_creation_input_tokens": 640,
+   "cache_read_input_tokens": 256
+  }
+ },
+ "temperature": 0
+}

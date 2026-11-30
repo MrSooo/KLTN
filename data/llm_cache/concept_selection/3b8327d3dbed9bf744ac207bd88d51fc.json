@@ -1,0 +1,39 @@
+{
+ "task": "concept_selection",
+ "prompt_version": "chon-khai-niem-2",
+ "role": "api",
+ "requested_model": "deepseek-v4.1-flash",
+ "created": "2026-11-30T18:06:31+00:00",
+ "system": "Bạn gắn các cụm chữ của một đơn vị luật tiếng Việt vào khái niệm đã có.\n\nĐầu vào gồm chữ của đơn vị rồi một danh sách CỤM, mỗi cụm có các ỨNG VIÊN đánh số từ 1.\nVới mỗi cụm, chọn số thứ tự của ứng viên mang ĐÚNG NGHĨA với cụm trong đơn vị này, hoặc 0 nếu không ứng viên nào đúng nghĩa.\nĐÚNG NGHĨA là cụm và ứng viên cùng chỉ MỘT thứ, thay chỗ cho nhau mà câu luật không đổi nghĩa. Ứng viên rộng hơn, hẹp hơn, chỉ là một phần, hoặc chỉ có liên quan thì chọn 0.\nVí dụ chọn 0: cụm \"có mặt tại nơi làm việc\", ứng viên \"làm việc\" (hẹp hơn). Cụm \"năng suất lao động\", ứng viên \"nâng cao năng suất lao động\" (một bên là đại lượng, một bên là hành động).\nVí dụ chọn: cụm \"người lao động\", ứng viên \"người lao động là\" (cùng một thứ).\nChỉ dựa vào chữ được đưa. Cùng chữ nhưng khác nghĩa thì chọn 0. Đừng chọn ứng viên chỉ vì chung vài chữ.\n\nĐầu ra: chỉ một đối tượng JSON, không chữ nào khác: {\"chon\":[<số cho cụm 1>, <số cho cụm 2>, ...]}\nSố phần tử đúng bằng số cụm.\n",
+ "user": "[don_vi] Coi trọng giải quyết tranh chấp lao động thông qua hòa giải, trọng tài trên cơ sở tôn trọng quyền và lợi ích của hai bên tranh chấp, tôn trọng lợi ích chung của xã hội, không trái pháp luật.\n[cum 1, cum_khac] Coi trọng giải quyết tranh chấp lao động thông qua hòa giải\n  1. tham gia giải quyết tranh chấp lao động đình công\n  2. trong khi đang giải quyết tranh chấp lao động\n  3. quyền yêu cầu giải quyết tranh chấp lao động tập thể\n  4. cơ chế phương thức phòng ngừa giải quyết tranh chấp lao động\n  5. tiến hành thủ tục giải quyết tranh chấp lao động theo quy định của bộ luật này\n  6. thời hiệu xử lý kỷ luật lao động là\n  7. thực hiện phương án sử dụng lao động đã được thông qua\n  8. xử lý kỷ luật lao động\n[cum 2, cum_khac] trọng tài trên cơ sở tôn\n  1. trên cơ sở đồng thuận\n  2. tại cơ sở\n  3. tổ chức đại diện người lao động tại cơ sở\n  4. thiện chí bình đẳng hợp tác tôn trọng\n  5. thực hiện nhiệm vụ của tổ chức đại diện trên cơ sở\n  6. tiếp cận người sử dụng lao động để thực hiện các nhiệm vụ đại diện của tổ chức đại diện người lao động tại cơ sở\n  7. cơ sở đối với nơi có tổ chức đại diện người lao động tại cơ sở\n[cum 3, cum_khac] tôn trọng quyền và lợi ích của hai bên tranh chấp\n  1. quyền nghĩa vụ và lợi ích của hai bên được\n  2. quyền và lợi ích hợp pháp của nhau\n  3. mối quan hệ giữa người sử dụng lao động và tổ chức đại diện người lao động\n  4. bảo đảm quyền và lợi ích hợp pháp của người sử dụng lao động\n  5. bình đẳng trong thực hiện quyền và nghĩa vụ với\n  6. các quyền và nghĩa vụ khác\n  7. khi quyết định những vấn đề liên quan đến quyền và lợi ích của họ\n  8. quyền lợi và việc\n[cum 4, cum_khac] tôn trọng lợi ích chung của xã hội\n  1. nhà nước người sử dụng lao động và xã hội\n  2. tôn trọng danh dự nhân phẩm của người giúp việc gia đình\n  3. đưa vào kế hoạch phát triển kinh tế xã hội\n  4. hưởng lương và quyền lợi ích\n  5. lấy ý kiến của toàn bộ người lao động\n  6. tôn trọng danh dự nhân phẩm của người lao động\n  7. hội đồng nhân dân cùng cấp quyết\n  8. dân chủ công bằng văn minh và nâng cao trách nhiệm xã hội\n[cum 5, cum_khac] không trái pháp luật\n  1. không được trái với quy định của pháp luật\n  2. pháp luật không cấm\n  3. phạm pháp luật\n  4. không được xử lý kỷ luật lao động\n  5. sử dụng lao động chưa thành niên trái pháp luật\n  6. đơn phương chấm dứt hợp đồng lao động trái pháp luật\n  7. không có tư cách pháp nhân\n  8. pháp luật về lao động không có quy định\n",
+ "model": "deepseek-v4.1-flash",
+ "request_id": "req_cad9500326f7531b8d782256",
+ "output": {
+  "chon": [
+   0,
+   0,
+   0,
+   0,
+   1
+  ]
+ },
+ "usage": {
+  "input_tokens": 1137,
+  "output_tokens": 15,
+  "cost_vnd": 154.96
+ },
+ "boc_rao": false,
+ "khoi_phan_hoi": {
+  "khoi": [
+   {
+    "type": "text",
+    "ky_tu": 20
+   }
+  ],
+  "usage_khac": {
+   "cache_creation_input_tokens": 1280,
+   "cache_read_input_tokens": 256
+  }
+ },
+ "temperature": 0
+}

@@ -1,0 +1,42 @@
+{
+ "task": "concept_selection",
+ "prompt_version": "chon-khai-niem-2",
+ "role": "api",
+ "requested_model": "deepseek-v4.1-flash",
+ "created": "2026-11-30T17:56:37+00:00",
+ "system": "Bạn gắn các cụm chữ của một đơn vị luật tiếng Việt vào khái niệm đã có.\n\nĐầu vào gồm chữ của đơn vị rồi một danh sách CỤM, mỗi cụm có các ỨNG VIÊN đánh số từ 1.\nVới mỗi cụm, chọn số thứ tự của ứng viên mang ĐÚNG NGHĨA với cụm trong đơn vị này, hoặc 0 nếu không ứng viên nào đúng nghĩa.\nĐÚNG NGHĨA là cụm và ứng viên cùng chỉ MỘT thứ, thay chỗ cho nhau mà câu luật không đổi nghĩa. Ứng viên rộng hơn, hẹp hơn, chỉ là một phần, hoặc chỉ có liên quan thì chọn 0.\nVí dụ chọn 0: cụm \"có mặt tại nơi làm việc\", ứng viên \"làm việc\" (hẹp hơn). Cụm \"năng suất lao động\", ứng viên \"nâng cao năng suất lao động\" (một bên là đại lượng, một bên là hành động).\nVí dụ chọn: cụm \"người lao động\", ứng viên \"người lao động là\" (cùng một thứ).\nChỉ dựa vào chữ được đưa. Cùng chữ nhưng khác nghĩa thì chọn 0. Đừng chọn ứng viên chỉ vì chung vài chữ.\n\nĐầu ra: chỉ một đối tượng JSON, không chữ nào khác: {\"chon\":[<số cho cụm 1>, <số cho cụm 2>, ...]}\nSố phần tử đúng bằng số cụm.\n",
+ "user": "[don_vi] Khi người lao động làm việc có liên quan trực tiếp đến bí mật kinh doanh, bí mật công nghệ theo quy định của pháp luật thì người sử dụng lao động có quyền thỏa thuận bằng văn bản với người lao động về nội dung, thời hạn bảo vệ bí mật kinh doanh, bảo vệ bí mật công nghệ, quyền lợi và việc bồi thường trong trường hợp vi phạm.\n[cum 1, hanh_vi] quyền thỏa thuận bằng văn bản với người lao động về\n  1. bảo đảm quyền và lợi ích hợp pháp chính đáng của người lao động\n  2. cùng với cơ quan nhà nước có thẩm quyền hỗ trợ xây dựng quan hệ lao động tiến bộ hài hòa và ổn định\n  3. bảo vệ quyền và lợi ích hợp pháp chính đáng của người lao động\n  4. thực hiện hợp đồng lao động thỏa ước lao động tập thể và thỏa thuận hợp pháp khác\n  5. yêu cầu và tham gia đối thoại thực hiện quy chế dân chủ thương lượng tập thể với người sử dụng lao động và được tham vấn tại nơi làm việc để bảo vệ quyền và lợi ích hợp pháp chính đáng của mình\n  6. bảo đảm quyền và lợi ích hợp pháp của người sử dụng lao động\n  7. khuyến khích những thỏa thuận bảo đảm cho người lao động có điều kiện thuận lợi hơn so với quy định của pháp luật về lao động\n  8. quy định chế độ lao động và chính sách xã hội nhằm\n[cum 2, hanh_vi] nội dung\n  1. mọi người\n  2. làm việc\n  3. việc làm\n  4. nơi làm việc\n  5. có việc làm\n  6. là cá nhân\n[cum 3, hanh_vi] thời hạn bảo\n  1. tham gia giải quyết việc làm bảo đảm cho\n[cum 4, hanh_vi] mật kinh doanh\n  1. hoạt động sản xuất kinh doanh thu hút nhiều lao động\n  2. doanh nghiệp hoạt động cho thuê lại lao động để tuyển dụng lao động\n  3. có khả năng lao động đều\n  4. nâng cao năng suất lao động\n[cum 5, hanh_vi] quyền lợi và việc\n  1. quyền và lợi ích hợp pháp của nhau\n  2. bảo đảm quyền và lợi ích hợp pháp của người sử dụng lao động\n  3. bảo đảm quyền và lợi ích hợp pháp chính đáng của người lao động\n  4. khen thưởng và xử lý vi phạm kỷ luật lao động\n  5. xuất trình khi cơ quan nhà nước có thẩm quyền yêu cầu\n  6. bảo vệ quyền và lợi ích hợp pháp chính đáng của người lao động\n  7. sự hỗ trợ của cơ quan nhà nước có thẩm quyền\n  8. có việc làm\n[cum 6, hanh_vi] bồi thường trong\n  1. làm việc\n  2. cưỡng bức lao động\n  3. có việc làm\n[cum 7, dieu_kien] Khi người lao động làm việc có liên quan trực tiếp đến bí mật kinh doanh, bí mật công nghệ theo quy định của pháp luật thì\n  1. quản lý lao động đúng pháp luật\n  2. khuyến khích những thỏa thuận bảo đảm cho người lao động có điều kiện thuận lợi hơn so với quy định của pháp luật về lao động\n  3. người lao động\n  4. thành lập gia nhập hoạt động trong tổ chức đại diện người sử dụng lao động tổ chức nghề nghiệp và tổ chức khác theo quy định của pháp luật\n  5. sử dụng lao động chưa thành niên trái pháp luật\n  6. thành lập gia nhập hoạt động trong tổ chức đại diện người lao động tổ chức nghề nghiệp và tổ chức khác theo quy định của pháp luật\n  7. phân biệt đối xử trong lao động\n  8. người sử dụng lao động là cá nhân\n[cum 8, dieu_kien] trường hợp vi phạm\n  1. khen thưởng và xử lý vi phạm kỷ luật lao động\n",
+ "model": "deepseek-v4.1-flash",
+ "request_id": "req_dba5ad39807a365749a403f5",
+ "output": {
+  "chon": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ]
+ },
+ "usage": {
+  "input_tokens": 1325,
+  "output_tokens": 21,
+  "cost_vnd": 155.14
+ },
+ "boc_rao": false,
+ "khoi_phan_hoi": {
+  "khoi": [
+   {
+    "type": "text",
+    "ky_tu": 26
+   }
+  ],
+  "usage_khac": {
+   "cache_creation_input_tokens": 1408,
+   "cache_read_input_tokens": 256
+  }
+ },
+ "temperature": 0
+}

@@ -1,0 +1,36 @@
+{
+ "task": "concept_selection",
+ "prompt_version": "chon-khai-niem-2",
+ "role": "api",
+ "requested_model": "deepseek-v4.1-flash",
+ "created": "2026-11-30T17:59:21+00:00",
+ "system": "Bạn gắn các cụm chữ của một đơn vị luật tiếng Việt vào khái niệm đã có.\n\nĐầu vào gồm chữ của đơn vị rồi một danh sách CỤM, mỗi cụm có các ỨNG VIÊN đánh số từ 1.\nVới mỗi cụm, chọn số thứ tự của ứng viên mang ĐÚNG NGHĨA với cụm trong đơn vị này, hoặc 0 nếu không ứng viên nào đúng nghĩa.\nĐÚNG NGHĨA là cụm và ứng viên cùng chỉ MỘT thứ, thay chỗ cho nhau mà câu luật không đổi nghĩa. Ứng viên rộng hơn, hẹp hơn, chỉ là một phần, hoặc chỉ có liên quan thì chọn 0.\nVí dụ chọn 0: cụm \"có mặt tại nơi làm việc\", ứng viên \"làm việc\" (hẹp hơn). Cụm \"năng suất lao động\", ứng viên \"nâng cao năng suất lao động\" (một bên là đại lượng, một bên là hành động).\nVí dụ chọn: cụm \"người lao động\", ứng viên \"người lao động là\" (cùng một thứ).\nChỉ dựa vào chữ được đưa. Cùng chữ nhưng khác nghĩa thì chọn 0. Đừng chọn ứng viên chỉ vì chung vài chữ.\n\nĐầu ra: chỉ một đối tượng JSON, không chữ nào khác: {\"chon\":[<số cho cụm 1>, <số cho cụm 2>, ...]}\nSố phần tử đúng bằng số cụm.\n",
+ "user": "[don_vi] Hằng năm, người sử dụng lao động thông báo kết quả đào tạo, bồi dưỡng, nâng cao trình độ, kỹ năng nghề cho cơ quan chuyên môn về lao động thuộc Ủy ban nhân dân cấp tỉnh.\n[cum 1, hanh_vi] thông báo kết quả đào tạo, bồi dưỡng, nâng cao trình độ, kỹ năng nghề\n  1. đào tạo bồi dưỡng và nâng cao trình độ kỹ năng nghề cho người lao động\n  2. thông báo kết quả thử việc cho người lao động\n  3. đào tạo đào tạo lại bồi dưỡng nâng cao trình độ kỹ năng nghề nhằm duy trì chuyển đổi nghề nghiệp việc làm cho người lao động\n  4. thông báo cho người lao động biết nội dung của hợp đồng cho thuê lại lao động\n  5. ưu đãi đối với người lao động có trình độ chuyên môn kỹ thuật cao đáp ứng yêu cầu của cách mạng công nghiệp sự nghiệp công nghiệp hóa hiện đại hóa đất nước\n  6. định kỳ báo cáo cơ quan chuyên môn về lao động thuộc ủy ban nhân dân cấp tỉnh\n  7. thông báo bằng văn bản cho người lao động về việc chấm dứt hợp đồng lao động\n  8. hưởng lương phù hợp với trình độ kỹ năng nghề trên cơ sở thỏa thuận với người sử dụng lao động\n[cum 2, dieu_kien] Hằng năm\n  1. người lao động đang nghỉ hằng năm\n  2. nghỉ theo chế độ nghỉ hằng năm có hưởng lương\n  3. không\n  4. trước ít\n  5. bằng\n  6. trong trường hợp này\n  7. giao kết nhiều hợp đồng lao động\n  8. hưởng lương\n",
+ "model": "deepseek-v4.1-flash",
+ "request_id": "req_d982e9fa062a1d31db15f807",
+ "output": {
+  "chon": [
+   0,
+   0
+  ]
+ },
+ "usage": {
+  "input_tokens": 764,
+  "output_tokens": 9,
+  "cost_vnd": 154.6
+ },
+ "boc_rao": false,
+ "khoi_phan_hoi": {
+  "khoi": [
+   {
+    "type": "text",
+    "ky_tu": 14
+   }
+  ],
+  "usage_khac": {
+   "cache_creation_input_tokens": 640,
+   "cache_read_input_tokens": 256
+  }
+ },
+ "temperature": 0
+}

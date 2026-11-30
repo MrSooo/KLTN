@@ -1,0 +1,36 @@
+{
+ "task": "concept_selection",
+ "prompt_version": "chon-khai-niem-2",
+ "role": "api",
+ "requested_model": "deepseek-v4.1-flash",
+ "created": "2026-11-30T18:05:36+00:00",
+ "system": "Bạn gắn các cụm chữ của một đơn vị luật tiếng Việt vào khái niệm đã có.\n\nĐầu vào gồm chữ của đơn vị rồi một danh sách CỤM, mỗi cụm có các ỨNG VIÊN đánh số từ 1.\nVới mỗi cụm, chọn số thứ tự của ứng viên mang ĐÚNG NGHĨA với cụm trong đơn vị này, hoặc 0 nếu không ứng viên nào đúng nghĩa.\nĐÚNG NGHĨA là cụm và ứng viên cùng chỉ MỘT thứ, thay chỗ cho nhau mà câu luật không đổi nghĩa. Ứng viên rộng hơn, hẹp hơn, chỉ là một phần, hoặc chỉ có liên quan thì chọn 0.\nVí dụ chọn 0: cụm \"có mặt tại nơi làm việc\", ứng viên \"làm việc\" (hẹp hơn). Cụm \"năng suất lao động\", ứng viên \"nâng cao năng suất lao động\" (một bên là đại lượng, một bên là hành động).\nVí dụ chọn: cụm \"người lao động\", ứng viên \"người lao động là\" (cùng một thứ).\nChỉ dựa vào chữ được đưa. Cùng chữ nhưng khác nghĩa thì chọn 0. Đừng chọn ứng viên chỉ vì chung vài chữ.\n\nĐầu ra: chỉ một đối tượng JSON, không chữ nào khác: {\"chon\":[<số cho cụm 1>, <số cho cụm 2>, ...]}\nSố phần tử đúng bằng số cụm.\n",
+ "user": "[don_vi] Trong thời gian người lao động nghỉ việc hưởng chế độ bảo hiểm xã hội thì người sử dụng lao động không phải trả lương cho người lao động, trừ trường hợp hai bên có thỏa thuận khác.\n[cum 1, hanh_vi] không phải trả lương\n  1. không được trả đủ lương hoặc trả lương không đúng thời hạn\n  2. không thấp hơn mức lương tối\n  3. trường hợp người lao động không thể nhận lương trực tiếp\n  4. không\n  5. nghỉ không hưởng lương\n  6. không tính\n  7. chỉ được khấu trừ tiền lương\n  8. tiền lương của công việc cũ nhưng\n[cum 2, dieu_kien] Trong thời gian người lao động nghỉ việc hưởng chế độ bảo hiểm xã hội thì\n  1. người lao động đang nghỉ hằng năm\n  2. người lao động cao tuổi đang hưởng lương hưu theo quy định của luật bảo hiểm xã hội mà làm việc theo hợp đồng lao động mới\n  3. số ngày nghỉ hằng năm của người lao động\n  4. cung cấp thông tin trung thực cho người lao động về công việc địa điểm làm việc điều kiện làm việc thời giờ làm việc thời giờ nghỉ ngơi an toàn vệ sinh lao động tiền lương hình thức trả lương bảo hiểm xã hội bảo hiểm y tế bảo hiểm thất nghiệp quy định về bảo vệ bí mật kinh doanh bảo vệ bí mật công nghệ và vấn đề khác liên quan trực tiếp đến việc giao kết hợp đồng lao động\n  5. nghỉ theo chế độ nghỉ hằng năm có hưởng lương\n  6. người lao động làm việc không trọn thời gian\n  7. thỏa thuận với người lao động thuê lại về làm việc vào ban đêm\n  8. bảo đảm cho người lao động được nghỉ tính bình quân 01 tháng ít nhất 04 ngày\n  9. nghỉ việc hưởng chế độ thai sản\n",
+ "model": "deepseek-v4.1-flash",
+ "request_id": "req_91aa34ffc31eb6d3c9ffb28b",
+ "output": {
+  "chon": [
+   0,
+   0
+  ]
+ },
+ "usage": {
+  "input_tokens": 841,
+  "output_tokens": 9,
+  "cost_vnd": 154.6
+ },
+ "boc_rao": false,
+ "khoi_phan_hoi": {
+  "khoi": [
+   {
+    "type": "text",
+    "ky_tu": 14
+   }
+  ],
+  "usage_khac": {
+   "cache_creation_input_tokens": 768,
+   "cache_read_input_tokens": 256
+  }
+ },
+ "temperature": 0
+}

@@ -1,0 +1,35 @@
+{
+ "task": "concept_selection",
+ "prompt_version": "chon-khai-niem-1",
+ "role": "api",
+ "requested_model": "deepseek-v4.1-flash",
+ "created": "2026-11-30T17:27:23+00:00",
+ "system": "Bạn gắn các cụm chữ của một đơn vị luật tiếng Việt vào khái niệm đã có.\n\nĐầu vào gồm chữ của đơn vị rồi một danh sách CỤM, mỗi cụm có các ỨNG VIÊN đánh số từ 1.\nVới mỗi cụm, chọn số thứ tự của ứng viên mang ĐÚNG NGHĨA với cụm trong đơn vị này, hoặc 0 nếu không ứng viên nào đúng nghĩa.\nChỉ dựa vào chữ được đưa. Cùng chữ nhưng khác nghĩa thì chọn 0. Đừng chọn ứng viên chỉ vì chung vài chữ.\n\nĐầu ra: chỉ một đối tượng JSON, không chữ nào khác: {\"chon\":[<số cho cụm 1>, <số cho cụm 2>, ...]}\nSố phần tử đúng bằng số cụm.\n",
+ "user": "[don_vi] Người sử dụng lao động có quyền trực tiếp hoặc thông qua tổ chức dịch vụ việc làm, doanh nghiệp hoạt động cho thuê lại lao động để tuyển dụng lao động theo nhu cầu của người sử dụng lao động.\n[cum 1, hanh_vi] trực tiếp hoặc thông qua tổ chức dịch vụ việc làm\n  1. yêu cầu tổ chức đại diện người lao động thương lượng với mục đích ký kết thỏa ước lao động tập thể\n  2. đối thoại trao đổi với tổ chức đại diện người lao động về các vấn đề trong quan hệ lao động cải thiện đời sống vật chất và tinh thần của người lao động\n  3. tổ chức đại diện người sử dụng lao động là\n  4. tổ chức đại diện người sử dụng lao động\n  5. thực hiện hợp đồng lao động thỏa ước lao động tập thể và thỏa thuận hợp pháp khác\n  6. làm việc\n  7. tổ chức đại diện người lao động\n  8. thiết lập cơ chế và thực hiện đối thoại trao đổi với người lao động và tổ chức đại diện người lao động thực hiện quy chế dân chủ ở cơ sở tại nơi làm việc\n[cum 2, hanh_vi] doanh nghiệp hoạt động cho thuê lại lao động để tuyển dụng lao động\n  1. hoạt động sản xuất kinh doanh thu hút nhiều lao động\n  2. đơn phương chấm dứt hợp đồng lao động\n  3. người sử dụng lao động\n  4. quan hệ lao động\n  5. lôi kéo dụ dỗ hứa hẹn quảng cáo gian dối hoặc thủ đoạn khác để lừa gạt người lao động hoặc để tuyển dụng người lao động với mục đích mua bán người bóc lột cưỡng bức lao động hoặc lợi dụng dịch vụ việc làm hoạt động đưa người lao động đi làm việc ở nước ngoài theo hợp đồng để thực hiện hành vi trái pháp luật\n  6. người lao động\n  7. quan hệ lao động là\n  8. người sử dụng lao động là\n",
+ "model": "deepseek-v4.1-flash",
+ "request_id": "req_d2c2aebf39df76cea4b826d3",
+ "output": {
+  "chon": [
+   0,
+   0
+  ]
+ },
+ "usage": {
+  "input_tokens": 727,
+  "output_tokens": 9,
+  "cost_vnd": 154.6
+ },
+ "boc_rao": false,
+ "khoi_phan_hoi": {
+  "khoi": [
+   {
+    "type": "text",
+    "ky_tu": 14
+   }
+  ],
+  "usage_khac": {
+   "cache_creation_input_tokens": 768
+  }
+ },
+ "temperature": 0
+}

@@ -1,0 +1,36 @@
+{
+ "task": "concept_selection",
+ "prompt_version": "chon-khai-niem-2",
+ "role": "api",
+ "requested_model": "deepseek-v4.1-flash",
+ "created": "2026-11-30T18:08:25+00:00",
+ "system": "Bạn gắn các cụm chữ của một đơn vị luật tiếng Việt vào khái niệm đã có.\n\nĐầu vào gồm chữ của đơn vị rồi một danh sách CỤM, mỗi cụm có các ỨNG VIÊN đánh số từ 1.\nVới mỗi cụm, chọn số thứ tự của ứng viên mang ĐÚNG NGHĨA với cụm trong đơn vị này, hoặc 0 nếu không ứng viên nào đúng nghĩa.\nĐÚNG NGHĨA là cụm và ứng viên cùng chỉ MỘT thứ, thay chỗ cho nhau mà câu luật không đổi nghĩa. Ứng viên rộng hơn, hẹp hơn, chỉ là một phần, hoặc chỉ có liên quan thì chọn 0.\nVí dụ chọn 0: cụm \"có mặt tại nơi làm việc\", ứng viên \"làm việc\" (hẹp hơn). Cụm \"năng suất lao động\", ứng viên \"nâng cao năng suất lao động\" (một bên là đại lượng, một bên là hành động).\nVí dụ chọn: cụm \"người lao động\", ứng viên \"người lao động là\" (cùng một thứ).\nChỉ dựa vào chữ được đưa. Cùng chữ nhưng khác nghĩa thì chọn 0. Đừng chọn ứng viên chỉ vì chung vài chữ.\n\nĐầu ra: chỉ một đối tượng JSON, không chữ nào khác: {\"chon\":[<số cho cụm 1>, <số cho cụm 2>, ...]}\nSố phần tử đúng bằng số cụm.\n",
+ "user": "[don_vi] Trước 12 giờ so với thời điểm bắt đầu đình công ghi trong quyết định đình công.\n[cum 1, cum_khac] Trước 12 giờ\n  1. trước ít\n  2. trước khi\n  3. trước khi hết thời hạn báo trước\n  4. hết thời\n  5. nghỉ ít nhất 24 giờ liên tục\n  6. nghỉ mỗi ngày 60 phút\n  7. nghỉ mỗi ngày 30 phút\n  8. giờ làm việc ban đêm\n[cum 2, cum_khac] so với thời điểm bắt đầu đình công ghi trong quyết định đình công\n  1. trả theo quy định\n  2. đình công\n  3. quy định chi tiết\n  4. thực hiện theo quy định của luật công đoàn\n  5. xác lập theo vùng ấn định theo tháng giờ\n  6. đã hoàn thành công việc theo hợp đồng lao động\n  7. quyết định theo đa số\n  8. bắt buộc theo quy định tại\n",
+ "model": "deepseek-v4.1-flash",
+ "request_id": "req_9667527f2ad003538404c8c4",
+ "output": {
+  "chon": [
+   0,
+   0
+  ]
+ },
+ "usage": {
+  "input_tokens": 557,
+  "output_tokens": 9,
+  "cost_vnd": 154.6
+ },
+ "boc_rao": false,
+ "khoi_phan_hoi": {
+  "khoi": [
+   {
+    "type": "text",
+    "ky_tu": 14
+   }
+  ],
+  "usage_khac": {
+   "cache_creation_input_tokens": 384,
+   "cache_read_input_tokens": 256
+  }
+ },
+ "temperature": 0
+}

@@ -1,0 +1,41 @@
+{
+ "task": "concept_selection",
+ "prompt_version": "chon-khai-niem-2",
+ "role": "api",
+ "requested_model": "deepseek-v4.1-flash",
+ "created": "2026-11-30T17:59:21+00:00",
+ "system": "Bạn gắn các cụm chữ của một đơn vị luật tiếng Việt vào khái niệm đã có.\n\nĐầu vào gồm chữ của đơn vị rồi một danh sách CỤM, mỗi cụm có các ỨNG VIÊN đánh số từ 1.\nVới mỗi cụm, chọn số thứ tự của ứng viên mang ĐÚNG NGHĨA với cụm trong đơn vị này, hoặc 0 nếu không ứng viên nào đúng nghĩa.\nĐÚNG NGHĨA là cụm và ứng viên cùng chỉ MỘT thứ, thay chỗ cho nhau mà câu luật không đổi nghĩa. Ứng viên rộng hơn, hẹp hơn, chỉ là một phần, hoặc chỉ có liên quan thì chọn 0.\nVí dụ chọn 0: cụm \"có mặt tại nơi làm việc\", ứng viên \"làm việc\" (hẹp hơn). Cụm \"năng suất lao động\", ứng viên \"nâng cao năng suất lao động\" (một bên là đại lượng, một bên là hành động).\nVí dụ chọn: cụm \"người lao động\", ứng viên \"người lao động là\" (cùng một thứ).\nChỉ dựa vào chữ được đưa. Cùng chữ nhưng khác nghĩa thì chọn 0. Đừng chọn ứng viên chỉ vì chung vài chữ.\n\nĐầu ra: chỉ một đối tượng JSON, không chữ nào khác: {\"chon\":[<số cho cụm 1>, <số cho cụm 2>, ...]}\nSố phần tử đúng bằng số cụm.\n",
+ "user": "[don_vi] Người học nghề, người tập nghề phải đủ 14 tuổi trở lên và phải có đủ sức khỏe phù hợp với yêu cầu học nghề, tập nghề. Người học nghề, người tập nghề thuộc danh mục nghề, công việc nặng nhọc, độc hại, nguy hiểm hoặc đặc biệt nặng nhọc, độc hại, nguy hiểm do Bộ trưởng Bộ Lao động - Thương binh và Xã hội ban hành phải từ đủ 18 tuổi trở lên, trừ lĩnh vực nghệ thuật, thể dục, thể thao.\n[cum 1, chu_the] Người học nghề, người tập nghề\n  1. người lao động người học nghề người tập nghề và người làm việc không có quan hệ lao động\n  2. người lao động\n  3. lợi dụng danh nghĩa dạy nghề tập nghề để trục lợi bóc lột sức lao động hoặc lôi kéo dụ dỗ ép buộc người học nghề người tập nghề vào hoạt động trái pháp luật\n  4. có mặt tại nơi làm việc\n  5. trách nhiệm bồi thường tai nạn lao động bệnh nghề nghiệp\n  6. người lao động đang nghỉ thai sản hoặc nuôi con dưới 12 tháng tuổi\n  7. người lao động đang nghỉ hằng năm\n  8. người sử dụng lao động\n[cum 2, hanh_vi] phải đủ 14 tuổi trở lên\n  1. đủ 15 tuổi đến chưa đủ 18 tuổi\n  2. người lao động từ đủ 18 tuổi trở lên\n  3. nhóm người lao động từ đủ 18 tuổi trở lên\n  4. người chưa đủ 15 tuổi\n  5. đủ tuổi nghỉ hưu theo quy định tại điều 169 của bộ luật này\n  6. người lao động đủ tuổi nghỉ hưu theo quy định tại điều 169 của bộ luật này\n  7. độ tuổi lao động tối thiểu của người lao động\n  8. người lao động đang nghỉ thai sản hoặc nuôi con dưới 12 tháng tuổi\n[cum 3, hanh_vi] phải có đủ sức khỏe phù hợp với yêu cầu học nghề, tập nghề\n  1. có nhu cầu sử dụng lao động trình độ chuyên môn kỹ thuật cao\n  2. ưu đãi đối với người lao động có trình độ chuyên môn kỹ thuật cao đáp ứng yêu cầu của cách mạng công nghiệp sự nghiệp công nghiệp hóa hiện đại hóa đất nước\n  3. tạo điều kiện thuận lợi đối với hoạt động tạo việc làm tự tạo việc làm dạy nghề và học nghề để có việc làm\n  4. tự do lựa chọn việc làm nơi làm việc nghề nghiệp học nghề nâng cao trình độ nghề nghiệp\n  5. mà người lao động yêu cầu\n  6. hưởng lương phù hợp với trình độ kỹ năng nghề trên cơ sở thỏa thuận với người sử dụng lao động\n  7. đào tạo đào tạo lại bồi dưỡng nâng cao trình độ kỹ năng nghề nhằm duy trì chuyển đổi nghề nghiệp việc làm cho người lao động\n  8. trường hợp thử việc đạt yêu cầu\n[cum 4, dai_luong] đủ 14 tuổi\n  1. đủ 15 tuổi đến chưa đủ 18 tuổi\n  2. người chưa đủ 15 tuổi\n  3. người lao động từ đủ 18 tuổi trở lên\n  4. nhóm người lao động từ đủ 18 tuổi trở lên\n  5. đủ tuổi nghỉ hưu theo quy định tại điều 169 của bộ luật này\n  6. người lao động đang nghỉ thai sản hoặc nuôi con dưới 12 tháng tuổi\n  7. người lao động đủ tuổi nghỉ hưu theo quy định tại điều 169 của bộ luật này\n  8. ít nhất 30 ngày\n[cum 5, hanh_vi] phải từ đủ 18 tuổi trở lên\n  1. người lao động từ đủ 18 tuổi trở lên\n  2. nhóm người lao động từ đủ 18 tuổi trở lên\n  3. đủ 15 tuổi đến chưa đủ 18 tuổi\n  4. người chưa đủ 15 tuổi\n  5. người lao động đủ tuổi nghỉ hưu theo quy định tại điều 169 của bộ luật này\n  6. đủ tuổi nghỉ hưu theo quy định tại điều 169 của bộ luật này\n  7. độ tuổi lao động tối thiểu của người lao động\n  8. người lao động đang nghỉ thai sản hoặc nuôi con dưới 12 tháng tuổi\n[cum 6, dieu_kien] thuộc danh mục nghề, công việc nặng nhọc, độc hại, nguy hiểm hoặc đặc biệt nặng nhọc, độc hại, nguy hiểm do\n  1. thay thế người lao động trong thời gian nghỉ thai sản bị tai nạn lao động bệnh nghề nghiệp hoặc phải thực hiện các nghĩa vụ công dân\n  2. đối với một số ngành nghề công việc đặc thù\n  3. làm việc cho bất kỳ người sử dụng lao động nào\n  4. đơn phương chấm dứt hợp đồng lao động\n  5. do thiên tai hỏa hoạn dịch bệnh nguy hiểm địch họa hoặc di dời thu hẹp sản xuất kinh doanh theo yêu cầu của cơ quan nhà nước có thẩm quyền mà người sử dụng lao động đã tìm mọi biện pháp khắc phục nhưng vẫn buộc phải giảm chỗ làm việc\n  6. không bị phân biệt đối xử cưỡng bức lao động quấy rối tình dục tại nơi làm việc\n  7. tham gia giải quyết tranh chấp lao động đình công\n  8. khiếu nại với doanh nghiệp cho thuê lại lao động trong trường hợp bị bên thuê lại lao động vi phạm các thỏa thuận trong hợp đồng cho thuê lại lao động\n[cum 7, dai_luong] từ đủ 18 tuổi\n  1. người lao động từ đủ 18 tuổi trở lên\n  2. đủ 15 tuổi đến chưa đủ 18 tuổi\n  3. nhóm người lao động từ đủ 18 tuổi trở lên\n  4. người chưa đủ 15 tuổi\n  5. người lao động đủ tuổi nghỉ hưu theo quy định tại điều 169 của bộ luật này\n  6. đủ tuổi nghỉ hưu theo quy định tại điều 169 của bộ luật này\n  7. người lao động đang nghỉ thai sản hoặc nuôi con dưới 12 tháng tuổi\n  8. độ tuổi lao động tối thiểu của người lao động\n",
+ "model": "deepseek-v4.1-flash",
+ "request_id": "req_ae315ae206c572f247d1b124",
+ "output": {
+  "chon": [
+   2,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ]
+ },
+ "usage": {
+  "input_tokens": 1854,
+  "output_tokens": 19,
+  "cost_vnd": 155.77
+ },
+ "boc_rao": false,
+ "khoi_phan_hoi": {
+  "khoi": [
+   {
+    "type": "text",
+    "ky_tu": 24
+   }
+  ],
+  "usage_khac": {
+   "cache_creation_input_tokens": 2176,
+   "cache_read_input_tokens": 256
+  }
+ },
+ "temperature": 0
+}

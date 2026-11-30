@@ -1,0 +1,37 @@
+{
+ "task": "concept_selection",
+ "prompt_version": "chon-khai-niem-2",
+ "role": "api",
+ "requested_model": "deepseek-v4.1-flash",
+ "created": "2026-11-30T18:06:25+00:00",
+ "system": "Bạn gắn các cụm chữ của một đơn vị luật tiếng Việt vào khái niệm đã có.\n\nĐầu vào gồm chữ của đơn vị rồi một danh sách CỤM, mỗi cụm có các ỨNG VIÊN đánh số từ 1.\nVới mỗi cụm, chọn số thứ tự của ứng viên mang ĐÚNG NGHĨA với cụm trong đơn vị này, hoặc 0 nếu không ứng viên nào đúng nghĩa.\nĐÚNG NGHĨA là cụm và ứng viên cùng chỉ MỘT thứ, thay chỗ cho nhau mà câu luật không đổi nghĩa. Ứng viên rộng hơn, hẹp hơn, chỉ là một phần, hoặc chỉ có liên quan thì chọn 0.\nVí dụ chọn 0: cụm \"có mặt tại nơi làm việc\", ứng viên \"làm việc\" (hẹp hơn). Cụm \"năng suất lao động\", ứng viên \"nâng cao năng suất lao động\" (một bên là đại lượng, một bên là hành động).\nVí dụ chọn: cụm \"người lao động\", ứng viên \"người lao động là\" (cùng một thứ).\nChỉ dựa vào chữ được đưa. Cùng chữ nhưng khác nghĩa thì chọn 0. Đừng chọn ứng viên chỉ vì chung vài chữ.\n\nĐầu ra: chỉ một đối tượng JSON, không chữ nào khác: {\"chon\":[<số cho cụm 1>, <số cho cụm 2>, ...]}\nSố phần tử đúng bằng số cụm.\n",
+ "user": "[don_vi] Tranh chấp lao động cá nhân giữa người lao động với người sử dụng lao động; giữa người lao động với doanh nghiệp, tổ chức đưa người lao động đi làm việc ở nước ngoài theo hợp đồng; giữa người lao động thuê lại với người sử dụng lao động thuê lại;\n[cum 1, cum_khac] Tranh chấp lao động cá nhân giữa người lao động với người sử dụng lao động\n  1. mối quan hệ giữa người sử dụng lao động và tổ chức đại diện người lao động\n  2. người sử dụng lao động và người lao động\n  3. tranh chấp lao động cá nhân khi\n  4. người sử dụng lao động\n  5. buộc người lao động thực hiện hợp đồng lao động để trả nợ cho người sử dụng lao động\n  6. giao kết hợp đồng lao động\n  7. do lỗi của người sử dụng lao động\n  8. người sử dụng lao động kế tiếp\n[cum 2, cum_khac] giữa người lao động với doanh nghiệp, tổ chức đưa người lao động đi làm việc ở nước ngoài theo hợp đồng\n  1. nhà nước khuyến khích doanh nghiệp cơ quan tổ chức cá nhân tìm kiếm và mở rộng thị trường lao động để đưa người lao động việt nam đi làm việc ở nước ngoài\n  2. doanh nghiệp tổ chức đối tác phía việt nam hoặc tổ chức nước ngoài tại việt nam sử dụng lao động là người nước ngoài chấm dứt hoạt động\n  3. người lao động nước ngoài làm việc tại việt nam\n  4. với doanh nghiệp cho thuê lại lao động để giao kết hợp đồng lao động với bên thuê lại lao động\n  5. chuyển sang làm công việc khác so với hợp đồng lao động\n  6. điều kiện thủ tục gia nhập và ra khỏi tổ chức của người lao động tại doanh nghiệp\n  7. nhận người lao động trở lại làm công việc theo hợp đồng lao động đã giao kết\n  8. tạm thời chuyển người lao động làm công việc khác so với hợp đồng lao động quy định tại khoản 1 điều này\n[cum 3, cum_khac] giữa người lao động thuê lại với người sử dụng lao động thuê lại\n  1. chuyển người lao động thuê lại cho người sử dụng lao động khác\n  2. sử dụng lao động thuê lại\n  3. thỏa thuận với người lao động thuê lại\n  4. trả lại người lao động thuê lại\n  5. để tuyển dụng chính thức người lao động thuê lại làm việc cho mình\n  6. trong trường hợp hợp đồng lao động của người lao động thuê lại với doanh nghiệp cho thuê lại lao động chưa chấm dứt\n  7. sử dụng lao động thuê lại trong\n  8. với doanh nghiệp cho thuê lại lao động để giao kết hợp đồng lao động với bên thuê lại lao động\n  9. cho thuê lại lao động\n  10. bên thuê lại\n",
+ "model": "deepseek-v4.1-flash",
+ "request_id": "req_f0d2edd7f0bd24d04d595803",
+ "output": {
+  "chon": [
+   0,
+   0,
+   0
+  ]
+ },
+ "usage": {
+  "input_tokens": 1110,
+  "output_tokens": 11,
+  "cost_vnd": 154.83
+ },
+ "boc_rao": false,
+ "khoi_phan_hoi": {
+  "khoi": [
+   {
+    "type": "text",
+    "ky_tu": 16
+   }
+  ],
+  "usage_khac": {
+   "cache_creation_input_tokens": 1024,
+   "cache_read_input_tokens": 256
+  }
+ },
+ "temperature": 0
+}

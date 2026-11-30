@@ -1,0 +1,37 @@
+{
+ "task": "concept_selection",
+ "prompt_version": "chon-khai-niem-1",
+ "role": "api",
+ "requested_model": "deepseek-v4.1-flash",
+ "created": "2026-11-30T17:27:23+00:00",
+ "system": "Bạn gắn các cụm chữ của một đơn vị luật tiếng Việt vào khái niệm đã có.\n\nĐầu vào gồm chữ của đơn vị rồi một danh sách CỤM, mỗi cụm có các ỨNG VIÊN đánh số từ 1.\nVới mỗi cụm, chọn số thứ tự của ứng viên mang ĐÚNG NGHĨA với cụm trong đơn vị này, hoặc 0 nếu không ứng viên nào đúng nghĩa.\nChỉ dựa vào chữ được đưa. Cùng chữ nhưng khác nghĩa thì chọn 0. Đừng chọn ứng viên chỉ vì chung vài chữ.\n\nĐầu ra: chỉ một đối tượng JSON, không chữ nào khác: {\"chon\":[<số cho cụm 1>, <số cho cụm 2>, ...]}\nSố phần tử đúng bằng số cụm.\n",
+ "user": "[don_vi] Được tự do lựa chọn việc làm, làm việc cho bất kỳ người sử dụng lao động nào và ở bất kỳ nơi nào mà pháp luật không cấm.\n[cum 1, hanh_vi] Được tự do lựa chọn việc làm\n  1. tự do lựa chọn việc làm nơi làm việc nghề nghiệp học nghề nâng cao trình độ nghề nghiệp\n  2. làm việc\n  3. từ chối làm việc\n  4. nơi làm việc là\n  5. nâng cao năng suất lao động\n  6. người lao động\n  7. phân biệt đối xử trong lao động\n  8. phân biệt đối xử trong lao động là\n[cum 2, hanh_vi] làm việc cho bất kỳ người sử dụng lao động nào\n  1. người sử dụng lao động\n  2. người sử dụng lao động là\n  3. người làm việc không có quan hệ lao động\n  4. người làm việc không có quan hệ lao động là\n  5. người lao động\n  6. người lao động là\n  7. người sử dụng lao động là cá nhân\n  8. sử dụng lao động chưa thành niên trái pháp luật\n[cum 3, hanh_vi] ở bất kỳ nơi nào mà\n  1. nơi làm việc là\n[cum 4, dieu_kien] pháp luật không cấm\n  1. quản lý lao động đúng pháp luật\n  2. sử dụng lao động chưa thành niên trái pháp luật\n  3. áp dụng một số quy định của bộ luật này đối với người làm việc không có quan hệ lao động\n  4. thành lập theo quy định của pháp luật có\n  5. các quyền khác theo quy định của pháp luật\n  6. khen thưởng và xử lý vi phạm kỷ luật lao động\n  7. quyền và lợi ích hợp pháp của nhau\n  8. bảo đảm quyền và lợi ích hợp pháp của người sử dụng lao động\n",
+ "model": "deepseek-v4.1-flash",
+ "request_id": "req_0ca467199f5647352a70d989",
+ "output": {
+  "chon": [
+   1,
+   1,
+   0,
+   0
+  ]
+ },
+ "usage": {
+  "input_tokens": 636,
+  "output_tokens": 13,
+  "cost_vnd": 154.6
+ },
+ "boc_rao": false,
+ "khoi_phan_hoi": {
+  "khoi": [
+   {
+    "type": "text",
+    "ky_tu": 18
+   }
+  ],
+  "usage_khac": {
+   "cache_creation_input_tokens": 768
+  }
+ },
+ "temperature": 0
+}

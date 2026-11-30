@@ -1,0 +1,36 @@
+{
+ "task": "concept_selection",
+ "prompt_version": "chon-khai-niem-2",
+ "role": "api",
+ "requested_model": "deepseek-v4.1-flash",
+ "created": "2026-11-30T18:08:59+00:00",
+ "system": "Bạn gắn các cụm chữ của một đơn vị luật tiếng Việt vào khái niệm đã có.\n\nĐầu vào gồm chữ của đơn vị rồi một danh sách CỤM, mỗi cụm có các ỨNG VIÊN đánh số từ 1.\nVới mỗi cụm, chọn số thứ tự của ứng viên mang ĐÚNG NGHĨA với cụm trong đơn vị này, hoặc 0 nếu không ứng viên nào đúng nghĩa.\nĐÚNG NGHĨA là cụm và ứng viên cùng chỉ MỘT thứ, thay chỗ cho nhau mà câu luật không đổi nghĩa. Ứng viên rộng hơn, hẹp hơn, chỉ là một phần, hoặc chỉ có liên quan thì chọn 0.\nVí dụ chọn 0: cụm \"có mặt tại nơi làm việc\", ứng viên \"làm việc\" (hẹp hơn). Cụm \"năng suất lao động\", ứng viên \"nâng cao năng suất lao động\" (một bên là đại lượng, một bên là hành động).\nVí dụ chọn: cụm \"người lao động\", ứng viên \"người lao động là\" (cùng một thứ).\nChỉ dựa vào chữ được đưa. Cùng chữ nhưng khác nghĩa thì chọn 0. Đừng chọn ứng viên chỉ vì chung vài chữ.\n\nĐầu ra: chỉ một đối tượng JSON, không chữ nào khác: {\"chon\":[<số cho cụm 1>, <số cho cụm 2>, ...]}\nSố phần tử đúng bằng số cụm.\n",
+ "user": "[don_vi] Việc thanh tra an toàn, vệ sinh lao động thực hiện theo quy định của Luật An toàn, vệ sinh lao động.\n[cum 1, cum_khac] Việc thanh tra an toàn, vệ sinh lao động\n  1. bảo đảm an toàn vệ sinh lao động\n  2. an toàn vệ sinh lao động\n  3. trình an toàn vệ sinh lao động của địa phương\n  4. bảo hộ lao động làm việc trong điều kiện bảo đảm về an toàn vệ sinh lao động\n  5. bảo đảm điều kiện làm việc an toàn vệ sinh lao động phù hợp với lứa tuổi\n  6. chương trình quốc gia về an toàn vệ sinh lao động\n  7. bảo đảm về điều kiện lao động công cụ lao động an toàn vệ sinh lao động và tổ chức khám sức khỏe định kỳ phù hợp với người lao động\n  8. bảo đảm việc họ tuân thủ quy định của pháp luật về trả lương an toàn vệ sinh lao động\n  9. thực hiện quy định của pháp luật về an toàn vệ sinh lao\n[cum 2, cum_khac] thực hiện theo quy định của Luật An toàn, vệ sinh lao động\n  1. thực hiện quy định của pháp luật về an toàn vệ sinh lao\n  2. thực hiện đầy đủ các giải pháp nhằm bảo đảm an toàn vệ sinh lao động tại nơi làm việc\n  3. bảo đảm điều kiện làm việc an toàn vệ sinh lao động phù hợp với lứa tuổi\n  4. chấp hành quy định nội quy quy trình yêu cầu về an toàn vệ sinh lao động tuân thủ pháp luật và nắm vững kiến thức kỹ năng về các biện pháp bảo đảm an toàn vệ sinh lao động tại nơi làm việc\n  5. bảo đảm an toàn vệ sinh lao động\n  6. trình an toàn vệ sinh lao động của địa phương\n  7. bảo hộ lao động làm việc trong điều kiện bảo đảm về an toàn vệ sinh lao động\n  8. an toàn vệ sinh lao động\n  9. thực hiện theo quy định của luật công đoàn\n  10. chương trình quốc gia về an toàn vệ sinh lao động\n",
+ "model": "deepseek-v4.1-flash",
+ "request_id": "req_1d458cd03c6837e2abdcc8f4",
+ "output": {
+  "chon": [
+   0,
+   1
+  ]
+ },
+ "usage": {
+  "input_tokens": 864,
+  "output_tokens": 9,
+  "cost_vnd": 154.61
+ },
+ "boc_rao": false,
+ "khoi_phan_hoi": {
+  "khoi": [
+   {
+    "type": "text",
+    "ky_tu": 14
+   }
+  ],
+  "usage_khac": {
+   "cache_creation_input_tokens": 768,
+   "cache_read_input_tokens": 256
+  }
+ },
+ "temperature": 0
+}

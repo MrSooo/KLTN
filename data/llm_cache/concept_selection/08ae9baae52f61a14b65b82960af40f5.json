@@ -1,0 +1,37 @@
+{
+ "task": "concept_selection",
+ "prompt_version": "chon-khai-niem-2",
+ "role": "api",
+ "requested_model": "deepseek-v4.1-flash",
+ "created": "2026-11-30T18:08:19+00:00",
+ "system": "Bạn gắn các cụm chữ của một đơn vị luật tiếng Việt vào khái niệm đã có.\n\nĐầu vào gồm chữ của đơn vị rồi một danh sách CỤM, mỗi cụm có các ỨNG VIÊN đánh số từ 1.\nVới mỗi cụm, chọn số thứ tự của ứng viên mang ĐÚNG NGHĨA với cụm trong đơn vị này, hoặc 0 nếu không ứng viên nào đúng nghĩa.\nĐÚNG NGHĨA là cụm và ứng viên cùng chỉ MỘT thứ, thay chỗ cho nhau mà câu luật không đổi nghĩa. Ứng viên rộng hơn, hẹp hơn, chỉ là một phần, hoặc chỉ có liên quan thì chọn 0.\nVí dụ chọn 0: cụm \"có mặt tại nơi làm việc\", ứng viên \"làm việc\" (hẹp hơn). Cụm \"năng suất lao động\", ứng viên \"nâng cao năng suất lao động\" (một bên là đại lượng, một bên là hành động).\nVí dụ chọn: cụm \"người lao động\", ứng viên \"người lao động là\" (cùng một thứ).\nChỉ dựa vào chữ được đưa. Cùng chữ nhưng khác nghĩa thì chọn 0. Đừng chọn ứng viên chỉ vì chung vài chữ.\n\nĐầu ra: chỉ một đối tượng JSON, không chữ nào khác: {\"chon\":[<số cho cụm 1>, <số cho cụm 2>, ...]}\nSố phần tử đúng bằng số cụm.\n",
+ "user": "[don_vi] Ít nhất 03 ngày làm việc trước ngày đóng cửa tạm thời nơi làm việc, người sử dụng lao động phải niêm yết công khai quyết định đóng cửa tạm thời nơi làm việc tại nơi làm việc và thông báo cho các cơ quan, tổ chức sau đây:\n[cum 1, dai_luong] Ít nhất\n  1. nghỉ ít nhất\n  2. ít nhất 45 ngày\n  3. ít nhất 30 ngày\n  4. không\n  5. nội dung\n  6. hết thời\n  7. ở bất kỳ nơi nào mà\n  8. trước khi\n  9. là\n  10. trả thêm ít nhất bằng\n  11. đã nghỉ ít nhất được 04 tháng\n  12. nghỉ ít nhất 24 giờ liên tục\n[cum 2, hanh_vi] phải niêm yết công khai quyết định đóng cửa tạm thời nơi làm việc tại nơi làm việc và thông báo cho\n  1. đóng cửa tạm thời nơi làm việc\n  2. thông báo cho bên thuê lại lao động biết sơ yếu lý lịch của người lao động yêu cầu của người lao động\n  3. thông báo rõ thời hạn làm tạm thời và bố trí công việc phù hợp với sức khỏe giới tính của người lao động\n  4. thời hạn tạm đình chỉ công việc\n  5. thông báo bằng văn bản và phải được bên kia đồng ý\n  6. hết thời hạn tạm đình chỉ công việc\n  7. thông báo với người sử dụng lao động\n  8. trường hợp người sử dụng lao động không phải là cá nhân chấm dứt hoạt động thì thời điểm chấm dứt hợp đồng lao động tính từ thời điểm có thông báo chấm dứt hoạt động\n  9. nơi làm việc\n[cum 3, dieu_kien] Ít nhất 03 ngày làm việc trước ngày đóng cửa tạm thời nơi làm việc\n  1. đóng cửa tạm thời nơi làm việc\n  2. trong thời hạn 05 ngày làm việc\n  3. giờ làm việc ban đêm\n  4. trong thời hạn 30 ngày làm việc\n  5. làm việc vào ban đêm\n  6. không quá 06 ngày làm việc\n  7. thời giờ làm việc thời giờ nghỉ ngơi\n  8. thời giờ làm việc bình thường\n",
+ "model": "deepseek-v4.1-flash",
+ "request_id": "req_a274e6c00ef2d178f1512307",
+ "output": {
+  "chon": [
+   0,
+   0,
+   0
+  ]
+ },
+ "usage": {
+  "input_tokens": 866,
+  "output_tokens": 11,
+  "cost_vnd": 154.68
+ },
+ "boc_rao": false,
+ "khoi_phan_hoi": {
+  "khoi": [
+   {
+    "type": "text",
+    "ky_tu": 16
+   }
+  ],
+  "usage_khac": {
+   "cache_creation_input_tokens": 896,
+   "cache_read_input_tokens": 256
+  }
+ },
+ "temperature": 0
+}

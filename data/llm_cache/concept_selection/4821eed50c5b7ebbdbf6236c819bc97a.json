@@ -1,0 +1,38 @@
+{
+ "task": "concept_selection",
+ "prompt_version": "chon-khai-niem-2",
+ "role": "api",
+ "requested_model": "deepseek-v4.1-flash",
+ "created": "2026-11-30T18:03:05+00:00",
+ "system": "Bạn gắn các cụm chữ của một đơn vị luật tiếng Việt vào khái niệm đã có.\n\nĐầu vào gồm chữ của đơn vị rồi một danh sách CỤM, mỗi cụm có các ỨNG VIÊN đánh số từ 1.\nVới mỗi cụm, chọn số thứ tự của ứng viên mang ĐÚNG NGHĨA với cụm trong đơn vị này, hoặc 0 nếu không ứng viên nào đúng nghĩa.\nĐÚNG NGHĨA là cụm và ứng viên cùng chỉ MỘT thứ, thay chỗ cho nhau mà câu luật không đổi nghĩa. Ứng viên rộng hơn, hẹp hơn, chỉ là một phần, hoặc chỉ có liên quan thì chọn 0.\nVí dụ chọn 0: cụm \"có mặt tại nơi làm việc\", ứng viên \"làm việc\" (hẹp hơn). Cụm \"năng suất lao động\", ứng viên \"nâng cao năng suất lao động\" (một bên là đại lượng, một bên là hành động).\nVí dụ chọn: cụm \"người lao động\", ứng viên \"người lao động là\" (cùng một thứ).\nChỉ dựa vào chữ được đưa. Cùng chữ nhưng khác nghĩa thì chọn 0. Đừng chọn ứng viên chỉ vì chung vài chữ.\n\nĐầu ra: chỉ một đối tượng JSON, không chữ nào khác: {\"chon\":[<số cho cụm 1>, <số cho cụm 2>, ...]}\nSố phần tử đúng bằng số cụm.\n",
+ "user": "[don_vi] Việc xem xét, quyết định mức bồi thường thiệt hại phải căn cứ vào lỗi, mức độ thiệt hại thực tế và hoàn cảnh thực tế gia đình, nhân thân và tài sản của người lao động.\n[cum 1, cum_khac] Việc xem xét, quyết định mức bồi thường thiệt hại\n  1. không phải bồi thường\n  2. cùng xem xét giải quyết\n  3. việc thương lượng tập thể\n  4. bồi thường trong\n  5. để bồi thường thiệt hại do làm hư hỏng dụng cụ thiết bị tài sản của người sử dụng lao động theo quy định tại điều 129 của bộ luật này\n  6. do người sử dụng lao động quyết định\n  7. có thể thương lượng để kéo dài thời\n  8. giải quyết theo thỏa ước lao động tập thể đang áp dụng\n[cum 2, cum_khac] phải căn cứ vào\n  1. căn cứ vào điều kiện thực tế\n  2. căn cứ vào tính chất và mức độ phức tạp của công việc\n  3. căn cứ vào tiền lương đã thỏa thuận năng suất lao động và chất lượng thực hiện công việc\n[cum 3, cum_khac] lỗi\n  1. là\n  2. làm việc\n  3. bằng\n  4. làm thành 02\n  5. cùng xem xét giải quyết\n  6. ngày\n  7. trả gộp\n  8. không\n  9. do lỗi của người sử dụng lao động\n[cum 4, cum_khac] và hoàn cảnh thực tế gia đình, nhân thân và tài sản của người lao động\n  1. mức sống tối thiểu của người lao động và gia đình họ\n  2. tôn trọng danh dự nhân phẩm của người lao động\n  3. so với người lao động của mình\n  4. đối với người lao động\n  5. nội dung của hợp đồng lao động\n  6. tình hình sản xuất kinh doanh của người sử dụng lao động\n  7. bảo đảm việc làm đối với người lao động\n  8. bảo đảm quyền và lợi ích hợp pháp chính đáng của người lao động\n",
+ "model": "deepseek-v4.1-flash",
+ "request_id": "req_91583a5deced00a6d5c23815",
+ "output": {
+  "chon": [
+   0,
+   0,
+   0,
+   0
+  ]
+ },
+ "usage": {
+  "input_tokens": 843,
+  "output_tokens": 13,
+  "cost_vnd": 154.65
+ },
+ "boc_rao": false,
+ "khoi_phan_hoi": {
+  "khoi": [
+   {
+    "type": "text",
+    "ky_tu": 18
+   }
+  ],
+  "usage_khac": {
+   "cache_creation_input_tokens": 768,
+   "cache_read_input_tokens": 256
+  }
+ },
+ "temperature": 0
+}

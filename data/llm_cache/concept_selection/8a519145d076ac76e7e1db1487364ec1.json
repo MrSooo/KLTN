@@ -1,0 +1,37 @@
+{
+ "task": "concept_selection",
+ "prompt_version": "chon-khai-niem-2",
+ "role": "api",
+ "requested_model": "deepseek-v4.1-flash",
+ "created": "2026-11-30T18:05:00+00:00",
+ "system": "Bạn gắn các cụm chữ của một đơn vị luật tiếng Việt vào khái niệm đã có.\n\nĐầu vào gồm chữ của đơn vị rồi một danh sách CỤM, mỗi cụm có các ỨNG VIÊN đánh số từ 1.\nVới mỗi cụm, chọn số thứ tự của ứng viên mang ĐÚNG NGHĨA với cụm trong đơn vị này, hoặc 0 nếu không ứng viên nào đúng nghĩa.\nĐÚNG NGHĨA là cụm và ứng viên cùng chỉ MỘT thứ, thay chỗ cho nhau mà câu luật không đổi nghĩa. Ứng viên rộng hơn, hẹp hơn, chỉ là một phần, hoặc chỉ có liên quan thì chọn 0.\nVí dụ chọn 0: cụm \"có mặt tại nơi làm việc\", ứng viên \"làm việc\" (hẹp hơn). Cụm \"năng suất lao động\", ứng viên \"nâng cao năng suất lao động\" (một bên là đại lượng, một bên là hành động).\nVí dụ chọn: cụm \"người lao động\", ứng viên \"người lao động là\" (cùng một thứ).\nChỉ dựa vào chữ được đưa. Cùng chữ nhưng khác nghĩa thì chọn 0. Đừng chọn ứng viên chỉ vì chung vài chữ.\n\nĐầu ra: chỉ một đối tượng JSON, không chữ nào khác: {\"chon\":[<số cho cụm 1>, <số cho cụm 2>, ...]}\nSố phần tử đúng bằng số cụm.\n",
+ "user": "[don_vi] Sử dụng người lao động là người khuyết tật làm công việc nặng nhọc, độc hại, nguy hiểm theo danh mục do Bộ trưởng Bộ Lao động - Thương binh và Xã hội ban hành mà không có sự đồng ý của người khuyết tật sau khi đã được người sử dụng lao động cung cấp đầy đủ thông tin về công việc đó.\n[cum 1, hanh_vi] Sử dụng người lao động là người khuyết tật làm công việc nặng nhọc, độc hại, nguy hiểm theo danh mục do\n  1. sử dụng người lao động cao tuổi làm nghề công việc nặng nhọc độc hại nguy hiểm hoặc đặc biệt nặng nhọc độc hại nguy hiểm có ảnh hưởng xấu tới sức khỏe người lao động cao tuổi\n  2. người sử dụng lao động cho người lao động thôi việc\n  3. người sử dụng lao động\n  4. người sử dụng lao động đồng ý\n  5. tập nghề để làm việc cho người sử dụng lao động\n  6. do lỗi của người sử dụng lao động\n  7. làm việc cho bất kỳ người sử dụng lao động nào\n  8. do phía người sử dụng lao động chi\n  9. thuộc danh mục nghề công việc nặng nhọc độc hại nguy hiểm hoặc đặc biệt nặng nhọc độc hại nguy hiểm do\n  10. lao động là người khuyết tật người\n[cum 2, hanh_vi] mà không có sự đồng ý của người khuyết tật sau\n  1. lao động là người khuyết tật người\n  2. người ký kết không đúng thẩm quyền\n  3. khi có sự đồng ý bằng văn bản của người đại diện theo pháp luật của người đó\n  4. không tuân thủ đúng quy trình thương lượng ký kết thỏa ước lao động tập thể\n  5. không muốn nhận lại người lao động và người lao động đồng ý\n  6. không được xử lý kỷ luật lao động\n  7. bảo vệ lao động nữ lao động là người khuyết tật người lao động cao tuổi lao động chưa thành niên\n  8. một bên cho rằng bên kia thực hiện không đầy đủ hoặc vi phạm thỏa ước lao động tập thể\n  9. sự đồng ý của người lao động\n[cum 3, dieu_kien] khi đã được người sử dụng lao động cung cấp đầy đủ thông tin về công việc đó\n  1. cung cấp thông tin trung thực cho người sử dụng lao động\n  2. cung cấp thông tin trung thực cho người lao động về công việc địa điểm làm việc điều kiện làm việc thời giờ làm việc thời giờ nghỉ ngơi an toàn vệ sinh lao động tiền lương hình thức trả lương bảo hiểm xã hội bảo hiểm y tế bảo hiểm thất nghiệp quy định về bảo vệ bí mật kinh doanh bảo vệ bí mật công nghệ và vấn đề khác liên quan trực tiếp đến việc giao kết hợp đồng lao động\n  3. thông báo với người sử dụng lao động\n  4. yêu cầu của người sử dụng lao động đối với người lao động\n  5. người sử dụng lao động\n  6. mà người sử dụng lao động yêu cầu\n  7. học nghề để làm việc cho người sử dụng lao động\n  8. người sử dụng lao động trả lương\n  9. cung cấp đầy đủ thông tin về tính chất nguy\n",
+ "model": "deepseek-v4.1-flash",
+ "request_id": "req_4332310be51fe6b30033b9ca",
+ "output": {
+  "chon": [
+   0,
+   9,
+   0
+  ]
+ },
+ "usage": {
+  "input_tokens": 1200,
+  "output_tokens": 11,
+  "cost_vnd": 154.96
+ },
+ "boc_rao": false,
+ "khoi_phan_hoi": {
+  "khoi": [
+   {
+    "type": "text",
+    "ky_tu": 16
+   }
+  ],
+  "usage_khac": {
+   "cache_creation_input_tokens": 1152,
+   "cache_read_input_tokens": 256
+  }
+ },
+ "temperature": 0
+}

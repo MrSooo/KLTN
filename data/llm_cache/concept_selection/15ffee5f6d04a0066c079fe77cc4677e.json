@@ -1,0 +1,37 @@
+{
+ "task": "concept_selection",
+ "prompt_version": "chon-khai-niem-2",
+ "role": "api",
+ "requested_model": "deepseek-v4.1-flash",
+ "created": "2026-11-30T18:07:26+00:00",
+ "system": "Bạn gắn các cụm chữ của một đơn vị luật tiếng Việt vào khái niệm đã có.\n\nĐầu vào gồm chữ của đơn vị rồi một danh sách CỤM, mỗi cụm có các ỨNG VIÊN đánh số từ 1.\nVới mỗi cụm, chọn số thứ tự của ứng viên mang ĐÚNG NGHĨA với cụm trong đơn vị này, hoặc 0 nếu không ứng viên nào đúng nghĩa.\nĐÚNG NGHĨA là cụm và ứng viên cùng chỉ MỘT thứ, thay chỗ cho nhau mà câu luật không đổi nghĩa. Ứng viên rộng hơn, hẹp hơn, chỉ là một phần, hoặc chỉ có liên quan thì chọn 0.\nVí dụ chọn 0: cụm \"có mặt tại nơi làm việc\", ứng viên \"làm việc\" (hẹp hơn). Cụm \"năng suất lao động\", ứng viên \"nâng cao năng suất lao động\" (một bên là đại lượng, một bên là hành động).\nVí dụ chọn: cụm \"người lao động\", ứng viên \"người lao động là\" (cùng một thứ).\nChỉ dựa vào chữ được đưa. Cùng chữ nhưng khác nghĩa thì chọn 0. Đừng chọn ứng viên chỉ vì chung vài chữ.\n\nĐầu ra: chỉ một đối tượng JSON, không chữ nào khác: {\"chon\":[<số cho cụm 1>, <số cho cụm 2>, ...]}\nSố phần tử đúng bằng số cụm.\n",
+ "user": "[don_vi] Tranh chấp lao động tập thể về quyền phải được giải quyết thông qua thủ tục hòa giải của hòa giải viên lao động trước khi yêu cầu Hội đồng trọng tài lao động hoặc Tòa án giải quyết.\n[cum 1, chu_the] Tranh chấp lao động tập thể về quyền\n  1. tranh chấp lao động tập thể\n  2. tranh chấp lao động tập thể về lợi ích bao\n  3. quyền yêu cầu giải quyết tranh chấp lao động tập thể\n  4. tranh chấp lao động\n  5. có quyền yêu cầu thi hành đúng thỏa ước lao động tập thể\n  6. việc giải quyết tranh chấp lao động\n  7. người có thẩm quyền xử lý kỷ luật lao động\n  8. để thay thế người lao động đang trong thời gian thực hiện quyền đình công giải quyết tranh chấp lao động\n[cum 2, hanh_vi] được giải quyết thông qua thủ tục hòa giải của hòa giải viên lao động\n  1. giải quyết thông qua thủ tục hòa giải của hòa giải viên lao động trước khi yêu cầu hội đồng trọng tài lao động hoặc tòa án giải quyết\n  2. coi trọng giải quyết tranh chấp lao động thông qua hòa giải\n  3. trách nhiệm chuyển yêu cầu đến hòa giải viên lao động đối với trường hợp bắt buộc phải qua thủ tục hòa giải lao động chuyển đến hội đồng trọng tài trong trường hợp yêu cầu hội đồng trọng tài giải quyết hoặc hướng dẫn gửi đến tòa án để giải quyết\n  4. thực hiện phương án sử dụng lao động đã được thông qua\n  5. hòa giải viên lao động\n  6. việc giải quyết tranh chấp lao động\n  7. quyết định của ban trọng tài lao động\n  8. do lỗi của người sử dụng lao động\n  9. trường hợp không bắt buộc phải qua thủ tục hòa giải quy định tại khoản 1 điều này hoặc trường hợp hết thời hạn hòa giải quy định tại khoản 2 điều này mà hòa giải viên lao động không tiến hành hòa giải hoặc trường hợp hòa giải không thành theo quy định tại khoản 4 điều này\n[cum 3, dieu_kien] trước khi yêu cầu Hội đồng trọng tài lao động hoặc Tòa án giải quyết\n  1. có quyền yêu cầu hội đồng trọng tài lao động hoặc tòa án giải quyết\n  2. giải quyết thông qua thủ tục hòa giải của hòa giải viên lao động trước khi yêu cầu hội đồng trọng tài lao động hoặc tòa án giải quyết\n  3. khi có yêu cầu giải quyết tranh chấp lao động\n  4. thời hiệu yêu cầu hội đồng trọng tài lao động giải quyết tranh chấp lao động cá nhân là\n  5. yêu cầu hội đồng trọng tài lao động giải quyết theo quy định tại điều 189 của bộ luật này\n  6. trước khi ban hành nội quy lao động hoặc sửa đổi bổ sung nội quy lao động\n  7. liền kề theo hợp đồng lao động trước khi người lao động thôi việc\n  8. trách nhiệm chuyển yêu cầu đến hòa giải viên lao động đối với trường hợp bắt buộc phải qua thủ tục hòa giải lao động chuyển đến hội đồng trọng tài trong trường hợp yêu cầu hội đồng trọng tài giải quyết hoặc hướng dẫn gửi đến tòa án để giải quyết\n  9. hội đồng trọng tài lao động\n  10. yêu cầu tòa án giải quyết\n  11. quyền yêu cầu tòa án giải quyết\n  12. đồng thời yêu cầu tòa án giải quyết\n",
+ "model": "deepseek-v4.1-flash",
+ "request_id": "req_8a487eab97524070fbdeb0d3",
+ "output": {
+  "chon": [
+   1,
+   1,
+   0
+  ]
+ },
+ "usage": {
+  "input_tokens": 1270,
+  "output_tokens": 11,
+  "cost_vnd": 154.98
+ },
+ "boc_rao": false,
+ "khoi_phan_hoi": {
+  "khoi": [
+   {
+    "type": "text",
+    "ky_tu": 16
+   }
+  ],
+  "usage_khac": {
+   "cache_creation_input_tokens": 1280,
+   "cache_read_input_tokens": 256
+  }
+ },
+ "temperature": 0
+}

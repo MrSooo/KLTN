@@ -1,0 +1,36 @@
+{
+ "task": "concept_selection",
+ "prompt_version": "chon-khai-niem-2",
+ "role": "api",
+ "requested_model": "deepseek-v4.1-flash",
+ "created": "2026-11-30T18:08:48+00:00",
+ "system": "Bạn gắn các cụm chữ của một đơn vị luật tiếng Việt vào khái niệm đã có.\n\nĐầu vào gồm chữ của đơn vị rồi một danh sách CỤM, mỗi cụm có các ỨNG VIÊN đánh số từ 1.\nVới mỗi cụm, chọn số thứ tự của ứng viên mang ĐÚNG NGHĨA với cụm trong đơn vị này, hoặc 0 nếu không ứng viên nào đúng nghĩa.\nĐÚNG NGHĨA là cụm và ứng viên cùng chỉ MỘT thứ, thay chỗ cho nhau mà câu luật không đổi nghĩa. Ứng viên rộng hơn, hẹp hơn, chỉ là một phần, hoặc chỉ có liên quan thì chọn 0.\nVí dụ chọn 0: cụm \"có mặt tại nơi làm việc\", ứng viên \"làm việc\" (hẹp hơn). Cụm \"năng suất lao động\", ứng viên \"nâng cao năng suất lao động\" (một bên là đại lượng, một bên là hành động).\nVí dụ chọn: cụm \"người lao động\", ứng viên \"người lao động là\" (cùng một thứ).\nChỉ dựa vào chữ được đưa. Cùng chữ nhưng khác nghĩa thì chọn 0. Đừng chọn ứng viên chỉ vì chung vài chữ.\n\nĐầu ra: chỉ một đối tượng JSON, không chữ nào khác: {\"chon\":[<số cho cụm 1>, <số cho cụm 2>, ...]}\nSố phần tử đúng bằng số cụm.\n",
+ "user": "[don_vi] Bộ, cơ quan ngang Bộ, trong phạm vi nhiệm vụ, quyền hạn của mình, có trách nhiệm thực hiện và phối hợp với Bộ Lao động - Thương binh và Xã hội trong quản lý nhà nước về lao động.\n[cum 1, chu_the] Bộ, cơ quan ngang Bộ\n  1. cơ quan tổ chức cá nhân\n  2. cơ quan tổ chức cá nhân khác\n  3. của cơ quan tổ chức mình hoặc cử người khác\n  4. của cơ quan nhà nước có thẩm quyền\n  5. bộ y tế\n  6. cơ quan chuyên môn về lao động thuộc ủy ban nhân dân là\n  7. người đứng đầu cơ quan\n  8. tố cáo với cơ quan có thẩm quyền nếu\n[cum 2, hanh_vi] có trách nhiệm thực hiện và phối hợp\n  1. bồi thường theo hợp đồng trách nhiệm\n  2. cơ quan chuyên môn về lao động phối hợp với công đoàn cùng cấp\n  3. việc chủ động hỗ trợ của\n  4. bình đẳng trong thực hiện quyền và nghĩa vụ với\n  5. chủ động hoặc khi có yêu cầu của cả hai bên thương lượng tập thể\n  6. có sự tham gia của\n  7. trường hợp có hợp đồng trách nhiệm\n  8. thực hiện\n",
+ "model": "deepseek-v4.1-flash",
+ "request_id": "req_1fd0629aa7bce8a702dfc6c6",
+ "output": {
+  "chon": [
+   0,
+   8
+  ]
+ },
+ "usage": {
+  "input_tokens": 642,
+  "output_tokens": 9,
+  "cost_vnd": 154.6
+ },
+ "boc_rao": false,
+ "khoi_phan_hoi": {
+  "khoi": [
+   {
+    "type": "text",
+    "ky_tu": 14
+   }
+  ],
+  "usage_khac": {
+   "cache_creation_input_tokens": 512,
+   "cache_read_input_tokens": 256
+  }
+ },
+ "temperature": 0
+}

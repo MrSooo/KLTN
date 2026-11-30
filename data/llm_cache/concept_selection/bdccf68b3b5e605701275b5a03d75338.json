@@ -1,0 +1,37 @@
+{
+ "task": "concept_selection",
+ "prompt_version": "chon-khai-niem-2",
+ "role": "api",
+ "requested_model": "deepseek-v4.1-flash",
+ "created": "2026-11-30T18:08:11+00:00",
+ "system": "Bạn gắn các cụm chữ của một đơn vị luật tiếng Việt vào khái niệm đã có.\n\nĐầu vào gồm chữ của đơn vị rồi một danh sách CỤM, mỗi cụm có các ỨNG VIÊN đánh số từ 1.\nVới mỗi cụm, chọn số thứ tự của ứng viên mang ĐÚNG NGHĨA với cụm trong đơn vị này, hoặc 0 nếu không ứng viên nào đúng nghĩa.\nĐÚNG NGHĨA là cụm và ứng viên cùng chỉ MỘT thứ, thay chỗ cho nhau mà câu luật không đổi nghĩa. Ứng viên rộng hơn, hẹp hơn, chỉ là một phần, hoặc chỉ có liên quan thì chọn 0.\nVí dụ chọn 0: cụm \"có mặt tại nơi làm việc\", ứng viên \"làm việc\" (hẹp hơn). Cụm \"năng suất lao động\", ứng viên \"nâng cao năng suất lao động\" (một bên là đại lượng, một bên là hành động).\nVí dụ chọn: cụm \"người lao động\", ứng viên \"người lao động là\" (cùng một thứ).\nChỉ dựa vào chữ được đưa. Cùng chữ nhưng khác nghĩa thì chọn 0. Đừng chọn ứng viên chỉ vì chung vài chữ.\n\nĐầu ra: chỉ một đối tượng JSON, không chữ nào khác: {\"chon\":[<số cho cụm 1>, <số cho cụm 2>, ...]}\nSố phần tử đúng bằng số cụm.\n",
+ "user": "[don_vi] Đến thời điểm bắt đầu đình công, nếu người sử dụng lao động vẫn không chấp nhận giải quyết yêu cầu của người lao động thì tổ chức đại diện người lao động tổ chức và lãnh đạo đình công.\n[cum 1, cum_khac] Đến thời điểm bắt đầu đình công\n  1. đình công\n  2. trước khi bị đình chỉ công việc\n  3. hết thời\n  4. đã hoàn thành công việc theo hợp đồng lao động\n  5. trước khi hết thời hạn báo trước\n  6. trong thời gian bị tạm đình chỉ công việc\n[cum 2, cum_khac] nếu người sử dụng lao động vẫn không chấp nhận giải quyết yêu cầu của người lao động thì\n  1. trong trường hợp người sử dụng lao động không thể giải quyết được việc làm mà phải cho người lao động thôi việc\n  2. do lỗi của người sử dụng lao động\n  3. khi có yêu cầu giải quyết tranh chấp lao động\n  4. mà người sử dụng lao động yêu cầu\n  5. yêu cầu của người sử dụng lao động đối với người lao động\n  6. không được xử lý kỷ luật lao động\n  7. mà người lao động yêu cầu\n  8. trong khi đang giải quyết tranh chấp lao động\n[cum 3, cum_khac] tổ chức đại diện người lao động tổ chức và lãnh đạo đình\n  1. tổ chức đại diện người lao động\n  2. người sử dụng lao động kế tiếp và tổ chức đại diện người lao động\n  3. người lao động là thành viên của tổ chức đại diện người lao động\n  4. tổ chức đại diện người sử dụng lao động\n  5. tổ chức và lãnh đạo đình công theo\n  6. cho toàn bộ thành viên ban lãnh đạo của tổ chức đại diện người lao động\n  7. đại diện bên người lao động\n  8. phối hợp với tổ chức đại diện người lao động tổ chức đại diện người sử dụng lao động hướng dẫn hỗ trợ và giúp đỡ các bên trong giải quyết tranh chấp lao động\n  9. người lao động ban lãnh đạo của tổ chức đại diện người lao động tại cơ sở\n  10. thành viên ban lãnh đạo của tổ chức đại diện người lao động tại cơ sở\n  11. tổ chức đại diện người lao động tại cơ sở\n  12. yêu cầu của người lao động tổ chức đại diện người lao động đối với người sử dụng lao động\n",
+ "model": "deepseek-v4.1-flash",
+ "request_id": "req_52870b2e967b8fc9167a66cf",
+ "output": {
+  "chon": [
+   1,
+   0,
+   5
+  ]
+ },
+ "usage": {
+  "input_tokens": 990,
+  "output_tokens": 11,
+  "cost_vnd": 154.71
+ },
+ "boc_rao": false,
+ "khoi_phan_hoi": {
+  "khoi": [
+   {
+    "type": "text",
+    "ky_tu": 16
+   }
+  ],
+  "usage_khac": {
+   "cache_creation_input_tokens": 896,
+   "cache_read_input_tokens": 256
+  }
+ },
+ "temperature": 0
+}

@@ -1,0 +1,40 @@
+{
+ "task": "concept_selection",
+ "prompt_version": "chon-khai-niem-2",
+ "role": "api",
+ "requested_model": "deepseek-v4.1-flash",
+ "created": "2026-11-30T18:06:45+00:00",
+ "system": "Bạn gắn các cụm chữ của một đơn vị luật tiếng Việt vào khái niệm đã có.\n\nĐầu vào gồm chữ của đơn vị rồi một danh sách CỤM, mỗi cụm có các ỨNG VIÊN đánh số từ 1.\nVới mỗi cụm, chọn số thứ tự của ứng viên mang ĐÚNG NGHĨA với cụm trong đơn vị này, hoặc 0 nếu không ứng viên nào đúng nghĩa.\nĐÚNG NGHĨA là cụm và ứng viên cùng chỉ MỘT thứ, thay chỗ cho nhau mà câu luật không đổi nghĩa. Ứng viên rộng hơn, hẹp hơn, chỉ là một phần, hoặc chỉ có liên quan thì chọn 0.\nVí dụ chọn 0: cụm \"có mặt tại nơi làm việc\", ứng viên \"làm việc\" (hẹp hơn). Cụm \"năng suất lao động\", ứng viên \"nâng cao năng suất lao động\" (một bên là đại lượng, một bên là hành động).\nVí dụ chọn: cụm \"người lao động\", ứng viên \"người lao động là\" (cùng một thứ).\nChỉ dựa vào chữ được đưa. Cùng chữ nhưng khác nghĩa thì chọn 0. Đừng chọn ứng viên chỉ vì chung vài chữ.\n\nĐầu ra: chỉ một đối tượng JSON, không chữ nào khác: {\"chon\":[<số cho cụm 1>, <số cho cụm 2>, ...]}\nSố phần tử đúng bằng số cụm.\n",
+ "user": "[don_vi] Khi đề cử trọng tài viên lao động theo quy định tại khoản 2 Điều này, cơ quan chuyên môn về lao động thuộc Ủy ban nhân dân cấp tỉnh, công đoàn cấp tỉnh, tổ chức đại diện của người sử dụng lao động có thể cử người của cơ quan, tổ chức mình hoặc cử người khác đáp ứng đầy đủ các tiêu chuẩn đối với trọng tài viên lao động theo quy định;\n[cum 1, cum_khac] Khi đề cử trọng tài viên lao động theo quy định tại khoản 2 Điều này\n  1. khi hợp đồng lao động chấm dứt theo quy định của bộ luật này\n  2. ngoài quy định tại khoản 1 và khoản 2 điều này\n  3. những trường hợp quy định tại khoản 2 điều này\n  4. vào làm các công việc nhẹ theo quy định tại khoản 3 điều 143 của bộ luật này\n  5. thì ngoài việc trả lương theo quy định tại khoản 1 và khoản 2 điều\n  6. trong thời hạn quy định tại khoản 1 và khoản 2 điều này\n  7. có quyền yêu cầu thi hành đúng thỏa ước lao động tập thể\n  8. sử dụng họ làm công việc thuộc danh mục quy định tại khoản 1 điều này\n[cum 2, cum_khac] công đoàn cấp tỉnh\n  1. công đoàn tham\n  2. đại diện ủy ban nhân dân cấp tỉnh\n  3. ủy ban nhân dân cấp tỉnh\n  4. công đoàn cơ sở thuộc hệ thống tổ chức công đoàn việt nam\n  5. nhập công đoàn việt nam\n  6. cơ quan chuyên môn về lao động thuộc ủy ban nhân dân cấp tỉnh\n  7. tổ hợp tác tổ chức khác\n  8. cơ quan chuyên môn về lao động thuộc ủy ban nhân dân cấp tỉnh thông\n[cum 3, cum_khac] tổ chức đại diện của người sử dụng lao động\n  1. tổ chức đại diện người sử dụng lao động\n  2. tổ chức đại diện người lao động\n  3. người sử dụng lao động kế tiếp và tổ chức đại diện người lao động\n  4. yêu cầu của người lao động tổ chức đại diện người lao động đối với người sử dụng lao động\n  5. người sử dụng lao động\n  6. đại diện bên người lao động\n  7. người lao động là thành viên của tổ chức đại diện người lao động\n  8. quy định của người sử dụng lao động\n  9. tiếp cận người sử dụng lao động để thực hiện các nhiệm vụ đại diện của tổ chức đại diện người lao động tại cơ sở\n  10. tổ chức đại diện người lao động tại cơ sở\n[cum 4, cum_khac] có thể cử người\n  1. có khả năng lao động đều\n  2. có thể ủy quyền cho một người lao động trong nhóm để giao kết hợp đồng lao động\n  3. người được ủy quyền\n  4. có thể thỏa thuận\n  5. người từ\n  6. có đủ sức khỏe\n  7. sử dụng từ 10 người lao động trở lên\n  8. có thể xây dựng thỏa ước lao động tập thể doanh nghiệp\n[cum 5, cum_khac] của cơ quan, tổ chức mình hoặc cử người khác\n  1. cơ quan tổ chức cá nhân khác\n  2. cơ quan tổ chức cá nhân\n  3. của cơ quan nhà nước có thẩm quyền\n  4. sự hỗ trợ của cơ quan nhà nước có thẩm quyền\n  5. thành lập ở các cơ quan tổ chức đơn vị doanh nghiệp\n  6. tố cáo với cơ quan có thẩm quyền nếu\n  7. đại diện ủy ban nhân dân cấp tỉnh\n  8. người sử dụng lao động hoặc tổ chức đại diện của người lao động tại đó đề nghị cơ quan nhà nước có thẩm quyền quyết định\n[cum 6, cum_khac] đáp ứng đầy đủ các tiêu chuẩn đối với trọng tài viên lao động theo quy định\n  1. các chế độ khuyến khích đối với người lao động\n  2. tổ chức đại diện người lao động có quyền yêu cầu thương lượng tập thể đồng ý\n  3. thực hiện đầy đủ thỏa ước lao động tập thể đang có hiệu lực\n  4. thực hiện đầy đủ thỏa thuận đã giao kết trong hợp đồng lao động\n  5. điều kiện phương tiện hoạt động của tổ chức đại diện người lao động\n  6. quy định của người sử dụng lao động\n  7. do người sử dụng lao động quyết định\n  8. tiến hành thủ tục giải quyết tranh chấp lao động theo quy định của bộ luật này\n",
+ "model": "deepseek-v4.1-flash",
+ "request_id": "req_8249bd5ce1b23e7c24919949",
+ "output": {
+  "chon": [
+   0,
+   0,
+   1,
+   0,
+   0,
+   0
+  ]
+ },
+ "usage": {
+  "input_tokens": 1489,
+  "output_tokens": 17,
+  "cost_vnd": 155.34
+ },
+ "boc_rao": false,
+ "khoi_phan_hoi": {
+  "khoi": [
+   {
+    "type": "text",
+    "ky_tu": 22
+   }
+  ],
+  "usage_khac": {
+   "cache_creation_input_tokens": 1664,
+   "cache_read_input_tokens": 256
+  }
+ },
+ "temperature": 0
+}

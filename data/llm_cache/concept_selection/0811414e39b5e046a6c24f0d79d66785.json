@@ -1,0 +1,39 @@
+{
+ "task": "concept_selection",
+ "prompt_version": "chon-khai-niem-2",
+ "role": "api",
+ "requested_model": "deepseek-v4.1-flash",
+ "created": "2026-11-30T18:02:51+00:00",
+ "system": "Bạn gắn các cụm chữ của một đơn vị luật tiếng Việt vào khái niệm đã có.\n\nĐầu vào gồm chữ của đơn vị rồi một danh sách CỤM, mỗi cụm có các ỨNG VIÊN đánh số từ 1.\nVới mỗi cụm, chọn số thứ tự của ứng viên mang ĐÚNG NGHĨA với cụm trong đơn vị này, hoặc 0 nếu không ứng viên nào đúng nghĩa.\nĐÚNG NGHĨA là cụm và ứng viên cùng chỉ MỘT thứ, thay chỗ cho nhau mà câu luật không đổi nghĩa. Ứng viên rộng hơn, hẹp hơn, chỉ là một phần, hoặc chỉ có liên quan thì chọn 0.\nVí dụ chọn 0: cụm \"có mặt tại nơi làm việc\", ứng viên \"làm việc\" (hẹp hơn). Cụm \"năng suất lao động\", ứng viên \"nâng cao năng suất lao động\" (một bên là đại lượng, một bên là hành động).\nVí dụ chọn: cụm \"người lao động\", ứng viên \"người lao động là\" (cùng một thứ).\nChỉ dựa vào chữ được đưa. Cùng chữ nhưng khác nghĩa thì chọn 0. Đừng chọn ứng viên chỉ vì chung vài chữ.\n\nĐầu ra: chỉ một đối tượng JSON, không chữ nào khác: {\"chon\":[<số cho cụm 1>, <số cho cụm 2>, ...]}\nSố phần tử đúng bằng số cụm.\n",
+ "user": "[don_vi] Khi hết thời gian quy định tại khoản 4 Điều 122 của Bộ luật này, nếu hết thời hiệu hoặc còn thời hiệu nhưng không đủ 60 ngày thì được kéo dài thời hiệu để xử lý kỷ luật lao động nhưng không quá 60 ngày kể từ ngày hết thời gian nêu trên.\n[cum 1, dai_luong] thời hiệu\n  1. thời gian\n  2. vô hiệu\n  3. hết hiệu lực\n  4. làm thêm giờ\n  5. thời giờ làm việc thời giờ nghỉ ngơi\n  6. thời giờ làm việc bình thường\n  7. thời hạn cam kết\n  8. có hiệu lực\n[cum 2, cum_khac] Khi hết thời gian quy định tại khoản 4 Điều 122 của Bộ luật này\n  1. có vụ việc quy định tại điểm a khoản 1 điều 36 các điều 42 44 93 104 118 và khoản 1 điều 128 của bộ luật này\n  2. theo quy định tại khoản 1 điều 113 của bộ luật này\n  3. chưa hết thời hạn quy định tại khoản 2 điều 70 của bộ luật này nhưng\n  4. làm thêm giờ theo quy định của bộ luật này\n  5. đã hết thời hạn quy định tại khoản 2 điều 70 của bộ luật này mà các bên không đạt được thỏa thuận\n  6. theo quy định tại điều 107 của bộ luật này\n  7. đủ các điều kiện theo quy định của bộ luật này\n  8. theo quy định tại khoản 1 điều này\n[cum 3, cum_khac] nếu hết thời hiệu hoặc còn thời hiệu nhưng không đủ 60 ngày thì\n  1. cứ đủ 05 năm\n  2. đã hết thời hạn quy định tại khoản 2 điều 70 của bộ luật này mà các bên không đạt được thỏa thuận\n  3. trước ít\n  4. không được trả đủ lương hoặc trả lương không đúng thời hạn\n  5. ít nhất 30 ngày\n  6. ít nhất 45 ngày\n  7. trước khi hết thời hạn báo trước\n  8. làm việc không trọn thời gian\n[cum 4, cum_khac] được kéo dài\n  1. thỏa thuận kéo dài\n  2. có thể thương lượng để kéo dài thời\n  3. thời gian\n  4. thời hạn tập nghề\n  5. không phải kéo dài thời giờ làm việc bình thường\n[cum 5, cum_khac] để xử lý kỷ luật lao động\n  1. xử lý kỷ luật lao động đối với người lao động vi phạm kỷ luật lao động\n  2. lao động của người lao động thuê lại để xem xét xử lý kỷ luật lao động\n  3. khen thưởng và xử lý vi phạm kỷ luật lao động\n  4. người lao động bị xử lý kỷ luật sa thải\n  5. thực hiện nội quy lao động\n  6. quản lý lao động đúng pháp luật\n  7. khi hợp đồng lao động chấm dứt theo quy định của bộ luật này\n  8. trong khi đang giải quyết tranh chấp lao động\n",
+ "model": "deepseek-v4.1-flash",
+ "request_id": "req_321fb54b36ee9d024bdd13e6",
+ "output": {
+  "chon": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ]
+ },
+ "usage": {
+  "input_tokens": 1046,
+  "output_tokens": 15,
+  "cost_vnd": 154.92
+ },
+ "boc_rao": false,
+ "khoi_phan_hoi": {
+  "khoi": [
+   {
+    "type": "text",
+    "ky_tu": 20
+   }
+  ],
+  "usage_khac": {
+   "cache_creation_input_tokens": 1024,
+   "cache_read_input_tokens": 256
+  }
+ },
+ "temperature": 0
+}

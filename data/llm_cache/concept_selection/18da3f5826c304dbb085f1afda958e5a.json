@@ -1,0 +1,35 @@
+{
+ "task": "concept_selection",
+ "prompt_version": "chon-khai-niem-2",
+ "role": "api",
+ "requested_model": "deepseek-v4.1-flash",
+ "created": "2026-11-30T18:05:16+00:00",
+ "system": "Bạn gắn các cụm chữ của một đơn vị luật tiếng Việt vào khái niệm đã có.\n\nĐầu vào gồm chữ của đơn vị rồi một danh sách CỤM, mỗi cụm có các ỨNG VIÊN đánh số từ 1.\nVới mỗi cụm, chọn số thứ tự của ứng viên mang ĐÚNG NGHĨA với cụm trong đơn vị này, hoặc 0 nếu không ứng viên nào đúng nghĩa.\nĐÚNG NGHĨA là cụm và ứng viên cùng chỉ MỘT thứ, thay chỗ cho nhau mà câu luật không đổi nghĩa. Ứng viên rộng hơn, hẹp hơn, chỉ là một phần, hoặc chỉ có liên quan thì chọn 0.\nVí dụ chọn 0: cụm \"có mặt tại nơi làm việc\", ứng viên \"làm việc\" (hẹp hơn). Cụm \"năng suất lao động\", ứng viên \"nâng cao năng suất lao động\" (một bên là đại lượng, một bên là hành động).\nVí dụ chọn: cụm \"người lao động\", ứng viên \"người lao động là\" (cùng một thứ).\nChỉ dựa vào chữ được đưa. Cùng chữ nhưng khác nghĩa thì chọn 0. Đừng chọn ứng viên chỉ vì chung vài chữ.\n\nĐầu ra: chỉ một đối tượng JSON, không chữ nào khác: {\"chon\":[<số cho cụm 1>, <số cho cụm 2>, ...]}\nSố phần tử đúng bằng số cụm.\n",
+ "user": "[don_vi] Ngược đãi, quấy rối tình dục, cưỡng bức lao động, dùng vũ lực đối với lao động là người giúp việc gia đình.\n[cum 1, hanh_vi] Ngược đãi, quấy rối tình dục, cưỡng bức lao động, dùng vũ lực đối với lao động là người giúp việc gia đình\n  1. ngược đãi người lao động cưỡng bức lao động\n  2. quấy rối tình dục tại nơi làm việc\n  3. trình tự thủ tục xử lý hành vi quấy rối tình dục tại nơi làm việc\n  4. không bị phân biệt đối xử cưỡng bức lao động quấy rối tình dục tại nơi làm việc\n  5. bị người sử dụng lao động ngược đãi đánh đập hoặc có lời nói hành vi nhục mạ hành vi làm ảnh hưởng đến sức khỏe nhân phẩm danh dự bị cưỡng bức lao động\n  6. phòng chống bạo lực và quấy rối tình dục tại nơi làm việc\n  7. trang bị bảo hộ lao động cho người lao động\n  8. làm công việc phù hợp với sức khỏe để bảo đảm sự phát triển thể lực trí lực nhân cách\n",
+ "model": "deepseek-v4.1-flash",
+ "request_id": "req_b563b2ba80f29d41958961f9",
+ "output": {
+  "chon": [
+   0
+  ]
+ },
+ "usage": {
+  "input_tokens": 633,
+  "output_tokens": 7,
+  "cost_vnd": 154.6
+ },
+ "boc_rao": false,
+ "khoi_phan_hoi": {
+  "khoi": [
+   {
+    "type": "text",
+    "ky_tu": 12
+   }
+  ],
+  "usage_khac": {
+   "cache_creation_input_tokens": 512,
+   "cache_read_input_tokens": 256
+  }
+ },
+ "temperature": 0
+}

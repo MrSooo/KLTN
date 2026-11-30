@@ -1,0 +1,36 @@
+{
+ "task": "concept_selection",
+ "prompt_version": "chon-khai-niem-2",
+ "role": "api",
+ "requested_model": "deepseek-v4.1-flash",
+ "created": "2026-11-30T17:56:24+00:00",
+ "system": "Bạn gắn các cụm chữ của một đơn vị luật tiếng Việt vào khái niệm đã có.\n\nĐầu vào gồm chữ của đơn vị rồi một danh sách CỤM, mỗi cụm có các ỨNG VIÊN đánh số từ 1.\nVới mỗi cụm, chọn số thứ tự của ứng viên mang ĐÚNG NGHĨA với cụm trong đơn vị này, hoặc 0 nếu không ứng viên nào đúng nghĩa.\nĐÚNG NGHĨA là cụm và ứng viên cùng chỉ MỘT thứ, thay chỗ cho nhau mà câu luật không đổi nghĩa. Ứng viên rộng hơn, hẹp hơn, chỉ là một phần, hoặc chỉ có liên quan thì chọn 0.\nVí dụ chọn 0: cụm \"có mặt tại nơi làm việc\", ứng viên \"làm việc\" (hẹp hơn). Cụm \"năng suất lao động\", ứng viên \"nâng cao năng suất lao động\" (một bên là đại lượng, một bên là hành động).\nVí dụ chọn: cụm \"người lao động\", ứng viên \"người lao động là\" (cùng một thứ).\nChỉ dựa vào chữ được đưa. Cùng chữ nhưng khác nghĩa thì chọn 0. Đừng chọn ứng viên chỉ vì chung vài chữ.\n\nĐầu ra: chỉ một đối tượng JSON, không chữ nào khác: {\"chon\":[<số cho cụm 1>, <số cho cụm 2>, ...]}\nSố phần tử đúng bằng số cụm.\n",
+ "user": "[don_vi] Khi hợp đồng lao động quy định tại điểm b khoản 1 Điều này hết hạn mà người lao động vẫn tiếp tục làm việc thì thực hiện như sau:\n[cum 1, cum_khac] Khi hợp đồng lao động quy định tại điểm b khoản 1 Điều này hết hạn\n  1. đơn phương chấm dứt hợp đồng lao động\n  2. áp dụng một số quy định của bộ luật này đối với người làm việc không có quan hệ lao động\n  3. thực hiện hợp đồng lao động thỏa ước lao động tập thể và thỏa thuận hợp pháp khác\n  4. đa dạng các hình thức kết nối cung cầu lao động\n  5. có khả năng lao động đều\n  6. quan hệ lao động bao\n  7. sử dụng lao động chưa thành niên trái pháp luật\n  8. khuyến khích những thỏa thuận bảo đảm cho người lao động có điều kiện thuận lợi hơn so với quy định của pháp luật về lao động\n[cum 2, cum_khac] người lao động vẫn tiếp tục làm\n  1. người lao động\n  2. người sử dụng lao động\n  3. có khả năng lao động đều\n  4. làm việc cho bất kỳ người sử dụng lao động nào\n  5. người sử dụng lao động là cá nhân\n  6. nhà nước người sử dụng lao động và xã hội\n  7. tổ chức đại diện người lao động\n  8. yêu cầu tổ chức đại diện người lao động thương lượng với mục đích ký kết thỏa ước lao động tập thể\n[cum 3, cum_khac] thực hiện như sau\n  1. thực hiện hợp đồng lao động thỏa ước lao động tập thể và thỏa thuận hợp pháp khác\n  2. nguyên tắc tự nguyện\n  3. trực tiếp hoặc thông qua tổ chức dịch vụ việc làm\n  4. thiết lập cơ chế và thực hiện đối thoại trao đổi với người lao động và tổ chức đại diện người lao động thực hiện quy chế dân chủ ở cơ sở tại nơi làm việc\n  5. khen thưởng và xử lý vi phạm kỷ luật lao động\n  6. làm việc\n",
+ "model": "deepseek-v4.1-flash",
+ "request_id": "req_a25c94083dfadf7f38790cc8",
+ "output": {
+  "chon": [
+   0,
+   0,
+   0
+  ]
+ },
+ "usage": {
+  "input_tokens": 875,
+  "output_tokens": 11,
+  "cost_vnd": 154.62
+ },
+ "boc_rao": false,
+ "khoi_phan_hoi": {
+  "khoi": [
+   {
+    "type": "text",
+    "ky_tu": 16
+   }
+  ],
+  "usage_khac": {
+   "cache_creation_input_tokens": 1024
+  }
+ },
+ "temperature": 0
+}

@@ -1,0 +1,39 @@
+{
+ "task": "concept_selection",
+ "prompt_version": "chon-khai-niem-2",
+ "role": "api",
+ "requested_model": "deepseek-v4.1-flash",
+ "created": "2026-11-30T18:02:38+00:00",
+ "system": "Bạn gắn các cụm chữ của một đơn vị luật tiếng Việt vào khái niệm đã có.\n\nĐầu vào gồm chữ của đơn vị rồi một danh sách CỤM, mỗi cụm có các ỨNG VIÊN đánh số từ 1.\nVới mỗi cụm, chọn số thứ tự của ứng viên mang ĐÚNG NGHĨA với cụm trong đơn vị này, hoặc 0 nếu không ứng viên nào đúng nghĩa.\nĐÚNG NGHĨA là cụm và ứng viên cùng chỉ MỘT thứ, thay chỗ cho nhau mà câu luật không đổi nghĩa. Ứng viên rộng hơn, hẹp hơn, chỉ là một phần, hoặc chỉ có liên quan thì chọn 0.\nVí dụ chọn 0: cụm \"có mặt tại nơi làm việc\", ứng viên \"làm việc\" (hẹp hơn). Cụm \"năng suất lao động\", ứng viên \"nâng cao năng suất lao động\" (một bên là đại lượng, một bên là hành động).\nVí dụ chọn: cụm \"người lao động\", ứng viên \"người lao động là\" (cùng một thứ).\nChỉ dựa vào chữ được đưa. Cùng chữ nhưng khác nghĩa thì chọn 0. Đừng chọn ứng viên chỉ vì chung vài chữ.\n\nĐầu ra: chỉ một đối tượng JSON, không chữ nào khác: {\"chon\":[<số cho cụm 1>, <số cho cụm 2>, ...]}\nSố phần tử đúng bằng số cụm.\n",
+ "user": "[don_vi] Người lao động phải có mặt và có quyền tự bào chữa, nhờ luật sư hoặc tổ chức đại diện người lao động bào chữa; trường hợp là người chưa đủ 15 tuổi thì phải có sự tham gia của người đại diện theo pháp luật;\n[cum 1, hanh_vi] phải có\n  1. là\n  2. không\n  3. có việc làm\n  4. cũ\n  5. có hiệu lực\n  6. không tính\n  7. có thể thỏa thuận\n  8. trước ít\n[cum 2, hanh_vi] mặt và\n  1. có mặt tại nơi làm việc\n  2. một bên\n  3. các bên\n  4. mọi người\n  5. ngày\n  6. trước khi\n  7. nội dung\n  8. là\n[cum 3, hanh_vi] quyền tự bào chữa, nhờ luật sư hoặc tổ chức đại diện người lao động bào chữa\n  1. quyền đơn phương chấm dứt hợp đồng lao động\n  2. quyền yêu cầu giải quyết tranh chấp lao động tập thể\n  3. đại diện bên người lao động\n  4. quyền tuyên bố hợp đồng lao động vô hiệu\n  5. khi hợp đồng lao động chấm dứt theo quy định của bộ luật này\n  6. tổ chức đại diện người lao động có quyền yêu cầu thương lượng tập thể đồng ý\n  7. thỏa ước lao động tập thể được ký kết bởi đại diện hợp pháp của các bên thương lượng\n  8. quyền tuyên bố\n[cum 4, hanh_vi] phải có sự tham gia của\n  1. tham gia cùng\n  2. việc chủ động hỗ trợ của\n  3. có thể thỏa thuận\n  4. công đoàn tham\n  5. các bên thương lượng tập thể có nhiều doanh nghiệp tham gia có\n  6. thể tham gia thương lượng tập thể\n  7. có hiệu lực\n  8. có năng lực hành vi dân sự đầy đủ\n[cum 5, dieu_kien] trường hợp là người chưa đủ 15 tuổi thì\n  1. người chưa đủ 15 tuổi\n  2. đủ 15 tuổi đến chưa đủ 18 tuổi\n  3. từ đủ 18 tuổi\n  4. đủ 14 tuổi\n  5. từ đủ 18 tuổi trở lên\n  6. trường hợp không có yêu cầu\n  7. đủ 14 tuổi trở lên\n  8. trường hợp\n",
+ "model": "deepseek-v4.1-flash",
+ "request_id": "req_9a8f830a824dee2e054e1a23",
+ "output": {
+  "chon": [
+   0,
+   0,
+   0,
+   0,
+   1
+  ]
+ },
+ "usage": {
+  "input_tokens": 865,
+  "output_tokens": 15,
+  "cost_vnd": 154.74
+ },
+ "boc_rao": false,
+ "khoi_phan_hoi": {
+  "khoi": [
+   {
+    "type": "text",
+    "ky_tu": 20
+   }
+  ],
+  "usage_khac": {
+   "cache_creation_input_tokens": 896,
+   "cache_read_input_tokens": 256
+  }
+ },
+ "temperature": 0
+}

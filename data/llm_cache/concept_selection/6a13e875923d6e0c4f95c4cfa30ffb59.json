@@ -1,0 +1,36 @@
+{
+ "task": "concept_selection",
+ "prompt_version": "chon-khai-niem-2",
+ "role": "api",
+ "requested_model": "deepseek-v4.1-flash",
+ "created": "2026-11-30T18:00:31+00:00",
+ "system": "Bạn gắn các cụm chữ của một đơn vị luật tiếng Việt vào khái niệm đã có.\n\nĐầu vào gồm chữ của đơn vị rồi một danh sách CỤM, mỗi cụm có các ỨNG VIÊN đánh số từ 1.\nVới mỗi cụm, chọn số thứ tự của ứng viên mang ĐÚNG NGHĨA với cụm trong đơn vị này, hoặc 0 nếu không ứng viên nào đúng nghĩa.\nĐÚNG NGHĨA là cụm và ứng viên cùng chỉ MỘT thứ, thay chỗ cho nhau mà câu luật không đổi nghĩa. Ứng viên rộng hơn, hẹp hơn, chỉ là một phần, hoặc chỉ có liên quan thì chọn 0.\nVí dụ chọn 0: cụm \"có mặt tại nơi làm việc\", ứng viên \"làm việc\" (hẹp hơn). Cụm \"năng suất lao động\", ứng viên \"nâng cao năng suất lao động\" (một bên là đại lượng, một bên là hành động).\nVí dụ chọn: cụm \"người lao động\", ứng viên \"người lao động là\" (cùng một thứ).\nChỉ dựa vào chữ được đưa. Cùng chữ nhưng khác nghĩa thì chọn 0. Đừng chọn ứng viên chỉ vì chung vài chữ.\n\nĐầu ra: chỉ một đối tượng JSON, không chữ nào khác: {\"chon\":[<số cho cụm 1>, <số cho cụm 2>, ...]}\nSố phần tử đúng bằng số cụm.\n",
+ "user": "[don_vi] Thỏa ước lao động tập thể được ký kết bởi đại diện hợp pháp của các bên thương lượng. Trường hợp thỏa ước lao động tập thể có nhiều doanh nghiệp được tiến hành thông qua Hội đồng thương lượng tập thể thì được ký kết bởi Chủ tịch Hội đồng thương lượng tập thể và đại diện hợp pháp của các bên thương lượng.\n[cum 1, cum_khac] Thỏa ước lao động tập thể được ký kết bởi đại diện hợp pháp của các bên thương lượng\n  1. thỏa ước lao động tập thể có nhiều doanh nghiệp tham gia được ký kết\n  2. giải quyết theo thỏa ước lao động tập thể đang áp dụng\n  3. thực hiện hợp đồng lao động thỏa ước lao động tập thể và thỏa thuận hợp pháp khác\n  4. trường hợp không có thỏa ước lao động tập thể thì thực hiện theo quy định của pháp luật\n  5. việc thực hiện hợp đồng lao động thỏa ước lao động tập thể nội quy lao động quy chế và cam kết thỏa thuận khác tại nơi làm việc\n  6. khi hợp đồng lao động chấm dứt theo quy định của bộ luật này\n  7. yêu cầu tổ chức đại diện người lao động thương lượng với mục đích ký kết thỏa ước lao động tập thể\n  8. đơn phương chấm dứt hợp đồng lao động\n[cum 2, cum_khac] Trường hợp thỏa ước lao động tập thể có nhiều doanh nghiệp được tiến hành thông qua Hội đồng thương lượng tập thể thì được ký kết bởi Chủ tịch Hội đồng thương lượng tập thể và đại diện hợp pháp của các bên thương lượng\n  1. trường hợp thương lượng tập thể có nhiều doanh nghiệp tham gia thì đại diện thương lượng do các bên thương lượng quyết định trên cơ sở tự nguyện thỏa thuận\n  2. hội đồng thương lượng tập thể\n  3. bao gồm cả việc thỏa thuận tiến hành thương lượng tập thể thông qua hội đồng thương lượng tập thể quy định tại điều 73 của bộ luật này\n  4. thỏa ước lao động tập thể có nhiều doanh nghiệp tham gia được ký kết\n  5. ủy ban nhân dân cấp tỉnh quyết định thành lập hội đồng thương lượng tập thể để tổ chức việc thương lượng tập thể\n  6. thành lập hội đồng thương lượng tập thể\n  7. thương lượng tập thể có nhiều doanh nghiệp tham gia\n  8. lập hội đồng thương lượng tập thể để tiến hành thương lượng tập\n  9. thương lượng tập thể\n  10. các bên thương lượng tập thể có nhiều doanh nghiệp tham gia có\n",
+ "model": "deepseek-v4.1-flash",
+ "request_id": "req_c63dbec6708fb6389084f286",
+ "output": {
+  "chon": [
+   0,
+   0
+  ]
+ },
+ "usage": {
+  "input_tokens": 1066,
+  "output_tokens": 9,
+  "cost_vnd": 154.74
+ },
+ "boc_rao": false,
+ "khoi_phan_hoi": {
+  "khoi": [
+   {
+    "type": "text",
+    "ky_tu": 14
+   }
+  ],
+  "usage_khac": {
+   "cache_creation_input_tokens": 896,
+   "cache_read_input_tokens": 256
+  }
+ },
+ "temperature": 0
+}

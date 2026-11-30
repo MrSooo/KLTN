@@ -1,0 +1,36 @@
+{
+ "task": "concept_selection",
+ "prompt_version": "chon-khai-niem-2",
+ "role": "api",
+ "requested_model": "deepseek-v4.1-flash",
+ "created": "2026-11-30T18:04:17+00:00",
+ "system": "Bạn gắn các cụm chữ của một đơn vị luật tiếng Việt vào khái niệm đã có.\n\nĐầu vào gồm chữ của đơn vị rồi một danh sách CỤM, mỗi cụm có các ỨNG VIÊN đánh số từ 1.\nVới mỗi cụm, chọn số thứ tự của ứng viên mang ĐÚNG NGHĨA với cụm trong đơn vị này, hoặc 0 nếu không ứng viên nào đúng nghĩa.\nĐÚNG NGHĨA là cụm và ứng viên cùng chỉ MỘT thứ, thay chỗ cho nhau mà câu luật không đổi nghĩa. Ứng viên rộng hơn, hẹp hơn, chỉ là một phần, hoặc chỉ có liên quan thì chọn 0.\nVí dụ chọn 0: cụm \"có mặt tại nơi làm việc\", ứng viên \"làm việc\" (hẹp hơn). Cụm \"năng suất lao động\", ứng viên \"nâng cao năng suất lao động\" (một bên là đại lượng, một bên là hành động).\nVí dụ chọn: cụm \"người lao động\", ứng viên \"người lao động là\" (cùng một thứ).\nChỉ dựa vào chữ được đưa. Cùng chữ nhưng khác nghĩa thì chọn 0. Đừng chọn ứng viên chỉ vì chung vài chữ.\n\nĐầu ra: chỉ một đối tượng JSON, không chữ nào khác: {\"chon\":[<số cho cụm 1>, <số cho cụm 2>, ...]}\nSố phần tử đúng bằng số cụm.\n",
+ "user": "[don_vi] Người lao động cao tuổi có quyền thỏa thuận với người sử dụng lao động về việc rút ngắn thời giờ làm việc hằng ngày hoặc áp dụng chế độ làm việc không trọn thời gian.\n[cum 1, chu_the] Người lao động cao tuổi\n  1. người lao động từ đủ 18 tuổi trở lên\n  2. nhóm người lao động từ đủ 18 tuổi trở lên\n  3. người lao động\n  4. độ tuổi lao động tối thiểu của người lao động\n  5. cấm sử dụng người lao động từ đủ 15 tuổi đến chưa đủ 18 tuổi\n  6. đối với người lao động\n  7. người lao động làm việc chưa đủ 12 tháng\n  8. người lao động đang nghỉ hằng năm\n  9. bảo vệ lao động nữ lao động là người khuyết tật người lao động cao tuổi lao động chưa thành niên\n[cum 2, hanh_vi] có quyền thỏa thuận với người sử dụng lao động về việc rút ngắn thời giờ làm việc hằng ngày hoặc áp dụng chế độ làm việc không trọn thời gian\n  1. người lao động làm việc không trọn thời gian\n  2. không được sử dụng người lao động làm việc ban đêm làm thêm giờ và đi công tác xa\n  3. thỏa thuận với người lao động thuê lại về làm việc vào ban đêm\n  4. làm việc không trọn thời gian\n  5. thời gian tạm hoãn do người lao động thỏa thuận với người sử dụng lao động nhưng tối thiểu phải bằng thời gian do cơ sở khám bệnh chữa bệnh có thẩm quyền chỉ định tạm nghỉ\n  6. sử dụng người lao động làm thêm giờ\n  7. cấm sử dụng người lao động từ đủ 15 tuổi đến chưa đủ 18 tuổi\n  8. làm việc cho bất kỳ người sử dụng lao động nào\n",
+ "model": "deepseek-v4.1-flash",
+ "request_id": "req_ee1ebd1cf8d129cdcde9d91e",
+ "output": {
+  "chon": [
+   3,
+   0
+  ]
+ },
+ "usage": {
+  "input_tokens": 813,
+  "output_tokens": 9,
+  "cost_vnd": 154.6
+ },
+ "boc_rao": false,
+ "khoi_phan_hoi": {
+  "khoi": [
+   {
+    "type": "text",
+    "ky_tu": 14
+   }
+  ],
+  "usage_khac": {
+   "cache_creation_input_tokens": 768,
+   "cache_read_input_tokens": 256
+  }
+ },
+ "temperature": 0
+}

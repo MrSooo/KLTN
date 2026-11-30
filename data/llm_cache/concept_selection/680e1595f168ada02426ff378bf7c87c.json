@@ -1,0 +1,39 @@
+{
+ "task": "concept_selection",
+ "prompt_version": "chon-khai-niem-2",
+ "role": "api",
+ "requested_model": "deepseek-v4.1-flash",
+ "created": "2026-11-30T18:01:09+00:00",
+ "system": "Bạn gắn các cụm chữ của một đơn vị luật tiếng Việt vào khái niệm đã có.\n\nĐầu vào gồm chữ của đơn vị rồi một danh sách CỤM, mỗi cụm có các ỨNG VIÊN đánh số từ 1.\nVới mỗi cụm, chọn số thứ tự của ứng viên mang ĐÚNG NGHĨA với cụm trong đơn vị này, hoặc 0 nếu không ứng viên nào đúng nghĩa.\nĐÚNG NGHĨA là cụm và ứng viên cùng chỉ MỘT thứ, thay chỗ cho nhau mà câu luật không đổi nghĩa. Ứng viên rộng hơn, hẹp hơn, chỉ là một phần, hoặc chỉ có liên quan thì chọn 0.\nVí dụ chọn 0: cụm \"có mặt tại nơi làm việc\", ứng viên \"làm việc\" (hẹp hơn). Cụm \"năng suất lao động\", ứng viên \"nâng cao năng suất lao động\" (một bên là đại lượng, một bên là hành động).\nVí dụ chọn: cụm \"người lao động\", ứng viên \"người lao động là\" (cùng một thứ).\nChỉ dựa vào chữ được đưa. Cùng chữ nhưng khác nghĩa thì chọn 0. Đừng chọn ứng viên chỉ vì chung vài chữ.\n\nĐầu ra: chỉ một đối tượng JSON, không chữ nào khác: {\"chon\":[<số cho cụm 1>, <số cho cụm 2>, ...]}\nSố phần tử đúng bằng số cụm.\n",
+ "user": "[don_vi] Mức lao động phải là mức trung bình bảo đảm số đông người lao động thực hiện được mà không phải kéo dài thời giờ làm việc bình thường và phải được áp dụng thử trước khi ban hành chính thức.\n[cum 1, cum_khac] Mức lao động\n  1. mức lao động và thời giờ làm việc\n  2. người lao động\n  3. nội quy lao động\n  4. đối với người lao động\n  5. cưỡng bức lao động\n  6. hợp đồng lao động\n  7. nâng cao năng suất lao động\n  8. giá trị như hợp đồng lao động\n[cum 2, cum_khac] phải là\n  1. không\n  2. làm việc\n  3. là cá nhân\n  4. cũ\n  5. một bên\n  6. hai bên\n  7. vi\n  8. bằng\n[cum 3, cum_khac] mức trung bình bảo đảm số đông người lao động thực hiện được mà\n  1. bảo đảm việc làm đối với người lao động\n  2. đối với người lao động\n  3. thông báo kết quả thử việc cho người lao động\n  4. người sử dụng lao động trả lương\n  5. thêm cho người lao động nhưng\n  6. đạt tỷ lệ thành viên tối thiểu trên tổng số người lao động trong doanh nghiệp\n  7. tại cơ sở công bố rộng rãi công khai biên bản thương lượng tập thể đến toàn bộ người lao động\n  8. trang bị bảo hộ lao động cho người lao động\n[cum 4, cum_khac] không phải kéo dài thời giờ làm việc bình thường và\n  1. làm việc không trọn thời gian\n  2. người lao động làm việc không trọn thời gian\n  3. không phải bồi thường\n  4. không quá 06 ngày làm việc\n  5. có thể thương lượng để kéo dài thời\n  6. thời giờ làm việc thời giờ nghỉ ngơi\n  7. không được trả đủ lương hoặc trả lương không đúng thời hạn\n  8. tính là thời gian làm việc có hưởng lương\n[cum 5, cum_khac] phải được áp dụng thử trước khi ban hành chính thức\n  1. chỉ được thử việc một lần\n  2. việc giao kết hợp đồng thử việc\n  3. thỏa thuận về thử việc bằng\n  4. không áp dụng thử việc\n  5. thực hiện như sau\n  6. thực hiện phương án sử dụng lao động đã được thông qua\n  7. trước khi nhận người lao động vào làm việc\n  8. thời hạn báo trước được thực hiện\n",
+ "model": "deepseek-v4.1-flash",
+ "request_id": "req_d610ed6fa36d2e13e2ef39a8",
+ "output": {
+  "chon": [
+   1,
+   0,
+   0,
+   0,
+   0
+  ]
+ },
+ "usage": {
+  "input_tokens": 954,
+  "output_tokens": 15,
+  "cost_vnd": 154.78
+ },
+ "boc_rao": false,
+ "khoi_phan_hoi": {
+  "khoi": [
+   {
+    "type": "text",
+    "ky_tu": 20
+   }
+  ],
+  "usage_khac": {
+   "cache_creation_input_tokens": 896,
+   "cache_read_input_tokens": 256
+  }
+ },
+ "temperature": 0
+}

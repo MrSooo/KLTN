@@ -1,0 +1,38 @@
+{
+ "task": "concept_selection",
+ "prompt_version": "chon-khai-niem-2",
+ "role": "api",
+ "requested_model": "deepseek-v4.1-flash",
+ "created": "2026-11-30T18:06:32+00:00",
+ "system": "Bạn gắn các cụm chữ của một đơn vị luật tiếng Việt vào khái niệm đã có.\n\nĐầu vào gồm chữ của đơn vị rồi một danh sách CỤM, mỗi cụm có các ỨNG VIÊN đánh số từ 1.\nVới mỗi cụm, chọn số thứ tự của ứng viên mang ĐÚNG NGHĨA với cụm trong đơn vị này, hoặc 0 nếu không ứng viên nào đúng nghĩa.\nĐÚNG NGHĨA là cụm và ứng viên cùng chỉ MỘT thứ, thay chỗ cho nhau mà câu luật không đổi nghĩa. Ứng viên rộng hơn, hẹp hơn, chỉ là một phần, hoặc chỉ có liên quan thì chọn 0.\nVí dụ chọn 0: cụm \"có mặt tại nơi làm việc\", ứng viên \"làm việc\" (hẹp hơn). Cụm \"năng suất lao động\", ứng viên \"nâng cao năng suất lao động\" (một bên là đại lượng, một bên là hành động).\nVí dụ chọn: cụm \"người lao động\", ứng viên \"người lao động là\" (cùng một thứ).\nChỉ dựa vào chữ được đưa. Cùng chữ nhưng khác nghĩa thì chọn 0. Đừng chọn ứng viên chỉ vì chung vài chữ.\n\nĐầu ra: chỉ một đối tượng JSON, không chữ nào khác: {\"chon\":[<số cho cụm 1>, <số cho cụm 2>, ...]}\nSố phần tử đúng bằng số cụm.\n",
+ "user": "[don_vi] Việc giải quyết tranh chấp lao động do cơ quan, tổ chức, cá nhân có thẩm quyền giải quyết tranh chấp lao động tiến hành sau khi có yêu cầu của bên tranh chấp hoặc theo đề nghị của cơ quan, tổ chức, cá nhân có thẩm quyền và được các bên tranh chấp đồng ý.\n[cum 1, cum_khac] Việc giải quyết tranh chấp lao động\n  1. tham gia giải quyết tranh chấp lao động đình công\n  2. trong khi đang giải quyết tranh chấp lao động\n  3. quyền yêu cầu giải quyết tranh chấp lao động tập thể\n  4. cơ chế phương thức phòng ngừa giải quyết tranh chấp lao động\n  5. tiến hành thủ tục giải quyết tranh chấp lao động theo quy định của bộ luật này\n  6. kỷ luật lao động\n  7. xử lý kỷ luật lao động\n  8. để xử lý kỷ luật lao động\n  9. để thay thế người lao động đang trong thời gian thực hiện quyền đình công giải quyết tranh chấp lao động\n  10. tranh chấp lao động cá nhân khi\n  11. yêu cầu cơ quan nhà nước có thẩm quyền giải quyết tranh chấp theo\n[cum 2, cum_khac] do cơ quan, tổ chức, cá nhân có thẩm quyền giải quyết tranh chấp lao động tiến hành\n  1. của cơ quan nhà nước có thẩm quyền\n  2. cơ quan tổ chức cá nhân\n  3. yêu cầu cơ quan nhà nước có thẩm quyền giải quyết tranh chấp theo\n  4. tiến hành thủ tục giải quyết tranh chấp lao động theo quy định của bộ luật này\n  5. quyền yêu cầu giải quyết tranh chấp lao động tập thể\n  6. tham gia giải quyết tranh chấp lao động đình công\n  7. người có thẩm quyền xử lý kỷ luật lao động\n  8. cơ quan tổ chức cá nhân khác\n[cum 3, cum_khac] sau khi có yêu cầu của bên tranh chấp hoặc theo đề nghị của cơ quan, tổ chức, cá nhân có thẩm quyền và\n  1. xuất trình khi cơ quan nhà nước có thẩm quyền yêu cầu\n  2. người sử dụng lao động hoặc tổ chức đại diện của người lao động tại đó đề nghị cơ quan nhà nước có thẩm quyền quyết định\n  3. có quyền yêu cầu thi hành đúng thỏa ước lao động tập thể\n  4. yêu cầu cơ quan nhà nước có thẩm quyền giải quyết tranh chấp theo\n  5. của cơ quan nhà nước có thẩm quyền\n  6. cơ quan tổ chức cá nhân\n  7. sự hỗ trợ của cơ quan nhà nước có thẩm quyền\n  8. yêu cầu của người lao động tổ chức đại diện người lao động đối với người sử dụng lao động\n[cum 4, cum_khac] được các bên tranh chấp đồng ý\n  1. tổ chức đại diện người lao động có quyền yêu cầu thương lượng tập thể đồng ý\n  2. chỉ được tiến hành nếu được các bên đồng ý\n  3. người sử dụng lao động đồng ý\n  4. các bên\n  5. sự đồng ý của người lao động\n  6. quyền nghĩa vụ và lợi ích của các bên ghi trong thỏa ước lao động tập thể tương ứng với toàn bộ hoặc phần bị tuyên bố vô hiệu được\n  7. quyền yêu cầu giải quyết tranh chấp lao động tập thể\n  8. tổ chức và hoạt động phải bảo đảm nguyên\n",
+ "model": "deepseek-v4.1-flash",
+ "request_id": "req_1a73e9d674426590d4d814d7",
+ "output": {
+  "chon": [
+   0,
+   0,
+   0,
+   2
+  ]
+ },
+ "usage": {
+  "input_tokens": 1199,
+  "output_tokens": 13,
+  "cost_vnd": 155.01
+ },
+ "boc_rao": false,
+ "khoi_phan_hoi": {
+  "khoi": [
+   {
+    "type": "text",
+    "ky_tu": 18
+   }
+  ],
+  "usage_khac": {
+   "cache_creation_input_tokens": 1280,
+   "cache_read_input_tokens": 256
+  }
+ },
+ "temperature": 0
+}

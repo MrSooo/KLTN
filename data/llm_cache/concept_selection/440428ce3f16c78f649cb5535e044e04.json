@@ -1,0 +1,35 @@
+{
+ "task": "concept_selection",
+ "prompt_version": "chon-khai-niem-2",
+ "role": "api",
+ "requested_model": "deepseek-v4.1-flash",
+ "created": "2026-11-30T17:57:32+00:00",
+ "system": "Bạn gắn các cụm chữ của một đơn vị luật tiếng Việt vào khái niệm đã có.\n\nĐầu vào gồm chữ của đơn vị rồi một danh sách CỤM, mỗi cụm có các ỨNG VIÊN đánh số từ 1.\nVới mỗi cụm, chọn số thứ tự của ứng viên mang ĐÚNG NGHĨA với cụm trong đơn vị này, hoặc 0 nếu không ứng viên nào đúng nghĩa.\nĐÚNG NGHĨA là cụm và ứng viên cùng chỉ MỘT thứ, thay chỗ cho nhau mà câu luật không đổi nghĩa. Ứng viên rộng hơn, hẹp hơn, chỉ là một phần, hoặc chỉ có liên quan thì chọn 0.\nVí dụ chọn 0: cụm \"có mặt tại nơi làm việc\", ứng viên \"làm việc\" (hẹp hơn). Cụm \"năng suất lao động\", ứng viên \"nâng cao năng suất lao động\" (một bên là đại lượng, một bên là hành động).\nVí dụ chọn: cụm \"người lao động\", ứng viên \"người lao động là\" (cùng một thứ).\nChỉ dựa vào chữ được đưa. Cùng chữ nhưng khác nghĩa thì chọn 0. Đừng chọn ứng viên chỉ vì chung vài chữ.\n\nĐầu ra: chỉ một đối tượng JSON, không chữ nào khác: {\"chon\":[<số cho cụm 1>, <số cho cụm 2>, ...]}\nSố phần tử đúng bằng số cụm.\n",
+ "user": "[don_vi] Đối với một số ngành, nghề, công việc đặc thù thì thời hạn báo trước được thực hiện theo quy định của Chính phủ.\n[cum 1, cum_khac] Đối với một số ngành, nghề, công việc đặc thù\n  1. đối với công việc khác\n  2. đối với một công việc\n  3. đối với công việc có chức danh nghề nghiệp cần trình độ chuyên môn kỹ thuật từ cao đẳng trở lên\n  4. áp dụng một số quy định của bộ luật này đối với người làm việc không có quan hệ lao động\n  5. đối với công việc có chức danh nghề nghiệp cần trình độ chuyên môn kỹ thuật trung cấp công nhân kỹ thuật nhân viên nghiệp vụ\n  6. tự do lựa chọn việc làm nơi làm việc nghề nghiệp học nghề nâng cao trình độ nghề nghiệp\n  7. đa dạng các hình thức kết nối cung cầu lao động\n  8. tùy theo loại công việc mà hai bên có thể giảm một số nội dung chủ yếu của hợp đồng lao động\n[cum 2, cum_khac] thời hạn báo trước được thực hiện\n  1. thời hạn bảo\n  2. cần báo trước\n  3. hợp đồng lao động xác định thời hạn\n  4. thời hạn của hợp đồng lao động\n  5. thông báo rõ thời hạn làm tạm thời và bố trí công việc phù hợp với sức khỏe giới tính của người lao động\n  6. trong thời hạn 15 ngày kể từ ngày hết thời hạn tạm hoãn thực hiện hợp đồng lao động\n  7. hợp đồng lao động còn thời hạn\n  8. thời gian thử việc\n",
+ "model": "deepseek-v4.1-flash",
+ "request_id": "req_70a0d1fc5741f49f1c341683",
+ "output": {
+  "chon": [
+   0,
+   0
+  ]
+ },
+ "usage": {
+  "input_tokens": 759,
+  "output_tokens": 9,
+  "cost_vnd": 154.6
+ },
+ "boc_rao": false,
+ "khoi_phan_hoi": {
+  "khoi": [
+   {
+    "type": "text",
+    "ky_tu": 14
+   }
+  ],
+  "usage_khac": {
+   "cache_creation_input_tokens": 896
+  }
+ },
+ "temperature": 0
+}

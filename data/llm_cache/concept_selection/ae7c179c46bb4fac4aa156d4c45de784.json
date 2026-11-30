@@ -1,0 +1,42 @@
+{
+ "task": "concept_selection",
+ "prompt_version": "chon-khai-niem-2",
+ "role": "api",
+ "requested_model": "deepseek-v4.1-flash",
+ "created": "2026-11-30T18:02:12+00:00",
+ "system": "Bạn gắn các cụm chữ của một đơn vị luật tiếng Việt vào khái niệm đã có.\n\nĐầu vào gồm chữ của đơn vị rồi một danh sách CỤM, mỗi cụm có các ỨNG VIÊN đánh số từ 1.\nVới mỗi cụm, chọn số thứ tự của ứng viên mang ĐÚNG NGHĨA với cụm trong đơn vị này, hoặc 0 nếu không ứng viên nào đúng nghĩa.\nĐÚNG NGHĨA là cụm và ứng viên cùng chỉ MỘT thứ, thay chỗ cho nhau mà câu luật không đổi nghĩa. Ứng viên rộng hơn, hẹp hơn, chỉ là một phần, hoặc chỉ có liên quan thì chọn 0.\nVí dụ chọn 0: cụm \"có mặt tại nơi làm việc\", ứng viên \"làm việc\" (hẹp hơn). Cụm \"năng suất lao động\", ứng viên \"nâng cao năng suất lao động\" (một bên là đại lượng, một bên là hành động).\nVí dụ chọn: cụm \"người lao động\", ứng viên \"người lao động là\" (cùng một thứ).\nChỉ dựa vào chữ được đưa. Cùng chữ nhưng khác nghĩa thì chọn 0. Đừng chọn ứng viên chỉ vì chung vài chữ.\n\nĐầu ra: chỉ một đối tượng JSON, không chữ nào khác: {\"chon\":[<số cho cụm 1>, <số cho cụm 2>, ...]}\nSố phần tử đúng bằng số cụm.\n",
+ "user": "[don_vi] Đối với các công việc có tính chất đặc biệt trong lĩnh vực vận tải đường bộ, đường sắt, đường thủy, đường hàng không; thăm dò, khai thác dầu khí trên biển; làm việc trên biển; trong lĩnh vực nghệ thuật; sử dụng kỹ thuật bức xạ và hạt nhân; ứng dụng kỹ thuật sóng cao tần; tin học, công nghệ tin học; nghiên cứu ứng dụng khoa học, công nghệ tiên tiến; thiết kế công nghiệp; công việc của thợ lặn; công việc trong hầm lò; công việc sản xuất có tính thời vụ, công việc gia công theo đơn đặt hàng; công việc phải thường trực 24/24 giờ; các công việc có tính chất đặc biệt khác do Chính phủ quy định thì các Bộ, ngành quản lý quy định cụ thể thời giờ làm việc, thời giờ nghỉ ngơi sau khi thống nhất với Bộ Lao động - Thương binh và Xã hội và phải tuân thủ quy định tại Điều 109 của Bộ luật này.\n[cum 1, cum_khac] Đối với các công việc có tính chất đặc biệt trong lĩnh vực vận tải đường bộ, đường sắt, đường thủy, đường hàng không\n  1. đối với một công việc\n  2. đối với một số ngành nghề công việc đặc thù\n  3. đối với công việc khác\n  4. thuộc danh mục nghề công việc nặng nhọc độc hại nguy hiểm hoặc đặc biệt nặng nhọc độc hại nguy hiểm do\n  5. tập nghề để làm việc cho người sử dụng lao động\n  6. đối với công việc có chức danh nghề nghiệp cần trình độ chuyên môn kỹ thuật trung cấp công nhân kỹ thuật nhân viên nghiệp vụ\n  7. phân biệt đối xử trong lao động\n  8. đối thoại tại nơi làm việc\n[cum 2, cum_khac] thăm dò, khai thác dầu khí trên biển; làm việc trên biển; trong lĩnh vực nghệ thuật; sử dụng kỹ thuật bức xạ và hạt nhân; ứng dụng kỹ thuật sóng cao tần\n  1. có nhu cầu sử dụng lao động trình độ chuyên môn kỹ thuật cao\n[cum 3, cum_khac] nghiên cứu ứng dụng khoa học, công nghệ tiên tiến\n  1. nghề lĩnh vực trong khu công nghiệp khu kinh tế khu chế xuất khu công nghệ cao\n[cum 4, cum_khac] thiết kế công nghiệp\n  1. đối với công việc có chức danh nghề nghiệp cần trình độ chuyên môn kỹ thuật trung cấp công nhân kỹ thuật nhân viên nghiệp vụ\n  2. có nhu cầu sử dụng lao động trình độ chuyên môn kỹ thuật cao\n  3. có đủ sức khỏe phù hợp với yêu cầu học nghề tập nghề\n  4. thỏa ước lao động tập thể ngành\n  5. đối với công việc khác\n  6. thỏa ước lao động tập thể có nhiều doanh nghiệp\n  7. đối với công việc có chức danh nghề nghiệp cần trình độ chuyên môn kỹ thuật từ cao đẳng trở lên\n  8. doanh nghiệp\n[cum 5, cum_khac] công việc của thợ lặn\n  1. làm việc\n  2. có việc làm\n  3. tuyển người vào học nghề tập nghề để làm việc\n  4. tập nghề để làm việc cho người sử dụng lao động\n  5. việc làm\n  6. bên thuê lại lao động\n  7. trợ cấp thôi việc\n  8. người học nghề người tập nghề\n[cum 6, cum_khac] công việc trong hầm lò\n  1. tập nghề để làm việc cho người sử dụng lao động\n  2. cưỡng bức lao động\n  3. làm việc\n  4. nơi làm việc\n  5. đã hoàn thành công việc theo hợp đồng lao động\n  6. có việc làm\n  7. bên thuê lại lao động\n  8. công việc phải làm trong nhiều tháng thì hằng tháng\n[cum 7, cum_khac] công việc sản xuất có tính thời vụ, công việc gia công theo đơn đặt hàng\n  1. đối với một công việc\n  2. tình hình sản xuất kinh doanh của người sử dụng lao động\n  3. công việc và địa điểm làm việc\n  4. đối với một số ngành nghề công việc đặc thù\n  5. người lao động thường xuyên không hoàn thành công việc theo hợp đồng lao động được xác định theo tiêu chí đánh giá mức độ hoàn thành công việc trong quy chế của người sử dụng lao động\n  6. đối thoại tại nơi làm việc\n  7. thay đổi quy trình công nghệ máy móc thiết bị sản xuất kinh doanh gắn với ngành nghề sản xuất kinh doanh của người sử dụng lao động\n  8. nghề lĩnh vực trong khu công nghiệp khu kinh tế khu chế xuất khu công nghệ cao\n[cum 8, cum_khac] công việc phải thường trực 24/24 giờ\n  1. làm việc không trọn thời gian\n  2. trong thời hạn 30 ngày làm việc\n  3. không phải kéo dài thời giờ làm việc bình thường\n  4. không quá 06 ngày làm việc\n  5. người lao động làm việc không trọn thời gian\n  6. công việc phải làm trong nhiều tháng thì hằng tháng\n  7. làm việc vào ban đêm\n  8. có việc làm\n",
+ "model": "deepseek-v4.1-flash",
+ "request_id": "req_cb5a2a253cefa8c7b12c4aaa",
+ "output": {
+  "chon": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ]
+ },
+ "usage": {
+  "input_tokens": 1638,
+  "output_tokens": 21,
+  "cost_vnd": 155.52
+ },
+ "boc_rao": false,
+ "khoi_phan_hoi": {
+  "khoi": [
+   {
+    "type": "text",
+    "ky_tu": 26
+   }
+  ],
+  "usage_khac": {
+   "cache_creation_input_tokens": 1792,
+   "cache_read_input_tokens": 256
+  }
+ },
+ "temperature": 0
+}

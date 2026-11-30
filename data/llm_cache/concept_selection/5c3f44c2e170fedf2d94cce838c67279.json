@@ -1,0 +1,39 @@
+{
+ "task": "concept_selection",
+ "prompt_version": "chon-khai-niem-2",
+ "role": "api",
+ "requested_model": "deepseek-v4.1-flash",
+ "created": "2026-11-30T18:01:30+00:00",
+ "system": "Bạn gắn các cụm chữ của một đơn vị luật tiếng Việt vào khái niệm đã có.\n\nĐầu vào gồm chữ của đơn vị rồi một danh sách CỤM, mỗi cụm có các ỨNG VIÊN đánh số từ 1.\nVới mỗi cụm, chọn số thứ tự của ứng viên mang ĐÚNG NGHĨA với cụm trong đơn vị này, hoặc 0 nếu không ứng viên nào đúng nghĩa.\nĐÚNG NGHĨA là cụm và ứng viên cùng chỉ MỘT thứ, thay chỗ cho nhau mà câu luật không đổi nghĩa. Ứng viên rộng hơn, hẹp hơn, chỉ là một phần, hoặc chỉ có liên quan thì chọn 0.\nVí dụ chọn 0: cụm \"có mặt tại nơi làm việc\", ứng viên \"làm việc\" (hẹp hơn). Cụm \"năng suất lao động\", ứng viên \"nâng cao năng suất lao động\" (một bên là đại lượng, một bên là hành động).\nVí dụ chọn: cụm \"người lao động\", ứng viên \"người lao động là\" (cùng một thứ).\nChỉ dựa vào chữ được đưa. Cùng chữ nhưng khác nghĩa thì chọn 0. Đừng chọn ứng viên chỉ vì chung vài chữ.\n\nĐầu ra: chỉ một đối tượng JSON, không chữ nào khác: {\"chon\":[<số cho cụm 1>, <số cho cụm 2>, ...]}\nSố phần tử đúng bằng số cụm.\n",
+ "user": "[don_vi] Quy chế thưởng do người sử dụng lao động quyết định và công bố công khai tại nơi làm việc sau khi tham khảo ý kiến của tổ chức đại diện người lao động tại cơ sở đối với nơi có tổ chức đại diện người lao động tại cơ sở.\n[cum 1, cum_khac] Quy chế thưởng\n  1. hưởng lương\n[cum 2, cum_khac] do người sử dụng lao động quyết định\n  1. do phía người sử dụng lao động chi\n  2. người sử dụng lao động\n  3. mà người sử dụng lao động yêu cầu\n  4. tham gia quản lý theo nội quy của người sử dụng lao động\n  5. người sử dụng lao động cho người lao động thôi việc\n  6. người sử dụng lao động hoặc tổ chức đại diện của người lao động tại đó đề nghị cơ quan nhà nước có thẩm quyền quyết định\n  7. người sử dụng lao động đồng ý\n  8. yêu cầu của người sử dụng lao động đối với người lao động\n[cum 3, cum_khac] công bố công khai tại nơi làm việc sau\n  1. đã hoàn thành công việc theo hợp đồng lao động\n  2. công bố cho người lao động của mình biết\n  3. trường hợp không còn vị trí công việc đã giao kết trong hợp đồng lao động mà người lao động vẫn muốn làm việc\n  4. đối thoại tại nơi làm việc\n  5. sau khi thỏa ước lao động tập thể được ký kết\n  6. công việc đã giao kết trong hợp đồng lao động là công việc mà pháp luật cấm\n  7. thực hiện nội quy lao động\n  8. cưỡng bức lao động\n[cum 4, cum_khac] tham khảo ý kiến của tổ chức đại diện người lao động\n  1. tham khảo ý kiến tổ chức đại diện người lao động tại cơ sở đối với nơi có tổ chức đại diện người lao động tại cơ sở\n  2. tổ chức đại diện người lao động\n  3. lấy ý kiến của toàn bộ người lao động\n  4. yêu cầu của người lao động tổ chức đại diện người lao động đối với người sử dụng lao động\n  5. quyền tổ chức thảo luận lấy ý kiến người lao động về nội dung cách thức tiến hành và kết quả của quá trình thương lượng tập thể\n  6. người lao động là thành viên của tổ chức đại diện người lao động\n  7. đại diện bên người lao động\n  8. tổ chức đại diện người sử dụng lao động\n[cum 5, cum_khac] cơ sở đối với nơi có tổ chức đại diện người lao động tại cơ sở\n  1. tổ chức đại diện người lao động tại cơ sở\n  2. tham khảo ý kiến tổ chức đại diện người lao động tại cơ sở đối với nơi có tổ chức đại diện người lao động tại cơ sở\n  3. tổ chức đại diện người lao động\n  4. trường hợp doanh nghiệp có nhiều tổ chức đại diện người lao động tại cơ sở đáp ứng quy định tại khoản 1 điều này\n  5. điều kiện phương tiện hoạt động của tổ chức đại diện người lao động\n  6. đại diện bên người lao động\n  7. sau khi đã trao đổi ý kiến với tổ chức đại diện người lao động tại cơ sở đối với nơi có tổ chức đại diện người lao động tại cơ sở mà người lao động là thành viên và thông báo trước 30 ngày\n  8. tổ chức đại diện người sử dụng lao động\n  9. người lao động là thành viên của tổ chức đại diện người lao động\n",
+ "model": "deepseek-v4.1-flash",
+ "request_id": "req_6d8c94e73844099129eb2639",
+ "output": {
+  "chon": [
+   0,
+   0,
+   0,
+   1,
+   0
+  ]
+ },
+ "usage": {
+  "input_tokens": 1280,
+  "output_tokens": 15,
+  "cost_vnd": 155.01
+ },
+ "boc_rao": false,
+ "khoi_phan_hoi": {
+  "khoi": [
+   {
+    "type": "text",
+    "ky_tu": 20
+   }
+  ],
+  "usage_khac": {
+   "cache_creation_input_tokens": 1280,
+   "cache_read_input_tokens": 256
+  }
+ },
+ "temperature": 0
+}

@@ -1,0 +1,38 @@
+{
+ "task": "concept_selection",
+ "prompt_version": "chon-khai-niem-2",
+ "role": "api",
+ "requested_model": "deepseek-v4.1-flash",
+ "created": "2026-11-30T18:02:59+00:00",
+ "system": "Bạn gắn các cụm chữ của một đơn vị luật tiếng Việt vào khái niệm đã có.\n\nĐầu vào gồm chữ của đơn vị rồi một danh sách CỤM, mỗi cụm có các ỨNG VIÊN đánh số từ 1.\nVới mỗi cụm, chọn số thứ tự của ứng viên mang ĐÚNG NGHĨA với cụm trong đơn vị này, hoặc 0 nếu không ứng viên nào đúng nghĩa.\nĐÚNG NGHĨA là cụm và ứng viên cùng chỉ MỘT thứ, thay chỗ cho nhau mà câu luật không đổi nghĩa. Ứng viên rộng hơn, hẹp hơn, chỉ là một phần, hoặc chỉ có liên quan thì chọn 0.\nVí dụ chọn 0: cụm \"có mặt tại nơi làm việc\", ứng viên \"làm việc\" (hẹp hơn). Cụm \"năng suất lao động\", ứng viên \"nâng cao năng suất lao động\" (một bên là đại lượng, một bên là hành động).\nVí dụ chọn: cụm \"người lao động\", ứng viên \"người lao động là\" (cùng một thứ).\nChỉ dựa vào chữ được đưa. Cùng chữ nhưng khác nghĩa thì chọn 0. Đừng chọn ứng viên chỉ vì chung vài chữ.\n\nĐầu ra: chỉ một đối tượng JSON, không chữ nào khác: {\"chon\":[<số cho cụm 1>, <số cho cụm 2>, ...]}\nSố phần tử đúng bằng số cụm.\n",
+ "user": "[don_vi] Người sử dụng lao động có quyền tạm đình chỉ công việc của người lao động khi vụ việc vi phạm có những tình tiết phức tạp nếu xét thấy để người lao động tiếp tục làm việc sẽ gây khó khăn cho việc xác minh. Việc tạm đình chỉ công việc của người lao động chỉ được thực hiện sau khi tham khảo ý kiến của tổ chức đại diện người lao động tại cơ sở mà người lao động đang bị xem xét tạm đình chỉ công việc là thành viên.\n[cum 1, hanh_vi] tạm đình chỉ công việc của người lao động\n  1. đối với người lao động\n  2. so với người lao động của mình\n  3. người lao động\n  4. bảo đảm việc làm đối với người lao động\n  5. tôn trọng danh dự nhân phẩm của người lao động\n  6. công bố cho người lao động của mình biết\n  7. làm việc cho bất kỳ người sử dụng lao động nào\n  8. tập nghề để làm việc cho người sử dụng lao động\n[cum 2, dieu_kien] khi vụ việc vi phạm có những tình tiết phức tạp nếu xét thấy để người lao động tiếp tục làm việc sẽ gây khó khăn cho việc xác minh\n  1. khen thưởng và xử lý vi phạm kỷ luật lao động\n  2. một bên cho rằng bên kia thực hiện không đầy đủ hoặc vi phạm thỏa ước lao động tập thể\n  3. thay thế người lao động trong thời gian nghỉ thai sản bị tai nạn lao động bệnh nghề nghiệp hoặc phải thực hiện các nghĩa vụ công dân\n  4. người lao động bị kết án phạt tù nhưng không được hưởng án treo hoặc không thuộc trường hợp được trả tự do theo quy định tại khoản 5 điều 328 của bộ luật tố tụng hình sự tử hình hoặc bị cấm làm công việc ghi trong hợp đồng lao động theo bản án quyết định của tòa án đã có hiệu lực pháp luật\n  5. xử lý kỷ luật lao động đối với người lao động vi phạm kỷ luật lao động\n  6. như việc thương lượng ký kết thỏa ước lao động tập thể\n  7. trong trường hợp người sử dụng lao động không thể giải quyết được việc làm mà phải cho người lao động thôi việc\n  8. người lao động bị xử lý kỷ luật sa thải\n[cum 3, hanh_vi] Việc tạm đình chỉ công việc của người lao động\n  1. người lao động\n  2. tập nghề để làm việc cho người sử dụng lao động\n  3. làm việc cho bất kỳ người sử dụng lao động nào\n  4. đối với người lao động\n  5. so với người lao động của mình\n  6. tạm thời chuyển người lao động làm công việc khác so với hợp đồng lao động quy định tại khoản 1 điều này\n  7. việc tuyển dụng lao động\n  8. người sử dụng lao động cho người lao động thôi việc\n[cum 4, dieu_kien] chỉ được thực hiện sau khi tham khảo ý kiến của tổ chức đại diện người lao động tại cơ sở mà người lao động đang bị xem xét tạm đình chỉ công việc là thành viên\n  1. tham khảo ý kiến tổ chức đại diện người lao động tại cơ sở đối với nơi có tổ chức đại diện người lao động tại cơ sở\n  2. sau khi đã trao đổi ý kiến với tổ chức đại diện người lao động tại cơ sở đối với nơi có tổ chức đại diện người lao động tại cơ sở mà người lao động là thành viên và thông báo trước 30 ngày\n  3. tổ chức đại diện người lao động tại cơ sở\n  4. điều kiện phương tiện hoạt động của tổ chức đại diện người lao động\n  5. cơ sở đối với nơi có tổ chức đại diện người lao động tại cơ sở\n  6. trường hợp doanh nghiệp có nhiều tổ chức đại diện người lao động tại cơ sở đáp ứng quy định tại khoản 1 điều này\n  7. yêu cầu của người lao động tổ chức đại diện người lao động đối với người sử dụng lao động\n  8. yêu cầu tổ chức đại diện người lao động thương lượng với mục đích ký kết thỏa ước lao động tập thể\n",
+ "model": "deepseek-v4.1-flash",
+ "request_id": "req_9c0e6b476d4e9b3937d149eb",
+ "output": {
+  "chon": [
+   0,
+   0,
+   0,
+   0
+  ]
+ },
+ "usage": {
+  "input_tokens": 1465,
+  "output_tokens": 13,
+  "cost_vnd": 155.19
+ },
+ "boc_rao": false,
+ "khoi_phan_hoi": {
+  "khoi": [
+   {
+    "type": "text",
+    "ky_tu": 18
+   }
+  ],
+  "usage_khac": {
+   "cache_creation_input_tokens": 1536,
+   "cache_read_input_tokens": 256
+  }
+ },
+ "temperature": 0
+}

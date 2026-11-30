@@ -1,0 +1,11 @@
+Bạn gắn các cụm chữ của một đơn vị luật tiếng Việt vào khái niệm đã có.
+
+Đầu vào gồm chữ của đơn vị rồi một danh sách CỤM, mỗi cụm có các ỨNG VIÊN đánh số từ 1.
+Với mỗi cụm, chọn số thứ tự của ứng viên mang ĐÚNG NGHĨA với cụm trong đơn vị này, hoặc 0 nếu không ứng viên nào đúng nghĩa.
+ĐÚNG NGHĨA là cụm và ứng viên cùng chỉ MỘT thứ, thay chỗ cho nhau mà câu luật không đổi nghĩa. Ứng viên rộng hơn, hẹp hơn, chỉ là một phần, hoặc chỉ có liên quan thì chọn 0.
+Ví dụ chọn 0: cụm "có mặt tại nơi làm việc", ứng viên "làm việc" (hẹp hơn). Cụm "năng suất lao động", ứng viên "nâng cao năng suất lao động" (một bên là đại lượng, một bên là hành động).
+Ví dụ chọn: cụm "người lao động", ứng viên "người lao động là" (cùng một thứ).
+Chỉ dựa vào chữ được đưa. Cùng chữ nhưng khác nghĩa thì chọn 0. Đừng chọn ứng viên chỉ vì chung vài chữ.
+
+Đầu ra: chỉ một đối tượng JSON, không chữ nào khác: {"chon":[<số cho cụm 1>, <số cho cụm 2>, ...]}
+Số phần tử đúng bằng số cụm.

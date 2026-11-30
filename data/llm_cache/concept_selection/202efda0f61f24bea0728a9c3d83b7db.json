@@ -1,0 +1,36 @@
+{
+ "task": "concept_selection",
+ "prompt_version": "chon-khai-niem-2",
+ "role": "api",
+ "requested_model": "deepseek-v4.1-flash",
+ "created": "2026-11-30T18:06:52+00:00",
+ "system": "Bạn gắn các cụm chữ của một đơn vị luật tiếng Việt vào khái niệm đã có.\n\nĐầu vào gồm chữ của đơn vị rồi một danh sách CỤM, mỗi cụm có các ỨNG VIÊN đánh số từ 1.\nVới mỗi cụm, chọn số thứ tự của ứng viên mang ĐÚNG NGHĨA với cụm trong đơn vị này, hoặc 0 nếu không ứng viên nào đúng nghĩa.\nĐÚNG NGHĨA là cụm và ứng viên cùng chỉ MỘT thứ, thay chỗ cho nhau mà câu luật không đổi nghĩa. Ứng viên rộng hơn, hẹp hơn, chỉ là một phần, hoặc chỉ có liên quan thì chọn 0.\nVí dụ chọn 0: cụm \"có mặt tại nơi làm việc\", ứng viên \"làm việc\" (hẹp hơn). Cụm \"năng suất lao động\", ứng viên \"nâng cao năng suất lao động\" (một bên là đại lượng, một bên là hành động).\nVí dụ chọn: cụm \"người lao động\", ứng viên \"người lao động là\" (cùng một thứ).\nChỉ dựa vào chữ được đưa. Cùng chữ nhưng khác nghĩa thì chọn 0. Đừng chọn ứng viên chỉ vì chung vài chữ.\n\nĐầu ra: chỉ một đối tượng JSON, không chữ nào khác: {\"chon\":[<số cho cụm 1>, <số cho cụm 2>, ...]}\nSố phần tử đúng bằng số cụm.\n",
+ "user": "[don_vi] Khi tranh chấp lao động đang được cơ quan, tổ chức, cá nhân có thẩm quyền giải quyết trong thời hạn theo quy định của Bộ luật này thì không bên nào được hành động đơn phương chống lại bên kia.\n[cum 1, hanh_vi] hành động đơn phương chống lại bên\n  1. quyền nghĩa vụ và lợi ích của hai bên được\n  2. một bên cho rằng bên kia thực hiện không đầy đủ hoặc vi phạm thỏa ước lao động tập thể\n  3. do phía người sử dụng lao động chi\n  4. vẫn tiếp tục được hưởng\n  5. quyền nghĩa vụ và lợi ích của các bên ghi trong thỏa ước lao động tập thể tương ứng với toàn bộ hoặc phần bị tuyên bố vô hiệu được\n  6. tôn chỉ mục đích và phạm vi hoạt động là\n  7. việc chủ động hỗ trợ của\n  8. thực hiện nội quy lao động\n[cum 2, dieu_kien] Khi tranh chấp lao động đang được cơ quan, tổ chức, cá nhân có thẩm quyền giải quyết trong thời hạn theo quy định của Bộ luật này thì\n  1. tiến hành thủ tục giải quyết tranh chấp lao động theo quy định của bộ luật này\n  2. khi hợp đồng lao động chấm dứt theo quy định của bộ luật này\n  3. để thay thế người lao động đang trong thời gian thực hiện quyền đình công giải quyết tranh chấp lao động\n  4. người có thẩm quyền xử lý kỷ luật lao động\n  5. tranh chấp lao động cá nhân khi\n  6. trong thời gian tạm hoãn thực hiện hợp đồng lao động\n  7. trong một tổ chức của người lao động tại doanh nghiệp không đồng thời có thành viên là người lao động thông thường và thành viên là người lao động trực tiếp tham gia vào quá trình ra quyết định liên quan đến điều kiện lao động tuyển dụng lao động kỷ luật lao động chấm dứt hợp đồng lao động hoặc chuyển người lao động làm công việc khác\n  8. trong khi đang giải quyết tranh chấp lao động\n  9. cơ quan tổ chức cá nhân\n",
+ "model": "deepseek-v4.1-flash",
+ "request_id": "req_ecfe3557aa5f67c8a7b13681",
+ "output": {
+  "chon": [
+   0,
+   8
+  ]
+ },
+ "usage": {
+  "input_tokens": 899,
+  "output_tokens": 9,
+  "cost_vnd": 154.61
+ },
+ "boc_rao": false,
+ "khoi_phan_hoi": {
+  "khoi": [
+   {
+    "type": "text",
+    "ky_tu": 14
+   }
+  ],
+  "usage_khac": {
+   "cache_creation_input_tokens": 768,
+   "cache_read_input_tokens": 256
+  }
+ },
+ "temperature": 0
+}

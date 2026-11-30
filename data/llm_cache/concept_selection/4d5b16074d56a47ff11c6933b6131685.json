@@ -1,0 +1,39 @@
+{
+ "task": "concept_selection",
+ "prompt_version": "chon-khai-niem-2",
+ "role": "api",
+ "requested_model": "deepseek-v4.1-flash",
+ "created": "2026-11-30T18:00:08+00:00",
+ "system": "Bạn gắn các cụm chữ của một đơn vị luật tiếng Việt vào khái niệm đã có.\n\nĐầu vào gồm chữ của đơn vị rồi một danh sách CỤM, mỗi cụm có các ỨNG VIÊN đánh số từ 1.\nVới mỗi cụm, chọn số thứ tự của ứng viên mang ĐÚNG NGHĨA với cụm trong đơn vị này, hoặc 0 nếu không ứng viên nào đúng nghĩa.\nĐÚNG NGHĨA là cụm và ứng viên cùng chỉ MỘT thứ, thay chỗ cho nhau mà câu luật không đổi nghĩa. Ứng viên rộng hơn, hẹp hơn, chỉ là một phần, hoặc chỉ có liên quan thì chọn 0.\nVí dụ chọn 0: cụm \"có mặt tại nơi làm việc\", ứng viên \"làm việc\" (hẹp hơn). Cụm \"năng suất lao động\", ứng viên \"nâng cao năng suất lao động\" (một bên là đại lượng, một bên là hành động).\nVí dụ chọn: cụm \"người lao động\", ứng viên \"người lao động là\" (cùng một thứ).\nChỉ dựa vào chữ được đưa. Cùng chữ nhưng khác nghĩa thì chọn 0. Đừng chọn ứng viên chỉ vì chung vài chữ.\n\nĐầu ra: chỉ một đối tượng JSON, không chữ nào khác: {\"chon\":[<số cho cụm 1>, <số cho cụm 2>, ...]}\nSố phần tử đúng bằng số cụm.\n",
+ "user": "[don_vi] Khi thương lượng không thành, các bên thương lượng tiến hành thủ tục giải quyết tranh chấp lao động theo quy định của Bộ luật này. Trong khi đang giải quyết tranh chấp lao động, tổ chức đại diện người lao động không được tổ chức đình công.\n[cum 1, chu_the] các bên thương lượng\n  1. một hoặc các bên quan tâm\n  2. yêu cầu tổ chức đại diện người lao động thương lượng với mục đích ký kết thỏa ước lao động tập thể\n  3. mỗi bên\n  4. hưởng lương\n  5. trợ cấp thôi việc\n  6. đối với công việc khác\n  7. phụ lục hợp đồng lao động\n  8. trường hợp hai bên thỏa thuận bằng tên gọi khác nhưng có nội dung thể hiện về việc làm có trả công tiền lương và sự quản lý điều hành giám sát của một bên thì được coi là hợp đồng lao động\n[cum 2, hanh_vi] tiến hành thủ tục giải quyết tranh chấp lao động theo quy định của Bộ luật này\n  1. khi hợp đồng lao động chấm dứt theo quy định của bộ luật này\n  2. chấp hành kỷ luật lao động nội quy lao động tuân theo sự quản lý điều hành giám sát của người sử dụng lao động\n  3. xây dựng và thực hiện phương án sử dụng lao động theo quy định tại điều 44 của bộ luật này\n  4. xây dựng và thực hiện phương án sử dụng lao động theo quy định\n  5. xây dựng phương án sử dụng lao động theo quy định tại điều 44 của bộ luật này\n  6. tham gia giải quyết tranh chấp lao động đình công\n  7. đủ các điều kiện theo quy định của bộ luật này\n  8. quản lý lao động đúng pháp luật\n[cum 3, dieu_kien] Khi thương lượng không thành\n  1. không thấp hơn mức lương tối\n  2. không được trả đủ lương hoặc trả lương không đúng thời hạn\n  3. trở thành hợp đồng lao động không xác định\n  4. trong trường hợp người sử dụng lao động không thể giải quyết được việc làm mà phải cho người lao động thôi việc\n  5. không\n  6. không phải bồi thường\n  7. không thấp hơn tiền lương của người lao động của bên thuê lại lao động có cùng trình độ làm cùng công việc hoặc công việc có giá trị như nhau\n  8. trường hợp không còn vị trí công việc đã giao kết trong hợp đồng lao động mà người lao động vẫn muốn làm việc\n[cum 4, hanh_vi] tổ chức đình công\n  1. đình công\n  2. tổ chức đại diện người lao động\n  3. tổ chức đối thoại tại nơi làm việc\n  4. tham gia giải quyết tranh chấp lao động đình công\n  5. tổ chức đại diện người sử dụng lao động\n  6. tổ hợp tác tổ chức khác\n  7. tổ chức có tư cách pháp nhân\n  8. thay đổi cơ cấu tổ chức tổ chức lại lao động\n[cum 5, dieu_kien] Trong khi đang giải quyết tranh chấp lao động\n  1. tham gia giải quyết tranh chấp lao động đình công\n  2. để thay thế người lao động đang trong thời gian thực hiện quyền đình công giải quyết tranh chấp lao động\n  3. trong trường hợp người sử dụng lao động không thể giải quyết được việc làm mà phải cho người lao động thôi việc\n  4. giải quyết theo thỏa ước lao động tập thể đang áp dụng\n  5. trong thời gian tạm hoãn thực hiện hợp đồng lao động\n  6. cưỡng bức lao động\n  7. đã hoàn thành công việc theo hợp đồng lao động\n  8. khi hợp đồng lao động chấm dứt theo quy định của bộ luật này\n",
+ "model": "deepseek-v4.1-flash",
+ "request_id": "req_0139e9383253c17ab44f3bd9",
+ "output": {
+  "chon": [
+   3,
+   0,
+   5,
+   1,
+   0
+  ]
+ },
+ "usage": {
+  "input_tokens": 1316,
+  "output_tokens": 15,
+  "cost_vnd": 155.11
+ },
+ "boc_rao": false,
+ "khoi_phan_hoi": {
+  "khoi": [
+   {
+    "type": "text",
+    "ky_tu": 20
+   }
+  ],
+  "usage_khac": {
+   "cache_creation_input_tokens": 1280,
+   "cache_read_input_tokens": 256
+  }
+ },
+ "temperature": 0
+}

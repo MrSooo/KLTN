@@ -1,0 +1,37 @@
+{
+ "task": "concept_selection",
+ "prompt_version": "chon-khai-niem-2",
+ "role": "api",
+ "requested_model": "deepseek-v4.1-flash",
+ "created": "2026-11-30T18:00:14+00:00",
+ "system": "Bạn gắn các cụm chữ của một đơn vị luật tiếng Việt vào khái niệm đã có.\n\nĐầu vào gồm chữ của đơn vị rồi một danh sách CỤM, mỗi cụm có các ỨNG VIÊN đánh số từ 1.\nVới mỗi cụm, chọn số thứ tự của ứng viên mang ĐÚNG NGHĨA với cụm trong đơn vị này, hoặc 0 nếu không ứng viên nào đúng nghĩa.\nĐÚNG NGHĨA là cụm và ứng viên cùng chỉ MỘT thứ, thay chỗ cho nhau mà câu luật không đổi nghĩa. Ứng viên rộng hơn, hẹp hơn, chỉ là một phần, hoặc chỉ có liên quan thì chọn 0.\nVí dụ chọn 0: cụm \"có mặt tại nơi làm việc\", ứng viên \"làm việc\" (hẹp hơn). Cụm \"năng suất lao động\", ứng viên \"nâng cao năng suất lao động\" (một bên là đại lượng, một bên là hành động).\nVí dụ chọn: cụm \"người lao động\", ứng viên \"người lao động là\" (cùng một thứ).\nChỉ dựa vào chữ được đưa. Cùng chữ nhưng khác nghĩa thì chọn 0. Đừng chọn ứng viên chỉ vì chung vài chữ.\n\nĐầu ra: chỉ một đối tượng JSON, không chữ nào khác: {\"chon\":[<số cho cụm 1>, <số cho cụm 2>, ...]}\nSố phần tử đúng bằng số cụm.\n",
+ "user": "[don_vi] Hội đồng thương lượng tập thể tiến hành thương lượng theo yêu cầu của các bên và tự chấm dứt hoạt động khi thỏa ước lao động tập thể có nhiều doanh nghiệp tham gia được ký kết hoặc theo thỏa thuận của các bên.\n[cum 1, doi_tuong] Hội đồng thương lượng tập thể\n  1. hưởng phúc lợi tập thể\n  2. yêu cầu tổ chức đại diện người lao động thương lượng với mục đích ký kết thỏa ước lao động tập thể\n  3. phụ lục hợp đồng lao động\n  4. công đoàn tham\n  5. mọi người\n  6. hưởng lương và quyền lợi ích\n  7. tổ hợp tác tổ chức khác\n  8. thực hiện hợp đồng lao động thỏa ước lao động tập thể và thỏa thuận hợp pháp khác\n[cum 2, trang_thai] tự chấm dứt hoạt động\n  1. chấm dứt\n  2. đơn phương chấm dứt hợp đồng lao động\n  3. có quyền hủy bỏ việc đơn phương chấm dứt hợp đồng lao động\n  4. thực hiện\n  5. bị tuyên bố\n  6. khi hợp đồng lao động chấm dứt theo quy định của bộ luật này\n  7. bị thôi việc\n  8. trong trường hợp doanh nghiệp hợp tác xã bị chấm dứt hoạt động bị giải thể phá sản\n  9. trường hợp người sử dụng lao động không phải là cá nhân chấm dứt hoạt động thì thời điểm chấm dứt hợp đồng lao động tính từ thời điểm có thông báo chấm dứt hoạt động\n[cum 3, dieu_kien] thỏa ước lao động tập thể có nhiều doanh nghiệp tham gia được ký kết\n  1. giải quyết theo thỏa ước lao động tập thể đang áp dụng\n  2. giao kết nhiều hợp đồng lao động\n  3. giao kết hợp đồng lao động\n  4. với doanh nghiệp cho thuê lại lao động để giao kết hợp đồng lao động với bên thuê lại lao động\n  5. trực tiếp hoặc tham gia lao động\n  6. hợp đồng lao động\n  7. doanh nghiệp cho thuê lại lao động\n  8. trong trường hợp vì lý do kinh tế mà nhiều người lao động có nguy cơ mất việc làm phải thôi việc\n",
+ "model": "deepseek-v4.1-flash",
+ "request_id": "req_bcdc1ca4587dd77027e6dc5a",
+ "output": {
+  "chon": [
+   0,
+   1,
+   0
+  ]
+ },
+ "usage": {
+  "input_tokens": 904,
+  "output_tokens": 11,
+  "cost_vnd": 154.68
+ },
+ "boc_rao": false,
+ "khoi_phan_hoi": {
+  "khoi": [
+   {
+    "type": "text",
+    "ky_tu": 16
+   }
+  ],
+  "usage_khac": {
+   "cache_creation_input_tokens": 896,
+   "cache_read_input_tokens": 256
+  }
+ },
+ "temperature": 0
+}

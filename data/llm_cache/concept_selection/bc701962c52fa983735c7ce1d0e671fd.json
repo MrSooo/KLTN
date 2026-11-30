@@ -1,0 +1,39 @@
+{
+ "task": "concept_selection",
+ "prompt_version": "chon-khai-niem-2",
+ "role": "api",
+ "requested_model": "deepseek-v4.1-flash",
+ "created": "2026-11-30T18:04:34+00:00",
+ "system": "Bạn gắn các cụm chữ của một đơn vị luật tiếng Việt vào khái niệm đã có.\n\nĐầu vào gồm chữ của đơn vị rồi một danh sách CỤM, mỗi cụm có các ỨNG VIÊN đánh số từ 1.\nVới mỗi cụm, chọn số thứ tự của ứng viên mang ĐÚNG NGHĨA với cụm trong đơn vị này, hoặc 0 nếu không ứng viên nào đúng nghĩa.\nĐÚNG NGHĨA là cụm và ứng viên cùng chỉ MỘT thứ, thay chỗ cho nhau mà câu luật không đổi nghĩa. Ứng viên rộng hơn, hẹp hơn, chỉ là một phần, hoặc chỉ có liên quan thì chọn 0.\nVí dụ chọn 0: cụm \"có mặt tại nơi làm việc\", ứng viên \"làm việc\" (hẹp hơn). Cụm \"năng suất lao động\", ứng viên \"nâng cao năng suất lao động\" (một bên là đại lượng, một bên là hành động).\nVí dụ chọn: cụm \"người lao động\", ứng viên \"người lao động là\" (cùng một thứ).\nChỉ dựa vào chữ được đưa. Cùng chữ nhưng khác nghĩa thì chọn 0. Đừng chọn ứng viên chỉ vì chung vài chữ.\n\nĐầu ra: chỉ một đối tượng JSON, không chữ nào khác: {\"chon\":[<số cho cụm 1>, <số cho cụm 2>, ...]}\nSố phần tử đúng bằng số cụm.\n",
+ "user": "[don_vi] Nhà thầu trước khi tuyển và sử dụng lao động nước ngoài làm việc tại Việt Nam phải kê khai cụ thể các vị trí công việc, trình độ chuyên môn, kỹ thuật, kinh nghiệm làm việc, thời gian làm việc cần sử dụng lao động nước ngoài để thực hiện gói thầu và được sự chấp thuận bằng văn bản của cơ quan nhà nước có thẩm quyền.\n[cum 1, chu_the] Nhà thầu\n  1. người mẹ nhờ mang thai hộ\n  2. là cá nhân\n[cum 2, hanh_vi] phải kê khai cụ thể các vị trí công việc, trình độ chuyên môn, kỹ thuật, kinh nghiệm làm việc, thời gian làm việc cần sử dụng lao động nước ngoài để thực hiện gói thầu và\n  1. có nhu cầu sử dụng lao động trình độ chuyên môn kỹ thuật cao\n  2. trường hợp giải quyết công việc đòi hỏi lao động có trình độ chuyên môn kỹ thuật cao mà thị trường lao động không cung ứng đầy đủ kịp thời\n  3. đối với công việc có chức danh nghề nghiệp cần trình độ chuyên môn kỹ thuật từ cao đẳng trở lên\n  4. đối với công việc có chức danh nghề nghiệp cần trình độ chuyên môn kỹ thuật trung cấp công nhân kỹ thuật nhân viên nghiệp vụ\n  5. tập nghề để làm việc cho người sử dụng lao động\n  6. vào làm các công việc nhẹ theo quy định tại khoản 3 điều 143 của bộ luật này\n  7. việc thực hiện hợp đồng lao động thỏa ước lao động tập thể nội quy lao động quy chế và cam kết thỏa thuận khác tại nơi làm việc\n  8. trong thời gian học nghề tập nghề nếu\n[cum 3, dieu_kien] trước khi tuyển và sử dụng lao động nước ngoài làm việc tại Việt Nam\n  1. trước khi nhận người lao động vào làm việc\n  2. người lao động nước ngoài làm việc tại việt nam\n  3. liền kề theo hợp đồng lao động trước khi người lao động thôi việc\n  4. tập nghề để làm việc cho người sử dụng lao động\n  5. trước khi chuyển sang ca làm việc khác\n  6. học nghề để làm việc cho người sử dụng lao động\n  7. sử dụng lao động chưa thành niên\n  8. trước khi ban hành nội quy lao động hoặc sửa đổi bổ sung nội quy lao động\n[cum 4, hanh_vi] được sự chấp thuận bằng văn bản\n  1. bằng văn bản\n  2. giao kết bằng văn bản\n  3. ban hành nội quy lao động bằng văn bản\n  4. thông báo bằng văn bản và phải được bên kia đồng ý\n  5. thông báo bằng văn bản\n  6. giao kết bằng văn bản và có hiệu lực như giao kết với từng người lao động\n  7. khi có sự đồng ý bằng văn bản của người đại diện theo pháp luật của người đó\n  8. giữ bản chính giấy tờ tùy thân văn bằng chứng chỉ của người lao động\n  9. quyền thỏa thuận bằng văn bản với người lao động về\n[cum 5, dieu_kien] của cơ quan nhà nước có thẩm quyền\n  1. sự hỗ trợ của cơ quan nhà nước có thẩm quyền\n  2. xuất trình khi cơ quan nhà nước có thẩm quyền yêu cầu\n  3. yêu cầu cơ quan nhà nước có thẩm quyền giải quyết tranh chấp theo\n  4. cùng với cơ quan nhà nước có thẩm quyền hỗ trợ xây dựng quan hệ lao động tiến bộ hài hòa và ổn định\n  5. người sử dụng lao động hoặc tổ chức đại diện của người lao động tại đó đề nghị cơ quan nhà nước có thẩm quyền quyết định\n  6. người được ủy quyền\n  7. cơ quan tổ chức cá nhân\n  8. người lao động được ủy quyền để thực hiện quyền trách nhiệm của đại diện chủ sở hữu nhà nước đối với phần vốn nhà nước tại doanh nghiệp\n  9. người lao động là người nước ngoài làm việc tại việt nam bị trục xuất theo bản án quyết định của tòa án đã có hiệu lực pháp luật quyết định của cơ quan nhà nước có thẩm quyền\n",
+ "model": "deepseek-v4.1-flash",
+ "request_id": "req_d95b2333f488eaa0cbff0843",
+ "output": {
+  "chon": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ]
+ },
+ "usage": {
+  "input_tokens": 1417,
+  "output_tokens": 15,
+  "cost_vnd": 155.19
+ },
+ "boc_rao": false,
+ "khoi_phan_hoi": {
+  "khoi": [
+   {
+    "type": "text",
+    "ky_tu": 20
+   }
+  ],
+  "usage_khac": {
+   "cache_creation_input_tokens": 1536,
+   "cache_read_input_tokens": 256
+  }
+ },
+ "temperature": 0
+}

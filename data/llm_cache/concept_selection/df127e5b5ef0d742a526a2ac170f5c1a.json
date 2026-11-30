@@ -1,0 +1,40 @@
+{
+ "task": "concept_selection",
+ "prompt_version": "chon-khai-niem-2",
+ "role": "api",
+ "requested_model": "deepseek-v4.1-flash",
+ "created": "2026-11-30T18:00:20+00:00",
+ "system": "Bạn gắn các cụm chữ của một đơn vị luật tiếng Việt vào khái niệm đã có.\n\nĐầu vào gồm chữ của đơn vị rồi một danh sách CỤM, mỗi cụm có các ỨNG VIÊN đánh số từ 1.\nVới mỗi cụm, chọn số thứ tự của ứng viên mang ĐÚNG NGHĨA với cụm trong đơn vị này, hoặc 0 nếu không ứng viên nào đúng nghĩa.\nĐÚNG NGHĨA là cụm và ứng viên cùng chỉ MỘT thứ, thay chỗ cho nhau mà câu luật không đổi nghĩa. Ứng viên rộng hơn, hẹp hơn, chỉ là một phần, hoặc chỉ có liên quan thì chọn 0.\nVí dụ chọn 0: cụm \"có mặt tại nơi làm việc\", ứng viên \"làm việc\" (hẹp hơn). Cụm \"năng suất lao động\", ứng viên \"nâng cao năng suất lao động\" (một bên là đại lượng, một bên là hành động).\nVí dụ chọn: cụm \"người lao động\", ứng viên \"người lao động là\" (cùng một thứ).\nChỉ dựa vào chữ được đưa. Cùng chữ nhưng khác nghĩa thì chọn 0. Đừng chọn ứng viên chỉ vì chung vài chữ.\n\nĐầu ra: chỉ một đối tượng JSON, không chữ nào khác: {\"chon\":[<số cho cụm 1>, <số cho cụm 2>, ...]}\nSố phần tử đúng bằng số cụm.\n",
+ "user": "[don_vi] Chủ động hoặc khi có yêu cầu của cả hai bên thương lượng tập thể, hỗ trợ các bên đạt được thỏa thuận trong quá trình thương lượng tập thể; trường hợp không có yêu cầu, việc chủ động hỗ trợ của Ủy ban nhân dân cấp tỉnh chỉ được tiến hành nếu được các bên đồng ý.\n[cum 1, chu_the] Ủy ban nhân dân cấp tỉnh\n  1. định kỳ báo cáo cơ quan chuyên môn về lao động thuộc ủy ban nhân dân cấp tỉnh\n  2. người được ủy quyền\n  3. là cá nhân\n  4. hợp đồng lao động do\n  5. người sử dụng lao động\n  6. hợp đồng lao động\n  7. khi bên thuê lại lao động trả lại người lao động do vi phạm kỷ luật lao động\n  8. cho thuê lại lao động\n[cum 2, hanh_vi] việc chủ động hỗ trợ của\n  1. sự hỗ trợ của cơ quan nhà nước có thẩm quyền\n  2. cùng với cơ quan nhà nước có thẩm quyền hỗ trợ xây dựng quan hệ lao động tiến bộ hài hòa và ổn định\n  3. bình đẳng trong thực hiện quyền và nghĩa vụ với\n  4. bằng\n  5. có năng lực hành vi dân sự đầy đủ\n  6. vai trò đại diện bảo vệ quyền và lợi ích hợp pháp của người sử dụng lao động tham gia xây dựng quan hệ lao động tiến bộ hài hòa và ổn định\n  7. trực tiếp hoặc thông qua tổ chức dịch vụ việc làm\n  8. thiện chí bình đẳng hợp tác tôn trọng\n[cum 3, dieu_kien] trường hợp không có yêu cầu\n  1. trường hợp thử việc không đạt yêu cầu\n  2. trường hợp thử việc đạt yêu cầu\n  3. không đáp ứng yêu cầu như đã thỏa thuận\n  4. mà người lao động yêu cầu\n  5. trường hợp hai bên không thỏa thuận được\n  6. mà người sử dụng lao động yêu cầu\n  7. có đủ sức khỏe phù hợp với yêu cầu học nghề tập nghề\n  8. trong trường hợp này\n[cum 4, dieu_kien] chỉ được tiến hành nếu được các bên đồng ý\n  1. thông báo bằng văn bản và phải được bên kia đồng ý\n  2. có thể ủy quyền cho một người lao động trong nhóm để giao kết hợp đồng lao động\n  3. chấp hành quyết\n  4. có thể thỏa thuận\n  5. đã hoàn thành công việc theo hợp đồng lao động\n  6. giao kết bằng văn bản và có hiệu lực như giao kết với từng người lao động\n  7. thực hiện như sau\n  8. tổ chức có tư cách pháp nhân\n[cum 5, hanh_vi] hỗ trợ các bên đạt được thỏa thuận trong quá trình thương lượng tập thể\n  1. giải quyết theo thỏa ước lao động tập thể đang áp dụng\n  2. hưởng phúc lợi tập thể\n  3. hỗ trợ duy trì chuyển đổi nghề nghiệp việc làm cho người lao động\n  4. yêu cầu tổ chức đại diện người lao động thương lượng với mục đích ký kết thỏa ước lao động tập thể\n  5. hưởng lương phù hợp với trình độ kỹ năng nghề trên cơ sở thỏa thuận với người sử dụng lao động\n  6. thực hiện hợp đồng lao động thỏa ước lao động tập thể và thỏa thuận hợp pháp khác\n  7. việc thực hiện hợp đồng lao động thỏa ước lao động tập thể nội quy lao động quy chế và cam kết thỏa thuận khác tại nơi làm việc\n  8. thỏa thuận về thử việc bằng\n[cum 6, hanh_vi] Chủ động hoặc khi có yêu cầu của cả hai bên thương lượng tập thể\n  1. yêu cầu tổ chức đại diện người lao động thương lượng với mục đích ký kết thỏa ước lao động tập thể\n  2. cùng trình độ làm cùng công việc hoặc công việc có giá trị như nhau\n  3. có thể ủy quyền cho một người lao động trong nhóm để giao kết hợp đồng lao động\n  4. có yêu cầu của một hoặc các bên\n  5. trực tiếp hoặc tham gia lao động\n  6. quyền nghĩa vụ và lợi ích của hai bên được\n  7. yêu cầu và tham gia đối thoại thực hiện quy chế dân chủ thương lượng tập thể với người sử dụng lao động và được tham vấn tại nơi làm việc để bảo vệ quyền và lợi ích hợp pháp chính đáng của mình\n  8. phụ lục hợp đồng lao động\n",
+ "model": "deepseek-v4.1-flash",
+ "request_id": "req_f16f89880c5a123626df105c",
+ "output": {
+  "chon": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ]
+ },
+ "usage": {
+  "input_tokens": 1476,
+  "output_tokens": 17,
+  "cost_vnd": 155.31
+ },
+ "boc_rao": false,
+ "khoi_phan_hoi": {
+  "khoi": [
+   {
+    "type": "text",
+    "ky_tu": 22
+   }
+  ],
+  "usage_khac": {
+   "cache_creation_input_tokens": 1536,
+   "cache_read_input_tokens": 256
+  }
+ },
+ "temperature": 0
+}

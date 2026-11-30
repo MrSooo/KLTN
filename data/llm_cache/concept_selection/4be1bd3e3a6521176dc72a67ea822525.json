@@ -1,0 +1,40 @@
+{
+ "task": "concept_selection",
+ "prompt_version": "chon-khai-niem-2",
+ "role": "api",
+ "requested_model": "deepseek-v4.1-flash",
+ "created": "2026-11-30T18:03:32+00:00",
+ "system": "Bạn gắn các cụm chữ của một đơn vị luật tiếng Việt vào khái niệm đã có.\n\nĐầu vào gồm chữ của đơn vị rồi một danh sách CỤM, mỗi cụm có các ỨNG VIÊN đánh số từ 1.\nVới mỗi cụm, chọn số thứ tự của ứng viên mang ĐÚNG NGHĨA với cụm trong đơn vị này, hoặc 0 nếu không ứng viên nào đúng nghĩa.\nĐÚNG NGHĨA là cụm và ứng viên cùng chỉ MỘT thứ, thay chỗ cho nhau mà câu luật không đổi nghĩa. Ứng viên rộng hơn, hẹp hơn, chỉ là một phần, hoặc chỉ có liên quan thì chọn 0.\nVí dụ chọn 0: cụm \"có mặt tại nơi làm việc\", ứng viên \"làm việc\" (hẹp hơn). Cụm \"năng suất lao động\", ứng viên \"nâng cao năng suất lao động\" (một bên là đại lượng, một bên là hành động).\nVí dụ chọn: cụm \"người lao động\", ứng viên \"người lao động là\" (cùng một thứ).\nChỉ dựa vào chữ được đưa. Cùng chữ nhưng khác nghĩa thì chọn 0. Đừng chọn ứng viên chỉ vì chung vài chữ.\n\nĐầu ra: chỉ một đối tượng JSON, không chữ nào khác: {\"chon\":[<số cho cụm 1>, <số cho cụm 2>, ...]}\nSố phần tử đúng bằng số cụm.\n",
+ "user": "[don_vi] Trước khi hết thời gian nghỉ thai sản theo quy định tại khoản 1 Điều này, lao động nữ có thể trở lại làm việc khi đã nghỉ ít nhất được 04 tháng nhưng người lao động phải báo trước, được người sử dụng lao động đồng ý và có xác nhận của cơ sở khám bệnh, chữa bệnh có thẩm quyền về việc đi làm sớm không có hại cho sức khỏe của người lao động. Trong trường hợp này, ngoài tiền lương của những ngày làm việc do người sử dụng lao động trả, lao động nữ vẫn tiếp tục được hưởng trợ cấp thai sản theo quy định của pháp luật về bảo hiểm xã hội.\n[cum 1, chu_the] lao động nữ\n  1. lao động nữ mang thai phải nghỉ việc theo quy định tại khoản 1 điều 138 của bộ luật này\n  2. người lao động nữ mang thai\n  3. lao động nữ mang thai theo quy định tại điều 138 của bộ luật này\n  4. người lao động\n  5. việc tuyển dụng lao động\n  6. đối với người lao động\n  7. thực hiện nội quy lao động\n  8. nội quy lao động\n[cum 2, hanh_vi] có thể trở lại làm việc\n  1. có việc làm\n  2. có khả năng lao động đều\n  3. nhận người lao động trở lại làm công việc theo hợp đồng lao động đã giao kết\n  4. trường hợp không còn vị trí công việc đã giao kết trong hợp đồng lao động mà người lao động vẫn muốn làm việc\n  5. trường hợp do thôi việc bị mất việc làm mà chưa nghỉ hằng năm hoặc chưa nghỉ hết số ngày nghỉ hằng năm thì được\n  6. trước khi chuyển sang ca làm việc khác\n  7. có thể xây dựng thỏa ước lao động tập thể doanh nghiệp\n  8. tính là thời gian làm việc có hưởng lương\n[cum 3, dieu_kien] khi đã nghỉ ít nhất được 04 tháng\n  1. nghỉ 03 ngày\n  2. nghỉ ít\n  3. nghỉ ít nhất 24 giờ liên tục\n  4. bảo đảm cho người lao động được nghỉ tính bình quân 01 tháng ít nhất 04 ngày\n  5. ít nhất 45 ngày\n  6. cứ đủ 05 năm\n  7. ít nhất 30 ngày\n  8. không quá 06 ngày làm việc\n[cum 4, hanh_vi] phải báo trước, được người sử dụng lao động đồng ý\n  1. thông báo với người sử dụng lao động\n  2. người sử dụng lao động đồng ý\n  3. yêu cầu của người sử dụng lao động đối với người lao động\n  4. do lỗi của người sử dụng lao động\n  5. thông báo đến người lao động\n  6. người sử dụng lao động\n  7. quy định của người sử dụng lao động\n  8. người sử dụng lao động cho người lao động thôi việc\n  9. thời hạn báo trước được thực hiện\n[cum 5, dai_luong] nghỉ ít nhất\n  1. nghỉ ít\n  2. nghỉ ít nhất 24 giờ liên tục\n  3. nghỉ 01 ngày\n  4. nghỉ 03 ngày\n  5. nghỉ làm việc hưởng nguyên lương\n  6. nghỉ tính bình quân\n  7. nghỉ không hưởng lương\n  8. nghỉ không hưởng lương 01 ngày\n  9. ít nhất 30 ngày\n  10. ít nhất 45 ngày\n  11. trả thêm ít nhất bằng\n[cum 6, hanh_vi] vẫn tiếp tục được hưởng\n  1. hưởng lương\n  2. tham gia cùng\n  3. người lao động vẫn tiếp tục làm\n  4. hưởng lương và quyền lợi ích\n  5. việc chủ động hỗ trợ của\n  6. có sự tham gia của\n  7. trực tiếp hoặc tham gia lao động\n  8. có thể thỏa thuận\n",
+ "model": "deepseek-v4.1-flash",
+ "request_id": "req_370ed0f77cccbd5074e7ad01",
+ "output": {
+  "chon": [
+   4,
+   0,
+   0,
+   0,
+   0,
+   0
+  ]
+ },
+ "usage": {
+  "input_tokens": 1253,
+  "output_tokens": 17,
+  "cost_vnd": 155.14
+ },
+ "boc_rao": false,
+ "khoi_phan_hoi": {
+  "khoi": [
+   {
+    "type": "text",
+    "ky_tu": 22
+   }
+  ],
+  "usage_khac": {
+   "cache_creation_input_tokens": 1408,
+   "cache_read_input_tokens": 256
+  }
+ },
+ "temperature": 0
+}

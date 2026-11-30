@@ -1,0 +1,38 @@
+{
+ "task": "concept_selection",
+ "prompt_version": "chon-khai-niem-2",
+ "role": "api",
+ "requested_model": "deepseek-v4.1-flash",
+ "created": "2026-11-30T17:56:17+00:00",
+ "system": "Bạn gắn các cụm chữ của một đơn vị luật tiếng Việt vào khái niệm đã có.\n\nĐầu vào gồm chữ của đơn vị rồi một danh sách CỤM, mỗi cụm có các ỨNG VIÊN đánh số từ 1.\nVới mỗi cụm, chọn số thứ tự của ứng viên mang ĐÚNG NGHĨA với cụm trong đơn vị này, hoặc 0 nếu không ứng viên nào đúng nghĩa.\nĐÚNG NGHĨA là cụm và ứng viên cùng chỉ MỘT thứ, thay chỗ cho nhau mà câu luật không đổi nghĩa. Ứng viên rộng hơn, hẹp hơn, chỉ là một phần, hoặc chỉ có liên quan thì chọn 0.\nVí dụ chọn 0: cụm \"có mặt tại nơi làm việc\", ứng viên \"làm việc\" (hẹp hơn). Cụm \"năng suất lao động\", ứng viên \"nâng cao năng suất lao động\" (một bên là đại lượng, một bên là hành động).\nVí dụ chọn: cụm \"người lao động\", ứng viên \"người lao động là\" (cùng một thứ).\nChỉ dựa vào chữ được đưa. Cùng chữ nhưng khác nghĩa thì chọn 0. Đừng chọn ứng viên chỉ vì chung vài chữ.\n\nĐầu ra: chỉ một đối tượng JSON, không chữ nào khác: {\"chon\":[<số cho cụm 1>, <số cho cụm 2>, ...]}\nSố phần tử đúng bằng số cụm.\n",
+ "user": "[don_vi] Người đại diện của hộ gia đình, tổ hợp tác, tổ chức khác không có tư cách pháp nhân hoặc người được ủy quyền theo quy định của pháp luật;\n[cum 1, cum_khac] Người đại diện của hộ gia đình\n  1. cơ quan tổ chức cá nhân khác\n  2. là cá nhân\n  3. tổ chức đại diện người lao động tại cơ sở\n  4. mọi người\n[cum 2, cum_khac] tổ hợp tác, tổ chức khác\n  1. cơ quan tổ chức cá nhân khác\n  2. thực hiện hợp đồng lao động thỏa ước lao động tập thể và thỏa thuận hợp pháp khác\n  3. đối thoại trao đổi với tổ chức đại diện người lao động về các vấn đề trong quan hệ lao động cải thiện đời sống vật chất và tinh thần của người lao động\n  4. trực tiếp hoặc thông qua tổ chức dịch vụ việc làm\n  5. yêu cầu tổ chức đại diện người lao động thương lượng với mục đích ký kết thỏa ước lao động tập thể\n  6. phòng thương mại và công nghiệp việt nam liên minh hợp tác xã việt nam và các tổ chức đại diện của người sử dụng lao động khác\n  7. tham gia cùng\n  8. thiện chí bình đẳng hợp tác tôn trọng\n[cum 3, cum_khac] không có tư cách pháp nhân hoặc\n  1. sử dụng lao động chưa thành niên trái pháp luật\n  2. pháp luật không cấm\n  3. là cá nhân\n  4. người làm việc không có quan hệ lao động\n  5. không bị phân biệt đối xử cưỡng bức lao động quấy rối tình dục tại nơi làm việc\n  6. người sử dụng lao động là cá nhân\n  7. áp dụng một số quy định của bộ luật này đối với người làm việc không có quan hệ lao động\n  8. quyền và lợi ích hợp pháp của nhau\n[cum 4, cum_khac] người được ủy quyền\n  1. xuất trình khi cơ quan nhà nước có thẩm quyền yêu cầu\n  2. sự hỗ trợ của cơ quan nhà nước có thẩm quyền\n  3. bảo đảm quyền và lợi ích hợp pháp của người sử dụng lao động\n  4. có năng lực hành vi dân sự đầy đủ\n  5. quyền và lợi ích hợp pháp của nhau\n  6. người sử dụng lao động là cá nhân\n  7. người sử dụng lao động\n  8. dân chủ công bằng văn minh và nâng cao trách nhiệm xã hội\n[cum 5, cum_khac] theo quy định của pháp luật\n  1. thành lập theo quy định của pháp luật có\n  2. các quyền khác theo quy định của pháp luật\n  3. pháp luật không cấm\n  4. sử dụng lao động chưa thành niên trái pháp luật\n  5. giám sát việc thi hành quy định của pháp luật về lao động\n  6. quản lý lao động đúng pháp luật\n  7. áp dụng một số quy định của bộ luật này đối với người làm việc không có quan hệ lao động\n  8. khuyến khích những thỏa thuận bảo đảm cho người lao động có điều kiện thuận lợi hơn so với quy định của pháp luật về lao động\n",
+ "model": "deepseek-v4.1-flash",
+ "request_id": "req_33cdbdcd6df9d78a490c26ee",
+ "output": {
+  "chon": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ]
+ },
+ "usage": {
+  "input_tokens": 1135,
+  "output_tokens": 15,
+  "cost_vnd": 154.94
+ },
+ "boc_rao": false,
+ "khoi_phan_hoi": {
+  "khoi": [
+   {
+    "type": "text",
+    "ky_tu": 20
+   }
+  ],
+  "usage_khac": {
+   "cache_creation_input_tokens": 1408
+  }
+ },
+ "temperature": 0
+}

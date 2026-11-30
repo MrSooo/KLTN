@@ -1,0 +1,36 @@
+{
+ "task": "concept_selection",
+ "prompt_version": "chon-khai-niem-2",
+ "role": "api",
+ "requested_model": "deepseek-v4.1-flash",
+ "created": "2026-11-30T18:05:54+00:00",
+ "system": "Bạn gắn các cụm chữ của một đơn vị luật tiếng Việt vào khái niệm đã có.\n\nĐầu vào gồm chữ của đơn vị rồi một danh sách CỤM, mỗi cụm có các ỨNG VIÊN đánh số từ 1.\nVới mỗi cụm, chọn số thứ tự của ứng viên mang ĐÚNG NGHĨA với cụm trong đơn vị này, hoặc 0 nếu không ứng viên nào đúng nghĩa.\nĐÚNG NGHĨA là cụm và ứng viên cùng chỉ MỘT thứ, thay chỗ cho nhau mà câu luật không đổi nghĩa. Ứng viên rộng hơn, hẹp hơn, chỉ là một phần, hoặc chỉ có liên quan thì chọn 0.\nVí dụ chọn 0: cụm \"có mặt tại nơi làm việc\", ứng viên \"làm việc\" (hẹp hơn). Cụm \"năng suất lao động\", ứng viên \"nâng cao năng suất lao động\" (một bên là đại lượng, một bên là hành động).\nVí dụ chọn: cụm \"người lao động\", ứng viên \"người lao động là\" (cùng một thứ).\nChỉ dựa vào chữ được đưa. Cùng chữ nhưng khác nghĩa thì chọn 0. Đừng chọn ứng viên chỉ vì chung vài chữ.\n\nĐầu ra: chỉ một đối tượng JSON, không chữ nào khác: {\"chon\":[<số cho cụm 1>, <số cho cụm 2>, ...]}\nSố phần tử đúng bằng số cụm.\n",
+ "user": "[don_vi] Phân biệt đối xử đối với người lao động, thành viên ban lãnh đạo của tổ chức đại diện người lao động tại cơ sở vì lý do thành lập, gia nhập hoặc hoạt động tổ chức đại diện người lao động, bao gồm:\n[cum 1, hanh_vi] Phân biệt đối xử đối với người lao động, thành viên ban lãnh đạo của tổ chức đại diện người lao động tại cơ sở vì lý do thành lập, gia nhập hoặc hoạt động tổ chức đại diện người lao động\n  1. tại cơ sở mà người lao động đang bị xử lý kỷ luật là thành viên\n  2. phân biệt đối xử trong lao động\n  3. cơ sở đối với nơi có tổ chức đại diện người lao động tại cơ sở\n  4. tổ chức đại diện người lao động tại cơ sở\n  5. chỉ được thực hiện sau khi tham khảo ý kiến của tổ chức đại diện người lao động tại cơ sở mà người lao động đang bị xem xét tạm đình chỉ công việc là thành viên\n  6. tham khảo ý kiến tổ chức đại diện người lao động tại cơ sở đối với nơi có tổ chức đại diện người lao động tại cơ sở\n  7. có thể ủy quyền cho một người lao động trong nhóm để giao kết hợp đồng lao động\n  8. người lao động là thành viên của tổ chức đại diện người lao động\n  9. tổ chức đại diện người lao động\n  10. văn bản góp ý của tổ chức đại diện người lao động tại cơ sở đối với nơi có tổ chức đại diện người lao động tại cơ sở\n  11. thành lập gia nhập hoạt động trong tổ chức đại diện người lao động tổ chức nghề nghiệp và tổ chức khác theo quy định của pháp luật\n  12. thành lập gia nhập hoạt động trong tổ chức đại diện người sử dụng lao động tổ chức nghề nghiệp và tổ chức khác theo quy định của pháp luật\n  13. yêu cầu của người lao động tổ chức đại diện người lao động đối với người sử dụng lao động\n[cum 2, dieu_kien] bao gồm\n  1. một bên\n  2. mỗi bên\n  3. các bên\n  4. thành phần hội đồng thương lượng tập thể bao gồm\n  5. vô hiệu toàn bộ\n  6. mọi chi phí cho\n  7. tương ứng 01\n  8. một hoặc các bên quan tâm\n",
+ "model": "deepseek-v4.1-flash",
+ "request_id": "req_a62640aa93c40a9e96921e23",
+ "output": {
+  "chon": [
+   2,
+   0
+  ]
+ },
+ "usage": {
+  "input_tokens": 967,
+  "output_tokens": 9,
+  "cost_vnd": 154.67
+ },
+ "boc_rao": false,
+ "khoi_phan_hoi": {
+  "khoi": [
+   {
+    "type": "text",
+    "ky_tu": 14
+   }
+  ],
+  "usage_khac": {
+   "cache_creation_input_tokens": 896,
+   "cache_read_input_tokens": 256
+  }
+ },
+ "temperature": 0
+}

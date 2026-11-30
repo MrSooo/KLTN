@@ -1,0 +1,36 @@
+{
+ "task": "concept_selection",
+ "prompt_version": "chon-khai-niem-2",
+ "role": "api",
+ "requested_model": "deepseek-v4.1-flash",
+ "created": "2026-11-30T18:05:12+00:00",
+ "system": "Bạn gắn các cụm chữ của một đơn vị luật tiếng Việt vào khái niệm đã có.\n\nĐầu vào gồm chữ của đơn vị rồi một danh sách CỤM, mỗi cụm có các ỨNG VIÊN đánh số từ 1.\nVới mỗi cụm, chọn số thứ tự của ứng viên mang ĐÚNG NGHĨA với cụm trong đơn vị này, hoặc 0 nếu không ứng viên nào đúng nghĩa.\nĐÚNG NGHĨA là cụm và ứng viên cùng chỉ MỘT thứ, thay chỗ cho nhau mà câu luật không đổi nghĩa. Ứng viên rộng hơn, hẹp hơn, chỉ là một phần, hoặc chỉ có liên quan thì chọn 0.\nVí dụ chọn 0: cụm \"có mặt tại nơi làm việc\", ứng viên \"làm việc\" (hẹp hơn). Cụm \"năng suất lao động\", ứng viên \"nâng cao năng suất lao động\" (một bên là đại lượng, một bên là hành động).\nVí dụ chọn: cụm \"người lao động\", ứng viên \"người lao động là\" (cùng một thứ).\nChỉ dựa vào chữ được đưa. Cùng chữ nhưng khác nghĩa thì chọn 0. Đừng chọn ứng viên chỉ vì chung vài chữ.\n\nĐầu ra: chỉ một đối tượng JSON, không chữ nào khác: {\"chon\":[<số cho cụm 1>, <số cho cụm 2>, ...]}\nSố phần tử đúng bằng số cụm.\n",
+ "user": "[don_vi] Bố trí chỗ ăn, ở hợp vệ sinh cho người giúp việc gia đình nếu có thỏa thuận.\n[cum 1, hanh_vi] Bố trí chỗ ăn, ở hợp vệ sinh\n  1. bảo đảm có đủ buồng tắm và buồng vệ sinh phù hợp tại nơi làm việc\n  2. thực hiện đầy đủ các giải pháp nhằm bảo đảm an toàn vệ sinh lao động tại nơi làm việc\n  3. công việc trong hầm lò\n  4. bảo đảm an toàn vệ sinh lao động\n  5. an toàn vệ sinh lao động\n  6. làm việc ở các nơi sau đây\n  7. có mặt tại nơi làm việc\n[cum 2, dieu_kien] nếu có thỏa thuận\n  1. có thể thỏa thuận\n  2. hai bên thỏa thuận được\n  3. thỏa thuận kéo dài\n  4. trường hợp hai bên không thỏa thuận được\n  5. thỏa thuận trong hợp đồng lao động\n  6. do hai bên thỏa thuận\n  7. do hai bên thỏa thuận nhưng\n  8. thỏa thuận về thử việc bằng\n",
+ "model": "deepseek-v4.1-flash",
+ "request_id": "req_f38b5173211f0d26d2fc1b6d",
+ "output": {
+  "chon": [
+   0,
+   6
+  ]
+ },
+ "usage": {
+  "input_tokens": 586,
+  "output_tokens": 9,
+  "cost_vnd": 154.6
+ },
+ "boc_rao": false,
+ "khoi_phan_hoi": {
+  "khoi": [
+   {
+    "type": "text",
+    "ky_tu": 14
+   }
+  ],
+  "usage_khac": {
+   "cache_creation_input_tokens": 512,
+   "cache_read_input_tokens": 256
+  }
+ },
+ "temperature": 0
+}

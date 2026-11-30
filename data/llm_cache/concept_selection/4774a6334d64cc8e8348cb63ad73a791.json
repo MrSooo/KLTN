@@ -1,0 +1,37 @@
+{
+ "task": "concept_selection",
+ "prompt_version": "chon-khai-niem-2",
+ "role": "api",
+ "requested_model": "deepseek-v4.1-flash",
+ "created": "2026-11-30T17:57:25+00:00",
+ "system": "Bạn gắn các cụm chữ của một đơn vị luật tiếng Việt vào khái niệm đã có.\n\nĐầu vào gồm chữ của đơn vị rồi một danh sách CỤM, mỗi cụm có các ỨNG VIÊN đánh số từ 1.\nVới mỗi cụm, chọn số thứ tự của ứng viên mang ĐÚNG NGHĨA với cụm trong đơn vị này, hoặc 0 nếu không ứng viên nào đúng nghĩa.\nĐÚNG NGHĨA là cụm và ứng viên cùng chỉ MỘT thứ, thay chỗ cho nhau mà câu luật không đổi nghĩa. Ứng viên rộng hơn, hẹp hơn, chỉ là một phần, hoặc chỉ có liên quan thì chọn 0.\nVí dụ chọn 0: cụm \"có mặt tại nơi làm việc\", ứng viên \"làm việc\" (hẹp hơn). Cụm \"năng suất lao động\", ứng viên \"nâng cao năng suất lao động\" (một bên là đại lượng, một bên là hành động).\nVí dụ chọn: cụm \"người lao động\", ứng viên \"người lao động là\" (cùng một thứ).\nChỉ dựa vào chữ được đưa. Cùng chữ nhưng khác nghĩa thì chọn 0. Đừng chọn ứng viên chỉ vì chung vài chữ.\n\nĐầu ra: chỉ một đối tượng JSON, không chữ nào khác: {\"chon\":[<số cho cụm 1>, <số cho cụm 2>, ...]}\nSố phần tử đúng bằng số cụm.\n",
+ "user": "[don_vi] Người sử dụng lao động là cá nhân chết; bị Tòa án tuyên bố mất năng lực hành vi dân sự, mất tích hoặc đã chết. Người sử dụng lao động không phải là cá nhân chấm dứt hoạt động hoặc bị cơ quan chuyên môn về đăng ký kinh doanh thuộc Ủy ban nhân dân cấp tỉnh ra thông báo không có người đại diện theo pháp luật, người được ủy quyền thực hiện quyền và nghĩa vụ của người đại diện theo pháp luật.\n[cum 1, trang_thai] chấm dứt hoạt\n  1. chấm dứt\n  2. từ chối làm việc\n  3. đơn phương chấm dứt hợp đồng lao động\n  4. không\n  5. chấp hành quyết\n  6. cưỡng bức lao động\n[cum 2, dieu_kien] là cá nhân chết; bị Tòa án tuyên bố mất năng lực hành vi dân sự, mất tích hoặc đã chết\n  1. là cá nhân\n  2. người sử dụng lao động là cá nhân\n  3. không có tư cách pháp nhân\n  4. người làm việc không có quan hệ lao động\n  5. khen thưởng và xử lý vi phạm kỷ luật lao động\n  6. làm việc cho bất kỳ người sử dụng lao động nào\n  7. tôn trọng danh dự nhân phẩm của người lao động\n  8. có khả năng lao động đều\n[cum 3, dieu_kien] không phải là cá nhân chấm dứt hoạt động hoặc bị cơ quan chuyên môn về đăng ký kinh doanh thuộc Ủy ban nhân dân cấp tỉnh ra thông báo không có người đại diện theo pháp luật, người được ủy quyền thực hiện quyền và nghĩa vụ của người đại diện theo pháp luật\n  1. người đại diện theo pháp luật của doanh nghiệp hoặc người được ủy quyền theo quy định của pháp luật\n  2. người lao động được ủy quyền để thực hiện quyền trách nhiệm của đại diện chủ sở hữu nhà nước đối với phần vốn nhà nước tại doanh nghiệp\n  3. đối với người lao động được thuê làm giám đốc trong doanh nghiệp có vốn nhà nước\n  4. trở thành hợp đồng lao động không xác định\n  5. người làm việc không có quan hệ lao động\n  6. người sử dụng lao động là cá nhân\n  7. đối với công việc của người quản lý doanh nghiệp theo quy định của luật doanh nghiệp luật quản lý sử dụng vốn nhà nước đầu tư vào sản xuất kinh doanh tại doanh nghiệp\n  8. đơn phương chấm dứt hợp đồng lao động\n",
+ "model": "deepseek-v4.1-flash",
+ "request_id": "req_ada4a18dcd510407e22da8bb",
+ "output": {
+  "chon": [
+   1,
+   2,
+   0
+  ]
+ },
+ "usage": {
+  "input_tokens": 991,
+  "output_tokens": 11,
+  "cost_vnd": 154.74
+ },
+ "boc_rao": false,
+ "khoi_phan_hoi": {
+  "khoi": [
+   {
+    "type": "text",
+    "ky_tu": 16
+   }
+  ],
+  "usage_khac": {
+   "cache_creation_input_tokens": 1024,
+   "cache_read_input_tokens": 256
+  }
+ },
+ "temperature": 0
+}

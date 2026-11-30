@@ -1,0 +1,42 @@
+{
+ "task": "concept_selection",
+ "prompt_version": "chon-khai-niem-2",
+ "role": "api",
+ "requested_model": "deepseek-v4.1-flash",
+ "created": "2026-11-30T18:00:38+00:00",
+ "system": "Bạn gắn các cụm chữ của một đơn vị luật tiếng Việt vào khái niệm đã có.\n\nĐầu vào gồm chữ của đơn vị rồi một danh sách CỤM, mỗi cụm có các ỨNG VIÊN đánh số từ 1.\nVới mỗi cụm, chọn số thứ tự của ứng viên mang ĐÚNG NGHĨA với cụm trong đơn vị này, hoặc 0 nếu không ứng viên nào đúng nghĩa.\nĐÚNG NGHĨA là cụm và ứng viên cùng chỉ MỘT thứ, thay chỗ cho nhau mà câu luật không đổi nghĩa. Ứng viên rộng hơn, hẹp hơn, chỉ là một phần, hoặc chỉ có liên quan thì chọn 0.\nVí dụ chọn 0: cụm \"có mặt tại nơi làm việc\", ứng viên \"làm việc\" (hẹp hơn). Cụm \"năng suất lao động\", ứng viên \"nâng cao năng suất lao động\" (một bên là đại lượng, một bên là hành động).\nVí dụ chọn: cụm \"người lao động\", ứng viên \"người lao động là\" (cùng một thứ).\nChỉ dựa vào chữ được đưa. Cùng chữ nhưng khác nghĩa thì chọn 0. Đừng chọn ứng viên chỉ vì chung vài chữ.\n\nĐầu ra: chỉ một đối tượng JSON, không chữ nào khác: {\"chon\":[<số cho cụm 1>, <số cho cụm 2>, ...]}\nSố phần tử đúng bằng số cụm.\n",
+ "user": "[don_vi] Ngày có hiệu lực của thỏa ước lao động tập thể do các bên thỏa thuận và được ghi trong thỏa ước. Trường hợp các bên không thỏa thuận ngày có hiệu lực thì thỏa ước lao động tập thể có hiệu lực kể từ ngày ký kết. Thỏa ước lao động tập thể sau khi có hiệu lực phải được các bên tôn trọng thực hiện.\n[cum 1, doi_tuong] Ngày có hiệu lực của thỏa ước lao động tập thể\n  1. giải quyết theo thỏa ước lao động tập thể đang áp dụng\n  2. trường hợp không có thỏa ước lao động tập thể thì thực hiện theo quy định của pháp luật\n  3. việc thực hiện hợp đồng lao động thỏa ước lao động tập thể nội quy lao động quy chế và cam kết thỏa thuận khác tại nơi làm việc\n  4. có hiệu lực\n  5. lợi dụng danh nghĩa dạy nghề tập nghề để trục lợi bóc lột sức lao động hoặc lôi kéo dụ dỗ ép buộc người học nghề người tập nghề vào hoạt động trái pháp luật\n  6. có khả năng lao động đều\n  7. thỏa ước lao động tập thể có nhiều doanh nghiệp tham gia được ký kết\n  8. thay thế người lao động trong thời gian nghỉ thai sản bị tai nạn lao động bệnh nghề nghiệp hoặc phải thực hiện các nghĩa vụ công dân\n[cum 2, dieu_kien] do các bên thỏa thuận và được ghi trong thỏa ước\n  1. hai bên thỏa thuận được\n  2. do hai bên thỏa thuận\n  3. do hai bên thỏa thuận nhưng\n  4. có thể thỏa thuận\n  5. thực hiện hợp đồng lao động thỏa ước lao động tập thể và thỏa thuận hợp pháp khác\n  6. xác lập qua đối thoại thương lượng thỏa thuận theo\n  7. trường hợp hai bên không thỏa thuận được\n  8. trả theo quy định\n[cum 3, doi_tuong] thỏa ước lao động tập thể\n  1. thỏa ước lao động tập thể có nhiều doanh nghiệp tham gia được ký kết\n  2. giải quyết theo thỏa ước lao động tập thể đang áp dụng\n  3. việc thương lượng tập thể\n  4. hưởng phúc lợi tập thể\n  5. thương lượng tập thể\n  6. cho các bên thương lượng tập thể\n  7. tập nghề để làm việc cho người sử dụng lao động\n  8. người lao động\n  9. thực hiện hợp đồng lao động thỏa ước lao động tập thể và thỏa thuận hợp pháp khác\n  10. trường hợp không có thỏa ước lao động tập thể thì thực hiện theo quy định của pháp luật\n  11. yêu cầu tổ chức đại diện người lao động thương lượng với mục đích ký kết thỏa ước lao động tập thể\n  12. việc thực hiện hợp đồng lao động thỏa ước lao động tập thể nội quy lao động quy chế và cam kết thỏa thuận khác tại nơi làm việc\n[cum 4, dieu_kien] Trường hợp các bên không thỏa thuận ngày có hiệu lực thì\n  1. trường hợp hai bên không thỏa thuận được\n  2. trường hợp vi phạm\n  3. trường hợp thỏa thuận nội dung thử việc ghi trong hợp đồng lao động mà thử việc không đạt yêu cầu hoặc một bên hủy bỏ thỏa thuận thử việc\n  4. trong trường hợp này\n  5. trường hợp không có yêu cầu\n  6. trong trường hợp sau đây\n  7. với trường hợp thỏa thuận thử việc trong hợp đồng lao động\n  8. hợp đồng cho thuê lại lao động không được có những thỏa thuận về\n  9. có hiệu lực\n[cum 5, dieu_kien] kể từ ngày ký kết\n  1. kể từ ngày hai bên giao kết\n  2. hết thời hạn 30 ngày kể từ ngày hợp đồng lao động hết hạn mà hai bên không ký kết hợp đồng lao động mới\n  3. hằng năm\n  4. đã hoàn thành công việc theo hợp đồng lao động\n  5. người được ủy quyền ký kết\n  6. ký kết hợp đồng đào tạo nghề\n  7. trong thời hạn 15 ngày kể từ ngày hết thời hạn tạm hoãn thực hiện hợp đồng lao động\n  8. nội dung của hợp đồng lao động\n[cum 6, chu_the] Thỏa ước lao động tập thể\n  1. thỏa ước lao động tập thể có nhiều doanh nghiệp tham gia được ký kết\n  2. giải quyết theo thỏa ước lao động tập thể đang áp dụng\n  3. việc thương lượng tập thể\n  4. hưởng phúc lợi tập thể\n  5. thương lượng tập thể\n  6. cho các bên thương lượng tập thể\n  7. tập nghề để làm việc cho người sử dụng lao động\n  8. người lao động\n  9. thực hiện hợp đồng lao động thỏa ước lao động tập thể và thỏa thuận hợp pháp khác\n  10. trường hợp không có thỏa ước lao động tập thể thì thực hiện theo quy định của pháp luật\n  11. yêu cầu tổ chức đại diện người lao động thương lượng với mục đích ký kết thỏa ước lao động tập thể\n  12. việc thực hiện hợp đồng lao động thỏa ước lao động tập thể nội quy lao động quy chế và cam kết thỏa thuận khác tại nơi làm việc\n[cum 7, hanh_vi] phải được các bên tôn trọng thực hiện\n  1. thực hiện\n  2. thực hiện như sau\n  3. thiện chí bình đẳng hợp tác tôn trọng\n  4. thực hiện nội quy lao động\n  5. mỗi bên\n  6. bình đẳng trong thực hiện quyền và nghĩa vụ với\n  7. giải quyết theo thỏa ước lao động tập thể đang áp dụng\n  8. có hiệu lực\n[cum 8, hanh_vi] sau khi có hiệu lực\n  1. có hiệu lực\n  2. hết hiệu lực\n  3. thực hiện như sau\n  4. trước khi hết thời hạn báo trước\n  5. trước ít\n  6. khi hợp đồng lao động quy định tại điểm b khoản 1 điều này hết hạn\n  7. bảo đảm điều kiện sau đây\n  8. đã hoàn thành công việc theo hợp đồng lao động\n",
+ "model": "deepseek-v4.1-flash",
+ "request_id": "req_461855739cc5cd983e3717c7",
+ "output": {
+  "chon": [
+   4,
+   2,
+   0,
+   1,
+   1,
+   0,
+   1,
+   1
+  ]
+ },
+ "usage": {
+  "input_tokens": 1889,
+  "output_tokens": 21,
+  "cost_vnd": 155.85
+ },
+ "boc_rao": false,
+ "khoi_phan_hoi": {
+  "khoi": [
+   {
+    "type": "text",
+    "ky_tu": 26
+   }
+  ],
+  "usage_khac": {
+   "cache_creation_input_tokens": 2048,
+   "cache_read_input_tokens": 256
+  }
+ },
+ "temperature": 0
+}

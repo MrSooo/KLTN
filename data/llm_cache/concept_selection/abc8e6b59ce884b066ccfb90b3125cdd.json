@@ -1,0 +1,38 @@
+{
+ "task": "concept_selection",
+ "prompt_version": "chon-khai-niem-2",
+ "role": "api",
+ "requested_model": "deepseek-v4.1-flash",
+ "created": "2026-11-30T17:56:10+00:00",
+ "system": "Bạn gắn các cụm chữ của một đơn vị luật tiếng Việt vào khái niệm đã có.\n\nĐầu vào gồm chữ của đơn vị rồi một danh sách CỤM, mỗi cụm có các ỨNG VIÊN đánh số từ 1.\nVới mỗi cụm, chọn số thứ tự của ứng viên mang ĐÚNG NGHĨA với cụm trong đơn vị này, hoặc 0 nếu không ứng viên nào đúng nghĩa.\nĐÚNG NGHĨA là cụm và ứng viên cùng chỉ MỘT thứ, thay chỗ cho nhau mà câu luật không đổi nghĩa. Ứng viên rộng hơn, hẹp hơn, chỉ là một phần, hoặc chỉ có liên quan thì chọn 0.\nVí dụ chọn 0: cụm \"có mặt tại nơi làm việc\", ứng viên \"làm việc\" (hẹp hơn). Cụm \"năng suất lao động\", ứng viên \"nâng cao năng suất lao động\" (một bên là đại lượng, một bên là hành động).\nVí dụ chọn: cụm \"người lao động\", ứng viên \"người lao động là\" (cùng một thứ).\nChỉ dựa vào chữ được đưa. Cùng chữ nhưng khác nghĩa thì chọn 0. Đừng chọn ứng viên chỉ vì chung vài chữ.\n\nĐầu ra: chỉ một đối tượng JSON, không chữ nào khác: {\"chon\":[<số cho cụm 1>, <số cho cụm 2>, ...]}\nSố phần tử đúng bằng số cụm.\n",
+ "user": "[don_vi] Hợp đồng lao động phải được giao kết bằng văn bản và được làm thành 02 bản, người lao động giữ 01 bản, người sử dụng lao động giữ 01 bản, trừ trường hợp quy định tại khoản 2 Điều này. Hợp đồng lao động được giao kết thông qua phương tiện điện tử dưới hình thức thông điệp dữ liệu theo quy định của pháp luật về giao dịch điện tử có giá trị như hợp đồng lao động bằng văn bản.\n[cum 1, chu_the] Hợp đồng lao động\n  1. việc tuyển dụng lao động\n  2. đơn phương chấm dứt hợp đồng lao động\n  3. quan hệ lao động\n  4. quan hệ lao động bao\n  5. thực hiện hợp đồng lao động thỏa ước lao động tập thể và thỏa thuận hợp pháp khác\n  6. phân biệt đối xử trong lao động\n  7. người lao động\n  8. người sử dụng lao động\n[cum 2, hanh_vi] phải được giao kết bằng văn bản\n  1. thực hiện hợp đồng lao động thỏa ước lao động tập thể và thỏa thuận hợp pháp khác\n  2. lập cập nhật quản lý sử dụng sổ quản lý lao động bằng bản giấy hoặc bản điện tử\n  3. trực tiếp hoặc thông qua tổ chức dịch vụ việc làm\n[cum 3, hanh_vi] được làm thành 02 bản, người lao động giữ 01 bản, người sử dụng lao động giữ 01 bản\n  1. người sử dụng lao động\n  2. tham gia quản lý theo nội quy của người sử dụng lao động\n  3. hỗ trợ duy trì chuyển đổi nghề nghiệp việc làm cho người lao động\n  4. người sử dụng lao động là cá nhân\n  5. bảo đảm quyền và lợi ích hợp pháp của người sử dụng lao động\n  6. thực hiện hợp đồng lao động thỏa ước lao động tập thể và thỏa thuận hợp pháp khác\n  7. phân biệt đối xử trong lao động\n  8. tham gia giải quyết tranh chấp lao động đình công\n[cum 4, hanh_vi] được giao kết thông qua phương tiện điện tử dưới hình thức thông điệp dữ liệu theo quy định của pháp luật về giao dịch điện tử\n  1. thành lập gia nhập hoạt động trong tổ chức đại diện người sử dụng lao động tổ chức nghề nghiệp và tổ chức khác theo quy định của pháp luật\n[cum 5, cum_khac] giá trị như hợp đồng lao động\n  1. đơn phương chấm dứt hợp đồng lao động\n  2. quan hệ lao động\n  3. đa dạng các hình thức kết nối cung cầu lao động\n  4. bảo đảm quyền và lợi ích hợp pháp chính đáng của người lao động\n  5. quan hệ lao động bao\n  6. hoạt động sản xuất kinh doanh thu hút nhiều lao động\n  7. có chính sách phát triển thị trường lao động\n  8. hưởng lương phù hợp với trình độ kỹ năng nghề trên cơ sở thỏa thuận với người sử dụng lao động\n",
+ "model": "deepseek-v4.1-flash",
+ "request_id": "req_137d8be783d383b119a9f0a1",
+ "output": {
+  "chon": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ]
+ },
+ "usage": {
+  "input_tokens": 1111,
+  "output_tokens": 15,
+  "cost_vnd": 154.87
+ },
+ "boc_rao": false,
+ "khoi_phan_hoi": {
+  "khoi": [
+   {
+    "type": "text",
+    "ky_tu": 20
+   }
+  ],
+  "usage_khac": {
+   "cache_creation_input_tokens": 1280
+  }
+ },
+ "temperature": 0
+}

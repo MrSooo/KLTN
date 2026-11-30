@@ -1,0 +1,37 @@
+{
+ "task": "concept_selection",
+ "prompt_version": "chon-khai-niem-2",
+ "role": "api",
+ "requested_model": "deepseek-v4.1-flash",
+ "created": "2026-11-30T18:02:00+00:00",
+ "system": "Bạn gắn các cụm chữ của một đơn vị luật tiếng Việt vào khái niệm đã có.\n\nĐầu vào gồm chữ của đơn vị rồi một danh sách CỤM, mỗi cụm có các ỨNG VIÊN đánh số từ 1.\nVới mỗi cụm, chọn số thứ tự của ứng viên mang ĐÚNG NGHĨA với cụm trong đơn vị này, hoặc 0 nếu không ứng viên nào đúng nghĩa.\nĐÚNG NGHĨA là cụm và ứng viên cùng chỉ MỘT thứ, thay chỗ cho nhau mà câu luật không đổi nghĩa. Ứng viên rộng hơn, hẹp hơn, chỉ là một phần, hoặc chỉ có liên quan thì chọn 0.\nVí dụ chọn 0: cụm \"có mặt tại nơi làm việc\", ứng viên \"làm việc\" (hẹp hơn). Cụm \"năng suất lao động\", ứng viên \"nâng cao năng suất lao động\" (một bên là đại lượng, một bên là hành động).\nVí dụ chọn: cụm \"người lao động\", ứng viên \"người lao động là\" (cùng một thứ).\nChỉ dựa vào chữ được đưa. Cùng chữ nhưng khác nghĩa thì chọn 0. Đừng chọn ứng viên chỉ vì chung vài chữ.\n\nĐầu ra: chỉ một đối tượng JSON, không chữ nào khác: {\"chon\":[<số cho cụm 1>, <số cho cụm 2>, ...]}\nSố phần tử đúng bằng số cụm.\n",
+ "user": "[don_vi] Hằng năm, căn cứ vào điều kiện thực tế, Thủ tướng Chính phủ quyết định cụ thể ngày nghỉ quy định tại điểm b và điểm đ khoản 1 Điều này.\n[cum 1, cum_khac] căn cứ vào điều kiện thực tế\n  1. đủ các điều kiện theo quy định của bộ luật này\n  2. bảo đảm điều kiện sau đây\n  3. giao kết bằng văn bản\n  4. quy định chi tiết\n  5. có quyền yêu cầu thi hành đúng thỏa ước lao động tập thể\n  6. có thể thỏa thuận\n  7. áp dụng một số quy định của bộ luật này đối với người làm việc không có quan hệ lao động\n  8. căn cứ vào tính chất và mức độ phức tạp của công việc\n[cum 2, cum_khac] cụ thể ngày nghỉ quy định tại\n  1. quy định chi tiết\n  2. bắt buộc theo quy định tại\n  3. xác lập theo vùng ấn định theo tháng giờ\n  4. đủ tuổi nghỉ hưu theo quy định tại điều 169 của bộ luật này\n  5. lao động nữ mang thai phải nghỉ việc theo quy định tại khoản 1 điều 138 của bộ luật này\n  6. vào ngày thường\n  7. nghỉ việc riêng và trường hợp nghỉ khác\n  8. làm thêm giờ theo quy định của bộ luật này\n[cum 3, cum_khac] điểm b và điểm đ khoản 1 Điều này\n  1. theo quy định tại khoản 1 điều này\n  2. điểm c khoản 2 điều 63 của bộ luật này\n  3. trong trường hợp quy định tại các điểm a b c đ và g khoản 1 điều này\n  4. đơn phương chấm dứt hợp đồng lao động quy định tại điểm d và điểm e khoản 1 điều này\n  5. khi hợp đồng lao động quy định tại điểm b khoản 1 điều này hết hạn\n  6. tại khoản 1 điều này và trợ cấp thôi việc theo quy định tại điều 46 của bộ luật này\n  7. nội dung quy định tại các điểm a b c đ g và h khoản 1 điều 21 của bộ luật này\n  8. có vụ việc quy định tại điểm a khoản 1 điều 36 các điều 42 44 93 104 118 và khoản 1 điều 128 của bộ luật này\n",
+ "model": "deepseek-v4.1-flash",
+ "request_id": "req_4cd0daf1be48ae4c33377267",
+ "output": {
+  "chon": [
+   0,
+   0,
+   0
+  ]
+ },
+ "usage": {
+  "input_tokens": 889,
+  "output_tokens": 11,
+  "cost_vnd": 154.7
+ },
+ "boc_rao": false,
+ "khoi_phan_hoi": {
+  "khoi": [
+   {
+    "type": "text",
+    "ky_tu": 16
+   }
+  ],
+  "usage_khac": {
+   "cache_creation_input_tokens": 768,
+   "cache_read_input_tokens": 256
+  }
+ },
+ "temperature": 0
+}

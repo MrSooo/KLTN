@@ -1,0 +1,38 @@
+{
+ "task": "concept_selection",
+ "prompt_version": "chon-khai-niem-2",
+ "role": "api",
+ "requested_model": "deepseek-v4.1-flash",
+ "created": "2026-11-30T17:58:35+00:00",
+ "system": "Bạn gắn các cụm chữ của một đơn vị luật tiếng Việt vào khái niệm đã có.\n\nĐầu vào gồm chữ của đơn vị rồi một danh sách CỤM, mỗi cụm có các ỨNG VIÊN đánh số từ 1.\nVới mỗi cụm, chọn số thứ tự của ứng viên mang ĐÚNG NGHĨA với cụm trong đơn vị này, hoặc 0 nếu không ứng viên nào đúng nghĩa.\nĐÚNG NGHĨA là cụm và ứng viên cùng chỉ MỘT thứ, thay chỗ cho nhau mà câu luật không đổi nghĩa. Ứng viên rộng hơn, hẹp hơn, chỉ là một phần, hoặc chỉ có liên quan thì chọn 0.\nVí dụ chọn 0: cụm \"có mặt tại nơi làm việc\", ứng viên \"làm việc\" (hẹp hơn). Cụm \"năng suất lao động\", ứng viên \"nâng cao năng suất lao động\" (một bên là đại lượng, một bên là hành động).\nVí dụ chọn: cụm \"người lao động\", ứng viên \"người lao động là\" (cùng một thứ).\nChỉ dựa vào chữ được đưa. Cùng chữ nhưng khác nghĩa thì chọn 0. Đừng chọn ứng viên chỉ vì chung vài chữ.\n\nĐầu ra: chỉ một đối tượng JSON, không chữ nào khác: {\"chon\":[<số cho cụm 1>, <số cho cụm 2>, ...]}\nSố phần tử đúng bằng số cụm.\n",
+ "user": "[don_vi] Tòa án nhân dân có quyền tuyên bố hợp đồng lao động vô hiệu.\n[cum 1, chu_the] Tòa án nhân dân\n  1. là cá nhân\n  2. không có tư cách pháp nhân\n  3. người sử dụng lao động là cá nhân\n  4. tổ chức có tư cách pháp nhân\n  5. mọi người\n  6. người được ủy quyền\n  7. họ tên ngày tháng năm sinh giới tính nơi cư trú số thẻ căn cước công dân chứng minh nhân dân hoặc hộ chiếu của người giao kết hợp đồng lao động bên phía người lao động\n  8. nhà nước người sử dụng lao động và xã hội\n[cum 2, hanh_vi] quyền tuyên bố hợp đồng lao động vô hiệu\n  1. quyền đơn phương chấm dứt hợp đồng lao động\n  2. ủy quyền lại cho người khác giao kết hợp đồng lao động\n  3. bảo đảm quyền và lợi ích hợp pháp của người sử dụng lao động\n  4. hợp đồng lao động do\n  5. có quyền hủy bỏ việc đơn phương chấm dứt hợp đồng lao động\n  6. người được ủy quyền giao kết hợp đồng lao động\n  7. hợp đồng lao động\n  8. trở thành hợp đồng lao động không xác định\n[cum 3, trang_thai] vô hiệu\n  1. hết hiệu lực\n  2. có hiệu lực\n  3. không\n[cum 4, dieu_kien] quyền tuyên bố\n  1. người được ủy quyền\n  2. người được ủy quyền ký kết\n  3. quyền lợi và việc\n  4. bảo đảm quyền và lợi ích hợp pháp của người sử dụng lao động\n  5. các quyền khác theo quy định của pháp luật\n  6. quyền đơn phương chấm dứt hợp đồng lao động\n  7. tổ chức có tư cách pháp nhân\n  8. vai trò đại diện bảo vệ quyền và lợi ích hợp pháp của người sử dụng lao động tham gia xây dựng quan hệ lao động tiến bộ hài hòa và ổn định\n",
+ "model": "deepseek-v4.1-flash",
+ "request_id": "req_4b02d1bd76d297c7885aa962",
+ "output": {
+  "chon": [
+   4,
+   0,
+   1,
+   0
+  ]
+ },
+ "usage": {
+  "input_tokens": 828,
+  "output_tokens": 13,
+  "cost_vnd": 154.62
+ },
+ "boc_rao": false,
+ "khoi_phan_hoi": {
+  "khoi": [
+   {
+    "type": "text",
+    "ky_tu": 18
+   }
+  ],
+  "usage_khac": {
+   "cache_creation_input_tokens": 768,
+   "cache_read_input_tokens": 256
+  }
+ },
+ "temperature": 0
+}

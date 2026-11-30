@@ -1,0 +1,37 @@
+{
+ "task": "concept_selection",
+ "prompt_version": "chon-khai-niem-2",
+ "role": "api",
+ "requested_model": "deepseek-v4.1-flash",
+ "created": "2026-11-30T18:01:23+00:00",
+ "system": "Bạn gắn các cụm chữ của một đơn vị luật tiếng Việt vào khái niệm đã có.\n\nĐầu vào gồm chữ của đơn vị rồi một danh sách CỤM, mỗi cụm có các ỨNG VIÊN đánh số từ 1.\nVới mỗi cụm, chọn số thứ tự của ứng viên mang ĐÚNG NGHĨA với cụm trong đơn vị này, hoặc 0 nếu không ứng viên nào đúng nghĩa.\nĐÚNG NGHĨA là cụm và ứng viên cùng chỉ MỘT thứ, thay chỗ cho nhau mà câu luật không đổi nghĩa. Ứng viên rộng hơn, hẹp hơn, chỉ là một phần, hoặc chỉ có liên quan thì chọn 0.\nVí dụ chọn 0: cụm \"có mặt tại nơi làm việc\", ứng viên \"làm việc\" (hẹp hơn). Cụm \"năng suất lao động\", ứng viên \"nâng cao năng suất lao động\" (một bên là đại lượng, một bên là hành động).\nVí dụ chọn: cụm \"người lao động\", ứng viên \"người lao động là\" (cùng một thứ).\nChỉ dựa vào chữ được đưa. Cùng chữ nhưng khác nghĩa thì chọn 0. Đừng chọn ứng viên chỉ vì chung vài chữ.\n\nĐầu ra: chỉ một đối tượng JSON, không chữ nào khác: {\"chon\":[<số cho cụm 1>, <số cho cụm 2>, ...]}\nSố phần tử đúng bằng số cụm.\n",
+ "user": "[don_vi] Người lao động được tạm ứng tiền lương theo điều kiện do hai bên thỏa thuận và không bị tính lãi.\n[cum 1, hanh_vi] được tạm ứng tiền lương\n  1. trả một khoản tiền tương ứng với tiền lương theo hợp đồng lao động trong những ngày không báo trước\n  2. giữ nguyên tiền lương của công việc cũ\n  3. hưởng lương\n  4. tiền lương để tính trợ cấp mất việc làm là\n  5. khoản tiền bồi thường\n  6. tiền lương để tính trợ cấp thôi việc là\n  7. tiền lương theo công việc mới\n  8. hình thức trả lương thời hạn trả lương\n[cum 2, dieu_kien] theo điều kiện do hai bên thỏa thuận\n  1. trường hợp hai bên không thỏa thuận được\n  2. có thể thỏa thuận\n  3. do hai bên thỏa thuận\n  4. hai bên thỏa thuận được\n  5. thỏa thuận kéo dài\n  6. do hai bên thỏa thuận nhưng\n  7. chỉ được ký kết\n  8. theo quy định tại khoản 1 điều này\n[cum 3, hanh_vi] bị tính lãi\n  1. không tính\n  2. bị thôi việc\n  3. trường hợp vi phạm\n  4. bị tuyên bố\n  5. một bên cho rằng bên kia thực hiện không đầy đủ hoặc vi phạm thỏa ước lao động tập thể\n  6. khi bên thuê lại lao động trả lại người lao động do vi phạm kỷ luật lao động\n  7. chấm dứt\n  8. bị người sử dụng lao động ngược đãi đánh đập hoặc có lời nói hành vi nhục mạ hành vi làm ảnh hưởng đến sức khỏe nhân phẩm danh dự bị cưỡng bức lao động\n",
+ "model": "deepseek-v4.1-flash",
+ "request_id": "req_aec27831cbd607417d86b799",
+ "output": {
+  "chon": [
+   0,
+   3,
+   0
+  ]
+ },
+ "usage": {
+  "input_tokens": 758,
+  "output_tokens": 11,
+  "cost_vnd": 154.6
+ },
+ "boc_rao": false,
+ "khoi_phan_hoi": {
+  "khoi": [
+   {
+    "type": "text",
+    "ky_tu": 16
+   }
+  ],
+  "usage_khac": {
+   "cache_creation_input_tokens": 640,
+   "cache_read_input_tokens": 256
+  }
+ },
+ "temperature": 0
+}

@@ -1,0 +1,38 @@
+{
+ "task": "concept_selection",
+ "prompt_version": "chon-khai-niem-2",
+ "role": "api",
+ "requested_model": "deepseek-v4.1-flash",
+ "created": "2026-11-30T18:00:01+00:00",
+ "system": "Bạn gắn các cụm chữ của một đơn vị luật tiếng Việt vào khái niệm đã có.\n\nĐầu vào gồm chữ của đơn vị rồi một danh sách CỤM, mỗi cụm có các ỨNG VIÊN đánh số từ 1.\nVới mỗi cụm, chọn số thứ tự của ứng viên mang ĐÚNG NGHĨA với cụm trong đơn vị này, hoặc 0 nếu không ứng viên nào đúng nghĩa.\nĐÚNG NGHĨA là cụm và ứng viên cùng chỉ MỘT thứ, thay chỗ cho nhau mà câu luật không đổi nghĩa. Ứng viên rộng hơn, hẹp hơn, chỉ là một phần, hoặc chỉ có liên quan thì chọn 0.\nVí dụ chọn 0: cụm \"có mặt tại nơi làm việc\", ứng viên \"làm việc\" (hẹp hơn). Cụm \"năng suất lao động\", ứng viên \"nâng cao năng suất lao động\" (một bên là đại lượng, một bên là hành động).\nVí dụ chọn: cụm \"người lao động\", ứng viên \"người lao động là\" (cùng một thứ).\nChỉ dựa vào chữ được đưa. Cùng chữ nhưng khác nghĩa thì chọn 0. Đừng chọn ứng viên chỉ vì chung vài chữ.\n\nĐầu ra: chỉ một đối tượng JSON, không chữ nào khác: {\"chon\":[<số cho cụm 1>, <số cho cụm 2>, ...]}\nSố phần tử đúng bằng số cụm.\n",
+ "user": "[don_vi] Thành phần tham gia thương lượng tập thể của mỗi bên do bên đó quyết định. Trường hợp bên người lao động có nhiều tổ chức đại diện tham gia thương lượng tập thể theo quy định tại khoản 2 Điều 68 của Bộ luật này thì tổ chức đại diện có quyền yêu cầu thương lượng quyết định số lượng đại diện của mỗi tổ chức tham gia thương lượng. Trường hợp bên người lao động có nhiều tổ chức đại diện tham gia thương lượng tập thể theo quy định tại khoản 3 Điều 68 của Bộ luật này thì số lượng đại diện của mỗi tổ chức do các tổ chức đó thỏa thuận. Trường hợp không thỏa thuận được thì từng tổ chức xác định số lượng đại diện tham gia tương ứng theo số lượng thành viên của tổ chức mình trên tổng số thành viên của các tổ chức.\n[cum 1, cum_khac] Thành phần tham gia thương lượng tập thể của mỗi bên do bên đó quyết định\n  1. giải quyết theo thỏa ước lao động tập thể đang áp dụng\n  2. quy định tại điều 42 và điều 43 của bộ luật này\n  3. quy định chi tiết\n  4. mỗi bên\n  5. đủ các điều kiện theo quy định của bộ luật này\n  6. hưởng phúc lợi tập thể\n  7. khi hợp đồng lao động chấm dứt theo quy định của bộ luật này\n  8. yêu cầu tổ chức đại diện người lao động thương lượng với mục đích ký kết thỏa ước lao động tập thể\n[cum 2, cum_khac] Trường hợp bên người lao động có nhiều tổ chức đại diện tham gia thương lượng tập thể theo quy định tại khoản 2 Điều 68 của Bộ luật này thì tổ chức đại diện có quyền yêu cầu thương lượng quyết định số lượng đại diện của mỗi tổ chức tham gia thương lượng\n  1. yêu cầu tổ chức đại diện người lao động thương lượng với mục đích ký kết thỏa ước lao động tập thể\n  2. yêu cầu của người lao động tổ chức đại diện người lao động đối với người sử dụng lao động\n  3. quyền đơn phương chấm dứt hợp đồng lao động\n  4. trường hợp hai bên thỏa thuận bằng tên gọi khác nhưng có nội dung thể hiện về việc làm có trả công tiền lương và sự quản lý điều hành giám sát của một bên thì được coi là hợp đồng lao động\n  5. khi hợp đồng lao động chấm dứt theo quy định của bộ luật này\n  6. hoàn trả cho người sử dụng lao động chi phí đào tạo quy định tại điều 62 của bộ luật này\n  7. tổ chức đại diện người lao động\n  8. tham khảo ý kiến tổ chức đại diện người lao động tại cơ sở đối với nơi có tổ chức đại diện người lao động tại cơ sở\n[cum 3, cum_khac] Trường hợp bên người lao động có nhiều tổ chức đại diện tham gia thương lượng tập thể theo quy định tại khoản 3 Điều 68 của Bộ luật này thì số lượng đại diện của mỗi tổ chức do các tổ chức đó thỏa thuận\n  1. yêu cầu tổ chức đại diện người lao động thương lượng với mục đích ký kết thỏa ước lao động tập thể\n  2. tổ chức đại diện người lao động\n  3. phụ lục hợp đồng lao động\n  4. yêu cầu của người lao động tổ chức đại diện người lao động đối với người sử dụng lao động\n  5. sau khi đã trao đổi ý kiến với tổ chức đại diện người lao động tại cơ sở đối với nơi có tổ chức đại diện người lao động tại cơ sở mà người lao động là thành viên và thông báo trước 30 ngày\n  6. quyền đơn phương chấm dứt hợp đồng lao động\n  7. thực hiện hợp đồng lao động thỏa ước lao động tập thể và thỏa thuận hợp pháp khác\n  8. khi hợp đồng lao động chấm dứt theo quy định của bộ luật này\n[cum 4, cum_khac] Trường hợp không thỏa thuận được thì từng tổ chức xác định số lượng đại diện tham gia tương ứng theo số lượng thành viên của tổ chức mình trên tổng số thành viên của các tổ chức\n  1. tổ hợp tác tổ chức khác\n  2. trường hợp hai bên không thỏa thuận được\n  3. cơ quan tổ chức cá nhân khác\n  4. có thể thỏa thuận\n  5. đối thoại trao đổi với tổ chức đại diện người lao động về các vấn đề trong quan hệ lao động cải thiện đời sống vật chất và tinh thần của người lao động\n  6. có thể ủy quyền cho một người lao động trong nhóm để giao kết hợp đồng lao động\n  7. tổ chức đại diện người lao động\n",
+ "model": "deepseek-v4.1-flash",
+ "request_id": "req_cb2e4064c464b6d8bfa40aff",
+ "output": {
+  "chon": [
+   4,
+   0,
+   0,
+   0
+  ]
+ },
+ "usage": {
+  "input_tokens": 1625,
+  "output_tokens": 13,
+  "cost_vnd": 155.33
+ },
+ "boc_rao": false,
+ "khoi_phan_hoi": {
+  "khoi": [
+   {
+    "type": "text",
+    "ky_tu": 18
+   }
+  ],
+  "usage_khac": {
+   "cache_creation_input_tokens": 1664,
+   "cache_read_input_tokens": 256
+  }
+ },
+ "temperature": 0
+}

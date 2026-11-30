@@ -1,0 +1,36 @@
+{
+ "task": "concept_selection",
+ "prompt_version": "chon-khai-niem-2",
+ "role": "api",
+ "requested_model": "deepseek-v4.1-flash",
+ "created": "2026-11-30T18:08:43+00:00",
+ "system": "Bạn gắn các cụm chữ của một đơn vị luật tiếng Việt vào khái niệm đã có.\n\nĐầu vào gồm chữ của đơn vị rồi một danh sách CỤM, mỗi cụm có các ỨNG VIÊN đánh số từ 1.\nVới mỗi cụm, chọn số thứ tự của ứng viên mang ĐÚNG NGHĨA với cụm trong đơn vị này, hoặc 0 nếu không ứng viên nào đúng nghĩa.\nĐÚNG NGHĨA là cụm và ứng viên cùng chỉ MỘT thứ, thay chỗ cho nhau mà câu luật không đổi nghĩa. Ứng viên rộng hơn, hẹp hơn, chỉ là một phần, hoặc chỉ có liên quan thì chọn 0.\nVí dụ chọn 0: cụm \"có mặt tại nơi làm việc\", ứng viên \"làm việc\" (hẹp hơn). Cụm \"năng suất lao động\", ứng viên \"nâng cao năng suất lao động\" (một bên là đại lượng, một bên là hành động).\nVí dụ chọn: cụm \"người lao động\", ứng viên \"người lao động là\" (cùng một thứ).\nChỉ dựa vào chữ được đưa. Cùng chữ nhưng khác nghĩa thì chọn 0. Đừng chọn ứng viên chỉ vì chung vài chữ.\n\nĐầu ra: chỉ một đối tượng JSON, không chữ nào khác: {\"chon\":[<số cho cụm 1>, <số cho cụm 2>, ...]}\nSố phần tử đúng bằng số cụm.\n",
+ "user": "[don_vi] Chính phủ thống nhất quản lý nhà nước về lao động trong phạm vi cả nước.\n[cum 1, cum_khac] Chính phủ thống nhất quản lý nhà nước về lao động\n  1. cơ quan quản lý nhà nước về lao động\n  2. quản lý lao động đúng pháp luật\n  3. bảo đảm quyền lao động\n  4. chấp hành kỷ luật lao động nội quy lao động tuân theo sự quản lý điều hành giám sát của người sử dụng lao động\n  5. tham gia quản lý theo nội quy của người sử dụng lao động\n  6. cấm sử dụng người lao động từ đủ 15 tuổi đến chưa đủ 18 tuổi\n  7. chịu trách nhiệm trả lương và bảo đảm các quyền lợi cho người lao động\n  8. nội quy lao động\n[cum 2, cum_khac] trong phạm vi cả nước\n  1. trong phạm vi nhiệm vụ quyền hạn của mình\n  2. hành vi vi phạm\n  3. chứng cứ về hành vi vi phạm kỷ luật\n  4. khi một người lao động đồng thời có nhiều hành vi vi phạm kỷ luật lao động\n  5. nội dung của phần đó vi phạm pháp luật\n  6. trường hợp vi phạm\n  7. đối với một hành vi vi phạm kỷ luật lao động\n  8. phạm pháp luật\n",
+ "model": "deepseek-v4.1-flash",
+ "request_id": "req_5cd0fc8b9e44abd4188f71be",
+ "output": {
+  "chon": [
+   0,
+   0
+  ]
+ },
+ "usage": {
+  "input_tokens": 661,
+  "output_tokens": 9,
+  "cost_vnd": 154.6
+ },
+ "boc_rao": false,
+ "khoi_phan_hoi": {
+  "khoi": [
+   {
+    "type": "text",
+    "ky_tu": 14
+   }
+  ],
+  "usage_khac": {
+   "cache_creation_input_tokens": 512,
+   "cache_read_input_tokens": 256
+  }
+ },
+ "temperature": 0
+}

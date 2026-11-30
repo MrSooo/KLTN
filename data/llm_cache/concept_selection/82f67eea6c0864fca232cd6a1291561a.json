@@ -1,0 +1,36 @@
+{
+ "task": "concept_selection",
+ "prompt_version": "chon-khai-niem-2",
+ "role": "api",
+ "requested_model": "deepseek-v4.1-flash",
+ "created": "2026-11-30T18:06:14+00:00",
+ "system": "Bạn gắn các cụm chữ của một đơn vị luật tiếng Việt vào khái niệm đã có.\n\nĐầu vào gồm chữ của đơn vị rồi một danh sách CỤM, mỗi cụm có các ỨNG VIÊN đánh số từ 1.\nVới mỗi cụm, chọn số thứ tự của ứng viên mang ĐÚNG NGHĨA với cụm trong đơn vị này, hoặc 0 nếu không ứng viên nào đúng nghĩa.\nĐÚNG NGHĨA là cụm và ứng viên cùng chỉ MỘT thứ, thay chỗ cho nhau mà câu luật không đổi nghĩa. Ứng viên rộng hơn, hẹp hơn, chỉ là một phần, hoặc chỉ có liên quan thì chọn 0.\nVí dụ chọn 0: cụm \"có mặt tại nơi làm việc\", ứng viên \"làm việc\" (hẹp hơn). Cụm \"năng suất lao động\", ứng viên \"nâng cao năng suất lao động\" (một bên là đại lượng, một bên là hành động).\nVí dụ chọn: cụm \"người lao động\", ứng viên \"người lao động là\" (cùng một thứ).\nChỉ dựa vào chữ được đưa. Cùng chữ nhưng khác nghĩa thì chọn 0. Đừng chọn ứng viên chỉ vì chung vài chữ.\n\nĐầu ra: chỉ một đối tượng JSON, không chữ nào khác: {\"chon\":[<số cho cụm 1>, <số cho cụm 2>, ...]}\nSố phần tử đúng bằng số cụm.\n",
+ "user": "[don_vi] Tổ chức và lãnh đạo đình công theo quy định của Bộ luật này.\n[cum 1, cum_khac] Tổ chức và lãnh đạo đình công theo\n  1. dân chủ công bằng văn minh và nâng cao trách nhiệm xã hội\n  2. tổ chức đại diện người lao động\n  3. người sử dụng lao động kế tiếp và tổ chức đại diện người lao động\n  4. cách chức\n  5. người lao động là thành viên của tổ chức đại diện người lao động\n  6. tổ chức có tư cách pháp nhân\n  7. thành lập gia nhập hoạt động trong tổ chức đại diện người lao động tổ chức nghề nghiệp và tổ chức khác theo quy định của pháp luật\n  8. tổ chức đại diện người lao động có quyền yêu cầu thương lượng tập thể đồng ý\n[cum 2, cum_khac] quy định của Bộ luật này\n  1. đủ các điều kiện theo quy định của bộ luật này\n  2. quy định tại điều 42 và điều 43 của bộ luật này\n  3. theo quy định tại điều 107 của bộ luật này\n  4. làm thêm giờ theo quy định của bộ luật này\n  5. khi hợp đồng lao động chấm dứt theo quy định của bộ luật này\n  6. tiến hành thủ tục giải quyết tranh chấp lao động theo quy định của bộ luật này\n  7. lấy ý kiến theo quy định tại điều 76 của bộ luật này\n  8. theo quy định tại khoản 1 điều 113 của bộ luật này\n  9. tuân thủ quy định tại điều 109 của bộ luật này\n  10. theo quy định của pháp luật\n",
+ "model": "deepseek-v4.1-flash",
+ "request_id": "req_61a678b4265146a8410eac44",
+ "output": {
+  "chon": [
+   0,
+   0
+  ]
+ },
+ "usage": {
+  "input_tokens": 752,
+  "output_tokens": 9,
+  "cost_vnd": 154.6
+ },
+ "boc_rao": false,
+ "khoi_phan_hoi": {
+  "khoi": [
+   {
+    "type": "text",
+    "ky_tu": 14
+   }
+  ],
+  "usage_khac": {
+   "cache_creation_input_tokens": 640,
+   "cache_read_input_tokens": 256
+  }
+ },
+ "temperature": 0
+}

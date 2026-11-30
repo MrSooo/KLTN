@@ -1,0 +1,42 @@
+{
+ "task": "concept_selection",
+ "prompt_version": "chon-khai-niem-2",
+ "role": "api",
+ "requested_model": "deepseek-v4.1-flash",
+ "created": "2026-11-30T18:03:25+00:00",
+ "system": "Bạn gắn các cụm chữ của một đơn vị luật tiếng Việt vào khái niệm đã có.\n\nĐầu vào gồm chữ của đơn vị rồi một danh sách CỤM, mỗi cụm có các ỨNG VIÊN đánh số từ 1.\nVới mỗi cụm, chọn số thứ tự của ứng viên mang ĐÚNG NGHĨA với cụm trong đơn vị này, hoặc 0 nếu không ứng viên nào đúng nghĩa.\nĐÚNG NGHĨA là cụm và ứng viên cùng chỉ MỘT thứ, thay chỗ cho nhau mà câu luật không đổi nghĩa. Ứng viên rộng hơn, hẹp hơn, chỉ là một phần, hoặc chỉ có liên quan thì chọn 0.\nVí dụ chọn 0: cụm \"có mặt tại nơi làm việc\", ứng viên \"làm việc\" (hẹp hơn). Cụm \"năng suất lao động\", ứng viên \"nâng cao năng suất lao động\" (một bên là đại lượng, một bên là hành động).\nVí dụ chọn: cụm \"người lao động\", ứng viên \"người lao động là\" (cùng một thứ).\nChỉ dựa vào chữ được đưa. Cùng chữ nhưng khác nghĩa thì chọn 0. Đừng chọn ứng viên chỉ vì chung vài chữ.\n\nĐầu ra: chỉ một đối tượng JSON, không chữ nào khác: {\"chon\":[<số cho cụm 1>, <số cho cụm 2>, ...]}\nSố phần tử đúng bằng số cụm.\n",
+ "user": "[don_vi] Có biện pháp tạo việc làm, cải thiện điều kiện lao động, nâng cao trình độ nghề nghiệp, chăm sóc sức khỏe, tăng cường phúc lợi về vật chất và tinh thần của lao động nữ nhằm giúp lao động nữ phát huy có hiệu quả năng lực nghề nghiệp, kết hợp hài hòa cuộc sống lao động và cuộc sống gia đình.\n[cum 1, cum_khac] Có biện pháp tạo việc làm\n  1. có việc làm\n  2. sử dụng lao động chưa thành niên trái pháp luật\n  3. không có tư cách pháp nhân\n  4. tổ chức có tư cách pháp nhân\n  5. tạo điều kiện thuận lợi đối với hoạt động tạo việc làm tự tạo việc làm dạy nghề và học nghề để có việc làm\n  6. có thể xây dựng thỏa ước lao động tập thể doanh nghiệp\n  7. có khả năng lao động đều\n  8. trước khi nhận người lao động vào làm việc\n[cum 2, cum_khac] cải thiện điều kiện lao động\n  1. trong thời gian tiến hành sửa đổi bổ sung thỏa ước lao động tập thể\n  2. việc sửa đổi bổ sung nội dung hợp đồng lao động được tiến hành\n  3. người sử dụng lao động bố trí cho người lao động\n  4. mức trung bình bảo đảm số đông người lao động thực hiện được mà\n  5. việc thương lượng ký kết sửa đổi bổ sung gửi và công bố thỏa ước lao động tập thể\n  6. tùy theo loại công việc mà hai bên có thể giảm một số nội dung chủ yếu của hợp đồng lao động\n  7. trong thời gian tạm hoãn thực hiện hợp đồng lao động\n  8. giải quyết theo thỏa ước lao động tập thể đang áp dụng\n[cum 3, cum_khac] nâng cao trình độ nghề nghiệp\n  1. tự do lựa chọn việc làm nơi làm việc nghề nghiệp học nghề nâng cao trình độ nghề nghiệp\n  2. nâng cao năng suất lao động\n  3. đối với công việc có chức danh nghề nghiệp cần trình độ chuyên môn kỹ thuật từ cao đẳng trở lên\n  4. có nhu cầu sử dụng lao động trình độ chuyên môn kỹ thuật cao\n  5. việc làm và thất nghiệp\n  6. thỏa ước lao động tập thể ngành\n  7. thiết kế công nghiệp\n  8. đối với công việc có chức danh nghề nghiệp cần trình độ chuyên môn kỹ thuật trung cấp công nhân kỹ thuật nhân viên nghiệp vụ\n  9. đào tạo bồi dưỡng và nâng cao trình độ kỹ năng nghề cho người lao động\n  10. thông báo kết quả đào tạo bồi dưỡng nâng cao trình độ kỹ năng nghề\n[cum 4, cum_khac] chăm sóc sức khỏe\n  1. nghỉ ốm đau điều dưỡng nghỉ việc được sự đồng ý của người sử dụng lao động\n  2. mặt\n  3. hưởng phúc lợi tập thể\n  4. nghỉ tính bình quân\n  5. có nguy cơ rõ ràng đe dọa trực tiếp đến tính mạng sức khỏe trong quá trình thực hiện công việc\n[cum 5, cum_khac] tăng cường phúc lợi về vật chất và tinh thần của\n  1. hưởng phúc lợi tập thể\n  2. tăng thêm\n[cum 6, cum_khac] lao động nữ nhằm\n  1. lao động nữ mang thai phải nghỉ việc theo quy định tại khoản 1 điều 138 của bộ luật này\n  2. lao động nữ mang thai theo quy định tại điều 138 của bộ luật này\n  3. đối với người lao động\n  4. người lao động\n  5. người lao động nữ mang thai\n  6. thực hiện nội quy lao động\n  7. người sử dụng lao động cho người lao động thôi việc\n  8. làm việc cho bất kỳ người sử dụng lao động nào\n[cum 7, cum_khac] giúp lao động nữ phát huy có hiệu quả năng lực nghề nghiệp\n  1. năng suất lao động\n  2. tập nghề để làm việc cho người sử dụng lao động\n  3. nâng cao năng suất lao động\n  4. có nhu cầu sử dụng lao động trình độ chuyên môn kỹ thuật cao\n  5. giải quyết theo thỏa ước lao động tập thể đang áp dụng\n  6. thỏa ước lao động tập thể ngành\n  7. có khả năng lao động đều\n  8. thỏa ước lao động tập thể\n[cum 8, cum_khac] kết hợp hài hòa cuộc sống lao động và cuộc sống gia đình\n  1. giao kết hợp đồng lao động\n  2. giao kết hợp đồng lao động với\n  3. giao kết nhiều hợp đồng lao động\n  4. phụ lục hợp đồng lao động\n  5. hợp đồng lao động\n  6. việc sửa đổi bổ sung nội dung hợp đồng lao động được tiến hành\n  7. có thể ủy quyền cho một người lao động trong nhóm để giao kết hợp đồng lao động\n  8. giao kết bằng văn bản và có hiệu lực như giao kết với từng người lao động\n",
+ "model": "deepseek-v4.1-flash",
+ "request_id": "req_c7bdd701dcfa42981ae5a38d",
+ "output": {
+  "chon": [
+   0,
+   0,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0
+  ]
+ },
+ "usage": {
+  "input_tokens": 1580,
+  "output_tokens": 21,
+  "cost_vnd": 155.46
+ },
+ "boc_rao": false,
+ "khoi_phan_hoi": {
+  "khoi": [
+   {
+    "type": "text",
+    "ky_tu": 26
+   }
+  ],
+  "usage_khac": {
+   "cache_creation_input_tokens": 1792,
+   "cache_read_input_tokens": 256
+  }
+ },
+ "temperature": 0
+}

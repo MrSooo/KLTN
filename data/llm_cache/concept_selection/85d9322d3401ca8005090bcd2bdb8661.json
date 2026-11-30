@@ -1,0 +1,37 @@
+{
+ "task": "concept_selection",
+ "prompt_version": "chon-khai-niem-2",
+ "role": "api",
+ "requested_model": "deepseek-v4.1-flash",
+ "created": "2026-11-30T18:05:47+00:00",
+ "system": "Bạn gắn các cụm chữ của một đơn vị luật tiếng Việt vào khái niệm đã có.\n\nĐầu vào gồm chữ của đơn vị rồi một danh sách CỤM, mỗi cụm có các ỨNG VIÊN đánh số từ 1.\nVới mỗi cụm, chọn số thứ tự của ứng viên mang ĐÚNG NGHĨA với cụm trong đơn vị này, hoặc 0 nếu không ứng viên nào đúng nghĩa.\nĐÚNG NGHĨA là cụm và ứng viên cùng chỉ MỘT thứ, thay chỗ cho nhau mà câu luật không đổi nghĩa. Ứng viên rộng hơn, hẹp hơn, chỉ là một phần, hoặc chỉ có liên quan thì chọn 0.\nVí dụ chọn 0: cụm \"có mặt tại nơi làm việc\", ứng viên \"làm việc\" (hẹp hơn). Cụm \"năng suất lao động\", ứng viên \"nâng cao năng suất lao động\" (một bên là đại lượng, một bên là hành động).\nVí dụ chọn: cụm \"người lao động\", ứng viên \"người lao động là\" (cùng một thứ).\nChỉ dựa vào chữ được đưa. Cùng chữ nhưng khác nghĩa thì chọn 0. Đừng chọn ứng viên chỉ vì chung vài chữ.\n\nĐầu ra: chỉ một đối tượng JSON, không chữ nào khác: {\"chon\":[<số cho cụm 1>, <số cho cụm 2>, ...]}\nSố phần tử đúng bằng số cụm.\n",
+ "user": "[don_vi] Các tổ chức đại diện người lao động quy định tại khoản 1 và khoản 2 Điều này bình đẳng về quyền và nghĩa vụ trong việc đại diện bảo vệ quyền và lợi ích hợp pháp, chính đáng của người lao động trong quan hệ lao động.\n[cum 1, cum_khac] Các tổ chức đại diện người lao động\n  1. tổ chức đại diện người lao động\n  2. tổ chức đại diện người sử dụng lao động\n  3. người lao động là thành viên của tổ chức đại diện người lao động\n  4. yêu cầu của người lao động tổ chức đại diện người lao động đối với người sử dụng lao động\n  5. cơ sở đối với nơi có tổ chức đại diện người lao động tại cơ sở\n  6. đại diện bên người lao động\n  7. tổ chức đại diện người lao động tại cơ sở\n  8. người sử dụng lao động kế tiếp và tổ chức đại diện người lao động\n  9. tham khảo ý kiến tổ chức đại diện người lao động tại cơ sở đối với nơi có tổ chức đại diện người lao động tại cơ sở\n  10. văn bản góp ý của tổ chức đại diện người lao động tại cơ sở đối với nơi có tổ chức đại diện người lao động tại cơ sở\n[cum 2, cum_khac] bình đẳng về quyền và nghĩa vụ\n  1. bình đẳng trong thực hiện quyền và nghĩa vụ với\n  2. quyền nghĩa vụ và lợi ích của hai bên được\n  3. bảo đảm bình đẳng giới\n  4. quyền nghĩa vụ và lợi ích của các bên ghi trong thỏa ước lao động tập thể tương ứng với toàn bộ hoặc phần bị tuyên bố vô hiệu được\n  5. bình đẳng về cơ hội không bị phân biệt đối xử\n  6. bảo đảm quyền và lợi ích hợp pháp chính đáng của người lao động\n  7. quy định về quyền nghĩa vụ và lợi ích của người lao động khác nhau thì thực hiện theo nội dung có lợi nhất cho người lao động\n  8. có khả năng lao động đều\n[cum 3, cum_khac] việc đại diện bảo vệ quyền và lợi ích hợp pháp, chính đáng của người lao động\n  1. bảo vệ quyền và lợi ích hợp pháp chính đáng của người lao động\n  2. bảo đảm quyền và lợi ích hợp pháp chính đáng của người lao động\n  3. vai trò đại diện bảo vệ quyền và lợi ích hợp pháp của người sử dụng lao động tham gia xây dựng quan hệ lao động tiến bộ hài hòa và ổn định\n  4. quyền nghĩa vụ và lợi ích của người lao động được giải quyết theo quy định của pháp luật\n  5. bảo đảm quyền và lợi ích hợp pháp của người sử dụng lao động\n  6. đại diện bên người lao động\n  7. sự đồng ý của người lao động\n  8. yêu cầu và tham gia đối thoại thực hiện quy chế dân chủ thương lượng tập thể với người sử dụng lao động và được tham vấn tại nơi làm việc để bảo vệ quyền và lợi ích hợp pháp chính đáng của mình\n  9. quyền và lợi ích hợp pháp của nhau\n",
+ "model": "deepseek-v4.1-flash",
+ "request_id": "req_f105984e13783f7117823e5f",
+ "output": {
+  "chon": [
+   1,
+   1,
+   1
+  ]
+ },
+ "usage": {
+  "input_tokens": 1176,
+  "output_tokens": 11,
+  "cost_vnd": 154.88
+ },
+ "boc_rao": false,
+ "khoi_phan_hoi": {
+  "khoi": [
+   {
+    "type": "text",
+    "ky_tu": 16
+   }
+  ],
+  "usage_khac": {
+   "cache_creation_input_tokens": 1152,
+   "cache_read_input_tokens": 256
+  }
+ },
+ "temperature": 0
+}

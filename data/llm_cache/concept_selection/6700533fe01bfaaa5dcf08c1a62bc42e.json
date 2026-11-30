@@ -1,0 +1,37 @@
+{
+ "task": "concept_selection",
+ "prompt_version": "chon-khai-niem-2",
+ "role": "api",
+ "requested_model": "deepseek-v4.1-flash",
+ "created": "2026-11-30T18:04:35+00:00",
+ "system": "Bạn gắn các cụm chữ của một đơn vị luật tiếng Việt vào khái niệm đã có.\n\nĐầu vào gồm chữ của đơn vị rồi một danh sách CỤM, mỗi cụm có các ỨNG VIÊN đánh số từ 1.\nVới mỗi cụm, chọn số thứ tự của ứng viên mang ĐÚNG NGHĨA với cụm trong đơn vị này, hoặc 0 nếu không ứng viên nào đúng nghĩa.\nĐÚNG NGHĨA là cụm và ứng viên cùng chỉ MỘT thứ, thay chỗ cho nhau mà câu luật không đổi nghĩa. Ứng viên rộng hơn, hẹp hơn, chỉ là một phần, hoặc chỉ có liên quan thì chọn 0.\nVí dụ chọn 0: cụm \"có mặt tại nơi làm việc\", ứng viên \"làm việc\" (hẹp hơn). Cụm \"năng suất lao động\", ứng viên \"nâng cao năng suất lao động\" (một bên là đại lượng, một bên là hành động).\nVí dụ chọn: cụm \"người lao động\", ứng viên \"người lao động là\" (cùng một thứ).\nChỉ dựa vào chữ được đưa. Cùng chữ nhưng khác nghĩa thì chọn 0. Đừng chọn ứng viên chỉ vì chung vài chữ.\n\nĐầu ra: chỉ một đối tượng JSON, không chữ nào khác: {\"chon\":[<số cho cụm 1>, <số cho cụm 2>, ...]}\nSố phần tử đúng bằng số cụm.\n",
+ "user": "[don_vi] Người sử dụng lao động sử dụng người lao động nước ngoài làm việc cho mình mà không có giấy phép lao động thì bị xử lý theo quy định của pháp luật.\n[cum 1, cum_khac] Người sử dụng lao động sử dụng người lao động nước ngoài\n  1. người lao động nước ngoài làm việc tại việt nam\n  2. người sử dụng lao động\n  3. người sử dụng lao động cho người lao động thôi việc\n  4. người sử dụng lao động kế tiếp\n  5. người sử dụng lao động đồng ý\n  6. người sử dụng lao động và người lao động\n  7. do phía người sử dụng lao động chi\n  8. người sử dụng lao động bố trí cho người lao động\n  9. trường hợp người sử dụng lao động sử dụng dưới 10 người\n  10. quy định của người sử dụng lao động\n[cum 2, cum_khac] làm việc cho mình mà không có giấy phép lao động\n  1. làm việc cho bất kỳ người sử dụng lao động nào\n  2. làm việc\n  3. tập nghề để làm việc cho người sử dụng lao động\n  4. giấy phép lao động\n  5. cấp giấy phép hoạt động cho thuê lại lao động\n  6. học nghề để làm việc cho người sử dụng lao động\n  7. trong trường hợp người sử dụng lao động không thể giải quyết được việc làm mà phải cho người lao động thôi việc\n  8. để tuyển dụng chính thức người lao động thuê lại làm việc cho mình\n[cum 3, cum_khac] bị xử lý theo quy định của pháp luật\n  1. không được trái với quy định của pháp luật\n  2. theo quy định của pháp luật\n  3. thành lập theo quy định của pháp luật có\n  4. nội dung của phần đó vi phạm pháp luật\n  5. người lao động bị xử lý kỷ luật kéo dài thời hạn nâng lương hoặc cách chức mà tái phạm trong thời gian chưa xóa kỷ luật\n  6. trường hợp người lao động bị xử lý kỷ luật lao động\n  7. người đại diện theo pháp luật của người đó\n  8. bắt buộc theo quy định tại\n",
+ "model": "deepseek-v4.1-flash",
+ "request_id": "req_9c90f0f690cb8520ff32569a",
+ "output": {
+  "chon": [
+   2,
+   0,
+   2
+  ]
+ },
+ "usage": {
+  "input_tokens": 901,
+  "output_tokens": 11,
+  "cost_vnd": 154.64
+ },
+ "boc_rao": false,
+ "khoi_phan_hoi": {
+  "khoi": [
+   {
+    "type": "text",
+    "ky_tu": 16
+   }
+  ],
+  "usage_khac": {
+   "cache_creation_input_tokens": 768,
+   "cache_read_input_tokens": 256
+  }
+ },
+ "temperature": 0
+}

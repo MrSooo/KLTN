@@ -1,0 +1,39 @@
+{
+ "task": "concept_selection",
+ "prompt_version": "chon-khai-niem-2",
+ "role": "api",
+ "requested_model": "deepseek-v4.1-flash",
+ "created": "2026-11-30T18:03:32+00:00",
+ "system": "Bạn gắn các cụm chữ của một đơn vị luật tiếng Việt vào khái niệm đã có.\n\nĐầu vào gồm chữ của đơn vị rồi một danh sách CỤM, mỗi cụm có các ỨNG VIÊN đánh số từ 1.\nVới mỗi cụm, chọn số thứ tự của ứng viên mang ĐÚNG NGHĨA với cụm trong đơn vị này, hoặc 0 nếu không ứng viên nào đúng nghĩa.\nĐÚNG NGHĨA là cụm và ứng viên cùng chỉ MỘT thứ, thay chỗ cho nhau mà câu luật không đổi nghĩa. Ứng viên rộng hơn, hẹp hơn, chỉ là một phần, hoặc chỉ có liên quan thì chọn 0.\nVí dụ chọn 0: cụm \"có mặt tại nơi làm việc\", ứng viên \"làm việc\" (hẹp hơn). Cụm \"năng suất lao động\", ứng viên \"nâng cao năng suất lao động\" (một bên là đại lượng, một bên là hành động).\nVí dụ chọn: cụm \"người lao động\", ứng viên \"người lao động là\" (cùng một thứ).\nChỉ dựa vào chữ được đưa. Cùng chữ nhưng khác nghĩa thì chọn 0. Đừng chọn ứng viên chỉ vì chung vài chữ.\n\nĐầu ra: chỉ một đối tượng JSON, không chữ nào khác: {\"chon\":[<số cho cụm 1>, <số cho cụm 2>, ...]}\nSố phần tử đúng bằng số cụm.\n",
+ "user": "[don_vi] Lao động nữ mang thai nếu có xác nhận của cơ sở khám bệnh, chữa bệnh có thẩm quyền về việc tiếp tục làm việc sẽ ảnh hưởng xấu tới thai nhi thì có quyền đơn phương chấm dứt hợp đồng lao động hoặc tạm hoãn thực hiện hợp đồng lao động. Trường hợp đơn phương chấm dứt hợp đồng lao động hoặc tạm hoãn thực hiện hợp đồng lao động thì phải thông báo cho người sử dụng lao động kèm theo xác nhận của cơ sở khám bệnh, chữa bệnh có thẩm quyền về việc tiếp tục làm việc sẽ ảnh hưởng xấu tới thai nhi.\n[cum 1, chu_the] Lao động nữ mang thai\n  1. người lao động nữ mang thai\n  2. lao động nữ mang thai phải nghỉ việc theo quy định tại khoản 1 điều 138 của bộ luật này\n  3. lao động nữ mang thai theo quy định tại điều 138 của bộ luật này\n  4. người lao động nữ mang thai người lao động nghỉ thai sản nuôi con dưới 12 tháng tuổi\n  5. việc tuyển dụng lao động\n  6. làm việc cho bất kỳ người sử dụng lao động nào\n  7. đối với người lao động\n  8. là cá nhân\n[cum 2, hanh_vi] quyền đơn phương chấm dứt hợp đồng lao động hoặc tạm hoãn thực hiện hợp đồng lao động\n  1. quyền đơn phương chấm dứt hợp đồng lao động\n  2. có quyền hủy bỏ việc đơn phương chấm dứt hợp đồng lao động\n  3. đơn phương chấm dứt hợp đồng lao động\n  4. quyền tuyên bố hợp đồng lao động vô hiệu\n  5. trong thời gian tạm hoãn thực hiện hợp đồng lao động\n  6. khi hợp đồng lao động chấm dứt theo quy định của bộ luật này\n  7. đơn phương chấm dứt hợp đồng lao động trái pháp luật\n  8. theo hợp đồng lao động để chấm dứt hợp đồng lao động\n  9. hợp đồng lao động\n[cum 3, dieu_kien] nếu có xác nhận của cơ sở khám bệnh, chữa bệnh có thẩm quyền về việc tiếp tục làm việc sẽ ảnh hưởng xấu tới thai nhi thì có\n  1. trường hợp được coi là có lý do chính đáng bao gồm thiên tai hỏa hoạn bản thân thân nhân bị ốm có xác nhận của cơ sở khám bệnh chữa bệnh có thẩm quyền và trường hợp khác được quy định trong nội quy lao động\n  2. người lao động ốm đau hoặc bị tai nạn bệnh nghề nghiệp đang điều trị điều dưỡng theo chỉ định của cơ sở khám bệnh chữa bệnh có thẩm quyền\n  3. không được xử lý kỷ luật lao động\n  4. trường hợp do thiên tai hỏa hoạn địch họa dịch bệnh nguy hiểm thảm họa sự kiện xảy ra khách quan không thể lường trước được và không thể khắc phục được mặc dù đã áp dụng mọi biện pháp cần thiết và khả năng cho phép\n  5. không có thỏa thuận cụ thể về trách nhiệm bồi thường tai nạn lao động bệnh nghề nghiệp của người lao động thuê lại với doanh nghiệp cho thuê lại lao động\n  6. quyền tự bào chữa nhờ luật sư hoặc tổ chức đại diện người lao động bào chữa\n  7. khiếu nại với doanh nghiệp cho thuê lại lao động trong trường hợp bị bên thuê lại lao động vi phạm các thỏa thuận trong hợp đồng cho thuê lại lao động\n  8. tại cơ sở mà người lao động đang bị xử lý kỷ luật là thành viên\n[cum 4, hanh_vi] phải thông báo cho người sử dụng lao động kèm theo xác nhận của cơ sở khám bệnh, chữa bệnh\n  1. thông báo với người sử dụng lao động\n  2. thông báo đến người lao động\n  3. thông báo bằng văn bản cho người lao động về việc chấm dứt hợp đồng lao động\n  4. thông báo kết quả thử việc cho người lao động\n  5. thông báo cho người lao động biết nội dung của hợp đồng cho thuê lại lao động\n  6. quy định của người sử dụng lao động\n  7. thông báo cho bên thuê lại lao động biết sơ yếu lý lịch của người lao động yêu cầu của người lao động\n  8. thông báo bảng kê trả lương cho người lao động\n[cum 5, hanh_vi] Trường hợp đơn phương chấm dứt hợp đồng lao động hoặc tạm hoãn thực hiện hợp đồng lao động\n  1. đơn phương chấm dứt hợp đồng lao động\n  2. quyền đơn phương chấm dứt hợp đồng lao động\n  3. trường hợp thỏa thuận nội dung thử việc ghi trong hợp đồng lao động mà thử việc không đạt yêu cầu hoặc một bên hủy bỏ thỏa thuận thử việc\n  4. theo hợp đồng lao động để chấm dứt hợp đồng lao động\n  5. trong thời gian tạm hoãn thực hiện hợp đồng lao động\n  6. đơn phương chấm dứt hợp đồng lao động trái pháp luật\n  7. như việc thương lượng ký kết thỏa ước lao động tập thể\n  8. khi hợp đồng lao động chấm dứt theo quy định của bộ luật này\n  9. hợp đồng lao động\n  10. có quyền hủy bỏ việc đơn phương chấm dứt hợp đồng lao động\n",
+ "model": "deepseek-v4.1-flash",
+ "request_id": "req_0273099934aaa51fdaf73e4a",
+ "output": {
+  "chon": [
+   1,
+   1,
+   0,
+   1,
+   1
+  ]
+ },
+ "usage": {
+  "input_tokens": 1709,
+  "output_tokens": 15,
+  "cost_vnd": 155.55
+ },
+ "boc_rao": false,
+ "khoi_phan_hoi": {
+  "khoi": [
+   {
+    "type": "text",
+    "ky_tu": 20
+   }
+  ],
+  "usage_khac": {
+   "cache_creation_input_tokens": 1920,
+   "cache_read_input_tokens": 256
+  }
+ },
+ "temperature": 0
+}

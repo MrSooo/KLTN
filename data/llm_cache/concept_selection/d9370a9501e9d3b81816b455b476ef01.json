@@ -1,0 +1,37 @@
+{
+ "task": "concept_selection",
+ "prompt_version": "chon-khai-niem-2",
+ "role": "api",
+ "requested_model": "deepseek-v4.1-flash",
+ "created": "2026-11-30T18:05:37+00:00",
+ "system": "Bạn gắn các cụm chữ của một đơn vị luật tiếng Việt vào khái niệm đã có.\n\nĐầu vào gồm chữ của đơn vị rồi một danh sách CỤM, mỗi cụm có các ỨNG VIÊN đánh số từ 1.\nVới mỗi cụm, chọn số thứ tự của ứng viên mang ĐÚNG NGHĨA với cụm trong đơn vị này, hoặc 0 nếu không ứng viên nào đúng nghĩa.\nĐÚNG NGHĨA là cụm và ứng viên cùng chỉ MỘT thứ, thay chỗ cho nhau mà câu luật không đổi nghĩa. Ứng viên rộng hơn, hẹp hơn, chỉ là một phần, hoặc chỉ có liên quan thì chọn 0.\nVí dụ chọn 0: cụm \"có mặt tại nơi làm việc\", ứng viên \"làm việc\" (hẹp hơn). Cụm \"năng suất lao động\", ứng viên \"nâng cao năng suất lao động\" (một bên là đại lượng, một bên là hành động).\nVí dụ chọn: cụm \"người lao động\", ứng viên \"người lao động là\" (cùng một thứ).\nChỉ dựa vào chữ được đưa. Cùng chữ nhưng khác nghĩa thì chọn 0. Đừng chọn ứng viên chỉ vì chung vài chữ.\n\nĐầu ra: chỉ một đối tượng JSON, không chữ nào khác: {\"chon\":[<số cho cụm 1>, <số cho cụm 2>, ...]}\nSố phần tử đúng bằng số cụm.\n",
+ "user": "[don_vi] Người lao động bảo đảm điều kiện về thời gian đóng bảo hiểm xã hội theo quy định của pháp luật về bảo hiểm xã hội được hưởng lương hưu khi đủ tuổi nghỉ hưu.\n[cum 1, hanh_vi] được hưởng lương hưu\n  1. hưởng lương\n  2. hưởng lương và quyền lợi ích\n  3. hưởng trợ\n  4. hưởng lương phù hợp với trình độ kỹ năng nghề trên cơ sở thỏa thuận với người sử dụng lao động\n  5. nghỉ làm việc hưởng nguyên lương\n  6. nghỉ việc riêng mà vẫn hưởng nguyên lương\n  7. tính là thời gian làm việc có hưởng lương\n  8. tiền lương\n[cum 2, dieu_kien] bảo đảm điều kiện về thời gian đóng bảo hiểm xã hội theo quy định của pháp luật về bảo hiểm xã hội\n  1. trả cho người giúp việc gia đình khoản tiền bảo hiểm xã hội bảo hiểm y tế theo quy định của pháp luật để người lao động chủ động tham gia bảo hiểm xã hội bảo hiểm y tế\n  2. việc tham gia bảo hiểm xã hội bảo hiểm y tế bảo hiểm thất nghiệp được thực hiện theo quy định của pháp luật về bảo hiểm xã hội bảo hiểm y tế bảo hiểm thất nghiệp và an toàn vệ sinh lao động\n  3. bảo đảm giới hạn thời gian làm việc tiếp xúc với yếu tố nguy hiểm yếu tố có hại đúng theo quy chuẩn kỹ thuật quốc gia và pháp luật có liên quan\n  4. biện pháp và nguồn tài chính bảo đảm thực hiện phương án\n  5. đi thời gian người lao động đã tham gia bảo hiểm thất nghiệp theo quy định của pháp luật về bảo hiểm thất nghiệp\n  6. trừ đi thời gian người lao động đã tham gia bảo hiểm thất nghiệp theo quy định của pháp luật về bảo hiểm thất nghiệp\n  7. hoàn thành thủ tục xác nhận thời gian đóng bảo hiểm xã hội bảo hiểm thất nghiệp và trả lại cùng với bản chính giấy tờ khác\n  8. bảo đảm việc họ tuân thủ quy định của pháp luật về trả lương an toàn vệ sinh lao động\n  9. thực hiện quy định của pháp luật về lao động việc làm giáo dục nghề nghiệp bảo hiểm xã hội bảo hiểm y tế bảo hiểm thất nghiệp và an toàn vệ sinh lao động\n[cum 3, dieu_kien] khi đủ tuổi nghỉ hưu\n  1. đủ tuổi nghỉ hưu theo quy định tại điều 169 của bộ luật này\n  2. người lao động đủ tuổi nghỉ hưu theo quy định tại điều 169 của bộ luật này\n  3. đủ 15 tuổi đến chưa đủ 18 tuổi\n  4. từ đủ 18 tuổi\n  5. đủ 14 tuổi\n  6. từ đủ 18 tuổi trở lên\n  7. đủ 14 tuổi trở lên\n  8. người lao động đang nghỉ thai sản hoặc nuôi con dưới 12 tháng tuổi\n",
+ "model": "deepseek-v4.1-flash",
+ "request_id": "req_f6db34c73cec4857466bc572",
+ "output": {
+  "chon": [
+   0,
+   0,
+   1
+  ]
+ },
+ "usage": {
+  "input_tokens": 1085,
+  "output_tokens": 11,
+  "cost_vnd": 154.83
+ },
+ "boc_rao": false,
+ "khoi_phan_hoi": {
+  "khoi": [
+   {
+    "type": "text",
+    "ky_tu": 16
+   }
+  ],
+  "usage_khac": {
+   "cache_creation_input_tokens": 1152,
+   "cache_read_input_tokens": 256
+  }
+ },
+ "temperature": 0
+}

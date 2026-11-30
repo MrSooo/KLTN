@@ -1,0 +1,36 @@
+{
+ "task": "concept_selection",
+ "prompt_version": "chon-khai-niem-2",
+ "role": "api",
+ "requested_model": "deepseek-v4.1-flash",
+ "created": "2026-11-30T18:06:45+00:00",
+ "system": "Bạn gắn các cụm chữ của một đơn vị luật tiếng Việt vào khái niệm đã có.\n\nĐầu vào gồm chữ của đơn vị rồi một danh sách CỤM, mỗi cụm có các ỨNG VIÊN đánh số từ 1.\nVới mỗi cụm, chọn số thứ tự của ứng viên mang ĐÚNG NGHĨA với cụm trong đơn vị này, hoặc 0 nếu không ứng viên nào đúng nghĩa.\nĐÚNG NGHĨA là cụm và ứng viên cùng chỉ MỘT thứ, thay chỗ cho nhau mà câu luật không đổi nghĩa. Ứng viên rộng hơn, hẹp hơn, chỉ là một phần, hoặc chỉ có liên quan thì chọn 0.\nVí dụ chọn 0: cụm \"có mặt tại nơi làm việc\", ứng viên \"làm việc\" (hẹp hơn). Cụm \"năng suất lao động\", ứng viên \"nâng cao năng suất lao động\" (một bên là đại lượng, một bên là hành động).\nVí dụ chọn: cụm \"người lao động\", ứng viên \"người lao động là\" (cùng một thứ).\nChỉ dựa vào chữ được đưa. Cùng chữ nhưng khác nghĩa thì chọn 0. Đừng chọn ứng viên chỉ vì chung vài chữ.\n\nĐầu ra: chỉ một đối tượng JSON, không chữ nào khác: {\"chon\":[<số cho cụm 1>, <số cho cụm 2>, ...]}\nSố phần tử đúng bằng số cụm.\n",
+ "user": "[don_vi] Tối thiểu 05 thành viên do các tổ chức đại diện của người sử dụng lao động trên địa bàn tỉnh thống nhất đề cử.\n[cum 1, dai_luong] Tối thiểu\n  1. đạt tỷ lệ tối thiểu\n  2. mức lương tối thiểu\n  3. hết thời\n  4. xét giảm thời hạn\n  5. nghỉ ít nhất\n  6. vô hiệu toàn bộ\n  7. thời hiệu\n  8. chấm dứt\n  9. độ tuổi lao động tối thiểu của người lao động\n  10. mức sống tối thiểu của người lao động và gia đình họ\n[cum 2, dieu_kien] do các tổ chức đại diện của người sử dụng lao động trên địa bàn tỉnh thống nhất đề cử\n  1. tổ chức đại diện người sử dụng lao động\n  2. người sử dụng lao động kế tiếp và tổ chức đại diện người lao động\n  3. tiếp cận người sử dụng lao động để thực hiện các nhiệm vụ đại diện của tổ chức đại diện người lao động tại cơ sở\n  4. đại diện ủy ban nhân dân cấp tỉnh\n  5. tổ chức đại diện người lao động\n  6. tổ chức đại diện người lao động tại cơ sở\n  7. yêu cầu của người lao động tổ chức đại diện người lao động đối với người sử dụng lao động\n  8. đại diện bên người lao động\n",
+ "model": "deepseek-v4.1-flash",
+ "request_id": "req_f84d750a9d0006ed51158d40",
+ "output": {
+  "chon": [
+   0,
+   0
+  ]
+ },
+ "usage": {
+  "input_tokens": 691,
+  "output_tokens": 9,
+  "cost_vnd": 154.6
+ },
+ "boc_rao": false,
+ "khoi_phan_hoi": {
+  "khoi": [
+   {
+    "type": "text",
+    "ky_tu": 14
+   }
+  ],
+  "usage_khac": {
+   "cache_creation_input_tokens": 640,
+   "cache_read_input_tokens": 256
+  }
+ },
+ "temperature": 0
+}

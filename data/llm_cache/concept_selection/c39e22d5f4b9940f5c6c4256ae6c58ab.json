@@ -1,0 +1,37 @@
+{
+ "task": "concept_selection",
+ "prompt_version": "chon-khai-niem-2",
+ "role": "api",
+ "requested_model": "deepseek-v4.1-flash",
+ "created": "2026-11-30T18:06:45+00:00",
+ "system": "Bạn gắn các cụm chữ của một đơn vị luật tiếng Việt vào khái niệm đã có.\n\nĐầu vào gồm chữ của đơn vị rồi một danh sách CỤM, mỗi cụm có các ỨNG VIÊN đánh số từ 1.\nVới mỗi cụm, chọn số thứ tự của ứng viên mang ĐÚNG NGHĨA với cụm trong đơn vị này, hoặc 0 nếu không ứng viên nào đúng nghĩa.\nĐÚNG NGHĨA là cụm và ứng viên cùng chỉ MỘT thứ, thay chỗ cho nhau mà câu luật không đổi nghĩa. Ứng viên rộng hơn, hẹp hơn, chỉ là một phần, hoặc chỉ có liên quan thì chọn 0.\nVí dụ chọn 0: cụm \"có mặt tại nơi làm việc\", ứng viên \"làm việc\" (hẹp hơn). Cụm \"năng suất lao động\", ứng viên \"nâng cao năng suất lao động\" (một bên là đại lượng, một bên là hành động).\nVí dụ chọn: cụm \"người lao động\", ứng viên \"người lao động là\" (cùng một thứ).\nChỉ dựa vào chữ được đưa. Cùng chữ nhưng khác nghĩa thì chọn 0. Đừng chọn ứng viên chỉ vì chung vài chữ.\n\nĐầu ra: chỉ một đối tượng JSON, không chữ nào khác: {\"chon\":[<số cho cụm 1>, <số cho cụm 2>, ...]}\nSố phần tử đúng bằng số cụm.\n",
+ "user": "[don_vi] Chủ tịch Ủy ban nhân dân cấp tỉnh quyết định thành lập Hội đồng trọng tài lao động, bổ nhiệm Chủ tịch, thư ký và các trọng tài viên lao động của Hội đồng trọng tài lao động. Nhiệm kỳ của Hội đồng trọng tài lao động là 05 năm.\n[cum 1, cum_khac] Chủ tịch Ủy ban nhân dân cấp tỉnh quyết định thành lập Hội đồng trọng tài lao động\n  1. ủy ban nhân dân cấp tỉnh quyết định thành lập hội đồng thương lượng tập thể để tổ chức việc thương lượng tập thể\n  2. thành lập hội đồng thương lượng tập thể\n  3. hội đồng nhân dân cùng cấp quyết\n  4. hội đồng tiền lương quốc gia\n  5. tổ chức đại diện người lao động\n  6. liên quan đến thành lập gia nhập và hoạt động của tổ chức đại diện người lao động tại cơ sở\n  7. công nhận và tôn trọng các quyền của tổ chức đại diện người lao động tại cơ sở đã được thành lập hợp pháp\n  8. về trình tự thủ tục thành lập tổ chức đại diện người lao động và việc tiến hành các hoạt động đại diện trong quan hệ lao động sau khi được cấp đăng ký\n  9. ủy ban nhân dân cấp tỉnh\n  10. đại diện ủy ban nhân dân cấp tỉnh\n[cum 2, cum_khac] bổ nhiệm Chủ tịch, thư ký và các trọng tài viên lao động của Hội đồng trọng tài lao động\n  1. là chủ tịch hội đồng quản trị hoặc thành viên hội đồng quản trị của công ty cổ phần có giá trị góp vốn\n  2. cho toàn bộ thành viên ban lãnh đạo của tổ chức đại diện người lao động\n  3. là chủ sở hữu hoặc thành viên góp vốn của công ty trách nhiệm hữu hạn có giá trị góp vốn\n  4. bầu cử miễn nhiệm người đứng đầu và thành viên ban lãnh đạo của tổ chức\n  5. thành viên ban lãnh đạo của tổ chức đại diện người lao động tại cơ sở\n  6. thành viên ban lãnh đạo của tổ chức đại diện người lao động tại cơ sở phù hợp với điều kiện thực tế\n  7. dân chủ công bằng văn minh và nâng cao trách nhiệm xã hội\n  8. chức năng nhiệm vụ hoạt động của hội đồng thương lượng tập thể\n[cum 3, cum_khac] Nhiệm kỳ của Hội đồng trọng tài lao động là 05 năm\n  1. cứ đủ 05 năm\n  2. thời hạn của hợp đồng lao động\n  3. trong thời gian tạm hoãn thực hiện hợp đồng lao động\n  4. theo hợp đồng lao động như sau\n  5. hợp đồng lao động không xác định thời hạn\n  6. hợp đồng lao động còn thời hạn\n  7. hợp đồng lao động xác định thời hạn\n  8. không tiếp tục giao kết hoặc gia hạn hợp đồng lao động\n",
+ "model": "deepseek-v4.1-flash",
+ "request_id": "req_139471f042379d5b670325c3",
+ "output": {
+  "chon": [
+   9,
+   0,
+   0
+  ]
+ },
+ "usage": {
+  "input_tokens": 1094,
+  "output_tokens": 11,
+  "cost_vnd": 154.83
+ },
+ "boc_rao": false,
+ "khoi_phan_hoi": {
+  "khoi": [
+   {
+    "type": "text",
+    "ky_tu": 16
+   }
+  ],
+  "usage_khac": {
+   "cache_creation_input_tokens": 1024,
+   "cache_read_input_tokens": 256
+  }
+ },
+ "temperature": 0
+}

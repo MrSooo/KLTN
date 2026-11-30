@@ -1,0 +1,37 @@
+{
+ "task": "concept_selection",
+ "prompt_version": "chon-khai-niem-2",
+ "role": "api",
+ "requested_model": "deepseek-v4.1-flash",
+ "created": "2026-11-30T18:05:53+00:00",
+ "system": "Bạn gắn các cụm chữ của một đơn vị luật tiếng Việt vào khái niệm đã có.\n\nĐầu vào gồm chữ của đơn vị rồi một danh sách CỤM, mỗi cụm có các ỨNG VIÊN đánh số từ 1.\nVới mỗi cụm, chọn số thứ tự của ứng viên mang ĐÚNG NGHĨA với cụm trong đơn vị này, hoặc 0 nếu không ứng viên nào đúng nghĩa.\nĐÚNG NGHĨA là cụm và ứng viên cùng chỉ MỘT thứ, thay chỗ cho nhau mà câu luật không đổi nghĩa. Ứng viên rộng hơn, hẹp hơn, chỉ là một phần, hoặc chỉ có liên quan thì chọn 0.\nVí dụ chọn 0: cụm \"có mặt tại nơi làm việc\", ứng viên \"làm việc\" (hẹp hơn). Cụm \"năng suất lao động\", ứng viên \"nâng cao năng suất lao động\" (một bên là đại lượng, một bên là hành động).\nVí dụ chọn: cụm \"người lao động\", ứng viên \"người lao động là\" (cùng một thứ).\nChỉ dựa vào chữ được đưa. Cùng chữ nhưng khác nghĩa thì chọn 0. Đừng chọn ứng viên chỉ vì chung vài chữ.\n\nĐầu ra: chỉ một đối tượng JSON, không chữ nào khác: {\"chon\":[<số cho cụm 1>, <số cho cụm 2>, ...]}\nSố phần tử đúng bằng số cụm.\n",
+ "user": "[don_vi] Ban lãnh đạo do thành viên của tổ chức của người lao động tại doanh nghiệp bầu. Thành viên ban lãnh đạo là người lao động Việt Nam đang làm việc tại doanh nghiệp; không đang trong thời gian bị truy cứu trách nhiệm hình sự, chấp hành hình phạt hoặc chưa được xóa án tích do phạm các tội xâm phạm an ninh quốc gia, các tội xâm phạm quyền tự do của con người, quyền tự do, dân chủ của công dân, các tội xâm phạm sở hữu theo quy định của Bộ luật Hình sự.\n[cum 1, cum_khac] Ban lãnh đạo do thành viên của tổ chức của người lao động tại doanh nghiệp bầu\n  1. so với người lao động của mình\n  2. đối với thỏa ước lao động tập thể ngành đối tượng lấy ý kiến bao gồm toàn bộ thành viên ban lãnh đạo của các tổ chức đại diện người lao động tại các doanh nghiệp tham gia thương lượng\n  3. có trên 50 người lao động của doanh nghiệp biểu quyết tán\n  4. của người lao động trong điều kiện lao động bình thường\n  5. đối với thỏa ước lao động tập thể có nhiều doanh nghiệp đối tượng lấy ý kiến bao gồm toàn bộ người lao động tại các doanh nghiệp tham gia thương lượng hoặc toàn bộ thành viên ban lãnh đạo của các tổ chức đại diện người lao động tại các doanh nghiệp tham gia thương lượng\n  6. người lao động là thành viên của tổ chức đại diện người lao động\n  7. yêu cầu của người lao động tổ chức đại diện người lao động đối với người sử dụng lao động\n  8. đối với người lao động\n[cum 2, cum_khac] Thành viên ban lãnh đạo là người lao động Việt Nam đang làm việc tại doanh nghiệp\n  1. người quản lý doanh nghiệp của công ty\n  2. người lao động được ủy quyền để thực hiện quyền trách nhiệm của doanh nghiệp đối với phần vốn của doanh nghiệp đầu tư tại doanh nghiệp khác\n  3. người lao động được ủy quyền để thực hiện quyền trách nhiệm của đại diện chủ sở hữu nhà nước đối với phần vốn nhà nước tại doanh nghiệp\n  4. doanh nghiệp tổ chức đối tác phía việt nam hoặc tổ chức nước ngoài tại việt nam sử dụng lao động là người nước ngoài chấm dứt hoạt động\n  5. người lao động nước ngoài làm việc tại việt nam\n  6. người lao động là thành viên của tổ chức đại diện người lao động\n  7. làm việc cho cá nhân là công dân nước ngoài tại việt nam\n  8. là chủ tịch hội đồng quản trị hoặc thành viên hội đồng quản trị của công ty cổ phần có giá trị góp vốn\n[cum 3, cum_khac] không đang trong thời gian bị truy cứu trách nhiệm hình sự, chấp hành hình phạt hoặc chưa được xóa án tích do phạm các tội xâm phạm an ninh quốc gia, các tội xâm phạm quyền tự do của con người, quyền tự do, dân chủ của công dân, các tội xâm phạm sở hữu theo quy định của Bộ luật Hình sự\n  1. không phải là người đang trong thời gian chấp hành hình phạt hoặc chưa được xóa án tích\n  2. đang trong thời gian bị truy cứu trách nhiệm hình sự theo quy định của pháp luật nước ngoài hoặc pháp luật việt nam\n  3. người lao động bị kết án phạt tù nhưng không được hưởng án treo hoặc không thuộc trường hợp được trả tự do theo quy định tại khoản 5 điều 328 của bộ luật tố tụng hình sự tử hình hoặc bị cấm làm công việc ghi trong hợp đồng lao động theo bản án quyết định của tòa án đã có hiệu lực pháp luật\n  4. không phải là cá nhân chấm dứt hoạt động hoặc bị cơ quan chuyên môn về đăng ký kinh doanh thuộc ủy ban nhân dân cấp tỉnh ra thông báo không có người đại diện theo pháp luật người được ủy quyền thực hiện quyền và nghĩa vụ của người đại diện theo pháp luật\n  5. không được xử lý kỷ luật lao động\n  6. người lao động bị xử lý kỷ luật kéo dài thời hạn nâng lương hoặc cách chức mà tái phạm trong thời gian chưa xóa kỷ luật\n  7. có quyền hủy bỏ việc đơn phương chấm dứt hợp đồng lao động\n  8. trường hợp người lao động không bị xử lý kỷ luật lao động\n",
+ "model": "deepseek-v4.1-flash",
+ "request_id": "req_bae0264bcf14748eaaf7f987",
+ "output": {
+  "chon": [
+   0,
+   0,
+   0
+  ]
+ },
+ "usage": {
+  "input_tokens": 1545,
+  "output_tokens": 11,
+  "cost_vnd": 155.25
+ },
+ "boc_rao": false,
+ "khoi_phan_hoi": {
+  "khoi": [
+   {
+    "type": "text",
+    "ky_tu": 16
+   }
+  ],
+  "usage_khac": {
+   "cache_creation_input_tokens": 1536,
+   "cache_read_input_tokens": 256
+  }
+ },
+ "temperature": 0
+}

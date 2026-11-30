@@ -1,0 +1,38 @@
+{
+ "task": "concept_selection",
+ "prompt_version": "chon-khai-niem-2",
+ "role": "api",
+ "requested_model": "deepseek-v4.1-flash",
+ "created": "2026-11-30T18:01:16+00:00",
+ "system": "Bạn gắn các cụm chữ của một đơn vị luật tiếng Việt vào khái niệm đã có.\n\nĐầu vào gồm chữ của đơn vị rồi một danh sách CỤM, mỗi cụm có các ỨNG VIÊN đánh số từ 1.\nVới mỗi cụm, chọn số thứ tự của ứng viên mang ĐÚNG NGHĨA với cụm trong đơn vị này, hoặc 0 nếu không ứng viên nào đúng nghĩa.\nĐÚNG NGHĨA là cụm và ứng viên cùng chỉ MỘT thứ, thay chỗ cho nhau mà câu luật không đổi nghĩa. Ứng viên rộng hơn, hẹp hơn, chỉ là một phần, hoặc chỉ có liên quan thì chọn 0.\nVí dụ chọn 0: cụm \"có mặt tại nơi làm việc\", ứng viên \"làm việc\" (hẹp hơn). Cụm \"năng suất lao động\", ứng viên \"nâng cao năng suất lao động\" (một bên là đại lượng, một bên là hành động).\nVí dụ chọn: cụm \"người lao động\", ứng viên \"người lao động là\" (cùng một thứ).\nChỉ dựa vào chữ được đưa. Cùng chữ nhưng khác nghĩa thì chọn 0. Đừng chọn ứng viên chỉ vì chung vài chữ.\n\nĐầu ra: chỉ một đối tượng JSON, không chữ nào khác: {\"chon\":[<số cho cụm 1>, <số cho cụm 2>, ...]}\nSố phần tử đúng bằng số cụm.\n",
+ "user": "[don_vi] Người lao động hưởng lương theo giờ, ngày, tuần thì được trả lương sau giờ, ngày, tuần làm việc hoặc được trả gộp do hai bên thỏa thuận nhưng không quá 15 ngày phải được trả gộp một lần.\n[cum 1, hanh_vi] được trả lương sau\n  1. trả lương theo công việc mới\n  2. hình thức trả lương thời hạn trả lương\n  3. tiền lương theo công việc mới\n  4. trả lại người lao động thuê lại\n  5. chế độ nâng bậc nâng lương\n  6. bảo đảm trả lương cho người lao động thuê lại không thấp hơn tiền lương của người lao động của bên thuê lại lao động có\n  7. người sử dụng lao động trả lương\n  8. không được trả đủ lương hoặc trả lương không đúng thời hạn\n[cum 2, hanh_vi] được trả gộp\n  1. trả chi phí cho\n  2. chấm dứt\n  3. trả theo quy định\n[cum 3, dieu_kien] hưởng lương theo giờ, ngày, tuần thì\n  1. hưởng lương\n  2. tính là thời gian làm việc có hưởng lương\n  3. nghỉ theo chế độ nghỉ hằng năm có hưởng lương\n  4. hưởng lương và quyền lợi ích\n  5. hưởng lương phù hợp với trình độ kỹ năng nghề trên cơ sở thỏa thuận với người sử dụng lao động\n  6. bồi thường cho người sử dụng lao động nửa tháng tiền lương theo hợp đồng lao động và một khoản tiền tương ứng với tiền lương theo hợp đồng lao động trong những ngày không báo trước\n  7. tiền lương theo công việc mới\n  8. trả một khoản tiền tương ứng với tiền lương theo hợp đồng lao động trong những ngày không báo trước\n[cum 4, dai_luong] được trả gộp\n  1. trả chi phí cho\n  2. chấm dứt\n  3. trả theo quy định\n",
+ "model": "deepseek-v4.1-flash",
+ "request_id": "req_71d37be00f2e4fb2ebc0e277",
+ "output": {
+  "chon": [
+   7,
+   0,
+   1,
+   0
+  ]
+ },
+ "usage": {
+  "input_tokens": 822,
+  "output_tokens": 13,
+  "cost_vnd": 154.61
+ },
+ "boc_rao": false,
+ "khoi_phan_hoi": {
+  "khoi": [
+   {
+    "type": "text",
+    "ky_tu": 18
+   }
+  ],
+  "usage_khac": {
+   "cache_creation_input_tokens": 768,
+   "cache_read_input_tokens": 256
+  }
+ },
+ "temperature": 0
+}

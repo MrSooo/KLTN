@@ -1,0 +1,42 @@
+{
+ "task": "concept_selection",
+ "prompt_version": "chon-khai-niem-2",
+ "role": "api",
+ "requested_model": "deepseek-v4.1-flash",
+ "created": "2026-11-30T18:03:38+00:00",
+ "system": "Bạn gắn các cụm chữ của một đơn vị luật tiếng Việt vào khái niệm đã có.\n\nĐầu vào gồm chữ của đơn vị rồi một danh sách CỤM, mỗi cụm có các ỨNG VIÊN đánh số từ 1.\nVới mỗi cụm, chọn số thứ tự của ứng viên mang ĐÚNG NGHĨA với cụm trong đơn vị này, hoặc 0 nếu không ứng viên nào đúng nghĩa.\nĐÚNG NGHĨA là cụm và ứng viên cùng chỉ MỘT thứ, thay chỗ cho nhau mà câu luật không đổi nghĩa. Ứng viên rộng hơn, hẹp hơn, chỉ là một phần, hoặc chỉ có liên quan thì chọn 0.\nVí dụ chọn 0: cụm \"có mặt tại nơi làm việc\", ứng viên \"làm việc\" (hẹp hơn). Cụm \"năng suất lao động\", ứng viên \"nâng cao năng suất lao động\" (một bên là đại lượng, một bên là hành động).\nVí dụ chọn: cụm \"người lao động\", ứng viên \"người lao động là\" (cùng một thứ).\nChỉ dựa vào chữ được đưa. Cùng chữ nhưng khác nghĩa thì chọn 0. Đừng chọn ứng viên chỉ vì chung vài chữ.\n\nĐầu ra: chỉ một đối tượng JSON, không chữ nào khác: {\"chon\":[<số cho cụm 1>, <số cho cụm 2>, ...]}\nSố phần tử đúng bằng số cụm.\n",
+ "user": "[don_vi] Lao động nam khi vợ sinh con, người lao động nhận nuôi con nuôi dưới 06 tháng tuổi, lao động nữ mang thai hộ và người lao động là người mẹ nhờ mang thai hộ được nghỉ việc hưởng chế độ thai sản theo quy định của pháp luật về bảo hiểm xã hội.\n[cum 1, chu_the] Lao động nam\n  1. việc tuyển dụng lao động\n  2. lao động là người khuyết tật người\n  3. người lao động\n  4. thực hiện nội quy lao động\n  5. kỷ luật lao động\n  6. do phía người sử dụng lao động chi\n  7. nội quy lao động\n  8. làm việc cho bất kỳ người sử dụng lao động nào\n[cum 2, chu_the] lao động nữ\n  1. lao động nữ mang thai phải nghỉ việc theo quy định tại khoản 1 điều 138 của bộ luật này\n  2. người lao động nữ mang thai\n  3. lao động nữ mang thai theo quy định tại điều 138 của bộ luật này\n  4. người lao động\n  5. việc tuyển dụng lao động\n  6. đối với người lao động\n  7. thực hiện nội quy lao động\n  8. nội quy lao động\n[cum 3, chu_the] người lao động là\n  1. người lao động\n  2. thêm cho người lao động nhưng\n  3. đối với người lao động\n  4. so với người lao động của mình\n  5. người lao động vẫn tiếp tục làm\n  6. người sử dụng lao động và người lao động\n  7. người sử dụng lao động\n  8. người sử dụng lao động cho người lao động thôi việc\n  9. là\n  10. người sử dụng lao động là cá nhân\n  11. người lao động là thành viên của tổ chức đại diện người lao động\n  12. lao động là người khuyết tật người\n[cum 4, hanh_vi] được nghỉ việc hưởng chế độ thai sản\n  1. nghỉ làm việc hưởng nguyên lương\n  2. nghỉ theo chế độ nghỉ hằng năm có hưởng lương\n  3. nghỉ việc riêng mà vẫn hưởng nguyên lương\n  4. nghỉ không hưởng lương\n  5. nghỉ việc riêng và trường hợp nghỉ khác\n  6. nghỉ không hưởng lương 01 ngày\n  7. nghỉ ít\n  8. nghỉ 03 ngày\n[cum 5, dieu_kien] khi vợ sinh con\n  1. con đẻ con nuôi kết hôn\n  2. kết hôn\n[cum 6, dieu_kien] nhận nuôi con nuôi dưới 06 tháng tuổi\n  1. người lao động nữ mang thai người lao động nghỉ thai sản nuôi con dưới 12 tháng tuổi\n  2. người lao động đang nghỉ thai sản hoặc nuôi con dưới 12 tháng tuổi\n  3. đủ 15 tuổi đến chưa đủ 18 tuổi\n  4. từ đủ 18 tuổi\n  5. người chưa đủ 15 tuổi\n  6. nếu hết thời hiệu hoặc còn thời hiệu nhưng không đủ 60 ngày\n  7. người lao động làm việc chưa đủ 12 tháng\n  8. con đẻ con nuôi kết hôn\n[cum 7, dieu_kien] mang thai hộ và\n  1. hội đồng thương lượng tập thể\n  2. mọi người\n  3. không\n  4. người lao động nữ mang thai\n  5. hưởng phúc lợi tập thể\n  6. công việc trong hầm lò\n[cum 8, dieu_kien] người mẹ nhờ mang thai hộ\n  1. người lao động nữ mang thai\n  2. mọi người\n  3. người đại diện của hộ gia đình\n  4. là cá nhân\n  5. nghỉ ốm đau điều dưỡng nghỉ việc được sự đồng ý của người sử dụng lao động\n  6. hội đồng thương lượng tập thể\n  7. hưởng phúc lợi tập thể\n  8. người lao động nữ mang thai người lao động nghỉ thai sản nuôi con dưới 12 tháng tuổi\n",
+ "model": "deepseek-v4.1-flash",
+ "request_id": "req_c6cea9135453a1613019520e",
+ "output": {
+  "chon": [
+   3,
+   4,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0
+  ]
+ },
+ "usage": {
+  "input_tokens": 1249,
+  "output_tokens": 21,
+  "cost_vnd": 155.21
+ },
+ "boc_rao": false,
+ "khoi_phan_hoi": {
+  "khoi": [
+   {
+    "type": "text",
+    "ky_tu": 26
+   }
+  ],
+  "usage_khac": {
+   "cache_creation_input_tokens": 1408,
+   "cache_read_input_tokens": 256
+  }
+ },
+ "temperature": 0
+}

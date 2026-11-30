@@ -1,0 +1,36 @@
+{
+ "task": "concept_selection",
+ "prompt_version": "chon-khai-niem-2",
+ "role": "api",
+ "requested_model": "deepseek-v4.1-flash",
+ "created": "2026-11-30T18:04:33+00:00",
+ "system": "Bạn gắn các cụm chữ của một đơn vị luật tiếng Việt vào khái niệm đã có.\n\nĐầu vào gồm chữ của đơn vị rồi một danh sách CỤM, mỗi cụm có các ỨNG VIÊN đánh số từ 1.\nVới mỗi cụm, chọn số thứ tự của ứng viên mang ĐÚNG NGHĨA với cụm trong đơn vị này, hoặc 0 nếu không ứng viên nào đúng nghĩa.\nĐÚNG NGHĨA là cụm và ứng viên cùng chỉ MỘT thứ, thay chỗ cho nhau mà câu luật không đổi nghĩa. Ứng viên rộng hơn, hẹp hơn, chỉ là một phần, hoặc chỉ có liên quan thì chọn 0.\nVí dụ chọn 0: cụm \"có mặt tại nơi làm việc\", ứng viên \"làm việc\" (hẹp hơn). Cụm \"năng suất lao động\", ứng viên \"nâng cao năng suất lao động\" (một bên là đại lượng, một bên là hành động).\nVí dụ chọn: cụm \"người lao động\", ứng viên \"người lao động là\" (cùng một thứ).\nChỉ dựa vào chữ được đưa. Cùng chữ nhưng khác nghĩa thì chọn 0. Đừng chọn ứng viên chỉ vì chung vài chữ.\n\nĐầu ra: chỉ một đối tượng JSON, không chữ nào khác: {\"chon\":[<số cho cụm 1>, <số cho cụm 2>, ...]}\nSố phần tử đúng bằng số cụm.\n",
+ "user": "[don_vi] Doanh nghiệp, cơ quan, tổ chức, cá nhân, nhà thầu chỉ được tuyển dụng người lao động nước ngoài vào làm vị trí công việc quản lý, điều hành, chuyên gia và lao động kỹ thuật mà người lao động Việt Nam chưa đáp ứng được theo nhu cầu sản xuất, kinh doanh.\n[cum 1, hanh_vi] được tuyển dụng người lao động nước ngoài vào làm vị trí công việc quản lý, điều hành, chuyên gia và lao động kỹ thuật mà người lao động Việt Nam chưa đáp ứng được theo nhu cầu sản xuất, kinh\n  1. người lao động nước ngoài làm việc tại việt nam\n  2. có nhu cầu sử dụng lao động trình độ chuyên môn kỹ thuật cao\n  3. người lao động là người nước ngoài làm việc tại việt nam bị trục xuất theo bản án quyết định của tòa án đã có hiệu lực pháp luật quyết định của cơ quan nhà nước có thẩm quyền\n  4. sử dụng lao động chưa qua đào tạo hoặc chưa có chứng chỉ kỹ năng nghề quốc gia đối với nghề công việc phải sử dụng lao động đã được đào tạo hoặc phải có chứng chỉ kỹ năng nghề quốc gia\n  5. việc tuyển dụng lao động\n  6. trường hợp giải quyết công việc đòi hỏi lao động có trình độ chuyên môn kỹ thuật cao mà thị trường lao động không cung ứng đầy đủ kịp thời\n  7. tập nghề để làm việc cho người sử dụng lao động\n  8. trường hợp người lao động là người nước ngoài tại việt nam thì có thể bằng ngoại tệ\n[cum 2, chu_the] Doanh nghiệp, cơ quan, tổ chức, cá nhân, nhà thầu\n  1. cơ quan tổ chức cá nhân\n  2. cơ quan tổ chức cá nhân khác\n  3. doanh nghiệp\n  4. xuất trình khi cơ quan nhà nước có thẩm quyền yêu cầu\n  5. có thể xây dựng thỏa ước lao động tập thể doanh nghiệp\n  6. trong trường hợp doanh nghiệp hợp tác xã bị chấm dứt hoạt động bị giải thể phá sản\n  7. đối với người lao động được thuê làm giám đốc trong doanh nghiệp có vốn nhà nước\n  8. người lao động được ủy quyền để thực hiện quyền trách nhiệm của đại diện chủ sở hữu nhà nước đối với phần vốn nhà nước tại doanh nghiệp\n",
+ "model": "deepseek-v4.1-flash",
+ "request_id": "req_1dbf7736504a868788a76c87",
+ "output": {
+  "chon": [
+   5,
+   1
+  ]
+ },
+ "usage": {
+  "input_tokens": 965,
+  "output_tokens": 9,
+  "cost_vnd": 154.67
+ },
+ "boc_rao": false,
+ "khoi_phan_hoi": {
+  "khoi": [
+   {
+    "type": "text",
+    "ky_tu": 14
+   }
+  ],
+  "usage_khac": {
+   "cache_creation_input_tokens": 896,
+   "cache_read_input_tokens": 256
+  }
+ },
+ "temperature": 0
+}
