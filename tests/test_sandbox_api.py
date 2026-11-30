@@ -162,7 +162,7 @@ def test_ckey_records_block_summary_without_hidden_content():
             client(t, [cut], []).ask("t", "v", "s", "u", None, role="api")
         except llm.LLMError as e:
             assert "max_tokens" in str(e) and "'thinking', 'ky_tu': 30" in str(e) and "token ra 5" in str(e)
-            assert not (Path(t) / "cache" / "t").exists()
+            assert not list((Path(t) / "cache" / "t").glob("*.json"))  # cụt không vào cache chính (trace ở _rejected/, L-021)
         else:
             raise AssertionError("cụt max_tokens phải là lỗi")
 
@@ -215,7 +215,43 @@ def test_ckey_rejects_cut_output_and_non_json_without_caching():
                 assert why in str(e), str(e)
             else:
                 raise AssertionError(why)
-            assert not (Path(t) / "cache" / "t").exists()
+            # không vào cache chính; [30/11, L-021] nhưng phản hồi thô được giữ ở _rejected/ làm trace
+            assert not list((Path(t) / "cache" / "t").glob("*.json"))
+            kept = [json.loads(p.read_text(encoding="utf-8")) for p in (Path(t) / "cache" / "t" / "_rejected").glob("*.json")]
+            assert len(kept) == 1 and kept[0]["raw_text"] == answer["content"][-1]["text"] and why in kept[0]["rejected_reason"]
+            assert kept[0]["user"] == "u" and kept[0]["prompt_version"] == "v"
+
+
+def test_ckey_strips_only_trailing_extra_closers():
+    """[30/11, L-021] JSON hoàn chỉnh rồi CHỈ dư `}`/`]`: lấy đối tượng, ghi `sua_ngoac` và chữ thô; object thứ hai hay chữ thừa khác: vẫn hỏng."""
+    for text, tail in (('{"a": 1}}', "}"), ('{"muc":[{"o":{"Z":[[1,2]]}}]}]}', "]}")):
+        with tempfile.TemporaryDirectory() as t, env_key():
+            rec = client(t, [reply(text)], []).ask("t", "v", "s", "u", None, role="api")
+            assert rec["sua_ngoac"] == tail and rec["raw_text"] == text and rec["output"] == json.loads(text[:-len(tail)])
+            assert len(list((Path(t) / "cache" / "t").glob("*.json"))) == 1  # vào cache chính, đi tiếp qua cổng của bước gọi
+    for text in ('{"a": 1},{"b": 2}', '{"a": 1} chữ thừa', '[1]]'):
+        with tempfile.TemporaryDirectory() as t, env_key():
+            try:
+                client(t, [reply(text)], []).ask("t", "v", "s", "u", None, role="api")
+            except llm.OutputRejected:
+                assert not list((Path(t) / "cache" / "t").glob("*.json"))
+            else:
+                raise AssertionError(f"không được gỡ: {text!r}")
+    with tempfile.TemporaryDirectory() as t, env_key():
+        rec = client(t, [reply('{"a": 1}')], []).ask("t", "v", "s", "u", None, role="api")
+        assert "sua_ngoac" not in rec and "raw_text" not in rec  # đầu ra sạch: bản ghi y như trước
+
+
+def test_runner_reasks_non_json_and_keeps_every_failed_trace():
+    """[30/11] Không phải JSON: hỏi lại tối đa THU_LAI_JSON lần; mỗi lần hỏng một file trace riêng trong _rejected/."""
+    with tempfile.TemporaryDirectory() as t, env_key():
+        d = lot_dir(t, n=1)
+        sent = []
+        c = client(t, [reply('{"a": 1},{"b": 2}'), reply("hỏng"), reply('{"a": 3}')], sent)
+        assert sandbox_api.Runner(d, c).run_lots(workers=1) == 0
+        assert len(sent) == 3 and json.loads((d / "out" / "001.json").read_text(encoding="utf-8")) == {"a": 3}
+        kept = sorted((c.cache_dir / sandbox_api.TASK / "_rejected").glob("*.json"))
+        assert len(kept) == 2 and {json.loads(p.read_text(encoding="utf-8"))["raw_text"] for p in kept} == {'{"a": 1},{"b": 2}', "hỏng"}
 
 
 def test_ckey_without_key_does_not_call():
@@ -321,8 +357,9 @@ def test_runner_bad_output_goes_on_route_error_stops():
     with tempfile.TemporaryDirectory() as t, env_key():
         d = lot_dir(t, n=3)
         sent = []
-        code = sandbox_api.Runner(d, client(t, [reply("không phải JSON"), reply('{"a": 1}'), 500], sent)).run_lots(workers=1)
-        assert code == 1 and len(sent) == 3 and (d / "out" / "002.json").exists() and not (d / "out" / "001.json").exists()
+        bad = [reply("không phải JSON")] * (sandbox_api.THU_LAI_JSON + 1)  # [30/11] lô 1 hỏng cả lần đầu lẫn mọi lần hỏi lại
+        code = sandbox_api.Runner(d, client(t, bad + [reply('{"a": 1}'), 500], sent)).run_lots(workers=1)
+        assert code == 1 and len(sent) == len(bad) + 2 and (d / "out" / "002.json").exists() and not (d / "out" / "001.json").exists()
     with tempfile.TemporaryDirectory() as t, env_key():
         d = lot_dir(t, n=3)
         sent = []

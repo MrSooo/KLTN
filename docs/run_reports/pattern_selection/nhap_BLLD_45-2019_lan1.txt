@@ -1,0 +1,70 @@
+đã nhập 935/954 lô: {'ok': 870, 'tu_choi': 49, 'co_lap': 16, 'bo_het': 0}; thiếu out/: ['184', '210', '213', '291', '299', '406', '447', '491', '527', '529', '657', '700', '712', '829', '830', '847', '865', '866', '870']; ghi C:\Users\TusPC\Documents\kltn\data\processed\pattern_selection\pattern_selection_BLLD_45-2019.jsonl
+trượt cổng (tu_choi/tổng): 49/935 = 5.2%
+mục bị bỏ theo luật sở hữu nội dung: tổng 23 (a câu dẫn: 1, b không có ô bắt buộc từ [chu]: 22)
+model (nhat_ky.tsv): ['deepseek-v4.1-flash']
+  065 BLLD_45-2019.D12.K2: tu_choi (cổng 3): mục 1: cum_so_sanh '30' ngoài từ điển
+  070 BLLD_45-2019.D14.K2: co_lap (cổng 5): mục 1: ô bắt buộc Z của Q4 hết chữ sau khi cắt
+  072 BLLD_45-2019.D15.K2: tu_choi (cổng 1): mục 0: Q1 thiếu ô bắt buộc ['A']
+  078 BLLD_45-2019.D18.K1: co_lap (cổng 5): mục 1: ô bắt buộc Z của Q4 hết chữ sau khi cắt
+  097 BLLD_45-2019.D20.K2.a: tu_choi (cổng 3): mục 1: cum_so_sanh '30' ngoài từ điển
+  099 BLLD_45-2019.D20.K2.c: co_lap (cổng 5): mục 2: ô bắt buộc Z của Q4 hết chữ sau khi cắt
+  129 BLLD_45-2019.D28: co_lap (cổng 5): mục 2: ô bắt buộc Z của Q4 hết chữ sau khi cắt
+  130 BLLD_45-2019.D29.K1: tu_choi (cổng 3): mục 1: cum_so_sanh 'không được' ngoài từ điển
+  133 BLLD_45-2019.D29.K4: tu_choi (cổng 3): mục 1: cum_so_sanh 'quá' ngoài từ điển
+  167 BLLD_45-2019.D35.K1.c: tu_choi (cổng 3): mục 2: cum_so_sanh 'ít' ngoài từ điển
+  222 BLLD_45-2019.D44.K2: tu_choi (cổng 3): mục 2: cum_so_sanh '15' ngoài từ điển
+  225 BLLD_45-2019.D46.K1: co_lap (cổng 5): mục 2: ô bắt buộc Z của Q4 hết chữ sau khi cắt
+  233 BLLD_45-2019.D48.K1: co_lap (cổng 5): mục 1: ô bắt buộc cum_so_sanh của Q11 hết chữ sau khi cắt
+  237 BLLD_45-2019.D48.K1.d: tu_choi (cổng 3): mục 1: cum_so_sanh 'không được' ngoài từ điển
+  267 BLLD_45-2019.D55.K1: tu_choi (cổng 3): mục 2: cum_so_sanh '02' ngoài từ điển
+  347 BLLD_45-2019.D69.K3: tu_choi (cổng 1): mục 2: Q11 thiếu ô bắt buộc ['don_vi']
+  348 BLLD_45-2019.D70.K1: tu_choi (cổng 3): token có chữ số của [chu] không nằm trong khoảng nào: [72]
+  350 BLLD_45-2019.D70.K3: co_lap (cổng 5): mục 1: ô bắt buộc Z của Q4 hết chữ sau khi cắt
+  381 BLLD_45-2019.D77: tu_choi (cổng 3): mục 1: cum_so_sanh '10' ngoài từ điển
+  398 BLLD_45-2019.D85.K1: co_lap (cổng 5): mục 1: ô bắt buộc Z của Q4 hết chữ sau khi cắt
+  399 BLLD_45-2019.D85.K2: co_lap (cổng 5): mục 1: ô bắt buộc Z của Q4 hết chữ sau khi cắt
+  410 BLLD_45-2019.D90.K2: tu_choi (cổng 3): mục 0: cum_so_sanh 'không được thấp' ngoài từ điển
+  433 BLLD_45-2019.D97.K4: tu_choi (cổng 3): mục 0: cum_so_sanh 'không' ngoài từ điển
+  436 BLLD_45-2019.D98.K1.b: tu_choi (cổng 3): mục 0: cum_so_sanh 'ít nhất bằng' ngoài từ điển
+  437 BLLD_45-2019.D98.K1.c: tu_choi (cổng 3): mục 0: cum_so_sanh 'ít nhất bằng' ngoài từ điển
+  443 BLLD_45-2019.D99.K2: tu_choi (cổng 3): mục 1: ô N không có chữ số
+  445 BLLD_45-2019.D99.K3.a: tu_choi (cổng 1): mục 0: Q11 thiếu ô bắt buộc ['don_vi']
+  446 BLLD_45-2019.D99.K3.b: tu_choi (cổng 3): mục 0: ô N không có chữ số
+  450 BLLD_45-2019.D101.K2: tu_choi (cổng 3): mục 1: cum_so_sanh 'đa không quá' ngoài từ điển
+  451 BLLD_45-2019.D101.K3: tu_choi (cổng 3): mục 1: ô N không có chữ số
+  459 BLLD_45-2019.D105.K2: tu_choi (cổng 3): token có chữ số của [chu] không nằm trong khoảng nào: [73]
+  466 BLLD_45-2019.D107.K2.c: co_lap (cổng 5): mục 1: ô bắt buộc Z của Q4 hết chữ sau khi cắt
+  478 BLLD_45-2019.D109.K1: tu_choi (cổng 3): mục 2: cum_so_sanh 'được' ngoài từ điển
+  494 BLLD_45-2019.D113.K1.a: tu_choi (cổng 3): mục 1: cum_so_sanh '12' ngoài từ điển
+  496 BLLD_45-2019.D113.K1.c: tu_choi (cổng 3): mục 0: cum_so_sanh '16' ngoài từ điển
+  499 BLLD_45-2019.D113.K4: tu_choi (cổng 3): mục 2: cum_so_sanh 'tối' ngoài từ điển
+  501 BLLD_45-2019.D113.K6: tu_choi (cổng 3): mục 1: cum_so_sanh 'trên 02' ngoài từ điển
+  507 BLLD_45-2019.D115.K1.c: tu_choi (cổng 3): mục 2: cum_so_sanh 'nghỉ' ngoài từ điển
+  513 BLLD_45-2019.D118.K2: tu_choi (cổng 1): khong_quy_tac không đi cùng mẫu khác
+  563 BLLD_45-2019.D126.K1: tu_choi (cổng 3): token có chữ số của [chu] không nằm trong khoảng nào: [20, 35, 46]
+  572 BLLD_45-2019.D129.K1: tu_choi (cổng 3): mục 2: cum_so_sanh 'nhất là' ngoài từ điển
+  576 BLLD_45-2019.D131: tu_choi (cổng 1): khong_quy_tac không đi cùng mẫu khác
+  594 BLLD_45-2019.D137.K1.b: co_lap (cổng 5): mục 1: ô bắt buộc Z của Q4 hết chữ sau khi cắt
+  595 BLLD_45-2019.D137.K2: tu_choi (cổng 3): mục 1: cum_so_sanh 'giảm bớt' ngoài từ điển
+  596 BLLD_45-2019.D137.K3: co_lap (cổng 5): mục 1: ô bắt buộc A của Q1 hết chữ sau khi cắt
+  600 BLLD_45-2019.D139.K1: tu_choi (cổng 3): mục 2: cum_so_sanh 'mỗi' ngoài từ điển
+  602 BLLD_45-2019.D139.K3: tu_choi (cổng 3): mục 1: cum_so_sanh 'không' ngoài từ điển
+  605 BLLD_45-2019.D140: tu_choi (cổng 3): mục 2: ô N không có chữ số
+  607 BLLD_45-2019.D142.K1: co_lap (cổng 5): mục 0: ô bắt buộc A của Q2 hết chữ sau khi cắt
+  609 BLLD_45-2019.D143.K1: tu_choi (cổng 3): mục 1: cum_so_sanh 'đủ' ngoài từ điển
+  620 BLLD_45-2019.D145.K1.c: tu_choi (cổng 3): mục 1: ô N không có chữ số
+  623 BLLD_45-2019.D145.K3: co_lap (cổng 5): mục 1: ô bắt buộc Y của Q2 hết chữ sau khi cắt
+  625 BLLD_45-2019.D146.K1: tu_choi (cổng 3): mục 0: cum_so_sanh 'không được' ngoài từ điển
+  626 BLLD_45-2019.D146.K2: tu_choi (cổng 3): mục 0: cum_so_sanh 'không được' ngoài từ điển
+  658 BLLD_45-2019.D151.K2: tu_choi (cổng 1): mục 0: Q11 thiếu ô bắt buộc ['don_vi']
+  675 BLLD_45-2019.D155: tu_choi (cổng 3): mục 2: cum_so_sanh 'đa là' ngoài từ điển
+  683 BLLD_45-2019.D156.K8: tu_choi (cổng 1): mục 0: Q10 thiếu ô bắt buộc ['E']
+  693 BLLD_45-2019.D162.K2: tu_choi (cổng 3): mục 2: cum_so_sanh 'do hai bên thỏa thuận' ngoài từ điển
+  715 BLLD_45-2019.D169.K3: co_lap (cổng 5): mục 2: ô bắt buộc Z của Q4 hết chữ sau khi cắt
+  727 BLLD_45-2019.D173.K1: tu_choi (cổng 3): mục 1: ô N không có chữ số
+  823 BLLD_45-2019.D188.K5: tu_choi (cổng 3): mục 1: cum_so_sanh '01' ngoài từ điển
+  867 BLLD_45-2019.D197.K4: tu_choi (cổng 2): mục 1: khoảng [159, 175] ngoài 1..174 hoặc dau > cuoi
+  888 BLLD_45-2019.D202.K3: tu_choi (cổng 3): mục 0: cum_so_sanh 'nhất' ngoài từ điển
+  911 BLLD_45-2019.D207.K2: co_lap (cổng 5): mục 0: ô bắt buộc Z của Q4 hết chữ sau khi cắt
+  951 BLLD_45-2019.D219.K2.b: tu_choi (cổng 1): mục 0: Q10 thiếu ô bắt buộc ['E']
+lô bị từ chối, chạy lại bằng: python -I src/sandbox_api.py C:\Users\TusPC\Documents\kltn_hop_cat\chon_mau_3\BLLD_45-2019 --lam-lai 65,72,97,130,133,167,222,237,267,347,348,381,410,433,436,437,443,445,446,450,451,459,478,494,496,499,501,507,513,563,572,576,595,600,602,605,609,620,625,626,658,675,683,693,727,823,867,888,951,184,210,213,291,299,406,447,491,527,529,657,700,712,829,830,847,865,866,870

@@ -103,7 +103,13 @@ class InvalidOutput(ValueError):
 
 class OutputRejected(LLMError):
     """[27/11] Máy chủ trả lời được nhưng đầu ra hỏng (cụt vì max_tokens, không phải JSON). Tách khỏi lỗi HTTP/mạng để bộ chạy hộp cát
-    không coi lỗi của MODEL là tuyến đang hỏng (luật dừng ở lỗi đầu tiên chỉ áp cho lỗi tuyến)."""
+    không coi lỗi của MODEL là tuyến đang hỏng (luật dừng ở lỗi đầu tiên chỉ áp cho lỗi tuyến).
+    [30/11, chủ đề tài "chạy lại 19 lô hỏng json đi sau khi thêm trace"] `raw` mang phản hồi thô để `ask` ghi vào _rejected/:
+    trước đó đầu ra hỏng mất hẳn, trái quyết định lưu trace mọi lời gọi (QD-006, SO_LOI L-021)."""
+
+    def __init__(self, message, raw=None):
+        super().__init__(message)
+        self.raw = raw
 
 
 class LLMUnavailable(LLMError):
@@ -216,9 +222,10 @@ class Client:
         return None
 
     @staticmethod
-    def _quarantine(path, record, reason, move=True):
-        """Ghi phản hồi không hợp lệ vào _rejected/ cạnh cache chính (kèm lý do); move=True thì gỡ nó khỏi cache chính."""
-        dest = path.parent / "_rejected" / path.name
+    def _quarantine(path, record, reason, move=True, suffix=""):
+        """Ghi phản hồi không hợp lệ vào _rejected/ cạnh cache chính (kèm lý do); move=True thì gỡ nó khỏi cache chính.
+        suffix (30/11) thêm vào tên file để nhiều lần hỏng của cùng một khoá không đè nhau."""
+        dest = path.parent / "_rejected" / f"{path.stem}{suffix}{path.suffix}"
         dest.parent.mkdir(parents=True, exist_ok=True)
         dest.write_text(json.dumps({**record, "rejected_reason": reason}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
         if move:
@@ -257,7 +264,20 @@ class Client:
         began = time.monotonic()
         with _Heartbeat(self.log, tag):
             if provider_of(self.cfg, role) == "ckey":
-                result = self._call_ckey(model, system, user, self.cfg.get(f"{role}.max_output_tokens", self.cfg["max_output_tokens"]), temperature)
+                try:
+                    result = self._call_ckey(model, system, user, self.cfg.get(f"{role}.max_output_tokens", self.cfg["max_output_tokens"]), temperature)
+                except OutputRejected as e:
+                    # Chỉ ghi trace vào _rejected/ (không vào cache chính, không đổi cổng hay khoá): để biết model đã trả gì (L-021)
+                    if e.raw is not None:
+                        self._count(role)  # máy chủ đã trả lời (đã tốn lượt): tính vào hạn mức ngày như lượt thường
+                        record = {"task": task, "prompt_version": prompt_version, "role": role, "requested_model": model,
+                                  "created": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
+                                  "system": system, "user": user, **e.raw}
+                        if temperature is not None:
+                            record["temperature"] = temperature
+                        # đuôi thời gian: hỏi lại cùng đầu vào thì mỗi lần hỏng giữ một file, không đè trace lần trước
+                        self._quarantine(path, record, str(e), move=False, suffix="_" + datetime.datetime.now().strftime("%Y%m%dT%H%M%S%f"))
+                    raise
             elif provider_of(self.cfg, role) == "anthropic":
                 result = self._call_anthropic(model, system, user, schema, self.cfg.get(f"{role}.max_output_tokens", self.cfg["max_output_tokens"]),
                                               self.cfg[f"{role}.thinking"])
@@ -436,18 +456,27 @@ class Client:
         self.calls += 1
         usage = data.get("usage") or {}
         blocks = response_blocks(data)
+        raw_text = "".join(b.get("text", "") for b in data.get("content") or [] if b.get("type") == "text")
+        raw = {"model": data.get("model") or model, "stop_reason": data.get("stop_reason"), "raw_text": raw_text, "usage": usage, "khoi_phan_hoi": blocks}
         if data.get("stop_reason") != "end_turn":
             # Lượt cụt không vào cache, nên tóm tắt khối phải nằm trong thông báo lỗi thì log mới giữ được (chẩn đoán token ẩn, 22/11)
-            raise OutputRejected(f"mô hình dừng với stop_reason {data.get('stop_reason')} (token ra {usage.get('output_tokens')}, khối {blocks})")
-        text, fenced = strip_fence("".join(b.get("text", "") for b in data.get("content") or [] if b.get("type") == "text"))
+            raise OutputRejected(f"mô hình dừng với stop_reason {data.get('stop_reason')} (token ra {usage.get('output_tokens')}, khối {blocks})", raw)
+        text, fenced = strip_fence(raw_text)
+        extra_closers = None
         try:
             output = json.loads(text)
         except (ValueError, TypeError) as e:
-            raise OutputRejected(f"đầu ra của mô hình không phải JSON ({e})")
+            repaired = strip_extra_closers(text)
+            if repaired is None:
+                raise OutputRejected(f"đầu ra của mô hình không phải JSON ({e})", raw)
+            output, extra_closers = repaired
         extra = usage.get("x_ckey") or {}
-        return {"model": data.get("model") or model, "request_id": extra.get("request_id") or data.get("id"), "output": output,
-                "usage": {"input_tokens": usage.get("input_tokens"), "output_tokens": usage.get("output_tokens"), "cost_vnd": extra.get("cost")},
-                "boc_rao": fenced, "khoi_phan_hoi": blocks}
+        result = {"model": data.get("model") or model, "request_id": extra.get("request_id") or data.get("id"), "output": output,
+                  "usage": {"input_tokens": usage.get("input_tokens"), "output_tokens": usage.get("output_tokens"), "cost_vnd": extra.get("cost")},
+                  "boc_rao": fenced, "khoi_phan_hoi": blocks}
+        if extra_closers is not None:  # chỉ có khi đã gỡ: giữ chữ thô để truy lại (L-021)
+            result["sua_ngoac"], result["raw_text"] = extra_closers, raw_text
+        return result
 
 
 def read_sse(lines, deadline=None):
@@ -505,6 +534,21 @@ def response_blocks(data):
 
 
 FENCE_RE = re.compile(r"^\s*```[A-Za-z]*[ \t]*\n(.*)\n```\s*$", re.S)
+
+
+def strip_extra_closers(text):
+    """[30/11, chủ đề tài: "dư ngoặc nhưng nội dung json vẫn đúng ... lỡ chỉ sai 1 { [ mà báo hỏng thì uổng"; SO_LOI L-021]
+    Đầu ra là MỘT đối tượng JSON hoàn chỉnh mà phía sau CHỈ dư dấu đóng `}` / `]` (model đóng thừa ngoặc, thấy ở BLLĐ 6/7 lô)
+    -> (đối tượng, phần dư). Mọi trường hợp khác (object thứ hai, chữ thừa, JSON dở) -> None: không đoán, để hỏi lại.
+    Đối tượng gỡ ra vẫn đi qua đủ cổng của bước gọi như mọi đầu ra khác."""
+    try:
+        obj, end = json.JSONDecoder().raw_decode(text.strip())
+    except ValueError:
+        return None
+    tail = text.strip()[end:].strip()
+    if not tail or set(tail) - set("}]") or not isinstance(obj, dict):
+        return None
+    return obj, tail
 
 
 def strip_fence(text):

@@ -42,6 +42,7 @@ SCHEMA_NOTE = "\n\nLược đồ đầu ra (JSON Schema, nội dung file schema.
 STOP_AFTER_FAILS = 1  # lô độc lập: lỗi TUYẾN (HTTP/mạng) liền nhau ngần này lần thì dừng; [27/11, user: đừng spam lỗi] 3 -> 1
 THU_LAI_CHINH, NGHI_THU_LAI = 10, 60  # [27/11, user: "500 thì 1p sau thử lại", "thử lại khoảng 10 lần"] tuyến chính lỗi tuyến: nghỉ 60 giây, thử lại tới 10 lần rồi mới sang dự phòng
 QUAY_LAI = 600  # [27/11, user: "thử lại dungcs coi"] giây ở tuyến dự phòng rồi mới thử lại tuyến chính; [THÊM] số 600 do agent chọn
+THU_LAI_JSON = 2  # [30/11, chủ đề tài] số lần hỏi lại khi đầu ra không phải JSON (SO_LOI L-021: hỏi lại cứu được 12/19 ở BLLĐ)
 GIAN_CACH = 5  # [27/11, user: giãn cách] giây nghỉ trước mỗi lượt gọi; [THÊM] số 5 do agent chọn, như clause_roles.GIAN_CACH
 
 
@@ -124,8 +125,16 @@ class Runner:
             raise
 
     def _goi(self, n):
-        return self.client.ask(TASK, self.tag, self.system, self.user(n), None, role=llm_client.API_ROLE, validate=is_object, label=f"lô {n:03d}",
-                               temperature=self.nhiet_do)
+        # [30/11, chủ đề tài "đồng ý với việc thử lại"] đầu ra không phải JSON (máy chủ trả end_turn; đã thử gỡ ngoặc thừa mà vẫn hỏng):
+        # hỏi lại tối đa THU_LAI_JSON lần. Không áp cho lượt cụt (max_tokens): AGENT_RULES 4.5 chỉ cho hỏi lại một lần theo luật chia.
+        for k in range(THU_LAI_JSON + 1):
+            try:
+                return self.client.ask(TASK, self.tag, self.system, self.user(n), None, role=llm_client.API_ROLE, validate=is_object,
+                                       label=f"lô {n:03d}", temperature=self.nhiet_do)
+            except llm_client.OutputRejected as e:
+                if k == THU_LAI_JSON or (e.raw or {}).get("stop_reason") != "end_turn":
+                    raise
+                print(f"  lô {n:03d}: đầu ra không phải JSON ({str(e)[:80]}); hỏi lại lần {k + 1}/{THU_LAI_JSON}", flush=True)
 
     def _sang_du_phong(self, e, goi_bang):
         """Lời gọi bằng `goi_bang` lỗi tuyến: nếu đó là tuyến chính thì chuyển cả bộ chạy sang tuyến dự phòng (luồng khác chuyển rồi thì

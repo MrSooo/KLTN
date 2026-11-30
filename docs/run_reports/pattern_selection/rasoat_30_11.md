@@ -29,6 +29,7 @@ Cố ý KHÔNG đưa vào Q11: "trong thời hạn", "chậm nhất" (regex: 149
 - Gán loại có điều kiện ("(không) được tính là", ~38), dẫn chiếu thi hành và chọn mức áp dụng (~35), phương án thay thế (~20), bảng/lộ trình chèn trong chữ (~4), hiệu lực/chuyển tiếp/sửa đổi (E là ngày, ~110), định nghĩa "N có thể", quyền ngầm ("có thể", "có thẩm quyền"), thủ tục thức kể, nghĩa vụ bị động không chủ thể (~19), "không phải Y" không có Z (Q4 đòi Z), đơn vị ≥3 câu và vượt trần 4 mục.
 - Toán tử chặt `<`, `>` ("dưới", "trên", "nhiều hơn", "chưa đủ").
 **Cổng**
+- (BLLĐ 30/11, SO_LOI L-021) Đầu ra JSON hợp lệ rồi dư `}`/`]}` hay object thứ hai (phân tích ở L-021): 7/954 lô ở t0 lặp lại khi hỏi lại. Chủ đề tài quyết có cho máy parse object đầu tiên không; cái giá: nới cổng hình dạng (nhận đầu ra model viết sai), lợi: lấy lại ~0,7% đơn vị.
 - Cổng 3 chạy trước 3b: số được một mục "phủ" rồi mục đó bị 3b bỏ thì số mất mà không báo (có thể gây `bo_het`).
 - Số ở [cau_dan] không bao giờ bị kiểm.
 **Parse** (báo bước parse, không thuộc 1.6)
