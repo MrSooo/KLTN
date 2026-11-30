@@ -9,9 +9,10 @@ Cập nhật lần cuối: 30/11/2026. Nhánh làm việc: `v4_final` (đã gộ
 - **Đã gỡ (A69):** mã, test, cache, dữ liệu làm việc, báo cáo lịch sử và tài liệu thiết kế của chuỗi trích cũ 1.6A đến 1.9 và 2.5 đến 2.7, cùng demo hỏi đáp. `run_all` còn 12 bước (1.1-1.5, 1.3, 2.2, 2.3-2.4, checks, graph, viewer, test), bộ test 0 lỗi ở cả off và replay. Các bảng và mục 0-5 bên dưới của file này còn nhắc các module đó: là lịch sử.
 - **Việc kế tiếp, theo thứ tự:**
   1. (Đã xong 30/11: gộp bản sửa parse A68.)
-  2. Chủ đề tài đọc mẫu: rút ngẫu nhiên có seed trong Chương III (227 đơn vị) tới đủ 60 đơn vị có quy tắc, đánh dấu mẫu nào của bảng v1 khớp. Đạt >= 80% thì dùng cách (a), dưới thì (b) (A67). Không cần LLM.
-  3. Thiết kế vào/ra của prompt bước chọn mẫu (bản nháp các điểm cần có: đầu ra tối đa 3 mục {mẫu, cụm}, mỗi cụm ghi nguồn chu/câu dẫn/tiêu đề; thêm `khong_quy_tac`; trần token đặt từ lần thử 5 đơn vị), soạn thẻ theo `AGENT_RULES.md` mục 3, chủ đề tài duyệt, rồi mới viết mã.
-  4. Đặt trước khi chạy: ngưỡng độ chính xác phân loại của LLM (QD-017), tỉ lệ `khac` tối đa thì dừng.
+  2. (Đã đo 30/11, A70) Mẫu Chương III: X = 48/60 = 80,0% đến 49/60 = 81,7%, khoảng 95% khoảng 68% đến 89%; không phân biệt được với ngưỡng 80%. Chủ đề tài duyệt bản đánh của một subagent Opus (đổi cách đo, ghi ở A70). QD-011 chưa điền ở Phần 0.
+  3. Thiết kế vào/ra của prompt bước chọn mẫu (bản nháp các điểm cần có: đầu ra tối đa 3 mục {mẫu, cụm}, mỗi cụm ghi nguồn chu/câu dẫn/tiêu đề; thêm `khong_quy_tac`; trần token đặt từ lần thử 5 đơn vị; đơn vị `khac` vẫn trả khoảng chữ để gắn khái niệm, A71), soạn thẻ theo `AGENT_RULES.md` mục 3, chủ đề tài duyệt, rồi mới viết mã.
+  3b. (30/11, A75-A76) Prompt `chon-mau-1` đã duyệt (`src/prompts/pattern_selection.txt`), mã `src/pattern_selection.py` và test 20/20 xong; chưa nối `run_all`; chưa thử 5 đơn vị (chờ 2 câu trả lời ở A76). Chạy bằng `/opt/homebrew/bin/python3.12 -I ...` vì `python3` của máy là 3.9.6 (xem A76).
+  4. Đặt trước khi chạy: QD-017 chưa có số (chủ đề tài: sai càng thấp càng tốt; chỉ báo số, A72). Tỉ lệ `khac` KHÔNG còn là luật dừng (A72). Thẻ bước 1.6: `docs/design/pattern_selection.md`.
 - **Bài báo:** mục 3.1-3.3, 4.2 của `docs/HuongDan_VietLai_S3_S4.md` không đổi; mục 3.5 (Step 5-8, công thức 13-16, Thuật toán 1) mô tả chuỗi cũ, viết lại sau khi chọn xong (a)/(b) và bộ khái niệm; "đóng góp chính" của bài phải chọn lại.
 - **Kiểm kê độ phủ bảng mẫu câu:** `python -X utf8 -I utils/pattern_coverage.py data/processed rong` (đặt `KLTN_DOC=<doc_id>` để chạy văn bản khác). Kết quả 30/11 và đọc tay của một người đọc Opus: A67.
 

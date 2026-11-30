@@ -2,7 +2,7 @@
 
 **Phiên bản: v1, ĐÓNG BĂNG (chủ đề tài 30/11; `docs/decisions.md` A67).** Agent không được sửa file này trừ khi chủ đề tài cho phép từng lần. Agent chỉ được đề xuất thêm mẫu câu ở mục 4, và đề xuất đó chỉ có hiệu lực sau khi chủ đề tài duyệt. Không thêm mẫu cho tới khi có kết quả thử trên Chương III; sau đó sửa đúng một đợt.
 
-**Tập mã LLM được chọn (v1):** Q1, Q2, Q4, Q5 (gồm mặt chữ "chỉ được X khi Y": `cam(A, X) :- not Y`), Q8, Q9, và hai mẫu ở mục 4 (sự kiện dẫn tới trạng thái; mức số, thay Q3); cộng `khong_quy_tac` (đơn vị không đặt quy tắc: chính sách, giao Chính phủ quy định, liệt kê nội dung, cơ cấu tổ chức) và `khac` (có quy tắc nhưng không mẫu nào đúng; kèm ghi chú). Q6 và Q7 KHÔNG nằm trong tập này: máy lấy từ bước 1.5 (ngoại lệ "trừ trường hợp") và 1.3 (điều khoản giao) lúc biên dịch. Đơn vị có tiêu đề "Quyền và nghĩa vụ ..." mà chữ là động từ trần (D57, D178) thì vào `khac`.
+**Tập mã LLM được chọn (v1):** Q1, Q2, Q4, Q5 (gồm mặt chữ "chỉ được X khi Y": `cam(A, X) :- not Y`), Q8, Q9, và hai mẫu ở mục 4: **Q10** (sự kiện dẫn tới trạng thái) và **Q11** (mức số, thay Q3; mã cũ `TT`, `MS` trong bản đánh mẫu A70 là Q10, Q11); cộng `khong_quy_tac` (đơn vị không đặt quy tắc: chính sách, giao Chính phủ quy định, liệt kê nội dung, cơ cấu tổ chức) và `khac` (có quy tắc nhưng không mẫu nào đúng; kèm ghi chú). Q6 và Q7 KHÔNG nằm trong tập này: máy lấy từ bước 1.5 (ngoại lệ "trừ trường hợp") và 1.3 (điều khoản giao) lúc biên dịch. Đơn vị có tiêu đề "Quyền và nghĩa vụ ..." mà chữ là động từ trần (D57, D178) thì vào `khac`.
 
 ## 1. Nguyên tắc
 1. **Mã hoá theo chữ.** Mỗi đơn vị chỉ mã hoá điều chính chữ của nó nói, kể cả câu dẫn và tiêu đề Điều của nó.
@@ -36,11 +36,12 @@
 | Ngày | Người đề xuất | Mẫu câu | Dạng logic đề xuất | Ví dụ chữ luật (mã đơn vị) | Trạng thái |
 |---|---|---|---|---|---|
 | | | | | | chờ duyệt / duyệt / bỏ |
-| 2026-11-30 | agent | Sự kiện dẫn tới trạng thái pháp lý: "[Đối tượng D] chấm dứt / tạm hoãn / hết hiệu lực / vô hiệu / có hiệu lực trong trường hợp E" (trạng thái thường nằm ở tiêu đề Điều hay câu dẫn) | `trang_thai(D, S) :- E` | D34.K6 (tiêu đề D34: các trường hợp chấm dứt hợp đồng); kiểm kê 30/11: khoảng 45 đơn vị | duyệt (chủ đề tài 30/11) |
-| 2026-11-30 | agent | Mức số: "không quá / tối đa / ít nhất / đúng N <đơn vị> [kể từ mốc T] [khi Z]"; thay Q3 (Q3 là trường hợp riêng, phép so ≥) | `muc(X, Op, N, don_vi) :- Z`, X là khái niệm đại lượng hay hành vi được giới hạn (ví dụ `thoi_gian_thu_viec(H)`), Op ∈ {<=, >=, =}. Gắn với chuẩn qua khái niệm X, không qua liên kết giữa đơn vị; câu hỏi "N ngày có đủ không" so dữ kiện với `muc` | D25.K1 ("Không quá 180 ngày"), D35.K1.a ("Ít nhất 45 ngày"); kiểm kê: khoảng 29 đơn vị | duyệt (chủ đề tài 30/11) |
+| 2026-11-30 | agent | Sự kiện dẫn tới trạng thái pháp lý: "[Đối tượng D] chấm dứt / tạm hoãn / hết hiệu lực / vô hiệu / có hiệu lực trong trường hợp E" (trạng thái thường nằm ở tiêu đề Điều hay câu dẫn) | `trang_thai(D, S) :- E` | D34.K6 (tiêu đề D34: các trường hợp chấm dứt hợp đồng); kiểm kê 30/11: khoảng 45 đơn vị | duyệt (chủ đề tài 30/11); mã **Q10** |
+| 2026-11-30 | agent | Mức số: "không quá / tối đa / ít nhất / đúng N <đơn vị> [kể từ mốc T] [khi Z]"; thay Q3 (Q3 là trường hợp riêng, phép so ≥) | `muc(X, Op, N, don_vi) :- Z`, X là khái niệm đại lượng hay hành vi được giới hạn (ví dụ `thoi_gian_thu_viec(H)`), Op ∈ {<=, >=, =}. Gắn với chuẩn qua khái niệm X, không qua liên kết giữa đơn vị; câu hỏi "N ngày có đủ không" so dữ kiện với `muc` | D25.K1 ("Không quá 180 ngày"), D35.K1.a ("Ít nhất 45 ngày"); kiểm kê: khoảng 29 đơn vị | duyệt (chủ đề tài 30/11); mã **Q11** |
 
 ## 5. Lịch sử phiên bản
 | Phiên bản | Ngày | Thay đổi | Người duyệt |
 |---|---|---|---|
 | v0 | 2026-11-29 | Bản nháp từ phiên review | chưa duyệt |
 | v1 | 2026-11-30 | Thêm 2 mẫu (mục 4); Q3 gộp vào "mức số"; Q6, Q7 do máy; thêm `khong_quy_tac`, `khac`; sửa ví dụ Q2 (bỏ `not ap_dung(d35_k2, …)`); agent sửa theo lời chủ đề tài "cho phép bro sửa quy ước" | chủ đề tài (đóng băng) |
+| v1 (đặt mã) | 2026-11-30 | Đặt mã Q10 (sự kiện → trạng thái) và Q11 (mức số) cho hai mẫu mục 4; không đổi nội dung mẫu nào; chủ đề tài: "đặt tên mã mục cho đồng bộ", "Qxx cho đồng bộ" | chủ đề tài |

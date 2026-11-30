@@ -33,7 +33,7 @@ Chép nguyên từ `.claude/QUYET_DINH.md` theo lời chủ đề tài 29/11 ("g
 ## Chưa quyết
 | Mã | Câu hỏi | Phương án | Quyết định |
 |---|---|---|---|
-| QD-011 | Cách trích ở bước dựng KB gốc | (a) LLM chọn mẫu câu và khoảng chữ, máy lắp luật lệ; (b) luật lệ có kiểu, mỗi lời gọi một Khoản; (c) thử cả hai trên một Chương rồi chọn | |
+| QD-011 | Cách trích ở bước dựng KB gốc | (a) LLM chọn mẫu câu và khoảng chữ, máy lắp luật lệ; (b) luật lệ có kiểu, mỗi lời gọi một Khoản; (c) thử cả hai trên một Chương rồi chọn **(a)** (chủ đề tài 30/11: "chọn (a)"; X = 80,0% đến 81,7% trên Chương III, khoảng 95% 68% đến 89%, xem A70 kết quả; A67) |
 | QD-012 | Bộ khái niệm ở quy mô bộ luật | (a) một bộ toàn cục, chỉ thêm không sửa; (b) mỗi Chương một bộ, cộng bộ vai cơ bản dùng chung | |
 | QD-013 | "Cụ thể thắng chung" và ưu tiên giữa `phai`, `-phai`, `cam` | Tiên đề máy / mã hoá tay theo quy ước | |
 | QD-014 | Có giữ tiên đề "cấm thắng được" không, phạm vi ra sao | | |
@@ -907,3 +907,106 @@ Chờ ckey (27/11, user: "chờ 900s lâu quá"): lượt 072 của 1.6B treo 16
 **Giữ, chưa quyết.** `typed_rules.py`, test và `utils/llm_runs/typed_rules_build.py`, `typed_rules_m2.py`, cache `typed_rules_*`, `data/eval_dev/blld_questions.json`, `data/eval_dev/typed_rules_gold/` (lần thử A64, không thuộc QD-003; cổng G1-G6 và phần dịch s(CASP) gần với bước biên dịch mới; mặc định của nó vẫn trỏ bộ 34 câu và gold do LLM viết mà A65 đã bỏ làm tiêu chí). `sandbox_api.py` (bộ chạy ckey chung, chỉ import `llm_client`). `llm_client.py`, `docs/llm_config.md` không đổi (vai `trich`, `ten`, `hop_cat` vẫn được kiểm khi nạp cấu hình). Hạ tầng kho con (`utils/subset/`, `--tap-con`).
 
 **Kiểm.** `run_all --llm off` rồi `--llm replay`, cả hai `--viewer --tests`: `XONG: 12/12 bước`, không bộ test nào lỗi. `docs/run_reports/`: ngoài các file bị xoá, chỉ `checks_report.txt` đổi (mất 2 dòng kiểm 1.6). Grep không còn import nào tới module đã gỡ.
+
+## A70. Bước đọc mẫu X = 80%: seed và định nghĩa đơn vị, ghi TRƯỚC khi rút (30/11)
+
+**Ai quyết.** `[CHỦ ĐỀ TÀI]` 30/11 "đồng ý việc xáo trộn", giao một agent không mang ngữ cảnh viết trình rút mẫu. Seed và định nghĩa đơn vị dưới đây là `[ĐỀ XUẤT AGENT]` (chủ đề tài chưa nêu giá trị), ghi trước khi rút để không chỉnh theo kết quả.
+
+- **Đơn vị** = mọi nút trong `data/processed/parse/parse_triples_BLLD_45-2019.jsonl` có thuộc tính `text` và thuộc `BLLD_45-2019.CIII` (Chương III, hợp đồng lao động): Điều có chữ trực tiếp, Khoản, Điểm; kể cả câu dẫn kết thúc bằng ":" và Điều nhãn `authority`. Đếm `[ĐÃ CHẠY]` bằng script tạm trên parse_triples: 227 (10 Điều + 132 Khoản + 85 Điểm).
+- **Thứ tự xáo** = sắp mã đơn vị theo chuỗi thường rồi `random.Random(20261130).shuffle`. Xuất đủ 227 dòng, KHÔNG lọc "có quy tắc", KHÔNG điền sẵn gợi ý (regex của `pattern_coverage.py` hay đọc của Opus), để mẫu số và phép đo là của người đọc.
+- **Cách tính X** (ghi trước): người đọc đi từ trên xuống, ghi từng dòng có quy tắc hay không và mã mẫu v1; dừng khi đủ 60 đơn vị có quy tắc. X = số đơn vị có quy tắc mà mọi phần đều khớp mẫu v1 (không có `khac`) / 60. Đơn vị khớp nhiều mẫu thì ghi các mã nối bằng "+"; có phần không mẫu nào chứa thì ghi `khac`.
+- Quyết định (a)/(b) theo A67 (X >= 80% dùng (a)). Không chạy lại với seed khác nếu kết quả không ưng.
+- **Sửa hiển thị (30/11, trước khi người đọc mở file):** cột `cau_dan` ban đầu chỉ lấy chữ của cha là Khoản/Điểm, làm 15 khoản (D25.K1-K4, D56.K1-K6, D58.K1-K5) mất câu dẫn ở cấp Điều. Nay lấy chữ của cha ở mọi cấp. Seed và thứ tự xáo không đổi (`stt` 1-3 vẫn D16.K2, D17.K1, D51.K1; `python3 -I tests/test_sample_units.py` 4 test ok). Chương III là chương thử đề xuất ở QD-016, QD-016 chưa điền trong Phần 0: chủ đề tài xác nhận chương trước khi đọc.
+- `[CHỦ ĐỀ TÀI]` 30/11 "Cứ chương 3": dùng Chương III cho phép đo X (đề xuất QD-016). Seed `20261130` giữ nguyên (chủ đề tài không đổi). Phần 0 do chủ đề tài ghi nên QD-016 chưa được điền ở đó; chờ chủ đề tài ghi hoặc bảo agent ghi.
+- **ĐỔI CÁCH ĐO (30/11, `[CHỦ ĐỀ TÀI]` "giao 1 subagent đánh độc lập r t duyệt nha"):** thay vì chủ đề tài đọc nguội 227 đơn vị, MỘT subagent Opus không mang ngữ cảnh (chỉ thấy `QUY_UOC.md`, hướng dẫn điền và file TSV; không được đọc `pattern_coverage.py`, `decisions.md`, `status.md`, lần đọc Opus ở A67) đánh `co_quy_tac` và `mau` theo đúng luật A70, ghi lý do ngắn ở `ghi_chu`, ra file riêng `sample_units_BLLD_45-2019_CIII_agent.tsv` (file trắng giữ nguyên). Chủ đề tài duyệt từng dòng đã đánh, sửa chỗ sai, rồi mới tính X trên bản đã duyệt. **Cái mất** (`[ĐỀ XUẤT AGENT]`): phép đo thành "chủ đề tài có đồng ý với đánh dấu của một LLM không", không còn là đọc nguội; chủ đề tài thấy gợi ý trước khi quyết nên dễ gật theo. Lệch `AGENT_RULES.md` 2.5 và dòng "Đọc mẫu X = 80% ... không giao cho agent" mới thêm vào `.claude/CLAUDE.md`; chủ đề tài chọn lệch, dòng đó chờ chủ đề tài quyết sửa hay giữ. Báo kết quả phải ghi rõ X là "sau khi người duyệt bản của agent", kèm số dòng người sửa. Ngoài ra ghi cả X chưa duyệt của agent (tính bằng `sample_units_score.py`) để thấy mức người đồng ý.
+
+## A71. Tách "lắp quy tắc" khỏi "đóng góp khái niệm" cho đơn vị không khớp mẫu (30/11, `[CHỦ ĐỀ TÀI]` "đồng ý, ghi vào đi")
+
+**Bối cảnh.** Đọc mẫu Chương III (A70) lộ các lớp đơn vị có quy tắc mà bảng v1 không diễn đạt (công thức tính, "có hiệu lực / giá trị như", động từ trần dưới tiêu đề "Quyền và nghĩa vụ", điều kiện mức tương đối). Đặc tả im lặng về việc đơn vị `khac` được xử lý thế nào ở bước sau. Lo ngại của chủ đề tài: KB mất khái niệm nhận diện (ví dụ "tiền lương bình quân 06 tháng liền kề", D46.K3) chứ không phải chuyện nhãn.
+
+**Quyết định (`[CHỦ ĐỀ TÀI]`, nội dung là đề xuất của agent đã được chấp nhận; áp dụng cho THẺ ĐẶC TẢ bước 3, chưa có mã).**
+- Mọi đơn vị có quy tắc, kể cả `khac`, vẫn trả về các khoảng chữ (cụm danh từ và con số chính, có nguồn chữ/câu dẫn/tiêu đề). `khac` là một giá trị hợp lệ của `mẫu` mang khoảng chữ; đơn vị `khong_quy_tac` thì không.
+- Bước chọn khái niệm chạy trên các khoảng đó như thường (chọn ứng viên hoặc `MOI`). Đơn vị khác dùng cùng khái niệm qua định danh trong bộ toàn cục, không do LLM nối giữa các đơn vị.
+- Bước hỏi đáp: khái niệm chỉ có nguồn từ đơn vị `khac` được nhận diện qua ứng viên; nhãn là `khong_tra_loi` kèm căn cứ (đơn vị nguồn) thay vì mất im lặng. Đây là nhánh chưa viết của SO_LOI L-005.
+- Không đổi `QUY_UOC.md` v1, không đổi cách tính X (A70), không đổi luật (a)/(b) của A67. Vì `khac` không còn nghĩa là mất khái niệm, người đọc đánh `khac` hay Q8 theo đúng cách đọc, không kéo giãn mẫu để "giữ" khái niệm.
+
+**Giới hạn (ghi để không bị hiểu thành hơn thực tế).** Cách này giữ nhận diện và trích dẫn căn cứ, KHÔNG làm KB tính được (ví dụ số tiền trợ cấp thôi việc: D46.K1 tự nó là công thức). Muốn tính cần mẫu công thức; `QUY_UOC.md` chỉ cho một đợt thêm mẫu sau kết quả Chương III, nên chọn lớp `khac` nào để thêm mẫu quyết SAU khi chủ đề tài duyệt xong mẫu, theo lớp xuất hiện nhiều nhất.
+
+**Chưa đo / còn mở.** Độ phủ của bước máy lấy ứng viên khái niệm (A67 đã ghi chưa đo). Câu hỏi thật có kéo lên được khái niệm chỉ có nguồn từ đơn vị `khac` hay không. Cách lọc "loại" khái niệm cho khoảng chữ không theo mẫu nào (trường mở của thẻ). Nếu cần số "lượng thông tin giữ lại" thì là thước RIÊNG, định nghĩa trước khi đếm (ví dụ tỉ lệ đơn vị có quy tắc có ít nhất một khái niệm gắn vào), không thay X.
+
+**Cái mất.** Mỗi đơn vị `khac` thêm một lượt gọi bước 3 và thêm khái niệm vào bộ toàn cục (có thể làm phình bộ và tăng khái niệm rỗng như `tien_luong_tinh_tro_cap` không tính được); chưa ước lượng.
+
+## A70 (kết quả, 30/11): X đo trên Chương III
+
+**Ai làm.** Một subagent Opus đánh 69 dòng đầu của danh sách xáo (seed 20261130, 227 đơn vị) tới khi đủ 60 đơn vị có quy tắc; `[CHỦ ĐỀ TÀI]` duyệt toàn bộ ("còn lại những cái kia t đồng ý"), không sửa dòng nào so với bản agent (0/69 dòng đổi, `cmp` với bản gốc chỉ đọc). Dòng 19 xác nhận Q1 (chủ thể người sử dụng lao động); dòng 27 đồng ý KH; dòng 48 chủ đề tài chưa xác định (`?`). File: `data/processed/sample_units/` (`..._agent_goc.tsv`, `..._agent.tsv`, `..._owner_log.tsv`; thư mục gitignore). Lệnh tính: `python3 -I utils/sample_units_score.py data/processed/sample_units/sample_units_BLLD_45-2019_CIII_agent.tsv`.
+
+**Số đo.**
+- Biên thấp (dòng 48 tính là không khớp): `[ĐÃ CHẠY]` X = 48/60 = 80,0%. Khoảng tin cậy 95% (Wilson, tính tay): 68,2% đến 88,2%.
+- Biên cao (dòng 48 tính là khớp): X = 49/60 = 81,7% (tính tay, không chạy trình). Khoảng 95%: 70,1% đến 89,4%.
+- 12/60 dòng có `khac` (KH). Phân bố mã theo lần xuất hiện (trình tính): Q1=17, Q2=17, MS=11, TT=9, Q8=8, Q5=6, Q4=4, KH=12.
+
+**Cách đọc.** `[ĐỀ XUẤT AGENT]` Ngưỡng 80% của A67 đạt ở cả hai biên nhưng chỉ cách 0 đến 1 dòng, và khoảng tin cậy trải qua ngưỡng (68% đến 89%): số này KHÔNG phân biệt được "đạt" với "hụt" ngưỡng, và không chứng minh (a) tốt hơn (b). Theo đúng chữ A67 (X ≥ 80% thì (a)) thì ra (a); chủ đề tài chưa nói chọn (a) hay (b) bằng chữ trong phiên này, nên QD-011 ở Phần 0 CHƯA điền (chủ đề tài ghi). Cách (a) tiếp tục như thế nào là do chủ đề tài; agent không tự coi QD-011 đã chốt.
+
+**Giới hạn của phép đo.**
+- Đây không phải đọc nguội: người duyệt thấy gợi ý của agent trước (đã ghi ở đoạn "ĐỔI CÁCH ĐO" của A70); số đo nghĩa là "chủ đề tài đồng ý với cách đọc của một LLM", không phải độc lập hoàn toàn.
+- Một mẫu, một lần đánh, một người duyệt; mẫu chỉ ở Chương III (thiên về mẫu "có quyền / phải / mức số"), nên X có thể cao hơn X của cả bộ luật (A67 đã hoãn công thức tính, quy tắc chọn, "áp dụng như" sang các chương khác).
+- Agent đã sửa 6 dòng sau khi hỏi advisor của nó (D18 stt 8, 34, 37, 61 từ Q1 sang Q8; stt 52 và 24 thêm `+KH`); nếu 4 dòng D18 đọc là KH thì X xuống 44/60 = 73,3%. Chủ đề tài đã duyệt cách đọc Q8 cho 4 dòng đó.
+- Agent đọc khối dòng 1-75 trước khi điền (dòng 70-75 để trống); không ảnh hưởng X.
+- Cỡ mẫu 60 đơn vị có quy tắc theo A67; không nói gì về độ chính xác của bước LLM chọn mẫu (số khác, đo ở bước 4, QD-017).
+
+**Việc tiếp (theo `docs/status.md` mục 000).** Bước 3: thiết kế vào/ra của prompt chọn mẫu, soạn thẻ theo `AGENT_RULES.md` mục 3 (kèm A71: đơn vị `khac` vẫn trả khoảng chữ), chủ đề tài duyệt rồi mới viết mã. Chọn lớp `khac` nào để thêm mẫu (một đợt duy nhất, `QUY_UOC.md`) sau khi xem 12 dòng KH ở trên.
+
+## A72. Chủ đề tài trả lời 7 điểm của thẻ bước 1.6 (30/11, `[CHỦ ĐỀ TÀI]`)
+
+- Trần số mục mỗi đơn vị: **4** ("ép 3 quá sát mất công LLM nuốt nghĩa"). Trần token vào/ra: "chắc cũng hợp lý", `[ĐỀ XUẤT]` 400/1.000, chốt sau lần thử 5 đơn vị (QD-019).
+- **Bỏ ngưỡng "tỉ lệ `khac` tối đa thì dừng"** (dòng cũ ở `docs/status.md` bước 4): "khác vẫn còn dùng để lấy khái niệm chung ... mà dừng thì không ổn" (A71). `khac` chỉ được báo, không là luật dừng.
+- QD-017: "sai càng thấp càng tốt", chưa có con số. `[ĐỀ XUẤT AGENT]` ghi rõ: không có số thì không phán "đạt/không đạt" (AGENT_RULES 6.1 đòi số đặt trước); chỉ báo số. Chủ đề tài vẫn có thể đặt số sau.
+- Mã mẫu: Q10 = sự kiện dẫn tới trạng thái, Q11 = mức số ("Qxx cho đồng bộ"); đã ghi vào `.claude/QUY_UOC.md` (mục tập mã, mục 4, lịch sử), nội dung mẫu không đổi. `TT`, `MS` trong bản đánh mẫu A70 là Q10, Q11 (trình tính chấp nhận cả hai tên).
+- Số bước: giữ **1.6**.
+- Bảng 69 dòng ở A70: chỉ tham khảo, "không là chân lý".
+- Khoảng chồng cụm Q6/Q7: chủ đề tài hỏi lại nghĩa; `[ĐỀ XUẤT AGENT]` đổi từ "loại" sang "cắt"; chờ xác nhận.
+
+## A73. Duyệt thẻ bước 1.6, chốt "cắt" khoảng chồng Q6/Q7 (30/11, `[CHỦ ĐỀ TÀI]` "cắt đi, duyệt thẻ, soạn prompt diff đi")
+
+- Thẻ `docs/design/pattern_selection.md` được duyệt. Khoảng LLM chồng lên cụm Q6/Q7 do máy lấy thì máy CẮT phần chồng, giữ phần còn lại; chỉ khi một ô bắt buộc mất hết chữ thì đơn vị trượt cổng và bị cô lập.
+- Agent soạn bản nháp prompt `chon-mau-1` dưới dạng diff ở `docs/design/pattern_selection_prompt_draft.md` (tài liệu tạm, xoá khi prompt nằm trong mã). Chưa có file prompt, chưa có mã, chưa gọi LLM. Chữ prompt do chủ đề tài duyệt.
+- `[ĐỀ XUẤT AGENT]` ba chỉnh nhỏ so với thẻ đã duyệt, chờ chủ đề tài xác nhận cùng prompt: `nguon` do máy suy; Q5 ô A tuỳ chọn; thêm hàng Q9 (không ô).
+- Sau nhận xét của chủ đề tài 30/11 (A73): bỏ luật "cụm Q6/Q7 không cần đưa vào ô" khỏi bản nháp prompt (cắt là việc của máy ở cổng, không dặn LLM); ví dụ từ 9 xuống 3 (Q4, Q11, khac), việc có/không ví dụ là biến thí nghiệm sau; giữ luật "không ép nghĩa cho khớp mẫu"; trần vào/ra là giá trị tạm tính lại từ lần thử 5 đơn vị.
+
+## A74. Sửa lại sau hỏi advisor: thứ tự cổng và bộ ví dụ (30/11; `[ĐỀ XUẤT AGENT]`, chờ chủ đề tài duyệt cùng prompt)
+
+Chủ đề tài nhận xét rằng agent đã chiều theo ý chủ đề tài khi bỏ luật cụm Q6/Q7 và giảm ví dụ xuống 3; hỏi advisor. Kết luận:
+- Bỏ luật cụm Q6/Q7 khỏi prompt là đúng, nhưng lý do thật là (1) mâu thuẫn với luật phủ số (cụm có "Điều 29", "khoản 4 Điều 97") và (2) khi 1.5 không bắt được ngoại lệ (`[ĐÃ CHẠY]` D188.K1, D24.K3 không có cạnh `exception_of`) thì dặn LLM bỏ cụm làm mất ngoại lệ hẳn. Luật chưa từng loại mẫu nào; chữ cũ gây hiểu nhầm.
+- Giảm ví dụ xuống 3 là sai về lý do (theo ý chủ đề tài nói là "ý kiến chủ quan"). Dùng tiêu chí: chỉ giữ ví dụ cho thấy điều lời luật chưa nói. Nay 5 ví dụ: Q1+Q2 (đầu ra hai mục), Q4, Q5 (quy tắc ở tiêu đề), Q11, khac.
+- Cổng của thẻ lệch với A73: nay thứ tự cố định là (1) lược đồ, (2) khoảng hợp lệ và không vắt hai phần, (3) phủ số trên khoảng THÔ, (4) cắt Q6/Q7, (5) ô bắt buộc còn chữ, (6) lấy chữ. `[ĐÃ CHẠY]` 11/17 đơn vị Chương III có cạnh Q6 mang chữ số trong cụm.
+- Có/không ví dụ không "thử sau miễn phí" vì QD-007 (một vòng sửa prompt trước mốc báo cáo); chủ đề tài chọn (A) khai trước so sánh hai biến thể ≥ 3 lần chạy, hay (B) bộ ví dụ cố định cho `chon-mau-1`.
+
+## A75. Duyệt prompt `chon-mau-1`, chọn (B), bắt đầu viết mã bước 1.6 (30/11, `[CHỦ ĐỀ TÀI]` "duyệt prompt, chọn (B), viết mã đi")
+
+- Prompt duyệt: nội dung ở `src/prompts/pattern_selection.txt` (trích máy móc từ bản nháp `pattern_selection_prompt_draft.md`, bỏ tiền tố `+ `); `PROMPT_VERSION = "chon-mau-1"` là hằng trong mã, không đưa số phiên bản vào tên file (CONTRIBUTING mục 1). sha256 của file: `043e635ddc613261aaf95217d9d4045f59d8def972c8252df72262d3192c33a1` (57 dòng); test phải so khớp, sửa chữ thầm lặng thì test trượt. Sửa chữ sau khi dùng để chạy là nâng phiên bản.
+- Chọn **(B)**: bộ 5 ví dụ cố định cho `chon-mau-1`; đổi sau là dùng hết vòng sửa của QD-007.
+- Ba chỉnh nhỏ so với thẻ được xác nhận cùng prompt: `nguon` do máy suy, Q5 ô A tuỳ chọn, thêm hàng Q9 (không ô).
+- Đường gọi LLM: chỉ qua `sandbox_api.py` (hộp cát ckey), KHÔNG thêm đường `Client(mode="live")` mới. Mã mới chỉ có `xuat` (dựng thư mục hộp cát) và `nhap` (đọc `out/`, chạy cổng, ghi kết quả và trace). `[ĐỌC MÃ]` `sandbox_api.py:69-86` gửi NGUYÊN VĂN `system.txt` và `lo/NNN.json` (đọc bằng `read_text`); thư mục có `schema.json` thì nối thêm lược đồ vào system, nên KHÔNG tạo `schema.json`.
+- Lệch CONTRIBUTING mục 2.6: chưa nối `run_all`/`checks` ở lần viết mã đầu (nối sau lần thử 5 đơn vị).
+- 5 đơn vị thử, chọn theo đặc điểm máy (không theo nhãn bảng 69 dòng): stt 1 của danh sách xáo (D16.K2); D25.K1 (khoản dưới Điều có chữ); D35.K1 (câu dẫn kết thúc ":"); D35.K2.a (cạnh Q6 và chữ số trong cụm "Điều 29"); D50 (Điều có chữ, không khoản). Chưa chạy.
+- `[ĐỀ XUẤT AGENT]` mâu thuẫn của thẻ cần một chữ OK của chủ đề tài trước lần thử: cổng 3 ("mọi chữ số trong đơn vị rơi vào ít nhất một khoảng") không thể qua cho Q9 và `khong_quy_tac` (không có ô) khi đơn vị chứa "Điều 16", "khoản 1". Đề xuất: miễn cổng phủ số cho hai mã không ô. Mã đã làm theo đề xuất, có cờ.
+
+## A76. Mã bước 1.6 (`src/pattern_selection.py`): chỗ đặc tả im lặng và kiểm tra (30/11; `[ĐỀ XUẤT AGENT]`, chờ chủ đề tài)
+
+**Kiểm (30/11, python3.12).** `[ĐÃ CHẠY]` `/opt/homebrew/bin/python3.12 -I tests/test_pattern_selection.py`: 20 test, 0 lỗi; `run_all --llm off --viewer --tests` rồi `--llm replay --viewer --tests`: cả hai `XONG: 12/12 bước`; `git diff --stat docs/run_reports/` không đổi. Đo gióng không LLM trên Chương III (`do-gion`): Q6 17 cụm (khử trùng theo (đơn vị, evidence); trước khử trùng 35 vì `general_except` và `general_except_ref` cho cùng evidence) ở 17 đơn vị, gióng 17/17; Q7 8 cụm ở 8 đơn vị, gióng 8/8; 11 đơn vị có chữ số trong cụm Q6. `[ĐỌC MÃ]` 5 lô thử dựng đúng (`ban_do.tsv`, `system.txt` giống file prompt từng byte, không `schema.json`).
+
+**Môi trường.** Trên máy này `python3` là 3.9.6 và `llm_client` không nạp được (cú pháp `X | None` cần Python >= 3.10); `sandbox_api.py` import `llm_client`, nên lần thử và `run_all` phải chạy bằng `/opt/homebrew/bin/python3.12 -I ...`, khác chữ `python -I` của `.claude/CLAUDE.md` chỉ ở tên lệnh. `pattern_selection.py` không import `llm_client` (một đường cắt rào ```json duy nhất).
+
+**Chỗ đặc tả im lặng, mã đã chọn.** `muc` rỗng bị loại; khoá lạ ngoài `mau`/`o`/`khoang` (kể cả `ghi_chu`) bị loại ở cổng 1; thiếu ô bắt buộc bị loại ở cổng 1 (thẻ ghi cổng 2; số cổng trong trace lệch thẻ ở điểm này); `khac` hết khoảng sau khi cắt thì `co_lap`; Q11 sau khi cắt mà `cum_so_sanh` ra ngoài từ điển hay `N` hết chữ số thì `co_lap`; ô tuỳ chọn bị cắt hết thì bỏ ô; cụm lặp nhiều lần lấy chỗ trống đầu tiên; số `N` đọc theo `\d+(?:[.,]\d+)*`; `xuat` từ chối thư mục đã có file; `xuat` dừng nếu một đơn vị vượt 400 âm tiết; `nhap` gộp theo mã đơn vị. Cảnh báo "không": sửa cho khớp thẻ (chỉ khi "không" không nằm trong khoảng nào và không có Q4/Q5/khac); bản đầu của worker cảnh báo cả "không quá" của Q11 vì lời giao việc thiếu mệnh đề "không có khoảng phủ".
+
+**Gửi đi.** `[ĐỌC MÃ]` `llm_client._call_ckey` không gửi `thinking` hay `effort`, chỉ `max_tokens = api.max_output_tokens = 32000`: không đặt được "suy nghĩ thấp nhất" (AGENT_RULES 4.6) cho deepseek qua đường này và trần 1.000 token ra không được ép; lần thử phải ghi token vào/ra thực của từng lượt để tính QD-019. Chạy mặc định (`api`) không có `model_du_phong` (chỉ các lần chạy có tên `ckey`, `tach`, `tach2` có).
+
+**Chờ chủ đề tài trả lời một câu mỗi cái, trước lần thử:** (1) miễn cổng phủ số cho Q9 và `khong_quy_tac` (cờ `GATE3_EXEMPT_SLOTLESS`, đang bật); (2) `khac` có nhận thêm khoá `ghi_chu` tuỳ chọn (QUY_UOC v1 nói "kèm ghi chú", thẻ có "ghi chú" tuỳ chọn, prompt đã duyệt không đòi) hay thẻ bỏ chữ "ghi chú" và giữ việc loại khoá lạ.
+
+## A77. Luật của chủ đề tài: kiểm quy ước trên cả kho, không trên một lát; quét toàn kho 30/11 (`[CHỦ ĐỀ TÀI]` "bộ quy tắc phải scan trên toàn 220 điều luật lđ và thậm chí là văn bản hướng dẫn nữa")
+
+- **Luật:** mọi lần kiểm quy ước mẫu câu (độ phủ, từ điển, cổng) chạy trên BLLĐ (220 Điều) VÀ mọi văn bản hướng dẫn trong kho, không trên một chương. Mỗi nhãn `[ĐÃ CHẠY]` phải ghi phạm vi (ví dụ `[ĐÃ CHẠY, Chương III]`, `[ĐÃ CHẠY, 18 văn bản]`). Không tìm thấy trong sổ lần nào chủ đề tài giao quét văn bản hướng dẫn trước đây (grep `pattern_coverage`/`KLTN_DOC` trong `docs/decisions.md`, `docs/status.md`: chỉ BLLĐ); `[ĐỀ XUẤT AGENT]` ghi luật này ở đây từ ngày 30/11.
+- **Phạm vi các con số đã nêu trong phiên 30/11:** "không được" 15 đơn vị = Chương III, regex; "chỉ được" 19 = BLLĐ; rule (b) = 5 ví dụ tổng hợp; gióng Q6/Q7 17/17, 8/8 = Chương III; kiểm kê độ phủ A67 = BLLĐ, regex trên 871 đơn vị (đo hình dạng chữ, không đo nghĩa ô); X = 80% = Chương III. Văn bản hướng dẫn chưa được quét mẫu câu trước 30/11.
+- **Quét toàn kho (30/11, `utils/pattern_scan.py`, không LLM, 18 văn bản, 6.232 đơn vị):** kết quả ở `docs/design/quy_uoc_clarification_draft.md` mục 6 và `docs/run_reports/pattern_selection/pattern_scan_report.txt`. Mục đích đặt trước khi chạy: chỉnh hợp đồng ô của mẫu hiện có, từ điển Q11, dòng làm rõ trong prompt; cái trông như mẫu mới xếp vào danh sách cho đợt thêm mẫu duy nhất, không thêm vào bảng. Phát hiện chính: từ điển Q11 và mẫu Q11 hẹp hơn kho (khoảng "từ N đến M", "dưới/trên", "trở lên"); cổng phủ số loại oan các đơn vị chỉ có số trong dẫn chiếu/ngày (BLLĐ 105, toàn kho 1.012 đơn vị theo regex); bước 1.3 chỉ có BLLĐ nên Q7 trống ở văn bản hướng dẫn; VBHN_125 chưa có cạnh ngoại lệ.
+- **Giới hạn:** quét theo cụm chữ không thấy được lỗi nghĩa ô; sẽ vẫn có chỗ hở sau lần quét này (A71: bảng đóng có phần dư `khac`).
+- **Bổ sung A77 (30/11, `[ĐỀ XUẤT AGENT]` theo advisor, chờ chủ đề tài):** (1) cách phân loại (A)/(B) ở `quy_uoc_clarification_draft.md` mục 7 thay cho việc dùng regex quyết bảng; (2) `khac` nhận `ghi_chu` tuỳ chọn (đổi từ phương án b vì prompt đằng nào cũng đổi và QUY_UOC v1 nói `khac` "kèm ghi chú"); (3) lần chạy 1.6 trên BLLĐ rồi văn bản hướng dẫn (bỏ VBHN_125) sau lần thử là lần quét theo nghĩa; báo giá trước. Kiểm kê A67 từng chạy trên máy Windows của chủ đề tài: `utils/pattern_coverage.py` chỉ đọc một văn bản mỗi lần (mặc định BLLĐ) và chỉ các đơn vị thuộc Điều `substantive` (871/954), một câu hỏi duy nhất mỗi đơn vị (có cụm của mẫu không); đọc tay của Opus chỉ nhìn 412 đơn vị không khớp cụm nào; Q10 và Q11 đến từ lần đọc đó; không đọc văn bản hướng dẫn, không kiểm độ đa dạng trong mẫu đã tính là khớp, không thử điền ô. Việc để bảng đóng băng dựa trên lần quét đó là sai ở phía agent và advisor, không phải lệnh của chủ đề tài.

@@ -13,3 +13,10 @@ Quy tắc cần giữ (chi tiết ở `CONTRIBUTING.md`):
 - Đặt tên file và thư mục theo `CONTRIBUTING.md` mục 1. Không tạo thêm tài liệu trùng vai với các tài liệu hiện có.
 - Commit message và mô tả PR KHÔNG có dòng `Co-Authored-By` hay bất kỳ dòng ghi công nào (chủ đề tài dặn 30/11; lời dặn này thắng khuôn mặc định của công cụ).
 - Báo cáo trung thực: nói cái gì đã chạy, cái gì chưa kiểm; không ghi "xong" khi chưa chạy test.
+
+## Điều phối agent
+- Subagent chỉ nạp file này, không nạp `AGENT_RULES.md`: mỗi lời giao việc phải kèm tóm tắt luật cứng, hoặc bảo subagent đọc `AGENT_RULES.md` trước.
+- `researcher` có web: chỉ tra tài liệu thư viện và API. Không thu thập câu hỏi/đáp pháp luật, trang tư vấn, đề thi (AGENT_RULES 8.4, có thể trùng gold).
+- Ý kiến của advisor hay subagent Opus là lời khuyên, không phải số đo (AGENT_RULES 2.5). Đọc mẫu X = 80% và mọi kiểm nghĩa do chủ đề tài làm, không giao cho agent.
+- Subagent không sửa chữ prompt, `QUY_UOC.md`, Phần 0 của `docs/decisions.md` hay thứ giống gold; không commit. `worker` chỉ làm mã tất định và test theo thẻ đã duyệt.
+- Báo cáo của subagent phải mang nhãn [ĐÃ CHẠY]/[ĐỌC MÃ]/[ĐỀ XUẤT]/[CHƯA ĐO]; tôi chuyển tiếp nguyên nhãn, không viết lại thành khẳng định.

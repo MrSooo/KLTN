@@ -1,0 +1,36 @@
+Quét toàn kho quy ước mẫu câu (không LLM, regex; nhãn phụ là đoán, không phải mã hoá). Lệnh: python3.12 -I utils/pattern_scan.py
+Phạm vi: 18 văn bản, 6232 đơn vị có chữ; nhóm theo doc_type (VBHN_125 chồng với văn bản nó hợp nhất). Không có heldout.
+Đơn vị mỗi nhóm: bo_luat 954, nghi_dinh 4091, nghi_quyet_cp 26, thong_tu 209, van_ban_hop_nhat 952
+
+mục                                                              bo_luat nghi_dinh nghi_quye  thong_tu van_ban_h   tổng
+1 chỉ được                                                            19         6         0         2        19      46
+1 có quyền                                                            61        95         0         2        60     218
+1 có trách nhiệm/nghĩa vụ                                             24        74         0         7        24     129
+1 cấm/nghiêm cấm                                                       6        16         0         1         6      29
+1 không cần                                                            3         1         0         0         3       7
+1 không phải                                                          13        35         0         1        13      62
+1 không được                                                          58        64         0         3        58     183
+1 phải                                                               171       227         1        21       171     591
+1 được                                                               286       762         2        38       286    1374
+1b không được → cấm (ứng viên)                                        46        64         0         2        46     158
+1b không được → mất quyền hưởng                                        3         0         0         0         3       6
+1b không được → trần số (không được quá)                               7         0         0         0         7      14
+1b không được → đầu đơn vị dưới câu dẫn (điều kiện bị động?)           2         0         0         1         2       5
+2 có số + từ điển thẻ                                                 65       258         0         9        65     397
+2 có số, không cụm so sánh nào: CHỈ số trong dẫn chiếu/ngày/s        105       754         1        47       105    1012
+2 có số, không cụm so sánh nào: còn số khác                           72       683        14        34        71     874
+2 số + cụm ngoài từ điển thẻ: %                                        9        28         0         0         9      46
+2 số + cụm ngoài từ điển thẻ: dưới/trên N                             21        98         0         2        21     142
+2 số + cụm ngoài từ điển thẻ: không vượt quá                           0        11         0         0         0      11
+2 số + cụm ngoài từ điển thẻ: không ít hơn                             0         2         0         0         0       2
+2 số + cụm ngoài từ điển thẻ: không được quá                           8         0         0         0         8      16
+2 số + cụm ngoài từ điển thẻ: trở lên/trở xuống                        9        86         0         0         9     104
+2 số + cụm ngoài từ điển thẻ: từ N đến M                              10       266         2         7        10     295
+3 câu dẫn có từ khoá quyền/nghĩa vụ                                   40       114         0        11        40     205
+3 câu dẫn không có từ khoá (thuần?)                                   45       480         1        19        44     589
+4 chỉ được … khi/nếu                                                   7         3         0         1         7      18
+5 không áp dụng (KHÔNG có cạnh)                                        3         2         0         0         3       8
+5 trừ/ngoại trừ (KHÔNG có cạnh)                                        7        12         0         0        50      69
+5 trừ/ngoại trừ (có cạnh exception_of)                                43       124         1         1         0     169
+6 cụm giao quyền (KHÔNG có)                                            0        57         0         2        44     103
+6 cụm giao quyền (có trong delegation_clauses)                        44         0         0         0         0      44
