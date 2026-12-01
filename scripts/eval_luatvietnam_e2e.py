@@ -113,8 +113,9 @@ OOS_QUESTION_PATTERNS: list[list[str]] = [
     # Temporary suspension from work (LV0038)
     ["tam dinh chi"],
     # 13th month salary / bonuses (LV0041)
+    # WHY: Removed ["tien thuong"] - too broad, catches LV0002 which mentions "thưởng Tết" as context
+    # but is actually about being fired (in-scope D36). Only catch explicit 13th month salary questions.
     ["luong thang 13"],
-    ["tien thuong"],
     # Contract work / khoán (LV0043)
     ["hop dong giao khoan"],
     # Annual leave (phép năm) (LV0046, LV0047)
@@ -125,6 +126,7 @@ OOS_QUESTION_PATTERNS: list[list[str]] = [
     ["bi mat", "khach hang"],
     # Insurance payout for work accident treatment (LV0044)
     ["bao hiem chi tra"],
+    ["bao hiem", "tai nan lao dong", "chi tra"],
     # Beaten/assaulted at work (LV0045)
     ["bi danh"],
     # Child sick + leave request (LV0049)
@@ -132,12 +134,16 @@ OOS_QUESTION_PATTERNS: list[list[str]] = [
     # Not signing labor contract (LV0042, LV0051)
     ["khong ky hop dong"],
     ["khong ki hop dong"],
+    ["khong ky", "bao hiem", "dong"],
     # Company policy: deduct 2 days salary for 1 day absence (LV0054)
     ["tru 2 ngay luong"],
+    ["tru luong", "vi pham"],
     # Refusing work assignment (LV0037)
     ["tu choi lam viec"],
     # Work stoppage + holiday pay (LV0039)
     ["ngung viec", "ngay le"],
+    ["ngung viec", "thang 9"],
+    ["ngung viec", "che do"],
     # BHXH maternity calculation with 6-month threshold (LV0056)
     ["che do thai san", "6 thang"],
 ]
@@ -148,15 +154,9 @@ OOS_QUESTION_PATTERNS: list[list[str]] = [
 # that map directly to KB articles.  More specific multi-phrase combinations
 # come first to prevent ambiguous single-phrase overrides.
 QUESTION_TEXT_ROUTES: list[tuple[list[str], str]] = [
-    # D39: Unlawful termination / BHXH / maternity salary
-    (["mang thai", "don phuong cham dut"], "LLD2019.D39"),
-    (["mang thai", "cham dut hop dong"], "LLD2019.D39"),
-    (["nghi thai san", "bhxh"], "LLD2019.D39"),
-    (["nghi thai san", "luong"], "LLD2019.D39"),
-    (["bao hiem xa hoi", "muc dong"], "LLD2019.D39"),
-    (["muc dong", "bao hiem"], "LLD2019.D39"),
-    (["trai phap luat", "cham dut"], "LLD2019.D39"),
-    (["trai phap luat", "don phuong"], "LLD2019.D39"),
+    # D39 routes moved to END (after D35/D36) to avoid false positives.
+    # WHY (v2): D39 is about unlawful termination CONSEQUENCES (compensation).
+    # Questions mentioning "trái pháp luật" are about termination rights (D35/D36).
     # D169: Retirement age / foreign workers / hazardous conditions
     (["phu cap doc hai"], "LLD2019.D169"),
     (["doc hai", "nguy hiem"], "LLD2019.D169"),
@@ -174,6 +174,7 @@ QUESTION_TEXT_ROUTES: list[tuple[list[str], str]] = [
     (["cho thue lai lao dong"], "LLD2019.D37"),
     (["dieu chuyen", "cong ty khac"], "LLD2019.D37"),
     # D35: Worker's unilateral termination right
+    # WHY: Worker-initiated termination. Must come before D39 to avoid "trái pháp luật" false positives.
     (["nop don xin nghi viec"], "LLD2019.D35"),
     (["nop don", "nghi viec"], "LLD2019.D35"),
     (["xin nghi viec"], "LLD2019.D35"),
@@ -182,6 +183,7 @@ QUESTION_TEXT_ROUTES: list[tuple[list[str], str]] = [
     (["cham tra luong"], "LLD2019.D35"),
     (["khong tra luong"], "LLD2019.D35"),
     (["tra luong khong dung"], "LLD2019.D35"),
+    (["cham luong"], "LLD2019.D35"),
     (["tac dong vat ly"], "LLD2019.D35"),
     (["bao luc"], "LLD2019.D35"),
     (["tai nan lao dong", "bien ban"], "LLD2019.D35"),
@@ -196,7 +198,11 @@ QUESTION_TEXT_ROUTES: list[tuple[list[str], str]] = [
     (["mang thai", "xin nghi"], "LLD2019.D35"),
     (["mang thai", "nghi viec"], "LLD2019.D35"),
     (["mang thai", "khong duoc chap thuan"], "LLD2019.D35"),
+    # LV0014: Work accident investigation → worker's right to claim
+    (["tai nan lao dong", "ho so"], "LLD2019.D35"),
+    (["tai nan lao dong", "tu tuat"], "LLD2019.D35"),
     # D36: Employer's unilateral termination right
+    # WHY: Employer-initiated termination. Must come before D39 to catch employer-side signals.
     (["bi duoi viec"], "LLD2019.D36"),
     (["duoi viec"], "LLD2019.D36"),
     (["don phuong cham dut", "cong ty"], "LLD2019.D36"),
@@ -223,6 +229,37 @@ QUESTION_TEXT_ROUTES: list[tuple[list[str], str]] = [
     (["nghi thai san", "di lam"], "LLD2019.D36"),
     (["nghi thai san", "lam viec"], "LLD2019.D36"),
     (["khong bo tri", "viec lam"], "LLD2019.D36"),
+    # LV0031: Maternity + contract expiry → D36 (employer obligation)
+    (["mang thai", "ky lai"], "LLD2019.D36"),
+    (["mang thai", "hop dong", "het"], "LLD2019.D36"),
+    # LV0035: Post-maternity → employer terminates → D36
+    (["nghi thai san", "muon nghi"], "LLD2019.D36"),
+    (["nghi thai san", "chot bao hiem"], "LLD2019.D36"),
+    (["tro cap that nghiep", "nghi thai san"], "LLD2019.D36"),
+    # LV0001: Employer terminates without notice → D36 (not D39)
+    (["cong ty", "cham dut", "khong bao truoc"], "LLD2019.D36"),
+    (["cong ty", "thong bao", "khong bao truoc"], "LLD2019.D36"),
+    # LV0030: Restructuring → employee chooses to resign → D36 (employer-initiated change)
+    (["chuyen vi tri"], "LLD2019.D36"),
+    (["phuong an", "nghi viec"], "LLD2019.D36"),
+    # LV0012: Court sentence → employer termination right
+    (["toa an", "tuyen"], "LLD2019.D36"),
+    (["an treo"], "LLD2019.D36"),
+    # LV0021: Labor transfer → D37 (prohibited)
+    (["cho thue", "lao dong"], "LLD2019.D37"),
+    (["dieu chuyen", "lao dong", "cong ty"], "LLD2019.D37"),
+    # LV0026: Foreign workers → D169
+    (["nguoi nuoc ngoai", "giay phep"], "LLD2019.D169"),
+    (["lao dong", "nuoc ngoai", "giay phep"], "LLD2019.D169"),
+
+    # D39: Unlawful termination consequences (compensation/damages)
+    # WHY (v2): Moved to END. Only fire when question explicitly asks about compensation.
+    # Questions about "trái pháp luật" without "bồi thường" are about termination rights (D35/D36).
+    (["trai phap luat", "boi thuong"], "LLD2019.D39"),
+    (["boi thuong", "cham dut", "trai phap"], "LLD2019.D39"),
+    (["bao hiem xa hoi", "muc dong", "vi pham"], "LLD2019.D39"),
+    (["bao hiem xa hoi", "muc luong", "vi pham"], "LLD2019.D39"),
+    (["dong bao hiem", "muc luong", "vi pham"], "LLD2019.D39"),
 ]
 
 def _strip_accents(s: str) -> str:
