@@ -1,0 +1,36 @@
+Rà bước 1.7 bằng máy, BLLD_45-2019: 2398 khoảng, 471 lần gộp LLM (links dựng lại bằng replay 01/12 trên Mac).
+Số đếm bằng máy; không phải phán đúng sai. Gộp sai cũng làm các số 'xuyên Điều' tăng.
+
+1. Khái niệm có mặt ở >= 2 Điều (số khái niệm, số khoảng): chỉ khớp nguyên chữ -> sau 1.7
+   chu_the      431 khoảng: (21, 305) -> (21, 361)
+   hanh_vi      537 khoảng: (16, 54) -> (46, 163)
+   dieu_kien    364 khoảng: (11, 31) -> (29, 84)
+   trang_thai    42 khoảng: (5, 28) -> (5, 35)
+   doi_tuong     43 khoảng: (3, 24) -> (3, 28)
+   dai_luong     48 khoảng: (3, 7) -> (5, 14)
+   thuat_ngu     42 khoảng: (0, 0) -> (1, 2)
+   cum_khac     891 khoảng: (28, 71) -> (75, 231)
+   tất cả trừ cum_khac: (64, 476) -> (119, 774)
+   tất cả (cả cum_khac): (108, 614) -> (223, 1154)
+   khái niệm ở >= 2 Điều VÀ >= 2 loại ô khác nhau (kiểu nối cần cho 1.8/1.9), trừ cum_khac: 15 -> 48
+
+2. Lỗi máy thấy được (trên toàn bộ lần gộp LLM)
+   đích thuần số: 6 (ngoài cum_khac: 0)
+   đích một chữ mà khoảng dài hơn: 3 [('không', 2), ('có', 1)]
+   chữ chuẩn hoá bị gắn vào hơn một khái niệm: 28
+
+3. Quần thể cần đọc: 256 cặp (chữ khoảng, đích, loại ô) khác nhau, bỏ cum_khac và lỗi ở mục 2. Theo nhóm hình chữ:
+   A_func   9
+   A_funcK  6
+   A_nd     48
+   A_ndK    34
+   B        16
+   BK       12
+   C        74
+   CK       57
+   (A: đích nằm trọn trong chữ dài hơn; B: khoảng nằm trọn trong đích; C: khác chữ; K: khác loại ô; A_func/A_nd theo danh sách chữ FUNC của agent [THÊM])
+
+4. Nếu ép 0 (mỗi khoảng bị ép tự thành khái niệm riêng bằng chữ chuẩn hoá): khái niệm có mặt ở >= 2 Điều, không tính cum_khac
+   không ép (hiện tại)            (119, 774)
+   ép 0 mọi nhóm A                (106, 645)
+   ép 0 A và mọi ca khác loại     (91, 599)
