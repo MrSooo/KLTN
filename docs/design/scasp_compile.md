@@ -1,4 +1,4 @@
-# Thẻ bước 1.9: biên dịch sang s(CASP) (ĐÃ SOÁT, advisor, ủy quyền 02/12)
+# Thẻ bước 1.9: biên dịch sang s(CASP) (ĐÓNG BĂNG 02/12, A83; thẻ do advisor soát theo ủy quyền)
 
 **Trạng thái:** chủ đề tài ủy quyền (02/12: "cái gì cần quyết định thì kêu advisor tư vấn", "nhờ advisor kiểm tra thẻ 1.9 rồi run luôn"); advisor đã soát bản này (hai vòng, đổi: loại ngoại lệ tự chặn, đích ngoại lệ không có mệnh đề, mẫu số ngưỡng dừng, bỏ khẳng định chưa kiểm về `phai`/`-phai`, các lỗi G1 dự đoán) rồi mới viết mã. Mọi điểm agent tự quyết đánh dấu `[THÊM]`, kèm cái giá; chủ đề tài đọc lại sau.
 
