@@ -2,39 +2,36 @@ Bước 1.9 biên dịch s(CASP), BLLD_45-2019 (lệnh: python -X utf8 -I src/sc
 Luật vào: 572; Q8 không ra mệnh đề: 41; cần biên dịch: 531; bỏ vì lỗi thật: 0 = 0.0% {}
 Mệnh đề luật theo đầu: {'-phai': 12, 'cam': 73, 'duoc': 154, 'khoang': 3, 'muc': 43, 'phai': 207, 'trang_thai': 39}; mệnh đề ap_dung: 906 (trong đó qua ap_gia_dinh vì thân gốc trống hoặc đích không có luật: 260)
 Atom khái niệm: 863; bị cắt: 461; va chạm (thêm băm): 0
-Ngoại lệ Q6: 66 cạnh 1.5 (nối thẳng 23, nối qua refers_to 15, không nối 28); cặp (w, o) khác nhau: 23; đích có luật 14 / đích chỉ ap_gia_dinh 7; luật nhận not ap_dung: 16 lượt; loại vì tự chặn: 0 lượt luật, 0 cặp
+Ngoại lệ Q6: 66 cạnh 1.5 (nối thẳng 23, nối qua refers_to 15, không nối 28); cặp (w, o) khác nhau: 23 (cặp mới nhờ refers_to ngoài các cạnh nối thẳng: 0; cạnh không nối mà đơn vị o đã có cạnh nối thẳng: 0); đích có luật 14 / đích chỉ ap_gia_dinh 7; luật nhận not ap_dung: 16 lượt; loại vì tự chặn: 0 lượt luật, 0 cặp
 Cấm thắng được (A64 (a)): luật duoc có chung atom hành vi X với một luật cam: 6 trên 154 luật duoc
 KB một bước (không luật nào kết luận dk/2; đầu trang_thai, muc, khoang không dùng trong thân): chuỗi suy diễn bắc cầu = 0 theo cấu tạo
 Không làm (thẻ): Q7 điều khoản giao (1.3), QD-013 ưu tiên/cụ thể thắng chung, lọc mốc τ; chữ luật 1.8 giữ nguyên, kể cả lỗi L-026, L-027
 
-G1 swipl nạp chương trình: qua; thời gian nạp 0.4 giây
+G1 swipl nạp chương trình: qua; thời gian nạp 0.5 giây
 G2 an toàn biến, G3 phân tầng, G4 truy vết: xem lỗi bên dưới (không lỗi nghĩa là qua)
 G5 thử khói (s(CASP) thật):
   co_duoc:BLLD_45-2019.D10.K1#0.0: duoc(s1,nguoi_lao_dong,tu_do_lua_chon_viec_lam_noi_lam_viec_ngh_41109e) -> True (kỳ vọng True)
-  co_duoc:BLLD_45-2019.D10.K1#0.1: duoc(s2,nguoi_lao_dong,lam_viec_cho_bat_ky_nguoi_su_dung_lao_do_734023x) -> True (kỳ vọng True)
-  co_phai:BLLD_45-2019.D100.K1#0: phai(s3,nguoi_su_dung_lao_dong_la_chu_chinh,co_danh_sach_va_dia_chi_cua_nhung_nguoi_e11c37) -> None (kỳ vọng True) [het_gio]
-  co_phai:BLLD_45-2019.D100.K1#1: phai(s4,nguoi_su_dung_lao_dong_la_chu_chinh,bao_dam_viec_ho_tuan_thu_quy_dinh_cua_ph_2510a9) -> None (kỳ vọng True) [het_gio]
-  co_-phai:BLLD_45-2019.D101.K1#1: -phai(s5,nguoi_lao_dong,bi_tinh_lai) -> None (kỳ vọng True) [het_gio]
-  co_-phai:BLLD_45-2019.D11.K2#0: -phai(s6,nguoi_lao_dong,tra_chi_phi_cho) -> None (kỳ vọng True) [het_gio]
-  co_cam:BLLD_45-2019.D102.K1#0: cam(s7,nguoi_su_dung_lao_dong,chi_duoc_khau_tru_tien_luong) -> True (kỳ vọng True)
-  co_cam:BLLD_45-2019.D108#1: cam(s8,nguoi_lao_dong,tu_choi_lam_viec) -> True (kỳ vọng True)
-  co_trang_thai:BLLD_45-2019.D121#0: trang_thai(s9,noi_quy_lao_dong,co_hieu_luc) -> True (kỳ vọng True)
-  co_trang_thai:BLLD_45-2019.D156.K1#0: trang_thai(s10,giay_phep_lao_dong,het_thoi) -> True (kỳ vọng True)
-  co_muc:BLLD_45-2019.D102.K3#0: muc(s11,muc_khau_tru_tien_luong_hang_thang,'<=',30,k_30x,tien_luong_thuc_tra_hang_thang_cua_nguoi_c35780) -> True (kỳ vọng True)
-  co_muc:BLLD_45-2019.D105.K1#0: muc(s12,thoi_gio_lam_viec_binh_thuong,'<=',8,gio,trong_01_ngay) -> True (kỳ vọng True)
-  co_khoang:BLLD_45-2019.D143.K3#0: khoang(s13,nguoi_lao_dong,13,15,tuoi,nua_mo) -> True (kỳ vọng True)
-  co_khoang:BLLD_45-2019.D145.K2#0: khoang(s14,nguoi_tu,13,15,tuoi,nua_mo) -> True (kỳ vọng True)
-  cam_chan_duoc:BLLD_45-2019.D10.K1#0.0: duoc(s15,nguoi_lao_dong,tu_do_lua_chon_viec_lam_noi_lam_viec_ngh_41109e) -> False (kỳ vọng False)
-  cam_suy_ra_khong_duoc:BLLD_45-2019.D10.K1#0.0: -duoc(s15,nguoi_lao_dong,tu_do_lua_chon_viec_lam_noi_lam_viec_ngh_41109e) -> True (kỳ vọng True)
-  ngoai_le_chan:BLLD_45-2019.D14.K1#0: phai(s16,hop_dong_lao_dong,giao_ket_bang_van_ban) -> False (kỳ vọng False)
-  ngoai_le_chan:BLLD_45-2019.D14.K1#1: phai(s17,hop_dong_lao_dong,lam_thanh_02_ban_nguoi_lao_dong_giu_01_b_c03837) -> False (kỳ vọng False)
-  xung_dot_phai:BLLD_45-2019.D100.K1#0: phai(s18,nguoi_su_dung_lao_dong_la_chu_chinh,co_danh_sach_va_dia_chi_cua_nhung_nguoi_e11c37) -> None (đo, không kỳ vọng) [het_gio]
-  xung_dot_khong_phai:BLLD_45-2019.D100.K1#0: -phai(s18,nguoi_su_dung_lao_dong_la_chu_chinh,co_danh_sach_va_dia_chi_cua_nhung_nguoi_e11c37) -> None (đo, không kỳ vọng) [het_gio]
+  co_duoc:BLLD_45-2019.D10.K1#0.1: duoc(s1,nguoi_lao_dong,lam_viec_cho_bat_ky_nguoi_su_dung_lao_do_734023x) -> True (kỳ vọng True)
+  co_phai:BLLD_45-2019.D100.K1#0: phai(s1,nguoi_su_dung_lao_dong_la_chu_chinh,co_danh_sach_va_dia_chi_cua_nhung_nguoi_e11c37) -> True (kỳ vọng True)
+  co_phai:BLLD_45-2019.D100.K1#1: phai(s1,nguoi_su_dung_lao_dong_la_chu_chinh,bao_dam_viec_ho_tuan_thu_quy_dinh_cua_ph_2510a9) -> True (kỳ vọng True)
+  co_-phai:BLLD_45-2019.D101.K1#1: -phai(s1,nguoi_lao_dong,bi_tinh_lai) -> True (kỳ vọng True)
+  co_-phai:BLLD_45-2019.D11.K2#0: -phai(s1,nguoi_lao_dong,tra_chi_phi_cho) -> True (kỳ vọng True)
+  co_cam:BLLD_45-2019.D102.K1#0: cam(s1,nguoi_su_dung_lao_dong,chi_duoc_khau_tru_tien_luong) -> True (kỳ vọng True)
+  co_cam:BLLD_45-2019.D108#1: cam(s1,nguoi_lao_dong,tu_choi_lam_viec) -> True (kỳ vọng True)
+  co_trang_thai:BLLD_45-2019.D121#0: trang_thai(s1,noi_quy_lao_dong,co_hieu_luc) -> True (kỳ vọng True)
+  co_trang_thai:BLLD_45-2019.D156.K1#0: trang_thai(s1,giay_phep_lao_dong,het_thoi) -> True (kỳ vọng True)
+  co_muc:BLLD_45-2019.D102.K3#0: muc(s1,muc_khau_tru_tien_luong_hang_thang,'<=',30,k_30x,tien_luong_thuc_tra_hang_thang_cua_nguoi_c35780) -> True (kỳ vọng True)
+  co_muc:BLLD_45-2019.D105.K1#0: muc(s1,thoi_gio_lam_viec_binh_thuong,'<=',8,gio,trong_01_ngay) -> True (kỳ vọng True)
+  co_khoang:BLLD_45-2019.D143.K3#0: khoang(s1,nguoi_lao_dong,13,15,tuoi,nua_mo) -> True (kỳ vọng True)
+  co_khoang:BLLD_45-2019.D145.K2#0: khoang(s1,nguoi_tu,13,15,tuoi,nua_mo) -> True (kỳ vọng True)
+  cam_chan_duoc:BLLD_45-2019.D10.K1#0.0: duoc(s1,nguoi_lao_dong,tu_do_lua_chon_viec_lam_noi_lam_viec_ngh_41109e) -> False (kỳ vọng False)
+  cam_suy_ra_khong_duoc:BLLD_45-2019.D10.K1#0.0: -duoc(s1,nguoi_lao_dong,tu_do_lua_chon_viec_lam_noi_lam_viec_ngh_41109e) -> True (kỳ vọng True)
+  ngoai_le_doi_chung:BLLD_45-2019.D14.K1#2: duoc(s1,hop_dong_lao_dong,giao_ket_thong_qua_phuong_tien_dien_tu_d_ce61c0) -> True (kỳ vọng True)
+  ngoai_le_chan:BLLD_45-2019.D14.K1#2: duoc(s1,hop_dong_lao_dong,giao_ket_thong_qua_phuong_tien_dien_tu_d_ce61c0) -> False (kỳ vọng False)
+  xung_dot_phai:BLLD_45-2019.D100.K1#0: phai(s1,nguoi_su_dung_lao_dong_la_chu_chinh,co_danh_sach_va_dia_chi_cua_nhung_nguoi_e11c37) -> True (đo, không kỳ vọng)
+  xung_dot_khong_phai:BLLD_45-2019.D100.K1#0: -phai(s1,nguoi_su_dung_lao_dong_la_chu_chinh,co_danh_sach_va_dia_chi_cua_nhung_nguoi_e11c37) -> True (đo, không kỳ vọng)
+  xung_dot_ke_ngoai_cuoc:BLLD_45-2019.D100.K1#1: phai(s2,nguoi_su_dung_lao_dong_la_chu_chinh,bao_dam_viec_ho_tuan_thu_quy_dinh_cua_ph_2510a9) -> True (kỳ vọng True)
 
-LỖI: 
-  G5 co_phai:BLLD_45-2019.D100.K1#0: kỳ vọng True, được None
-  G5 co_phai:BLLD_45-2019.D100.K1#1: kỳ vọng True, được None
-  G5 co_-phai:BLLD_45-2019.D101.K1#1: kỳ vọng True, được None
-  G5 co_-phai:BLLD_45-2019.D11.K2#0: kỳ vọng True, được None
+LỖI: không
 
 Băm đầu ra: pl 6a80dc744c711663, atoms dadf40520f48ec2b, clauses 8c7cbc6bcdc7fd24

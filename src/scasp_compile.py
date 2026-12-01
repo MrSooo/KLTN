@@ -194,6 +194,8 @@ def load_exception_pairs(doc):
         if e["p"] == "refers_to" and e["s"].startswith(doc + "."):
             refs[e["s"]].append(e)
     pairs, st = set(), collections.Counter()
+    direct = {(e["s"], e["o"]) for e in edges if e["rule"].endswith("_ref")}
+    direct_o = {o for _, o in direct}
     for e in edges:
         o = e["o"]
         st["canh"] += 1
@@ -209,7 +211,9 @@ def load_exception_pairs(doc):
             pairs.update((h["o"], o) for h in hit)
         else:
             st["canh_khong_noi"] += 1
+            st["canh_khong_noi_ma_o_co_canh_ref"] += o in direct_o
     st["cap_khac_nhau"] = len(pairs)
+    st["cap_moi_qua_refers_to"] = len(pairs - direct)
     return pairs, st
 
 
@@ -372,76 +376,77 @@ def gate_g1(program, workdir):
 
 
 def g5_cases(clauses):
-    """Ca thử khói chọn tất định theo ma_luat: mỗi loại 2 luật + ngoại lệ + xung đột. -> (facts, queries [(nhãn, truy vấn, kỳ vọng)])."""
-    facts = collections.defaultdict(list)
-    queries = []
+    """Ca thử khói chọn tất định theo ma_luat. Mỗi ca có dữ kiện RIÊNG và một truy vấn: trên chương trình nhỏ, một tình huống xung đột
+    (cùng suy ra p và -p) làm hỏng truy vấn của tình huống khác trong cùng tệp (đo 02/12), trên chương trình đầy đủ thì không; tách tệp để khỏi phụ thuộc vào điều chưa rõ."""
+    cases = []
     chosen = collections.defaultdict(list)
     for c in sorted((c for c in clauses if c["pred"] != "ap_dung"), key=lambda x: x["ma_luat"]):
         if len(chosen[c["pred"]]) < 2:
             chosen[c["pred"]].append(c)
-    n = 0
 
-    def situation(c, extra=()):
-        nonlocal n
-        n += 1
-        s = f"s{n}"
-        facts["tinh_huong"].append(f"tinh_huong({s})")
-        for lit in c["goc"]:
-            facts[lit.split("(")[0]].append(lit.replace("(S,", f"({s},", 1))
-        return s
+    def facts_of(c, s):
+        return [f"tinh_huong({s})"] + [lit.replace("(S,", f"({s},", 1) for lit in c["goc"]]
+
+    def q_of(c, s, neg=False):
+        return ("-" if neg else "") + c["head"].replace("(S,", f"({s},", 1)
+
+    def add(nhan, facts, q, expect):
+        cases.append({"nhan": nhan, "facts": facts, "truy_van": q, "ky_vong": expect})
 
     for pred in ("duoc", "phai", "-phai", "cam", "trang_thai", "muc", "khoang"):
         for c in chosen.get(pred, []):
-            s = situation(c)
-            q = c["head"].replace("(S,", f"({s},", 1)
-            queries.append((f"co_{pred}:{c['ma_luat'][0]}", q, True))
+            add(f"co_{pred}:{c['ma_luat'][0]}", facts_of(c, "s1"), q_of(c, "s1"), True)
     for c in chosen.get("duoc", [])[:1]:
-        s = situation(c)
         m = re.match(r"duoc\(S,([^,]+),(.+)\)", c["head"])
-        facts["cam"].append(f"cam({s},{m.group(1)},{m.group(2)})")
-        queries.append((f"cam_chan_duoc:{c['ma_luat'][0]}", c["head"].replace("(S,", f"({s},", 1), False))
-        queries.append((f"cam_suy_ra_khong_duoc:{c['ma_luat'][0]}", "-" + c["head"].replace("(S,", f"({s},", 1), True))
-    # ngoại lệ: luật nào đã nhận not ap_dung(S,w) thì dữ kiện ap_dung(s,w) chặn nó
-    ex = [c for c in sorted(clauses, key=lambda x: x["ma_luat"]) if c["pred"] in ("duoc", "phai") and any(n_.startswith("not ap_dung") for n_ in c["neg"])][:2]
-    for c in ex:
-        s = situation(c)
-        lit = next(n_ for n_ in c["neg"] if n_.startswith("not ap_dung"))
-        facts["ap_dung"].append(lit[4:].replace("(S,", f"({s},", 1))
-        queries.append((f"ngoai_le_chan:{c['ma_luat'][0]}", c["head"].replace("(S,", f"({s},", 1), False))
-    # xung đột phai / -phai (đo, không kỳ vọng)
-    for c in chosen.get("phai", [])[:1]:
-        s = situation(c)
-        m = re.match(r"phai\(S,([^,]+),(.+)\)", c["head"])
-        facts["-phai"].append(f"-phai({s},{m.group(1)},{m.group(2)})")
-        queries.append((f"xung_dot_phai:{c['ma_luat'][0]}", c["head"].replace("(S,", f"({s},", 1), None))
-        queries.append((f"xung_dot_khong_phai:{c['ma_luat'][0]}", "-" + c["head"].replace("(S,", f"({s},", 1), None))
-    return facts, queries
+        f = facts_of(c, "s1") + [f"cam(s1,{m.group(1)},{m.group(2)})"]
+        add(f"cam_chan_duoc:{c['ma_luat'][0]}", f, q_of(c, "s1"), False)
+        add(f"cam_suy_ra_khong_duoc:{c['ma_luat'][0]}", f, q_of(c, "s1", True), True)
+    # ngoại lệ: luật có not ap_dung (ưu tiên duoc vì truy vấn duoc chạy nhanh); có ca đối chứng không có dữ kiện ap_dung
+    cand = [c for c in sorted(clauses, key=lambda x: x["ma_luat"]) if c["pred"] in ("duoc", "phai") and any(n.startswith("not ap_dung") for n in c["neg"])]
+    for c in sorted(cand, key=lambda x: (x["pred"] != "duoc", x["ma_luat"]))[:1]:
+        lit = next(n for n in c["neg"] if n.startswith("not ap_dung"))
+        add(f"ngoai_le_doi_chung:{c['ma_luat'][0]}", facts_of(c, "s1"), q_of(c, "s1"), True)
+        add(f"ngoai_le_chan:{c['ma_luat'][0]}", facts_of(c, "s1") + [lit[4:].replace("(S,", "(s1,", 1)], q_of(c, "s1"), False)
+    # xung đột phai / -phai (đo, không kỳ vọng); tình huống s2 là kẻ ngoài cuộc: một luật phai khác, không xung đột
+    ph = chosen.get("phai", [])
+    if ph:
+        m = re.match(r"phai\(S,([^,]+),(.+)\)", ph[0]["head"])
+        f = facts_of(ph[0], "s1") + [f"-phai(s1,{m.group(1)},{m.group(2)})"]
+        if len(ph) > 1:
+            f += facts_of(ph[1], "s2")
+        add(f"xung_dot_phai:{ph[0]['ma_luat'][0]}", f, q_of(ph[0], "s1"), None)
+        add(f"xung_dot_khong_phai:{ph[0]['ma_luat'][0]}", f, q_of(ph[0], "s1", True), None)
+        if len(ph) > 1:
+            add(f"xung_dot_ke_ngoai_cuoc:{ph[1]['ma_luat'][0]}", f, q_of(ph[1], "s2"), True)
+    return cases
 
 
 def gate_g5(program, clauses, workdir):
-    facts, queries = g5_cases(clauses)
-    text = program + "\n% --- G5: dữ kiện thử ---\n"
-    for pred, lits in facts.items():
-        text += "".join(f"{x}.\n" for x in sorted(set(lits)))
-    f = Path(workdir) / "g5.pl"
-    f.write_text(text, encoding="utf-8")
-    # Mỗi truy vấn một tiến trình swipl (gọi scasp/2 lần thứ hai trong cùng tiến trình thất bại, A33, đo lại 02/12), chạy song song, có hạn giờ:
-    # s(CASP) trên cả chương trình mất 35-50 giây mỗi truy vấn và có truy vấn quá 600 giây (đo 02/12), nên hết giờ là kết quả, không phải lỗi mã.
+    cases = g5_cases(clauses)
+    # Mỗi ca một tệp và một tiến trình swipl (gọi scasp/2 lần thứ hai trong cùng tiến trình thất bại, A33, đo lại 02/12), chạy song song có hạn giờ:
+    # s(CASP) trên cả chương trình mất 35-50 giây mỗi truy vấn (nạp 0.5 giây), nên hết giờ là kết quả đo, không phải lỗi mã.
     def one(item):
-        i, (_, q, _) = item
+        i, case = item
+        f = Path(workdir) / f"g5_{i}.pl"
+        facts = collections.defaultdict(list)
+        for x in case["facts"]:
+            facts[re.match(r"-?[a-z_]+", x).group(0)].append(x)
+        f.write_text(program + "\n% --- G5: dữ kiện thử ---\n" + "".join(f"{x}.\n" for k in sorted(facts) for x in sorted(facts[k])), encoding="utf-8")
+        goal = f"findall(M,scasp(({case['truy_van']}),[model(M)]),Ms), length(Ms,Nn), format('KQ:~w~n',[Nn]), halt"
         try:
-            out, err = swipl_run(f, f"findall(M,scasp(({q}),[model(M)]),Ms), length(Ms,Nn), format('KQ:{i}:~w~n',[Nn]), halt", timeout=G5_TIMEOUT)
+            out, err = swipl_run(f, goal, timeout=G5_TIMEOUT)
         except subprocess.TimeoutExpired:
-            return i, None, "het_gio", []
+            return None, "het_gio", []
+        errs = [x for x in err.splitlines() if x.startswith("ERROR")]
         for line in out.splitlines():
-            m = re.match(r"KQ:(\d+):(\d+)", line.strip())
+            m = re.match(r"KQ:(\d+)", line.strip())
             if m:
-                return i, int(m.group(2)) > 0, None, [x for x in err.splitlines() if x.startswith("ERROR")]
-        return i, None, "khong_co_dau_ra", [x for x in err.splitlines() if x.startswith("ERROR")]
+                return int(m.group(1)) > 0, None, errs
+        return None, "khong_co_dau_ra", errs
     with ThreadPoolExecutor(max_workers=G5_WORKERS) as ex:
-        results = list(ex.map(one, enumerate(queries)))
-    errors = [e for r in results for e in r[3]]
-    res = [{"nhan": label, "truy_van": q, "ket_qua": results[i][1], "ky_vong": expect, "ly_do": results[i][2]} for i, (label, q, expect) in enumerate(queries)]
+        results = list(ex.map(one, enumerate(cases)))
+    errors = [e for r in results for e in r[2]]
+    res = [{"nhan": c["nhan"], "truy_van": c["truy_van"], "ket_qua": r[0], "ky_vong": c["ky_vong"], "ly_do": r[1]} for c, r in zip(cases, results)]
     return res, errors
 
 
@@ -521,7 +526,7 @@ def write_outputs(doc, res, program, errors, est, need, g1_bad, g1_time, g5):
          f"Luật vào: {st['q8'] + dropped + sum(v for k, v in st.items() if k.startswith('mau:'))}; Q8 không ra mệnh đề: {st['q8']}; cần biên dịch: {need}; bỏ vì lỗi thật: {dropped} = {dropped / max(need, 1):.1%} {dict(res['dropped'])}",
          f"Mệnh đề luật theo đầu: " + str({k[4:]: v for k, v in sorted(st.items()) if k.startswith('mau:')}) + f"; mệnh đề ap_dung: {by_pred['ap_dung']} (trong đó qua ap_gia_dinh vì thân gốc trống hoặc đích không có luật: {st['ap_dung_ap_gia_dinh'] + st['dich_chi_ap_gia_dinh']})",
          f"Atom khái niệm: {len(atoms.by_atom)}; bị cắt: {atoms.truncated}; va chạm (thêm băm): {atoms.collisions}",
-         f"Ngoại lệ Q6: {est['canh']} cạnh 1.5 (nối thẳng {est['canh_noi_thang']}, nối qua refers_to {est['canh_noi_qua_refers_to']}, không nối {est['canh_khong_noi']}); cặp (w, o) khác nhau: {est['cap_khac_nhau']}; "
+         f"Ngoại lệ Q6: {est['canh']} cạnh 1.5 (nối thẳng {est['canh_noi_thang']}, nối qua refers_to {est['canh_noi_qua_refers_to']}, không nối {est['canh_khong_noi']}); cặp (w, o) khác nhau: {est['cap_khac_nhau']} (cặp mới nhờ refers_to ngoài các cạnh nối thẳng: {est['cap_moi_qua_refers_to']}; cạnh không nối mà đơn vị o đã có cạnh nối thẳng: {est['canh_khong_noi_ma_o_co_canh_ref']}); "
          f"đích có luật {st['dich_co_luat']} / đích chỉ ap_gia_dinh {st['dich_chi_ap_gia_dinh']}; luật nhận not ap_dung: {st['luat_nhan_ngoai_le']} lượt; loại vì tự chặn: {st['luat_bo_cap_tu_chan']} lượt luật, {st['cap_loai_vi_tu_chan']} cặp",
          f"Cấm thắng được (A64 (a)): luật duoc có chung atom hành vi X với một luật cam: {st['duoc_chung_x_voi_cam']} trên {by_pred['duoc']} luật duoc",
          f"KB một bước (không luật nào kết luận dk/2; đầu trang_thai, muc, khoang không dùng trong thân): chuỗi suy diễn bắc cầu = 0 theo cấu tạo",

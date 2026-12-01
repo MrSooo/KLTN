@@ -40,12 +40,12 @@
 - **G2** an toàn biến: mọi biến ở đầu và trong literal `not` xuất hiện trong literal dương của thân (có `tinh_huong(S)`).
 - **G3** phân tầng: không có cạnh phụ thuộc phủ định tạo vòng. Theo cấu tạo thì `not` chỉ nhắm vào `cam`, `ap_dung`, `dk`, mà thân của `cam` và `ap_dung` không nhắm ngược vào `duoc`/`phai`; cổng kiểm lại bằng đồ thị phụ thuộc vị từ.
 - **G4** truy vết: mỗi mệnh đề có dòng `% <ma_luat>` và có dòng trong `scasp_clauses`; số mệnh đề trong file khớp bảng.
-- **G5** thử khói bằng chính s(CASP) trên 12 luật chọn tất định (theo `ma_luat`, đủ các loại): với `tinh_huong(s1)` và đủ `dk` của thân, kết luận chứng minh được; thêm `cam` cùng hành vi thì `duoc` không chứng minh được; thêm `ap_dung` của đơn vị ngoại lệ thì luật bị chặn.
+- **G5** thử khói bằng chính s(CASP), MỖI CA MỘT TỆP VÀ MỘT TIẾN TRÌNH swipl (A33 đo lại 02/12: gọi `scasp/2` lần thứ hai trong một tiến trình thất bại; trên chương trình nhỏ, một tình huống xung đột còn làm hỏng truy vấn của tình huống khác trong cùng tệp, nhưng trên chương trình đầy đủ ca kẻ ngoài cuộc vẫn đúng nên chưa biết nguyên nhân hết giờ ở lần chạy 1), chạy song song, hạn giờ 150 giây. Các ca chọn tất định theo `ma_luat`: mỗi loại 2 luật (đủ `tinh_huong(s1)` và `dk` của thân thì kết luận chứng minh được); `cam` chặn `duoc` và suy ra `-duoc`; một luật nhận `not ap_dung` có ca đối chứng (không có `ap_dung`: chứng minh được) và ca bị chặn (có `ap_dung(s1,w)`: không); ca xung đột và một ca kẻ ngoài cuộc. Cái giá: mỗi truy vấn tốn 35 đến 50 giây trên chương trình đầy đủ, nên G5 thử cơ chế ở khoảng 20 ca, không thử nghĩa.
 
-- **G6** (bẫy G1 dự đoán trước): atom đ/Đ ánh xạ riêng (NFD không tách), atom bắt đầu bằng số thì thêm tiền tố, tránh từ khóa (`not`, `is`, `mod`, ...) và atom rỗng; mệnh đề **nhóm theo vị từ** (không xen kẽ) để swipl không cảnh báo "clauses not together"; gọi s(CASP) qua `findall`/`forall`, không `->`/`once` (A33); dùng lại `co_swipl`, `scasp_hoi` của `src/typed_rules.py`.
-- **G5 thêm ca xung đột:** dữ kiện suy ra cả `phai(s1,a,y)` và `-phai(s1,a,y)`: ghi lại s(CASP) trả gì (không giả định), và đọc kết quả đó vào báo cáo.
+- **G6** (bẫy G1 dự đoán trước): atom đ/Đ ánh xạ riêng (NFD không tách), atom bắt đầu bằng số thì thêm tiền tố, tránh từ khóa (`not`, `is`, `mod`, ...) và atom rỗng; mệnh đề **nhóm theo vị từ** (không xen kẽ) để swipl không cảnh báo "clauses not together"; gọi s(CASP) qua `findall`/`forall`, không `->`/`once` (A33); dùng lại `co_swipl`, `scasp_hoi` của `src/typed_rules.py`. **[THÊM, đo 02/12]** s(CASP) coi atom kết thúc bằng `_<số>` (vd `s_12`, `k_30`) như biến đã đánh số và truy vấn trên nó luôn sai: máy thêm hậu tố `x` (`safe_tail`), có test.
+- **Ca xung đột của G5** ghi lại s(CASP) trả gì (không giả định); kết quả đã đo nằm ở báo cáo và A83.
 
-Gate trượt: không ghi đè đầu ra, in lỗi, thoát mã 1. Ngưỡng dừng: số luật bị bỏ vì lỗi thật (vd `N` không đọc được) trên số luật cần biên dịch (572 trừ 41 Q8, vì Q8 không ra mệnh đề theo thiết kế) vượt 5% thì thoát mã 1.
+Gate trượt: vẫn ghi đầu ra và báo cáo (để chẩn đoán; sửa 02/12 cho khớp mã), in lỗi, thoát mã 1. Ngưỡng dừng: số luật bị bỏ vì lỗi thật (vd `N` không đọc được) trên số luật cần biên dịch (572 trừ 41 Q8, vì Q8 không ra mệnh đề theo thiết kế) vượt 5% thì thoát mã 1.
 
 ## Số đo (in trong báo cáo)
 
@@ -54,7 +54,7 @@ Số luật vào / mệnh đề ra theo loại (Q8 tách riêng); số luật b�
 ## Không làm (và cái mất)
 
 - **Q7 (điều khoản giao từ 1.3):** không biên dịch. Cái mất: luật chung không bị loại bởi nhóm riêng ở điều khoản giao (vd D35.K1.d). Ghi trong báo cáo.
-- **QD-013 (cụ thể thắng chung, ưu tiên `phai`/`-phai`/`cam`):** không có tiên đề ưu tiên. Hai kết luận trái dấu cho cùng hành vi xử lý thế nào sẽ do ca xung đột của G5 đo, không giả định.
+- **QD-013 (cụ thể thắng chung, ưu tiên `phai`/`-phai`/`cam`):** không có tiên đề ưu tiên. Đo 02/12: (a) trên chương trình đầy đủ, thêm dữ kiện `-phai(s1,A,Y)` vào tình huống mà luật suy ra `phai(s1,A,Y)` thì cả hai truy vấn đều chứng minh được (B3 có thể đếm cả hai để gán nhãn xung đột); (b) trên chương trình nhỏ, nơi `-phai` đến từ một luật, truy vấn `phai` trả "không" còn `-phai` trả "có" (phủ định cổ điển thắng), và một tình huống xung đột làm hỏng truy vấn `phai` của tình huống khác trong cùng tệp. Hai kết quả khác nhau: chưa kết luận được hành vi chung, B3 không được dựa vào một trong hai.
 - **Lọc theo mốc τ (C4):** thuộc cập nhật (2.x). Ở đây chỉ ghi `hieu_luc` vào bảng mệnh đề. QD-015 (ngày mặc định) vẫn mở.
 - **Sửa chữ của luật 1.8** (kể cả các lỗi đã ghi L-026, L-027): không. Chúng đi thẳng vào chương trình.
 - Hỏi đáp B1 đến B3, nối `run_all`.
@@ -64,4 +64,5 @@ Số luật vào / mệnh đề ra theo loại (Q8 tách riêng); số luật b�
 - Luật 1.8 mang lỗi (ít nhất 21/572 luật hỏng nội dung đã biết, cộng 21 luật lệch mã, A82); chương trình kế thừa nguyên. Khái niệm lệch mã ("các bên có" so với "các bên") làm `dk` của hai luật không khớp ngay cả khi cùng nghĩa.
 - Khái niệm là chuỗi chữ không có đối số: chương trình không biểu diễn được "hợp đồng của A với B"; B1 phải chuyển tình huống thành cờ khái niệm. Giới hạn này đã nằm trong thiết kế 1.7.
 - Gate G5 chỉ thử cơ chế biên dịch, không thử nghĩa. Chưa có thước đo nghĩa cho 1.9 cho tới khi B1 đến B3 chạy trên gold.
+- **s(CASP) chậm trên chương trình đầy đủ:** 35 đến 50 giây mỗi truy vấn (nạp swipl 0,5 giây) với 531 luật và 906 mệnh đề `ap_dung`; một số truy vấn hết hạn 150 giây trong lần chạy 1 khi một tệp chứa 18 tình huống và một tình huống xung đột; lần chạy 2 tách cả hai nên chưa biết nguyên nhân. B2 không thể hỏi chương trình nguyên khối: phải cắt lát theo đơn vị liên quan (đầu vào cho thẻ B).
 - Điều kiện Z là một chuỗi chữ dài làm atom dài; atom bị cắt và băm khó đọc.
