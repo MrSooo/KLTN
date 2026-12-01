@@ -421,6 +421,66 @@ def commit_wave(registry, links):
         registry.setdefault(ma, set()).add(loai)
 
 
+# ---------------------------------------------------------------- lọc gộp (thẻ "bản sửa 1.7", chủ đề tài duyệt 01/12: phương án 3, lọc sau)
+# [THÊM 1] cụm chữ chức năng: phán đoán của agent từ chữ thừa của 48 dòng đã nhãn; KHÔNG lấy "điều kiện" (#21), "nơi" (#22), "tiến hành".
+CHUC_NANG = ("trường hợp", "thi hành", "đối với", "từ", "quyền", "khi", "có", "là", "do", "bị", "theo")
+KHONG_LOC_LOAI = "cum_khac"  # [THÊM 2] cum_khac chỉ dùng nhận diện ở bước hỏi đáp (A71/A80); chưa đo nên không lọc
+
+
+def ghep_chuc_nang(words):
+    """True nếu dãy từ `words` ghép trọn được bằng các cụm chức năng (dãy rỗng cũng ghép được)."""
+    if not words:
+        return True
+    return any(words[:len(c.split())] == c.split() and ghep_chuc_nang(words[len(c.split()):]) for c in CHUC_NANG)
+
+
+def nhom_hinh_chu(norm, dich):
+    """Nhóm hình chữ của một lần gộp (chữ chuẩn hoá của khoảng `norm` -> mã đích `dich`), theo RANH GIỚI TỪ [THÊM 3].
+    A: đích nằm trọn trong chữ dài hơn của khoảng; chữ thừa TRƯỚC đích và chữ thừa SAU đích mỗi phần tự ghép trọn bằng cụm chức năng
+       thì A_func, ngược lại A_nd (không ghép chung hai phần: 'đối' ở một bên và 'với' ở bên kia không thành 'đối với'). Đích xuất hiện nhiều lần thì lấy lần đầu.
+    B: khoảng nằm trọn trong đích dài hơn. C: còn lại."""
+    w, t = norm.split(), dich.split()
+    if len(w) > len(t):
+        for i in range(len(w) - len(t) + 1):
+            if w[i:i + len(t)] == t:
+                return "A_func" if ghep_chuc_nang(w[:i]) and ghep_chuc_nang(w[i + len(t):]) else "A_nd"
+    if len(t) > len(w):
+        for i in range(len(t) - len(w) + 1):
+            if t[i:i + len(w)] == w:
+                return "B"
+    return "C"
+
+
+def quyet_dinh_loc(norm, loai, dich):
+    """-> (giữ, nhóm). Giữ A_func và B; bác A_nd và C. `cum_khac` luôn giữ (nhóm None)."""
+    if loai == KHONG_LOC_LOAI:
+        return True, None
+    nhom = nhom_hinh_chu(norm, dich)
+    return nhom in ("A_func", "B"), nhom
+
+
+def loc_gop(out_links, span_of):
+    """Hậu kỳ sau mọi đợt: lần gộp LLM bị bác thì khái niệm là chữ chuẩn hoá của chính khoảng, cach = 'loc'. Không gọi LLM.
+    -> (links mới cùng thứ tự, Counter {(nhóm, 'giu'|'bac'): số lần gộp}). Cổng hình dạng ở cuối hàm."""
+    moi, dem = [], collections.Counter()
+    for r in out_links:
+        if r["cach"] == "llm":
+            sp = span_of[r["vi_tri"]]
+            giu, nhom = quyet_dinh_loc(sp.norm, sp.loai, r["khai_niem"])
+            dem[(nhom, "giu" if giu else "bac")] += 1
+            if not giu:
+                r = {"vi_tri": r["vi_tri"], "khai_niem": sp.norm, "cach": "loc"}
+        moi.append(r)
+    assert [r["vi_tri"] for r in moi] == [r["vi_tri"] for r in out_links], "lọc đổi tập hay thứ tự vi_tri"
+    for a, b in zip(out_links, moi):
+        if b["cach"] == "loc":
+            sp = span_of[b["vi_tri"]]
+            assert (a["cach"] == "llm" or a == b) and sp.loai != KHONG_LOC_LOAI and b["khai_niem"] == sp.norm, f"dòng loc sai: {b}"  # a == b: đã lọc từ trước
+        else:
+            assert a == b, f"lọc đổi dòng không bị bác: {a} -> {b}"
+    return moi, dem
+
+
 # ---------------------------------------------------------------- chạy
 def run(doc, mode, workers, max_waves=None, threshold=SPLIT_THRESHOLD, emb=None):
     check_prompt()
@@ -432,7 +492,7 @@ def run(doc, mode, workers, max_waves=None, threshold=SPLIT_THRESHOLD, emb=None)
     client = llm_client.Client(mode, log=llm_client.stderr_log)
     system = prompt_text()
     emb = emb or Embeddings()
-    registry, out_links, stats, rejected_all, tokens_all, stopped, merges, norm_of = {}, [], [], [], [], None, [], {}
+    registry, out_links, stats, rejected_all, tokens_all, stopped, merges, norm_of, span_of = {}, [], [], [], [], None, [], {}, {}
     for w in waves:
         snap = Snapshot(registry, emb)
         links, tasks = plan_wave(w["units"], snap)
@@ -443,6 +503,7 @@ def run(doc, mode, workers, max_waves=None, threshold=SPLIT_THRESHOLD, emb=None)
             break
         commit_wave(registry, links)
         norm_of.update({sp.vi_tri: sp.norm for _, _, spans in w["units"] for sp in spans})
+        span_of.update({sp.vi_tri: sp for _, _, spans in w["units"] for sp in spans})
         for row, text, spans in w["units"]:
             out_links += [{"vi_tri": sp.vi_tri, "khai_niem": links[sp.vi_tri][0], "cach": links[sp.vi_tri][1]} for sp in spans if sp.vi_tri in links]
         cnt = collections.Counter(v[1] for v in links.values())
@@ -460,15 +521,23 @@ def run(doc, mode, workers, max_waves=None, threshold=SPLIT_THRESHOLD, emb=None)
     if not stopped and not rejected_all:
         total = sum(len(u[2]) for w in waves for u in w["units"])
         assert len(out_links) == total, f"số liên kết {len(out_links)} khác số khoảng {total}"
-    by_norm = collections.defaultdict(set)
+    def tach(links):
+        by_norm = collections.defaultdict(set)
+        for r in links:
+            by_norm[norm_of[r["vi_tri"]]].add(r["khai_niem"])
+        return {n: c for n, c in by_norm.items() if len(c) > 1}
+    # lọc gộp (thẻ bản sửa 1.7): sau mọi đợt nên không đổi lời nhắc của đợt nào, replay vẫn trúng cache
+    truoc = {"cach": collections.Counter(r["cach"] for r in out_links), "khai_niem": len(registry), "tach": len(tach(out_links))}
+    out_links, loc_dem = loc_gop(out_links, span_of)
+    registry = {}  # dựng lại từ links đã lọc: mã của chữ bị bác là khái niệm riêng, mã đích chỉ còn những khoảng được giữ
     for r in out_links:
-        by_norm[norm_of[r["vi_tri"]]].add(r["khai_niem"])
-    split = {n: c for n, c in by_norm.items() if len(c) > 1}
-    write_outputs(doc, out_links, registry, stats, rejected_all, tokens_all, stopped, lech, rong, len(waves), merges, split, len(norm_of))
+        registry.setdefault(r["khai_niem"], set()).add(span_of[r["vi_tri"]].loai)
+    split = tach(out_links)
+    write_outputs(doc, out_links, registry, stats, rejected_all, tokens_all, stopped, lech, rong, len(waves), merges, split, len(norm_of), (truoc, loc_dem))
     return 1 if stopped else 0
 
 
-def write_outputs(doc, out_links, registry, stats, rejected, tokens, stopped, lech, rong, n_waves, merges=(), split=None, n_spans=None):
+def write_outputs(doc, out_links, registry, stats, rejected, tokens, stopped, lech, rong, n_waves, merges=(), split=None, n_spans=None, loc=None):
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     REPORT_DIR.mkdir(parents=True, exist_ok=True)
     with open(OUT_DIR / f"links_{doc}.jsonl", "w", encoding="utf-8", newline="\n") as f:
@@ -479,7 +548,14 @@ def write_outputs(doc, out_links, registry, stats, rejected, tokens, stopped, le
     once = collections.Counter(next(iter(sorted(registry[i]))) for i, n in uses.items() if n == 1)
     lines = [f"Bước 1.7 chọn khái niệm, {doc}, prompt {PROMPT_VERSION} (lệnh: python -X utf8 -I src/concept_selection.py chay)",
              f"Đợt đã xong: {len(stats)}/{n_waves}" + (f"; DỪNG: {stopped}" if stopped else ""),
-             f"Khoảng đã gắn: {len(out_links)}; theo cách: {dict(cach)}",
+             f"Khoảng đã gắn: {len(out_links)}; theo cách: {dict(cach)}"]
+    if loc:
+        truoc, dem = loc
+        giu, bac = sum(v for (n, k), v in dem.items() if k == "giu"), sum(v for (n, k), v in dem.items() if k == "bac")
+        lines.append(f"Lọc gộp (thẻ bản sửa 1.7): {giu + bac} lần gộp LLM, giữ {giu}, bác {bac} (cach trước lọc: {dict(truoc['cach'])}); "
+                     f"khái niệm {truoc['khai_niem']} -> {len(registry)}; chữ bị gắn hơn một khái niệm {truoc['tach']} -> {len(split or {})}")
+        lines.append("  theo nhóm hình chữ: " + ", ".join(f"{n or 'cum_khac (không lọc)'} {k}={v}" for (n, k), v in sorted(dem.items(), key=lambda x: (str(x[0][0]), x[0][1]))))
+    lines += [
              f"Bộ khái niệm: {len(registry)}; dùng đúng một lần: {sum(once.values())} (theo loại: {dict(once)})",
              f"Lời gọi LLM: {sum(s['loi_goi'] for s in stats)}; bị từ chối: {len(rejected)}",
              f"Khoảng đã vào đợt: {n_spans}; chưa gắn (lời gọi bị từ chối): {n_spans - len(out_links)}",
@@ -496,7 +572,8 @@ def write_outputs(doc, out_links, registry, stats, rejected, tokens, stopped, le
               "  dạng: -> <đích>  <= [loại] <chữ> (xN khoảng) TF-IDF/embedding/nguồn"]
     for t, _ in sorted(tg.items(), key=lambda x: (-x[1], x[0])):
         lines.append(f"-> {t}  ({tg[t]} cụm)")
-        lines += [f"     <= [{m[1]}] {m[0]} (x{m[3]}) {m[4]:.2f}/{'-' if m[5] is None else f'{m[5]:.2f}'}/{m[6]}" for m in sorted(merges, key=lambda m: m[0]) if m[2] == t]
+        lines += [f"     <= [{m[1]}] {m[0]} (x{m[3]}) {m[4]:.2f}/{'-' if m[5] is None else f'{m[5]:.2f}'}/{m[6]}" + ("" if quyet_dinh_loc(m[0], m[1], m[2])[0] else "  [BÁC bởi lọc]")
+                  for m in sorted(merges, key=lambda m: m[0]) if m[2] == t]
     (REPORT_DIR / f"concept_selection_report_{doc}.txt").write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
     print("\n".join(lines[:10]))
 

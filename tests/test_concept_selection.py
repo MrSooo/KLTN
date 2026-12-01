@@ -241,5 +241,53 @@ def test_embeddings_cache_roundtrip_fetches_only_missing():
         assert abs(sum(x * x for x in u) - 1.0) < 1e-9 and e2.unit("chưa có") is None
 
 
+def test_nhom_hinh_chu_on_cases_from_labeled_rows():
+    f = cs.nhom_hinh_chu
+    assert f("bị quấy rối tình dục tại nơi làm việc", "quấy rối tình dục tại nơi làm việc") == "A_func"  # #07 chữ thừa "bị"
+    assert f("quyền đơn phương chấm dứt hợp đồng lao động", "đơn phương chấm dứt hợp đồng lao động") == "A_func"  # #05 "quyền" do mẫu Q1 mang
+    assert f("đối với hợp đồng lao động không xác định thời hạn", "hợp đồng lao động không xác định thời hạn") == "A_func"  # cụm hai từ "đối với"
+    assert f("tổ chức đình công", "đình công") == "A_nd"  # #02 "tổ chức" là chữ có nội dung
+    assert f("người lao động việt nam", "người lao động") == "A_nd"  # #16 hẹp hơn
+    assert f("báo trước", "cần báo trước") == "B" and f("người", "người lao động") == "B"
+    assert f("các bên", "hai bên") == "C" and f("trả đủ tiền lương", "người sử dụng lao động trả lương") == "C"
+    # hai phần chữ thừa mỗi phần tự ghép: "đối" ở một bên và "với" ở bên kia không thành "đối với"
+    assert f("đối a với", "a") == "A_nd" and f("đối với a theo", "a") == "A_func"
+    # theo RANH GIỚI TỪ, không phải chuỗi con: "lao độn" là chuỗi con của "lao động" nhưng không nằm trọn theo từ; hai chữ bằng nhau không là A hay B
+    assert f("lao độn", "lao động") == "C" and f("a b", "a b") == "C" and f("động", "người lao động") == "B"
+
+
+def test_quyet_dinh_loc_keeps_a_func_and_b_drops_a_nd_and_c_and_never_touches_cum_khac():
+    q = cs.quyet_dinh_loc
+    assert q("khi đình công", "hanh_vi", "đình công") == (True, "A_func")
+    assert q("tổ chức đình công", "hanh_vi", "đình công") == (False, "A_nd")
+    assert q("báo trước", "hanh_vi", "cần báo trước") == (True, "B")
+    assert q("các bên", "chu_the", "hai bên") == (False, "C")
+    assert q("tổ chức đình công", "cum_khac", "đình công") == (True, None)  # [THÊM 2]
+
+
+def test_loc_gop_only_rewrites_rejected_llm_rows_and_is_idempotent():
+    sp = {"D.1#0.A.0": cs.Span("D.1#0.A.0", "chu_the", "x", "người lao động"),
+          "D.1#0.X.0": cs.Span("D.1#0.X.0", "hanh_vi", "x", "tổ chức đình công"),
+          "D.1#0.X.1": cs.Span("D.1#0.X.1", "hanh_vi", "x", "khi đình công"),
+          "D.1#0.Z.0": cs.Span("D.1#0.Z.0", "dieu_kien", "x", "trong trường hợp"),
+          "D.1#1.khoang.0": cs.Span("D.1#1.khoang.0", "cum_khac", "x", "tổ chức đình công"),
+          "D.1#0.Y.0": cs.Span("D.1#0.Y.0", "hanh_vi", "x", "các bên")}
+    out = [{"vi_tri": "D.1#0.A.0", "khai_niem": "người lao động", "cach": "exact"},
+           {"vi_tri": "D.1#0.X.0", "khai_niem": "đình công", "cach": "llm"},  # A_nd: bác
+           {"vi_tri": "D.1#0.X.1", "khai_niem": "đình công", "cach": "llm"},  # A_func: giữ
+           {"vi_tri": "D.1#0.Z.0", "khai_niem": "trong trường hợp", "cach": "moi"},
+           {"vi_tri": "D.1#1.khoang.0", "khai_niem": "đình công", "cach": "llm"},  # cum_khac: không động tới
+           {"vi_tri": "D.1#0.Y.0", "khai_niem": "hai bên", "cach": "llm"}]  # C: bác
+    new, dem = cs.loc_gop(out, sp)
+    assert [r["vi_tri"] for r in new] == [r["vi_tri"] for r in out]
+    assert new[1] == {"vi_tri": "D.1#0.X.0", "khai_niem": "tổ chức đình công", "cach": "loc"}
+    assert new[5] == {"vi_tri": "D.1#0.Y.0", "khai_niem": "các bên", "cach": "loc"}
+    assert new[0] == out[0] and new[2] == out[2] and new[3] == out[3] and new[4] == out[4]  # exact, llm giữ, moi, cum_khac không đổi
+    assert dem == {("A_nd", "bac"): 1, ("A_func", "giu"): 1, (None, "giu"): 1, ("C", "bac"): 1}
+    assert not any(r["cach"] == "loc" and sp[r["vi_tri"]].loai == "cum_khac" for r in new)
+    new2, dem2 = cs.loc_gop(new, sp)  # chạy lần hai: dòng loc không còn là llm nên không đổi thêm
+    assert new2 == new and sum(dem2.values()) == 2  # chỉ còn hai dòng llm (một giữ, một cum_khac)
+
+
 if __name__ == "__main__":
     _harness.run(globals())

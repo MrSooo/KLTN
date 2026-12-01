@@ -8,7 +8,7 @@ dựng lại bằng runbook 1.6 rồi `concept_selection.py chay --llm replay`, 
 
 Mục đích (ghi trước khi chạy): (1) cho chủ đề tài thấy 1.7 nối được bao nhiêu khái niệm xuyên Điều so với chỉ khớp nguyên chữ, theo từng loại ô;
 (2) rút số lần gộp của LLM cần người đọc xuống vài chục dòng, lấy mẫu có phân tầng (hạt cố định) để ước tỉ lệ gộp đúng. Máy chỉ ĐẾM và phân nhóm theo
-hình chữ; đúng hay sai theo nghĩa luật là việc của chủ đề tài (A65). Không có ngưỡng "đạt". Danh sách chữ chức năng FUNC là agent chọn tay [THÊM].
+hình chữ; đúng hay sai theo nghĩa luật là việc của chủ đề tài (A65). Không có ngưỡng "đạt". Luật phân nhóm hình chữ và danh sách chữ chức năng: concept_selection.nhom_hinh_chu / CHUC_NANG (agent chọn tay, [THÊM]).
 Ngoại lệ so với mô tả "khoảng" ở thẻ 1.7: quần thể đọc là cặp (chữ chuẩn hoá của khoảng, mã đích, loại ô) khác nhau, bỏ `cum_khac` (không dựng luật:
 A71/A80 giữ nó cho nhận diện ở bước hỏi đáp) và bỏ đích thuần số hay đích một chữ mà khoảng dài hơn."""
 import collections
@@ -25,8 +25,9 @@ DEFAULT_DOC = "BLLD_45-2019"
 REPORT_DIR = ROOT / "docs" / "run_reports" / "concept_selection"
 SEED = 20261201
 PER_STRATUM = 6
-# [THÊM] chữ chức năng: phần chữ thừa của khoảng toàn chữ trong danh sách này thì xếp A_func, còn lại A_nd.
-FUNC = set("quyền trường hợp từ khi có là tiến hành tổ chức theo do đối với bị của và hoặc các những việc để cho mà tại trong vì lý do thực hiện được phải không sử dụng ngày".split())
+# Luật phân nhóm hình chữ (A_func, A_nd, B, C) và danh sách chữ chức năng nằm ở MỘT chỗ: concept_selection.nhom_hinh_chu / CHUC_NANG
+# (thẻ bản sửa 1.7, 01/12). Danh sách FUNC cũ của script này (có "tổ chức", "tiến hành", "thực hiện", "sử dụng") đã bỏ; bảng mẫu 48 dòng đã
+# chốt nhãn dựng bằng FUNC cũ và `cham` đọc nhóm từ tiêu đề file nên không đổi. KHÔNG chạy lại `mau`. Sau lọc: mục 1 của `do` (khái niệm xuyên Điều) có nghĩa trên links đã lọc; `mau` và mục 2 của `do` (lỗi máy thấy được, nhóm theo lần gộp LLM) chỉ còn đếm phần gộp được GIỮ.
 NOTE = {"A_func": "khoảng = đích + chữ chức năng", "A_nd": "khoảng = đích + chữ có nội dung",
         "B": "khoảng nằm trong đích dài hơn", "C": "khác chữ, không bao nhau"}
 KHONG_DUNG_LUAT = "cum_khac"
@@ -74,6 +75,7 @@ def cross(g):
 def phan_nhom(links, spans):
     """Nhóm hình chữ của từng lần gộp LLM. A: mã đích nằm trọn (theo ranh giới từ) trong chữ dài hơn của khoảng; B: khoảng nằm trọn trong đích; C: còn lại.
     Hậu tố K: loại ô của khoảng khác loại của các khoảng đã sinh ra mã đích."""
+    import concept_selection as cs
     origin = collections.defaultdict(set)
     for vt, r in links.items():
         if r["cach"] != "llm":
@@ -83,14 +85,7 @@ def phan_nhom(links, spans):
         if r["cach"] != "llm":
             continue
         s, tg = spans[vt], r["khai_niem"]
-        p, t = " " + s.norm + " ", " " + tg + " "
-        if t in p and len(s.norm.split()) > len(tg.split()):
-            rest = p.replace(t, " ~ ", 1).replace("~", " ").split()
-            k = "A_func" if all(w in FUNC for w in rest) else "A_nd"
-        elif p in t and len(tg.split()) > len(s.norm.split()):
-            k = "B"
-        else:
-            k = "C"
+        k = cs.nhom_hinh_chu(s.norm, tg)
         if s.loai not in origin.get(tg, {s.loai}):
             k += "K"
         out[vt] = k
@@ -271,6 +266,19 @@ def cmd_cham(path):
     cs("ép 0 A_nd và mọi ca khác loại", lambda k: not k.startswith("A_nd") and not k.endswith("K"))
     cs("chỉ khớp nguyên chữ (bỏ mọi gộp LLM)", lambda k: False)
     print("\nGộp sai hẹp->rộng gây kết luận sai trong s(CASP); bỏ một gộp chỉ để lại phân mảnh. Hệ số đánh đổi do chủ đề tài đặt.")
+    # đối chiếu bộ lọc của 1.7 (concept_selection.quyet_dinh_loc) với từng dòng đã nhãn; KHÔNG phải kiểm độc lập (danh sách chữ chức năng chọn sau khi thấy các dòng này)
+    import concept_selection as cs
+    kq, lech = collections.Counter(), []
+    for l in open(path, encoding="utf-8"):
+        m = re.match(r"\|\s*(\d+)\s*\|\s*([ĐS])\s*\|\s*(\S+)\s*\|\s*(.*?)\s*\|\s*\*\*(.*?)\*\*\s*\|", l)
+        if m:
+            giu = cs.quyet_dinh_loc(m.group(4), "x", m.group(5))[0]
+            kq[(m.group(2), giu)] += 1
+            if (m.group(2) == "Đ") != giu:
+                lech.append(f"#{m.group(1)} {m.group(2)} {'giữ' if giu else 'bác'}")
+    if kq:
+        print(f"\nBộ lọc 1.7 trên {sum(kq.values())} dòng đã nhãn: giữ Đ {kq[('Đ', True)]}, bác S {kq[('S', False)]}, mất Đ (bác) {kq[('Đ', False)]}, lọt S (giữ) {kq[('S', True)]}"
+              + (f"; lệch: {', '.join(lech)}" if lech else ""))
 
 
 def main(argv=None):
