@@ -1,0 +1,31 @@
+Bước 1.8 lắp luật lệ, BLLD_45-2019 (lệnh: python -X utf8 -I src/rule_assembly.py chay); thẻ docs/design/rule_assembly.md, A81
+Mục trong đơn vị ok: 1070; ra luật: 543; bỏ vì câu dẫn (có con thay): 20; cô lập: 36; không lắp (khac, khong_quy_tac): 471
+Đơn vị không vào lắp: 1.6 không ok 66, mục và chữ lệch 0 (ghi trong isolated, muc = null)
+Luật: 572; theo loại: {'cam': 73, 'dinh_nghia': 41, 'duoc': 154, 'khoang': 3, 'khong_phai': 12, 'muc': 43, 'phai': 207, 'trang_thai': 39}
+Mục lắp được (trừ khac, khong_quy_tac): 599; mục cô lập (không tính đơn vị): 36 = 6.0%
+Không lắp theo mẫu: {'khac': 361, 'khong_quy_tac': 110}
+
+LÝ DO CÔ LẬP: ghi nhận (lý do đầu theo thứ tự cố định: thiếu khái niệm/số -> cực tính -> ô nhiều khoảng -> bỏ câu dẫn mà con đều bị cô lập)
+  {'cuc_tinh': 18, 'nhieu_o_nhieu_khoang': 4, 'thieu_khai_niem': 3, 'z_e_nhieu_khoang': 11}
+LÝ DO CÔ LẬP: mục chạm lý do đó (kể cả khi đã ghi nhận lý do trước, nên không cộng được)
+  {'cuc_tinh': 18, 'nhieu_o_nhieu_khoang': 4, 'thieu_khai_niem': 3, 'z_e_nhieu_khoang': 12}
+
+SỐ ĐO THÔ khớp số chạy khô trong thẻ (đếm trước (d), trước thứ tự lý do)
+  mục có ô nhiều khoảng: 47 (mục có >= 2 ô nhiều khoảng: 4); ô Z/E/ô khác không tách được nhiều khoảng: 15; theo ô: {'Q1.A': 2, 'Q1.X': 13, 'Q1.Z': 10, 'Q10.D': 1, 'Q10.E': 2, 'Q11.Z': 1, 'Q2.A': 6, 'Q2.Y': 11, 'Q2.Z': 2, 'Q4.A': 1, 'Q4.Y': 1, 'Q5.X': 1}
+  khoảng phủ định ở đầu (Q5 X, Q4 Y, Q2 Y): 18
+  ô trộn khoảng chép từ câu dẫn với khoảng riêng (d): 2
+  khoảng dùng mã của câu dẫn khác mã của chính con ([THÊM 3]): 2
+CÂU DẪN
+  câu dẫn ok 83; có mục lắp được riêng 28; nhóm (câu dẫn, mẫu) có con cùng mẫu 21 thuộc 20 câu dẫn
+  mục câu dẫn trong các nhóm đó: không Z 8, Z chỉ trỏ 7, Z còn lại (thành Z_cau_dan nếu mục không bị cô lập) 6
+  nhóm có đầu luật khác mã giữa các con: trước 6 -> sau (d) và [THÊM 3] 5
+  luật có Z_cau_dan: 4 (con đã chép đúng Z của câu dẫn vào ô Z của mình nên không thêm: 3); luật có Z chỉ trỏ (cờ): 7
+  CÂU DẪN BỊ CÔ LẬP MÀ CON VẪN RA LUẬT (Z câu dẫn không được kế thừa, các con có thể quá rộng): 0; trong đó câu dẫn có Z không chỉ trỏ: 0
+  (chỉ kế thừa một tầng: câu dẫn lồng trong câu dẫn không chuyển Z lên các cháu)
+KHÁC
+  luật trùng hoàn toàn TRONG CÙNG đơn vị bị gộp: 1; trùng xuyên đơn vị (giữ cả hai, hai trích dẫn): 5
+NỐI XUYÊN ĐIỀU: khái niệm xuất hiện ở bao nhiêu Điều trong toàn bộ links (kể cả khac). Chỉ đo việc luật KHÔNG nối được sang luật ở Điều khác (không luật nào ở Điều khác kết luận hay dùng chung khái niệm đó);
+  cận trên chứ không là tỉ lệ lỗi (có việc luật chỉ riêng một Điều); không nói luật có chạm dữ kiện câu hỏi hay không (B1 chọn trong mọi khái niệm của bộ)
+  luật có hành vi (X/Y/S) mà khái niệm chỉ ở MỘT Điều: 409 trên 531
+  luật có chủ thể (A) mà khái niệm chỉ ở MỘT Điều: 85 trên 406
+  luật có Z mà mọi mã Z chỉ ở MỘT Điều: 221 trên 268
