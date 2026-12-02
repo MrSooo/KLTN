@@ -258,9 +258,9 @@ def build_b1a_user(row, kb, poolA, poolX, emb=None, poolM=None):
     common = [a for a, _ in sorted(freq.items(), key=lambda kv: (-kv[1], kv[0])) if a in poolA][:N_A_PHO_BIEN]
     ca = retrieve(kb, poolA, q, K_A - N_A_PHO_BIEN, emb)
     ca += [a for a in common if a not in ca]
-    cx = retrieve(kb, poolX, q, K_X, emb)
+    cx = retrieve(kb, poolX, row["menh_de"], K_X, emb)  # A99 R2.3: X lấy theo MỆNH ĐỀ cần kiểm (tình huống kể chuyện làm loãng); A vẫn theo tình huống + mệnh đề
     if poolM and has_number(row["menh_de"]):  # câu về số: thêm đại lượng gần nhất của `muc` (cùng danh sách ung_vien_X, chữ lời nhắc không đổi)
-        cx += [a for a in retrieve(kb, poolM, q, K_XM, emb) if a not in cx]
+        cx += [a for a in retrieve(kb, poolM, row["menh_de"], K_XM, emb) if a not in cx]
     amap = {f"A{i + 1}": a for i, a in enumerate(ca)}
     xmap = {f"X{i + 1}": a for i, a in enumerate(cx)}
     user = {"tinh_huong": row["tinh_huong"], "menh_de": row["menh_de"],

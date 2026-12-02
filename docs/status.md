@@ -1,6 +1,46 @@
 # Trạng thái dự án
 
-Cập nhật lần cuối: 02/12/2026. Nhánh làm việc: `v4_final` (đã gộp bản sửa parse A68 và gỡ chuỗi cũ A69; trạng thái trước khi gỡ: tag `chuoi-cu-truoc-khi-go`).
+Cập nhật lần cuối: 03/12/2026 (hai vòng sửa trên dev, A99). Nhánh làm việc: `v4_final` (đã gộp bản sửa parse A68 và gỡ chuỗi cũ A69; trạng thái trước khi gỡ: tag `chuoi-cu-truoc-khi-go`).
+
+## 0000. TRẠNG THÁI 03/12 (hai vòng sửa trên dev, A99): báo cáo cuối đêm, đọc mục này trước
+Advisor: đã soát bản cuối; đổi vì soát: thêm nhiễu do chạy lại 1.7, sửa hai khẳng định quá mức (byte, hỏi lại), thêm số P4 của bản cuối và dòng dev/test, đưa báo cáo vào status.md để push.
+
+**Kết quả trên dev (110 câu, một lần chạy mỗi mốc, nhiễu cỡ ±2 câu; TEST CHƯA CHẠY)**
+
+| Mốc | Đúng có căn cứ (số chính) | Đúng nhãn nghiêm | Trả lời | P4 tắt: có căn cứ / nghiêm |
+|---|---|---|---|---|
+| Nền (3 lần, A94) | 9 (8,2%) | 12 | 33 | không có |
+| Vòng 1, giữa chừng (mục 1,2,6,7 + P4) | 11 | 16 | 39 | 10 / 11 |
+| **Kết quả lần 1** (vòng 1 đủ) | **12 (10,9%)** | 17 | 41 | 10 / 11 |
+| Vòng 2: K_X 30 (hoàn) | 11 | 16 | 37 | 10 / 11 |
+| Vòng 2: thêm X theo chủ thể (hoàn) | 12 | 17 | 40 | 10 / 11 |
+| **Vòng 2 cuối** (X truy theo mệnh đề, giữ) | **12 (10,9%)** | 18 | 38 | 11 / 14 |
+
+Đọc thẳng: 9 → 12 là cải thiện nhỏ, ở rìa nhiễu. Khi tắt P4 (hoàn tất phủ định) thì 9 → 10 → 10: các sửa KB chưa phân biệt được với nhiễu. Vòng 2 không đem lại gì phân biệt được.
+
+**Lỗi theo bước (bước, vì sao, ví dụ thật; luật công khai)**
+- **1.6, ranh giới cụm so sánh:** LLM chọn khoảng lệch 1 chữ nên cổng từ chối cả đơn vị. Ví dụ D101.K2: cụm "đa không quá" thay vì "tối đa không quá". Sửa: mở rộng khi chỉ có đúng một cách ra chữ trong từ điển. Phục hồi 2 đơn vị.
+- **1.6, Q4 hết ô Z:** cụm "trừ trường hợp quy định tại…" đã là cạnh ngoại lệ 1.5 nên ô Z hết chữ, cả đơn vị bị cô lập. Ví dụ D18.K1, D107.K2.c. Sửa: bỏ riêng mục đó, giữ mục anh em. Phục hồi 11 đơn vị. Cả hai sửa chạy lại cổng trên 954 trace: 888 đơn vị ok cũ giữ nguyên `muc` và `chu_o`.
+- **1.7, gộp đổi số điều dẫn chiếu:** D192.K2.a#0 "điều 193" bị gộp thành khái niệm "điều 189". Sửa: bác lần gộp lệch dãy chữ số (22 lần).
+- **1.8, đơn vị mang cả con số:** D102.K3 `don_vi` = "30%" cạnh N = 30. Sửa: "%" (3 luật).
+- **1.9, điều kiện ngoại lệ không có đích:** D137.K1.b "trừ trường hợp được người lao động đồng ý" không chặn được lệnh cấm. Sửa: `not dk(…)` cho 11 cạnh (8 điều kiện + 3 danh từ).
+- **B2, thế giới đóng thiếu phía phủ định (P4):** điều kiện không được nêu thì "chưa đủ căn cứ" gần như luôn sai. Sửa: coi quy tắc điều kiện là "khi và chỉ khi". **Cái giá thật: P4 trả lời 10–15 câu mỗi lần, khoảng 40% đúng nhãn (lần 1: 6/15; vòng 2 cuối: 4/10), thấp hơn tỉ lệ nhãn "sai" của dev (54%).** Phần tăng "có căn cứ" chỉ +2.
+- **B1, lấy ứng viên (điểm nghẽn thật, phễu cơ giới):** 85 câu có căn cứ gold nằm trong KB: 21 câu ứng viên không chứa atom nào của đơn vị gold, 13 có mà B1a không chọn, 15–17 A đúng nhưng X sai, 16–21 tới đúng đơn vị gold. Chỉ 6 câu dev có đơn vị gold không có mệnh đề trong KB. Vòng 2 thử 3 cách lấy ứng viên: không cải thiện phân biệt được.
+
+**Dev và test (số tổng, đọc theo A98):** 0 nhóm chung, 0 cặp trùng gần giống; test nhiều câu "một bước" hơn (41 so 20), ít câu "nhiều bước" hơn (29 so 40), nên điểm test có thể khác dev.
+
+**KB không dùng dev:** 1.6 ok 888 → 901, từ chối 66 → 53; 1.8 luật 572 → 591; 1.9 thêm 11 cạnh ngoại lệ; băm pl `d6a20ca3853940c3`.
+
+**Đã bỏ theo ngưỡng ghi trước:**
+- Sửa mẫu `khac`/`khong_quy_tac` (44% mục): mẫu 20 mục, chỉ 3/20 vừa mẫu có sẵn, ngưỡng 8/20; còn lại là chính sách, liệt kê, thẩm quyền: không có mẫu.
+- Hỏi lại có phản hồi cho 53 đơn vị còn từ chối: 18 qua cổng; tôi đọc 6 ca đầu, ít nhất 3 sai nghĩa (D109.K1: Q11 có X "ít nhất" và cụm "ít nhất"; D126.K1: Q10 có E rời rạc). Gỡ mã.
+- Điều kiện nhúng (~8 luật): chưa có cơ chế không đụng prompt.
+
+**Điều tôi không chắc:** 1.7 được chạy lại thật (742 lượt gọi, khoảng 490 mục cache mới, lần gộp LLM 471 → 498, khái niệm 1600 → 1639), nên KB lần 1 khác nền ở nhiều phép gán khái niệm ngoài các sửa đã liệt kê: 9 → 10 khi tắt P4 không quy được cho từng sửa; mọi con số là một lần chạy (bỏ ba lần theo ý bro); điểm dev ước lượng quá cao vì đã chọn sửa theo chẩn đoán dev; nhãn đúng/sai theo luật của gold tôi không kiểm; dev và test cùng phân bố thô (số tổng).
+**Điều tôi không đồng ý:** gom hơn 8 sửa vào vòng 1 trái luật 2.2 (mỗi lần một thứ); đã giảm bằng commit riêng và ba lần đo.
+**Phản biện:** thay đổi lấy ứng viên R2.3 chưa có test đơn vị riêng; 12/110 chưa phải mức "tự tin đi test"; phễu chỉ ra bước tiếp phải là đổi cách lấy ứng viên B1 hoặc chữ lời nhắc B1a (việc của bro, 8.3 cấm dùng điểm để sửa chữ prompt). Mã đã push theo từng bước; không commit gold, không khoá.
+
+**Test chưa chạy.** Chi tiết: docs/decisions.md A98, A99; docs/status.md mục 0000.
 
 ## 000. HƯỚNG MỚI (29-30/11): đọc mục này trước, các mục cũ bên dưới chỉ là lịch sử
 - **Luật làm việc:** `.claude/CLAUDE.md` trỏ tới `.claude/AGENT_RULES.md`, `.claude/PIPELINE_REVIEW.md`, `.claude/QUY_UOC.md` (bảng mẫu câu, v1 đóng băng), `.claude/SO_LOI.md` (sổ lỗi). Sổ quyết định duy nhất: `docs/decisions.md` (Phần 0 là quyết định hiện hành; A65-A68 là các quyết định của hướng mới). `.claude/QUYET_DINH.md` nếu còn trên máy thì là bản trùng của Phần 0, xoá được. `CLAUDE.local.md` không nằm trong git: chép tay sang máy mới nếu cần.

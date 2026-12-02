@@ -197,6 +197,10 @@ def score_run(pred_path, gold, kb):
                 lab = "khong_tra_loi"
         mapped = MAP.get(lab)  # None nếu chưa trả lời
         res["sys"][mid] = mapped
+        if mapped is not None and ly == "hoan_tat":  # P4 (A99): câu được trả lời nhờ hoàn tất phủ định
+            res["hoan_tat"] = res.get("hoan_tat", [0, 0])
+            res["hoan_tat"][0] += 1
+            res["hoan_tat"][1] += mapped != g["_nhan"]
         if mapped is None:
             res["ly_do"][ly] += 1
         elif mapped != g["_nhan"] and not g["_cc"]:
@@ -264,6 +268,8 @@ def report_run(res, gold, head):
           ("F0_b1_khong_ra", "F1_ung_vien_thieu", "F2_b1a_khong_chon", "F3a_A_va_X_thuoc_gold_khac_dau", "F3b_chi_X_thuoc_gold", "F3c_chi_A_thuoc_gold", "F3d_chi_atom_o_than_gold", "F4_toi_don_vi_gold")))
     f4 = [m for m, f in res.get("fun_of", {}).items() if f == "F4_toi_don_vi_gold"]
     print(f"    trong F4 ({len(f4)} câu): chưa trả lời {sum(res['sys'][m] is None for m in f4)}, trả lời đúng nhãn {sum(res['sys'][m] is not None and res['sys'][m] == gold[m]['_nhan'] for m in f4)}, trả lời sai nhãn {sum(res['sys'][m] is not None and res['sys'][m] != gold[m]['_nhan'] for m in f4)}")
+    ht = res.get("hoan_tat", [0, 0])
+    print(f"(8) trả lời nhờ hoàn tất phủ định (P4): {ht[0]} câu, sai nhãn {ht[1]}")
     print(f"    giai đoạn đo bằng máy (không đọc nghĩa): S0 căn cứ rỗng {s['S0_can_cu_rong']}; S1a căn cứ có nhưng KB không có mệnh đề ở đơn vị đó (hay tổ tiên/con) {s['S1a_kb_khong_co_menh_de']}; còn lại {s['con_lai']}")
 
 
