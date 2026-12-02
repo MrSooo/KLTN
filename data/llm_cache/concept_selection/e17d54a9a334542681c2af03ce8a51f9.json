@@ -1,0 +1,36 @@
+{
+ "task": "concept_selection",
+ "prompt_version": "chon-khai-niem-2",
+ "role": "api",
+ "requested_model": "deepseek-v4.1-flash",
+ "created": "2026-12-02T18:16:42+00:00",
+ "system": "Bạn gắn các cụm chữ của một đơn vị luật tiếng Việt vào khái niệm đã có.\n\nĐầu vào gồm chữ của đơn vị rồi một danh sách CỤM, mỗi cụm có các ỨNG VIÊN đánh số từ 1.\nVới mỗi cụm, chọn số thứ tự của ứng viên mang ĐÚNG NGHĨA với cụm trong đơn vị này, hoặc 0 nếu không ứng viên nào đúng nghĩa.\nĐÚNG NGHĨA là cụm và ứng viên cùng chỉ MỘT thứ, thay chỗ cho nhau mà câu luật không đổi nghĩa. Ứng viên rộng hơn, hẹp hơn, chỉ là một phần, hoặc chỉ có liên quan thì chọn 0.\nVí dụ chọn 0: cụm \"có mặt tại nơi làm việc\", ứng viên \"làm việc\" (hẹp hơn). Cụm \"năng suất lao động\", ứng viên \"nâng cao năng suất lao động\" (một bên là đại lượng, một bên là hành động).\nVí dụ chọn: cụm \"người lao động\", ứng viên \"người lao động là\" (cùng một thứ).\nChỉ dựa vào chữ được đưa. Cùng chữ nhưng khác nghĩa thì chọn 0. Đừng chọn ứng viên chỉ vì chung vài chữ.\n\nĐầu ra: chỉ một đối tượng JSON, không chữ nào khác: {\"chon\":[<số cho cụm 1>, <số cho cụm 2>, ...]}\nSố phần tử đúng bằng số cụm.\n",
+ "user": "[don_vi] Nội dung của hợp đồng lao động không đúng với nội dung của giấy phép lao động đã được cấp.\n[cum 1, trang_thai] hết hiệu\n  1. hết hiệu lực\n  2. vô hiệu\n  3. nếu hết thời hiệu hoặc còn thời hiệu nhưng không đủ 60 ngày\n  4. có hiệu lực\n  5. không\n  6. trước ít\n  7. thưởng\n  8. không tính\n[cum 2, dieu_kien] Nội dung của hợp đồng lao động không đúng với nội dung của giấy phép lao động đã được cấp\n  1. nội dung của hợp đồng lao động\n  2. không thỏa thuận trong hợp đồng lao động đã giao kết\n  3. nếu nội dung nội quy lao động có quy định trái với pháp luật\n  4. trở thành hợp đồng lao động không xác định\n  5. hợp đồng cho thuê lại lao động không được có những thỏa thuận về\n  6. không được quy định trong nội quy lao động\n  7. bảo đảm đưa người lao động có trình độ phù hợp với những yêu cầu của bên thuê lại lao động và nội dung của hợp đồng lao động đã ký với người lao động\n  8. sử dụng người lao động thuê lại được cung cấp bởi doanh nghiệp không có giấy phép hoạt động cho thuê lại lao động\n  9. nội dung\n  10. giấy phép lao động\n",
+ "model": "deepseek-v4.1-flash",
+ "request_id": "req_6558ed40ea7242b58e911ecc",
+ "output": {
+  "chon": [
+   0,
+   0
+  ]
+ },
+ "usage": {
+  "input_tokens": 688,
+  "output_tokens": 9,
+  "cost_vnd": 154.6
+ },
+ "boc_rao": false,
+ "khoi_phan_hoi": {
+  "khoi": [
+   {
+    "type": "text",
+    "ky_tu": 14
+   }
+  ],
+  "usage_khac": {
+   "cache_creation_input_tokens": 512,
+   "cache_read_input_tokens": 256
+  }
+ },
+ "temperature": 0
+}

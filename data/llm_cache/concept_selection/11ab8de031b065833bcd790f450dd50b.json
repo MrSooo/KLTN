@@ -1,0 +1,36 @@
+{
+ "task": "concept_selection",
+ "prompt_version": "chon-khai-niem-2",
+ "role": "api",
+ "requested_model": "deepseek-v4.1-flash",
+ "created": "2026-12-02T18:10:33+00:00",
+ "system": "Bạn gắn các cụm chữ của một đơn vị luật tiếng Việt vào khái niệm đã có.\n\nĐầu vào gồm chữ của đơn vị rồi một danh sách CỤM, mỗi cụm có các ỨNG VIÊN đánh số từ 1.\nVới mỗi cụm, chọn số thứ tự của ứng viên mang ĐÚNG NGHĨA với cụm trong đơn vị này, hoặc 0 nếu không ứng viên nào đúng nghĩa.\nĐÚNG NGHĨA là cụm và ứng viên cùng chỉ MỘT thứ, thay chỗ cho nhau mà câu luật không đổi nghĩa. Ứng viên rộng hơn, hẹp hơn, chỉ là một phần, hoặc chỉ có liên quan thì chọn 0.\nVí dụ chọn 0: cụm \"có mặt tại nơi làm việc\", ứng viên \"làm việc\" (hẹp hơn). Cụm \"năng suất lao động\", ứng viên \"nâng cao năng suất lao động\" (một bên là đại lượng, một bên là hành động).\nVí dụ chọn: cụm \"người lao động\", ứng viên \"người lao động là\" (cùng một thứ).\nChỉ dựa vào chữ được đưa. Cùng chữ nhưng khác nghĩa thì chọn 0. Đừng chọn ứng viên chỉ vì chung vài chữ.\n\nĐầu ra: chỉ một đối tượng JSON, không chữ nào khác: {\"chon\":[<số cho cụm 1>, <số cho cụm 2>, ...]}\nSố phần tử đúng bằng số cụm.\n",
+ "user": "[don_vi] Mỗi bên đều có quyền hủy bỏ việc đơn phương chấm dứt hợp đồng lao động trước khi hết thời hạn báo trước nhưng phải thông báo bằng văn bản và phải được bên kia đồng ý.\n[cum 1, hanh_vi] có quyền hủy bỏ việc đơn phương chấm dứt hợp đồng lao động\n  1. quyền hủy bỏ hợp đồng thử việc\n  2. đơn phương chấm dứt hợp đồng lao động\n  3. ủy quyền lại cho người khác giao kết hợp đồng lao động\n  4. người được ủy quyền giao kết hợp đồng lao động\n  5. trở thành hợp đồng lao động không xác định\n  6. có thể ủy quyền cho một người lao động trong nhóm để giao kết hợp đồng lao động\n  7. hợp đồng lao động do\n  8. trong thời gian tạm hoãn thực hiện hợp đồng lao động\n[cum 2, dieu_kien] trước khi hết thời hạn báo trước\n  1. cần báo trước\n  2. thời hạn bảo\n  3. thông báo rõ thời hạn làm tạm thời và bố trí công việc phù hợp với sức khỏe giới tính của người lao động\n  4. trước ít\n  5. thời hạn của hợp đồng lao động\n  6. hợp đồng lao động xác định thời hạn\n  7. hợp đồng lao động còn thời hạn\n  8. thời gian\n[cum 3, hanh_vi] phải thông báo bằng văn bản và phải được bên kia đồng ý\n  1. giao kết bằng văn bản\n  2. khi có sự đồng ý bằng văn bản của người đại diện theo pháp luật của người đó\n  3. giao kết bằng văn bản và có hiệu lực như giao kết với từng người lao động\n  4. cần báo trước\n  5. giữ bản chính giấy tờ tùy thân văn bằng chứng chỉ của người lao động\n  6. quyền thỏa thuận bằng văn bản với người lao động về\n  7. thực hiện theo hợp đồng lao động\n  8. yêu cầu người lao động phải thực hiện biện pháp bảo đảm bằng tiền hoặc tài sản khác cho việc thực hiện hợp đồng lao động\n",
+ "model": "deepseek-v4.1-flash",
+ "request_id": "req_6ddf567af90de73244179601",
+ "output": {
+  "chon": [
+   0,
+   0,
+   0
+  ]
+ },
+ "usage": {
+  "input_tokens": 875,
+  "output_tokens": 11,
+  "cost_vnd": 154.62
+ },
+ "boc_rao": false,
+ "khoi_phan_hoi": {
+  "khoi": [
+   {
+    "type": "text",
+    "ky_tu": 16
+   }
+  ],
+  "usage_khac": {
+   "cache_creation_input_tokens": 1024
+  }
+ },
+ "temperature": 0
+}

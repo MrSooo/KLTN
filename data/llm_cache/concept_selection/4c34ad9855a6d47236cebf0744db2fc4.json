@@ -1,0 +1,37 @@
+{
+ "task": "concept_selection",
+ "prompt_version": "chon-khai-niem-2",
+ "role": "api",
+ "requested_model": "deepseek-v4.1-flash",
+ "created": "2026-12-02T18:13:59+00:00",
+ "system": "Bạn gắn các cụm chữ của một đơn vị luật tiếng Việt vào khái niệm đã có.\n\nĐầu vào gồm chữ của đơn vị rồi một danh sách CỤM, mỗi cụm có các ỨNG VIÊN đánh số từ 1.\nVới mỗi cụm, chọn số thứ tự của ứng viên mang ĐÚNG NGHĨA với cụm trong đơn vị này, hoặc 0 nếu không ứng viên nào đúng nghĩa.\nĐÚNG NGHĨA là cụm và ứng viên cùng chỉ MỘT thứ, thay chỗ cho nhau mà câu luật không đổi nghĩa. Ứng viên rộng hơn, hẹp hơn, chỉ là một phần, hoặc chỉ có liên quan thì chọn 0.\nVí dụ chọn 0: cụm \"có mặt tại nơi làm việc\", ứng viên \"làm việc\" (hẹp hơn). Cụm \"năng suất lao động\", ứng viên \"nâng cao năng suất lao động\" (một bên là đại lượng, một bên là hành động).\nVí dụ chọn: cụm \"người lao động\", ứng viên \"người lao động là\" (cùng một thứ).\nChỉ dựa vào chữ được đưa. Cùng chữ nhưng khác nghĩa thì chọn 0. Đừng chọn ứng viên chỉ vì chung vài chữ.\n\nĐầu ra: chỉ một đối tượng JSON, không chữ nào khác: {\"chon\":[<số cho cụm 1>, <số cho cụm 2>, ...]}\nSố phần tử đúng bằng số cụm.\n",
+ "user": "[don_vi] Trường hợp phải giải quyết công việc cấp bách, không thể trì hoãn do tính chất thời vụ, thời điểm của nguyên liệu, sản phẩm hoặc để giải quyết công việc phát sinh do yếu tố khách quan không dự liệu trước, do hậu quả thời tiết, thiên tai, hỏa hoạn, địch họa, thiếu điện, thiếu nguyên liệu, sự cố kỹ thuật của dây chuyền sản xuất;\n[cum 1, cum_khac] Trường hợp phải giải quyết công việc cấp bách\n  1. trường hợp thử việc đạt yêu cầu\n  2. trợ cấp thôi việc\n  3. trường hợp phải ngừng việc\n  4. giải quyết theo thỏa ước lao động tập thể đang áp dụng\n  5. cùng trình độ làm cùng công việc hoặc công việc có giá trị như nhau\n  6. có nhu cầu sử dụng lao động trình độ chuyên môn kỹ thuật cao\n  7. làm việc sau khi được đào tạo\n  8. đối với công việc có chức danh nghề nghiệp cần trình độ chuyên môn kỹ thuật trung cấp công nhân kỹ thuật nhân viên nghiệp vụ\n[cum 2, cum_khac] không thể trì hoãn do tính chất thời vụ, thời điểm của nguyên liệu, sản phẩm hoặc để giải quyết công việc phát sinh do yếu tố khách quan không dự liệu trước\n  1. theo thời gian sản phẩm hoặc khoán\n  2. bị người sử dụng lao động ngược đãi đánh đập hoặc có lời nói hành vi nhục mạ hành vi làm ảnh hưởng đến sức khỏe nhân phẩm danh dự bị cưỡng bức lao động\n  3. không tính\n  4. không được bố trí theo đúng công việc địa điểm làm việc hoặc không được bảo đảm điều kiện làm việc theo thỏa thuận\n  5. thay đổi sản phẩm hoặc cơ cấu sản phẩm\n  6. không áp dụng thử việc\n  7. không phải bồi thường\n  8. làm việc không trọn thời gian\n[cum 3, cum_khac] do hậu quả thời tiết, thiên tai, hỏa hoạn, địch họa, thiếu điện, thiếu nguyên liệu, sự cố kỹ thuật của dây chuyền sản xuất\n  1. thỏa thuận bổ sung nội dung về phương thức giải quyết trong trường hợp thực hiện hợp đồng chịu ảnh hưởng của thiên tai hỏa hoạn thời tiết\n  2. do thiên tai hỏa hoạn dịch bệnh nguy hiểm địch họa hoặc di dời thu hẹp sản xuất kinh doanh theo yêu cầu của cơ quan nhà nước có thẩm quyền mà người sử dụng lao động đã tìm mọi biện pháp khắc phục nhưng vẫn buộc phải giảm chỗ làm việc\n",
+ "model": "deepseek-v4.1-flash",
+ "request_id": "req_4eb931262c7a35480cf28f2f",
+ "output": {
+  "chon": [
+   0,
+   0,
+   0
+  ]
+ },
+ "usage": {
+  "input_tokens": 1016,
+  "output_tokens": 11,
+  "cost_vnd": 154.75
+ },
+ "boc_rao": false,
+ "khoi_phan_hoi": {
+  "khoi": [
+   {
+    "type": "text",
+    "ky_tu": 16
+   }
+  ],
+  "usage_khac": {
+   "cache_creation_input_tokens": 1024,
+   "cache_read_input_tokens": 256
+  }
+ },
+ "temperature": 0
+}

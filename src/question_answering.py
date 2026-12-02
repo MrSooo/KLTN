@@ -31,7 +31,7 @@ import scasp_compile as sc  # noqa: E402
 ROOT = Path(__file__).resolve().parent.parent
 _COUNTER = itertools.count(1)  # tên tệp truy vấn duy nhất mỗi lần gọi (nhiều luồng cùng đích và dữ kiện không được ghi chung một tệp)
 DOC = "BLLD_45-2019"
-PL_SHA16 = "6a80dc744c711663"  # băm chương trình 1.9 đã đóng băng (A83)
+PL_SHA16 = "8ed5fbf69c4f1c1d"  # băm chương trình 1.9 sau dựng lại vòng 1 (A99; trước đó 6a80dc744c711663, A83)
 KB_DIR = ROOT / "data/processed/scasp_compile"
 OPS = ["duoc", "-duoc", "phai", "-phai", "trang_thai", "muc", "khoang", "khong_co"]  # không có cam: cam không có phần bù nên không bao giờ ra bi_bac; "không được/bị cấm X" là -duoc (qua tiên đề)
 K_A, K_X, K_COND = 10, 15, 20  # [thẻ] đặt trước, không chỉnh theo kết quả
@@ -405,15 +405,17 @@ def numeric(kb, op, A, X, text, facts, prove):
     return "bi_bac", ly, [c for c, o in zip(app, ok) if not o]
 
 
-def answer(kb, row, b1a, amap, xmap, cond_map, dung, prove, today=None):
-    r = _answer(kb, row, b1a, amap, xmap, cond_map, dung, prove, today)
+def answer(kb, row, b1a, amap, xmap, cond_map, dung, prove, today=None, hoan_tat=True):
+    r = _answer(kb, row, b1a, amap, xmap, cond_map, dung, prove, today, hoan_tat)
     if r["nhan"] in ("ket_luan_duoc", "bi_bac") and not r["can_cu"]:
         return {**r, "nhan": "loi", "ly_do": "can_cu_rong"}  # không truy được căn cứ (thẻ): lệch giữa s(CASP) và bản mô phỏng Python
     return r
 
 
-def _answer(kb, row, b1a, amap, xmap, cond_map, dung, prove, today=None):
-    """B2 + B3 cho một câu. b1a = dict {op, A, X} đã qua cổng; amap/xmap mã -> atom; dung = tập mã điều kiện B1b chọn. -> dict kết quả."""
+def _answer(kb, row, b1a, amap, xmap, cond_map, dung, prove, today=None, hoan_tat=True):
+    """B2 + B3 cho một câu. b1a = dict {op, A, X} đã qua cổng; amap/xmap mã -> atom; dung = tập mã điều kiện B1b chọn. -> dict kết quả.
+    hoan_tat (P4, A99): quy tắc có điều kiện được hiểu là "khi và chỉ khi" (hoàn tất phủ định): đích dương không chứng minh được, phía bù cũng không,
+    mà có mệnh đề dương (duoc/phai) khớp đầu, thì phía dương không đúng (nhãn bi_bac cho câu duoc/phai, ket_luan_duoc cho câu -duoc/-phai), căn cứ là các mệnh đề dương đó."""
     today = today or datetime.date.today()
     A = amap.get(b1a["A"]) if b1a["A"] else None
     X = xmap.get(b1a["X"]) if b1a["X"] else None
@@ -456,6 +458,10 @@ def _answer(kb, row, b1a, amap, xmap, cond_map, dung, prove, today=None):
         return {**r, "nhan": "ket_luan_duoc", "can_cu": sorted({c["don_vi"] for c in used_phi})}
     if comp_ok:
         return {**r, "nhan": "bi_bac", "can_cu": sorted({c["don_vi"] for c in used_comp})}
+    pos = {"duoc": "duoc", "-duoc": "duoc", "phai": "phai", "-phai": "phai"}.get(op)
+    cls = [c for _, _, cs_ in goals for c in cs_ if c["pred"] == pos] if pos else []
+    if hoan_tat and cls and not loi:
+        return {**r, "nhan": "bi_bac" if op in ("duoc", "phai") else "ket_luan_duoc", "ly_do": "hoan_tat", "can_cu": sorted({c["don_vi"] for c in cls})}
     return {**r, "nhan": "chua_du_can_cu", "ly_do": "than_chua_du"}
 
 
@@ -631,7 +637,7 @@ def cmd_chay(args, kb=None, prove=None):
         facts = {k for k in dung.get(mid, [])}
         facts = {(k[0],) + tuple(k[1:]) for k in facts}
         cond_map = {f"c{i}": k for i, k in enumerate(sorted(facts))}
-        res = answer(kb, row, e["b1a"], info["A"], info["X"], cond_map, list(cond_map), prove)
+        res = answer(kb, row, e["b1a"], info["A"], info["X"], cond_map, list(cond_map), prove, hoan_tat=not getattr(args, "khong_hoan_tat", False))
         facts_txt = [kb.text(k[1]) if k[0] == "dk" else f"{kb.text(k[1])} đã làm: {kb.text(k[2])}" for k in sorted(facts)]
         cand = lambda mp: {m: {"atom": a, "chu": kb.text(a), "don_vi": kb.units_of(a)} for m, a in mp.items()}  # noqa: E731
         trace = {**res, "lan": lan, "ung_vien_A": cand(info["A"]), "ung_vien_X": cand(info["X"]),
@@ -667,6 +673,7 @@ def main(argv=None):
         if name == "chay":
             p.add_argument("--ra", default="eval_pred.jsonl")
             p.add_argument("--song-song", type=int, default=4)
+            p.add_argument("--khong-hoan-tat", action="store_true", help="tắt hoàn tất phủ định (P4) để đo riêng phần tăng của nó trên cùng đầu ra B1")
     args = ap.parse_args(argv)
     {"xuat-a": cmd_xuat_a, "xuat-b": cmd_xuat_b, "chay": cmd_chay}[args.lenh](args)
 

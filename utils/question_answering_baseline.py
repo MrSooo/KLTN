@@ -53,6 +53,7 @@ def main(argv=None):
     ap.add_argument("--giu-ngay-hoi", action="store_true", help="giữ ngày hỏi thật (mặc định bỏ: coi như null)")
     ap.add_argument("--tiep", action="store_true", help="làm tiếp một thư mục lần chạy đã có (bỏ qua bước đã dựng)")
     ap.add_argument("--python", default=None, help="Python >= 3.10 cho các bước con")
+    ap.add_argument("--do-p4", action="store_true", help="chạy thêm `chay --khong-hoan-tat` trên cùng đầu ra B1 và chấm riêng, để đo phần tăng của hoàn tất phủ định (P4)")
     args = ap.parse_args(sys.argv[1:] if argv is None else argv)
 
     held = os.environ.get("KLTN_HELDOUT_DIR")
@@ -85,7 +86,7 @@ def main(argv=None):
 
     env = dict(os.environ)
     qa, sb = "src/question_answering.py", "src/sandbox_api.py"
-    preds = []
+    preds, preds_off = [], []
     for k in args.lan:
         W = held / f"{args.tap}_lan{k}"
         if W.exists() and not args.tiep:
@@ -124,6 +125,12 @@ def main(argv=None):
         cnt = collections.Counter(json.loads(x)["nhan"] for x in pred.read_text(encoding="utf-8").splitlines() if x.strip())
         print(f"lan {k}: " + ", ".join(f"{n}={c}" for n, c in sorted(cnt.items())))
         preds.append(str(pred))
+        if args.do_p4:
+            code, _ = run_step(py, [qa, "chay", str(W), "--giau", "--song-song", "4", "--khong-hoan-tat", "--ra", "eval_pred_khong_p4.jsonl"], env, log, "chay (P4 tắt)")
+            if code != 0:
+                print(f"lan {k}: bước chay (P4 tắt) lỗi (mã {code}); xem {log.name}")
+                return 1
+            preds_off.append(str(W / "eval_pred_khong_p4.jsonl"))
 
     cmd = ["utils/question_answering_score.py"] + sum((["--pred", p] for p in preds), []) + [
         "--dap-an", args.dap_an, "--chia", args.chia, "--tap", args.tap, "--bo-nhan", args.bo_nhan]
@@ -132,6 +139,12 @@ def main(argv=None):
     print(p.stdout)
     if p.returncode != 0:
         print(f"bộ chấm thoát mã {p.returncode}")
+    if preds_off:
+        cmd0 = ["utils/question_answering_score.py"] + sum((["--pred", x] for x in preds_off), []) + [
+            "--dap-an", args.dap_an, "--chia", args.chia, "--tap", args.tap, "--bo-nhan", args.bo_nhan]
+        p0 = subprocess.run([py, "-X", "utf8", "-I"] + cmd0, cwd=str(ROOT), env=env, capture_output=True, text=True, encoding="utf-8")
+        print("\n===== BỘ CHẤM, P4 TẮT (cùng đầu ra B1) =====")
+        print(p0.stdout)
     return p.returncode
 
 

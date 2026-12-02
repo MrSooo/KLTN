@@ -1,0 +1,36 @@
+{
+ "task": "concept_selection",
+ "prompt_version": "chon-khai-niem-2",
+ "role": "api",
+ "requested_model": "deepseek-v4.1-flash",
+ "created": "2026-12-02T18:12:28+00:00",
+ "system": "Bạn gắn các cụm chữ của một đơn vị luật tiếng Việt vào khái niệm đã có.\n\nĐầu vào gồm chữ của đơn vị rồi một danh sách CỤM, mỗi cụm có các ỨNG VIÊN đánh số từ 1.\nVới mỗi cụm, chọn số thứ tự của ứng viên mang ĐÚNG NGHĨA với cụm trong đơn vị này, hoặc 0 nếu không ứng viên nào đúng nghĩa.\nĐÚNG NGHĨA là cụm và ứng viên cùng chỉ MỘT thứ, thay chỗ cho nhau mà câu luật không đổi nghĩa. Ứng viên rộng hơn, hẹp hơn, chỉ là một phần, hoặc chỉ có liên quan thì chọn 0.\nVí dụ chọn 0: cụm \"có mặt tại nơi làm việc\", ứng viên \"làm việc\" (hẹp hơn). Cụm \"năng suất lao động\", ứng viên \"nâng cao năng suất lao động\" (một bên là đại lượng, một bên là hành động).\nVí dụ chọn: cụm \"người lao động\", ứng viên \"người lao động là\" (cùng một thứ).\nChỉ dựa vào chữ được đưa. Cùng chữ nhưng khác nghĩa thì chọn 0. Đừng chọn ứng viên chỉ vì chung vài chữ.\n\nĐầu ra: chỉ một đối tượng JSON, không chữ nào khác: {\"chon\":[<số cho cụm 1>, <số cho cụm 2>, ...]}\nSố phần tử đúng bằng số cụm.\n",
+ "user": "[don_vi] Chưa hết thời hạn quy định tại khoản 2 Điều 70 của Bộ luật này nhưng các bên cùng xác định và tuyên bố về việc thương lượng tập thể không đạt được thỏa thuận.\n[cum 1, cum_khac] Chưa hết thời hạn quy định tại khoản 2 Điều 70 của Bộ luật này nhưng\n  1. khi hợp đồng lao động quy định tại điểm b khoản 1 điều này hết hạn\n  2. hợp đồng lao động còn thời hạn\n  3. trường hợp vi phạm quy định về thời hạn báo trước quy định tại khoản 2 điều 36 của bộ luật này\n  4. những trường hợp quy định tại khoản 2 điều này\n  5. có vụ việc quy định tại điểm a khoản 1 điều 36 các điều 42 44 93 104 118 và khoản 1 điều 128 của bộ luật này\n  6. khi hợp đồng lao động chấm dứt theo quy định tại các khoản 1 2 3 4 6 7 9 và 10 điều 34 của bộ luật này\n  7. thời hạn của hợp đồng lao động\n  8. làm thêm giờ theo quy định của bộ luật này\n[cum 2, cum_khac] các bên cùng xác định và tuyên bố về việc thương lượng tập thể không đạt được thỏa thuận\n  1. xác lập qua đối thoại thương lượng thỏa thuận theo\n  2. giải quyết theo thỏa ước lao động tập thể đang áp dụng\n  3. thực hiện hợp đồng lao động thỏa ước lao động tập thể và thỏa thuận hợp pháp khác\n  4. có thể thỏa thuận\n  5. ký kết hợp đồng lao động không xác định thời hạn\n  6. trường hợp hai bên không thỏa thuận được\n  7. yêu cầu tổ chức đại diện người lao động thương lượng với mục đích ký kết thỏa ước lao động tập thể\n  8. áp dụng một số quy định của bộ luật này đối với người làm việc không có quan hệ lao động\n",
+ "model": "deepseek-v4.1-flash",
+ "request_id": "req_c7f4591637eee8ac27478ada",
+ "output": {
+  "chon": [
+   0,
+   0
+  ]
+ },
+ "usage": {
+  "input_tokens": 834,
+  "output_tokens": 9,
+  "cost_vnd": 154.6
+ },
+ "boc_rao": false,
+ "khoi_phan_hoi": {
+  "khoi": [
+   {
+    "type": "text",
+    "ky_tu": 14
+   }
+  ],
+  "usage_khac": {
+   "cache_creation_input_tokens": 768,
+   "cache_read_input_tokens": 256
+  }
+ },
+ "temperature": 0
+}

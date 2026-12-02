@@ -1,0 +1,37 @@
+{
+ "task": "concept_selection",
+ "prompt_version": "chon-khai-niem-2",
+ "role": "api",
+ "requested_model": "deepseek-v4.1-flash",
+ "created": "2026-12-02T18:20:13+00:00",
+ "system": "Bạn gắn các cụm chữ của một đơn vị luật tiếng Việt vào khái niệm đã có.\n\nĐầu vào gồm chữ của đơn vị rồi một danh sách CỤM, mỗi cụm có các ỨNG VIÊN đánh số từ 1.\nVới mỗi cụm, chọn số thứ tự của ứng viên mang ĐÚNG NGHĨA với cụm trong đơn vị này, hoặc 0 nếu không ứng viên nào đúng nghĩa.\nĐÚNG NGHĨA là cụm và ứng viên cùng chỉ MỘT thứ, thay chỗ cho nhau mà câu luật không đổi nghĩa. Ứng viên rộng hơn, hẹp hơn, chỉ là một phần, hoặc chỉ có liên quan thì chọn 0.\nVí dụ chọn 0: cụm \"có mặt tại nơi làm việc\", ứng viên \"làm việc\" (hẹp hơn). Cụm \"năng suất lao động\", ứng viên \"nâng cao năng suất lao động\" (một bên là đại lượng, một bên là hành động).\nVí dụ chọn: cụm \"người lao động\", ứng viên \"người lao động là\" (cùng một thứ).\nChỉ dựa vào chữ được đưa. Cùng chữ nhưng khác nghĩa thì chọn 0. Đừng chọn ứng viên chỉ vì chung vài chữ.\n\nĐầu ra: chỉ một đối tượng JSON, không chữ nào khác: {\"chon\":[<số cho cụm 1>, <số cho cụm 2>, ...]}\nSố phần tử đúng bằng số cụm.\n",
+ "user": "[don_vi] Xây dựng các cơ chế, thiết chế hỗ trợ phát triển quan hệ lao động tiến bộ, hài hòa và ổn định; thúc đẩy việc áp dụng quy định của Bộ luật này đối với người làm việc không có quan hệ lao động; thực hiện việc đăng ký và quản lý hoạt động của tổ chức của người lao động tại doanh nghiệp.\n[cum 1, cum_khac] Xây dựng các cơ chế, thiết chế hỗ trợ phát triển quan hệ lao động tiến bộ, hài hòa và ổn định\n  1. xây dựng quan hệ lao động tiến bộ hài hòa và ổn định với\n  2. cùng với cơ quan nhà nước có thẩm quyền hỗ trợ xây dựng quan hệ lao động tiến bộ hài hòa và ổn định\n  3. thúc đẩy người lao động và người sử dụng lao động đối thoại thương lượng tập thể xây dựng quan hệ lao động tiến bộ hài hòa và ổn định\n  4. vai trò đại diện bảo vệ quyền và lợi ích hợp pháp của người sử dụng lao động tham gia xây dựng quan hệ lao động tiến bộ hài hòa và ổn định\n  5. quy định chế độ lao động và chính sách xã hội nhằm\n  6. xây dựng và thực hiện phương án sử dụng lao động theo quy định\n  7. xây dựng kế hoạch hằng năm và dành kinh phí cho việc đào tạo bồi dưỡng nâng cao trình độ kỹ năng nghề phát triển kỹ năng nghề cho người lao động đang làm việc cho mình\n  8. nhà nước người sử dụng lao động và xã hội\n[cum 2, cum_khac] thúc đẩy việc áp dụng quy định của Bộ luật này đối với người làm việc không có quan hệ lao động\n  1. áp dụng một số quy định của bộ luật này đối với người làm việc không có quan hệ lao động\n  2. khi hợp đồng lao động chấm dứt theo quy định của bộ luật này\n  3. không được xử lý kỷ luật lao động\n  4. người làm việc không có quan hệ lao động\n  5. không được quy định trong nội quy lao động\n  6. trường hợp người lao động không bị xử lý kỷ luật lao động\n  7. làm việc cho bất kỳ người sử dụng lao động nào\n  8. đối với người lao động\n[cum 3, cum_khac] thực hiện việc đăng ký và quản lý hoạt động của tổ chức của người lao động tại doanh nghiệp\n  1. điều kiện thủ tục gia nhập và ra khỏi tổ chức của người lao động tại doanh nghiệp\n  2. về trình tự thủ tục thành lập tổ chức đại diện người lao động và việc tiến hành các hoạt động đại diện trong quan hệ lao động sau khi được cấp đăng ký\n  3. đăng ký nội quy lao động tại cơ quan chuyên môn về lao động thuộc ủy ban nhân dân cấp tỉnh nơi người sử dụng lao động đăng ký kinh doanh\n  4. nộp hồ sơ đăng ký nội quy lao động\n  5. gửi nội quy lao động đã được đăng ký đến\n  6. có sự đồng thuận của tất cả người sử dụng lao động và tổ chức đại diện người lao động tại doanh nghiệp là thành viên của thỏa ước\n  7. trường hợp tổ chức của người lao động tại doanh nghiệp gia\n  8. thỏa ước lao động tập thể doanh nghiệp có hiệu lực áp dụng đối với người sử dụng lao động và toàn bộ người lao động của doanh nghiệp\n",
+ "model": "deepseek-v4.1-flash",
+ "request_id": "req_9da32a5b6c448fb82dd8c0bd",
+ "output": {
+  "chon": [
+   0,
+   0,
+   0
+  ]
+ },
+ "usage": {
+  "input_tokens": 1245,
+  "output_tokens": 11,
+  "cost_vnd": 154.97
+ },
+ "boc_rao": false,
+ "khoi_phan_hoi": {
+  "khoi": [
+   {
+    "type": "text",
+    "ky_tu": 16
+   }
+  ],
+  "usage_khac": {
+   "cache_creation_input_tokens": 1280,
+   "cache_read_input_tokens": 256
+  }
+ },
+ "temperature": 0
+}

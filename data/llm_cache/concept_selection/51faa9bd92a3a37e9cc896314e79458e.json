@@ -1,0 +1,39 @@
+{
+ "task": "concept_selection",
+ "prompt_version": "chon-khai-niem-2",
+ "role": "api",
+ "requested_model": "deepseek-v4.1-flash",
+ "created": "2026-12-02T18:13:33+00:00",
+ "system": "Bạn gắn các cụm chữ của một đơn vị luật tiếng Việt vào khái niệm đã có.\n\nĐầu vào gồm chữ của đơn vị rồi một danh sách CỤM, mỗi cụm có các ỨNG VIÊN đánh số từ 1.\nVới mỗi cụm, chọn số thứ tự của ứng viên mang ĐÚNG NGHĨA với cụm trong đơn vị này, hoặc 0 nếu không ứng viên nào đúng nghĩa.\nĐÚNG NGHĨA là cụm và ứng viên cùng chỉ MỘT thứ, thay chỗ cho nhau mà câu luật không đổi nghĩa. Ứng viên rộng hơn, hẹp hơn, chỉ là một phần, hoặc chỉ có liên quan thì chọn 0.\nVí dụ chọn 0: cụm \"có mặt tại nơi làm việc\", ứng viên \"làm việc\" (hẹp hơn). Cụm \"năng suất lao động\", ứng viên \"nâng cao năng suất lao động\" (một bên là đại lượng, một bên là hành động).\nVí dụ chọn: cụm \"người lao động\", ứng viên \"người lao động là\" (cùng một thứ).\nChỉ dựa vào chữ được đưa. Cùng chữ nhưng khác nghĩa thì chọn 0. Đừng chọn ứng viên chỉ vì chung vài chữ.\n\nĐầu ra: chỉ một đối tượng JSON, không chữ nào khác: {\"chon\":[<số cho cụm 1>, <số cho cụm 2>, ...]}\nSố phần tử đúng bằng số cụm.\n",
+ "user": "[don_vi] Người lao động làm thêm giờ vào ban đêm thì ngoài việc trả lương theo quy định tại khoản 1 và khoản 2 Điều này, người lao động còn được trả thêm 20% tiền lương tính theo đơn giá tiền lương hoặc tiền lương theo công việc làm vào ban ngày của ngày làm việc bình thường hoặc của ngày nghỉ hằng tuần hoặc của ngày nghỉ lễ, tết.\n[cum 1, hanh_vi] được trả thêm 20% tiền lương\n  1. chế độ nâng bậc nâng lương\n  2. hưởng lương\n  3. sửa đổi bổ sung một số điều khoản của hợp đồng lao động\n  4. sửa đổi bổ sung\n  5. trả lương theo công việc mới\n  6. giữ nguyên tiền lương của công việc cũ\n  7. phụ cấp lương và các khoản bổ sung khác\n  8. tiền lương trợ cấp nâng lương thưởng bữa ăn và các chế độ khác\n[cum 2, dieu_kien] làm thêm giờ vào ban đêm\n  1. thời giờ nghỉ ngơi làm thêm giờ nghỉ giữa ca\n  2. làm thêm giờ theo quy định của bộ luật này\n  3. thời giờ làm việc thời giờ nghỉ ngơi\n  4. sửa đổi thời\n  5. làm việc không trọn thời gian\n  6. thỏa thuận với người lao động thuê lại về làm việc vào ban đêm\n  7. thời gian\n  8. sửa đổi bổ sung\n[cum 3, cum_khac] thì ngoài việc trả lương theo quy định tại khoản 1 và khoản 2 Điều\n  1. những trường hợp quy định tại khoản 2 điều này\n  2. theo quy định tại khoản 1 điều này\n  3. tại khoản 1 điều này và trợ cấp thôi việc theo quy định tại điều 46 của bộ luật này\n  4. khi hợp đồng lao động quy định tại điểm b khoản 1 điều này hết hạn\n  5. làm thành 02 bản người lao động giữ 01 bản người sử dụng lao động giữ 01 bản\n  6. tạm thời chuyển người lao động làm công việc khác so với hợp đồng lao động quy định tại khoản 1 điều này\n  7. bảo đảm trả lương cho người lao động thuê lại không thấp hơn tiền lương của người lao động của bên thuê lại lao động có\n  8. trả một khoản tiền tương ứng với tiền lương theo hợp đồng lao động trong những ngày không báo trước\n[cum 4, cum_khac] người lao động còn được trả thêm 20% tiền lương\n  1. người sử dụng lao động trả lương\n  2. người lao động\n  3. không thấp hơn tiền lương của người lao động của bên thuê lại lao động có cùng trình độ làm cùng công việc hoặc công việc có giá trị như nhau\n  4. người lao động từ đủ 18 tuổi trở lên\n  5. người lao động vẫn tiếp tục làm\n  6. thêm cho người lao động nhưng\n  7. sau đó nếu người lao động vẫn tiếp tục làm việc\n  8. nhóm người lao động từ đủ 18 tuổi trở lên\n[cum 5, cum_khac] tính theo đơn giá tiền lương hoặc tiền lương theo công việc làm vào ban ngày của ngày làm việc bình thường hoặc của ngày nghỉ hằng tuần hoặc của ngày nghỉ lễ\n  1. bồi thường cho người sử dụng lao động nửa tháng tiền lương theo hợp đồng lao động và một khoản tiền tương ứng với tiền lương theo hợp đồng lao động trong những ngày không báo trước\n  2. tính là thời gian làm việc có hưởng lương\n  3. giữ nguyên tiền lương của công việc cũ\n  4. mức lương theo công việc hoặc chức danh\n  5. tiền lương để tính trợ cấp thôi việc là\n  6. tiền lương để tính trợ cấp mất việc làm là\n  7. mỗi năm làm việc trả 01 tháng tiền lương\n  8. tiền lương của công việc cũ nhưng\n",
+ "model": "deepseek-v4.1-flash",
+ "request_id": "req_3428ddf753ef2d6bbe50a89b",
+ "output": {
+  "chon": [
+   2,
+   0,
+   0,
+   2,
+   0
+  ]
+ },
+ "usage": {
+  "input_tokens": 1321,
+  "output_tokens": 15,
+  "cost_vnd": 155.16
+ },
+ "boc_rao": false,
+ "khoi_phan_hoi": {
+  "khoi": [
+   {
+    "type": "text",
+    "ky_tu": 20
+   }
+  ],
+  "usage_khac": {
+   "cache_creation_input_tokens": 1408,
+   "cache_read_input_tokens": 256
+  }
+ },
+ "temperature": 0
+}

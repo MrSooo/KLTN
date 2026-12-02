@@ -1,0 +1,38 @@
+{
+ "task": "concept_selection",
+ "prompt_version": "chon-khai-niem-2",
+ "role": "api",
+ "requested_model": "deepseek-v4.1-flash",
+ "created": "2026-12-02T18:13:59+00:00",
+ "system": "Bạn gắn các cụm chữ của một đơn vị luật tiếng Việt vào khái niệm đã có.\n\nĐầu vào gồm chữ của đơn vị rồi một danh sách CỤM, mỗi cụm có các ỨNG VIÊN đánh số từ 1.\nVới mỗi cụm, chọn số thứ tự của ứng viên mang ĐÚNG NGHĨA với cụm trong đơn vị này, hoặc 0 nếu không ứng viên nào đúng nghĩa.\nĐÚNG NGHĨA là cụm và ứng viên cùng chỉ MỘT thứ, thay chỗ cho nhau mà câu luật không đổi nghĩa. Ứng viên rộng hơn, hẹp hơn, chỉ là một phần, hoặc chỉ có liên quan thì chọn 0.\nVí dụ chọn 0: cụm \"có mặt tại nơi làm việc\", ứng viên \"làm việc\" (hẹp hơn). Cụm \"năng suất lao động\", ứng viên \"nâng cao năng suất lao động\" (một bên là đại lượng, một bên là hành động).\nVí dụ chọn: cụm \"người lao động\", ứng viên \"người lao động là\" (cùng một thứ).\nChỉ dựa vào chữ được đưa. Cùng chữ nhưng khác nghĩa thì chọn 0. Đừng chọn ứng viên chỉ vì chung vài chữ.\n\nĐầu ra: chỉ một đối tượng JSON, không chữ nào khác: {\"chon\":[<số cho cụm 1>, <số cho cụm 2>, ...]}\nSố phần tử đúng bằng số cụm.\n",
+ "user": "[don_vi] Người sử dụng lao động có quyền yêu cầu người lao động làm thêm giờ vào bất kỳ ngày nào mà không bị giới hạn về số giờ làm thêm theo quy định tại Điều 107 của Bộ luật này và người lao động không được từ chối trong trường hợp sau đây:\n[cum 1, hanh_vi] yêu cầu người lao động làm thêm giờ vào bất kỳ ngày nào mà không bị giới hạn về số giờ làm thêm\n  1. người lao động làm việc không trọn thời gian\n  2. mà người lao động yêu cầu\n  3. tương ứng với số ngày người lao động tạm thời nghỉ việc để thực hiện nghĩa vụ công dân từ\n  4. yêu cầu của người sử dụng lao động đối với người lao động\n  5. mà người sử dụng lao động yêu cầu\n  6. không được hạn chế hoặc can thiệp vào quyền tự quyết chi tiêu lương của người lao động\n  7. làm việc cho bất kỳ người sử dụng lao động nào\n  8. trường hợp người lao động không muốn tiếp tục làm việc\n  9. làm thêm giờ vào ban đêm\n[cum 2, dieu_kien] theo quy định tại Điều 107 của Bộ luật này\n  1. quy định tại điều 42 và điều 43 của bộ luật này\n  2. theo quy định của pháp luật\n  3. lấy ý kiến theo quy định tại điều 76 của bộ luật này\n  4. đủ các điều kiện theo quy định của bộ luật này\n  5. theo quy định tại khoản 1 điều này\n  6. lao động nữ mang thai theo quy định tại điều 138 của bộ luật này\n  7. bắt buộc theo quy định tại\n  8. trả theo quy định\n[cum 3, hanh_vi] từ chối\n  1. từ chối làm việc\n  2. chấm dứt\n  3. trường hợp phải ngừng việc\n  4. cho thuê lại lao động\n  5. trả gộp\n  6. một bên từ chối thương lượng hoặc không tiến hành thương lượng trong thời hạn quy định tại khoản 1 điều 70 của bộ luật này\n  7. bị tính lãi\n  8. bị thôi việc\n[cum 4, dieu_kien] trong trường hợp sau đây\n  1. trong trường hợp này\n  2. toàn bộ thuộc một trong các trường hợp sau đây\n  3. không được sử dụng lao động thuê lại trong trường hợp sau đây\n  4. trường hợp hai bên không thỏa thuận được\n  5. trong trường hợp hợp đồng lao động của người lao động thuê lại với doanh nghiệp cho thuê lại lao động chưa chấm dứt\n  6. những trường hợp quy định tại khoản 2 điều này\n  7. trường hợp vi phạm\n  8. trường hợp không có yêu cầu\n  9. trường hợp phải ngừng việc\n  10. bảo đảm điều kiện sau đây\n",
+ "model": "deepseek-v4.1-flash",
+ "request_id": "req_e00447f8eb6fc5a6b4fc1c14",
+ "output": {
+  "chon": [
+   4,
+   0,
+   1,
+   1
+  ]
+ },
+ "usage": {
+  "input_tokens": 1044,
+  "output_tokens": 13,
+  "cost_vnd": 154.85
+ },
+ "boc_rao": false,
+ "khoi_phan_hoi": {
+  "khoi": [
+   {
+    "type": "text",
+    "ky_tu": 18
+   }
+  ],
+  "usage_khac": {
+   "cache_creation_input_tokens": 1024,
+   "cache_read_input_tokens": 256
+  }
+ },
+ "temperature": 0
+}

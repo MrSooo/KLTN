@@ -1,0 +1,37 @@
+{
+ "task": "concept_selection",
+ "prompt_version": "chon-khai-niem-2",
+ "role": "api",
+ "requested_model": "deepseek-v4.1-flash",
+ "created": "2026-12-02T18:18:23+00:00",
+ "system": "Bạn gắn các cụm chữ của một đơn vị luật tiếng Việt vào khái niệm đã có.\n\nĐầu vào gồm chữ của đơn vị rồi một danh sách CỤM, mỗi cụm có các ỨNG VIÊN đánh số từ 1.\nVới mỗi cụm, chọn số thứ tự của ứng viên mang ĐÚNG NGHĨA với cụm trong đơn vị này, hoặc 0 nếu không ứng viên nào đúng nghĩa.\nĐÚNG NGHĨA là cụm và ứng viên cùng chỉ MỘT thứ, thay chỗ cho nhau mà câu luật không đổi nghĩa. Ứng viên rộng hơn, hẹp hơn, chỉ là một phần, hoặc chỉ có liên quan thì chọn 0.\nVí dụ chọn 0: cụm \"có mặt tại nơi làm việc\", ứng viên \"làm việc\" (hẹp hơn). Cụm \"năng suất lao động\", ứng viên \"nâng cao năng suất lao động\" (một bên là đại lượng, một bên là hành động).\nVí dụ chọn: cụm \"người lao động\", ứng viên \"người lao động là\" (cùng một thứ).\nChỉ dựa vào chữ được đưa. Cùng chữ nhưng khác nghĩa thì chọn 0. Đừng chọn ứng viên chỉ vì chung vài chữ.\n\nĐầu ra: chỉ một đối tượng JSON, không chữ nào khác: {\"chon\":[<số cho cụm 1>, <số cho cụm 2>, ...]}\nSố phần tử đúng bằng số cụm.\n",
+ "user": "[don_vi] Yêu cầu thay đổi người tiến hành giải quyết tranh chấp lao động nếu có lý do cho rằng người đó có thể không vô tư hoặc không khách quan.\n[cum 1, chu_the] các bên có\n  1. mỗi bên\n  2. hai bên\n  3. một hoặc các bên quan tâm\n  4. chỗ ở\n  5. có yêu cầu của một hoặc các bên\n  6. bao gồm\n  7. không\n  8. bản mỗi bên giữ 01 bản\n[cum 2, hanh_vi] Yêu cầu thay đổi người tiến hành giải quyết tranh chấp lao động\n  1. quyền yêu cầu giải quyết tranh chấp lao động tập thể\n  2. để thay thế người lao động đang trong thời gian thực hiện quyền đình công giải quyết tranh chấp lao động\n  3. có quyền yêu cầu thi hành đúng thỏa ước lao động tập thể\n  4. yêu cầu của người sử dụng lao động đối với người lao động\n  5. trong khi đang giải quyết tranh chấp lao động\n  6. mà người sử dụng lao động yêu cầu\n  7. yêu cầu tổ chức đại diện người lao động thương lượng với mục đích ký kết thỏa ước lao động tập thể\n  8. mà người lao động yêu cầu\n  9. tiến hành thủ tục giải quyết tranh chấp lao động theo quy định của bộ luật này\n  10. tham gia giải quyết tranh chấp lao động đình công\n[cum 3, dieu_kien] nếu có lý do cho rằng người đó có thể không vô tư hoặc không khách quan\n  1. khi một người lao động đồng thời có nhiều hành vi vi phạm kỷ luật lao động\n  2. một bên cho rằng bên kia thực hiện không đầy đủ hoặc vi phạm thỏa ước lao động tập thể\n  3. không phải là người đang trong thời gian chấp hành hình phạt hoặc chưa được xóa án tích\n  4. người làm việc không có quan hệ lao động\n  5. chứng cứ về hành vi vi phạm kỷ luật\n  6. trong trường hợp người sử dụng lao động không thể giải quyết được việc làm mà phải cho người lao động thôi việc\n  7. vụ việc vi phạm có những tình tiết phức tạp nếu xét thấy để người lao động tiếp tục làm việc sẽ gây khó khăn cho việc xác minh\n  8. bị người sử dụng lao động ngược đãi đánh đập hoặc có lời nói hành vi nhục mạ hành vi làm ảnh hưởng đến sức khỏe nhân phẩm danh dự bị cưỡng bức lao động\n",
+ "model": "deepseek-v4.1-flash",
+ "request_id": "req_612984c2e32803ea523fd7e1",
+ "output": {
+  "chon": [
+   0,
+   0,
+   0
+  ]
+ },
+ "usage": {
+  "input_tokens": 975,
+  "output_tokens": 11,
+  "cost_vnd": 154.74
+ },
+ "boc_rao": false,
+ "khoi_phan_hoi": {
+  "khoi": [
+   {
+    "type": "text",
+    "ky_tu": 16
+   }
+  ],
+  "usage_khac": {
+   "cache_creation_input_tokens": 896,
+   "cache_read_input_tokens": 256
+  }
+ },
+ "temperature": 0
+}

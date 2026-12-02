@@ -1,0 +1,37 @@
+{
+ "task": "concept_selection",
+ "prompt_version": "chon-khai-niem-2",
+ "role": "api",
+ "requested_model": "deepseek-v4.1-flash",
+ "created": "2026-12-02T18:14:00+00:00",
+ "system": "Bạn gắn các cụm chữ của một đơn vị luật tiếng Việt vào khái niệm đã có.\n\nĐầu vào gồm chữ của đơn vị rồi một danh sách CỤM, mỗi cụm có các ỨNG VIÊN đánh số từ 1.\nVới mỗi cụm, chọn số thứ tự của ứng viên mang ĐÚNG NGHĨA với cụm trong đơn vị này, hoặc 0 nếu không ứng viên nào đúng nghĩa.\nĐÚNG NGHĨA là cụm và ứng viên cùng chỉ MỘT thứ, thay chỗ cho nhau mà câu luật không đổi nghĩa. Ứng viên rộng hơn, hẹp hơn, chỉ là một phần, hoặc chỉ có liên quan thì chọn 0.\nVí dụ chọn 0: cụm \"có mặt tại nơi làm việc\", ứng viên \"làm việc\" (hẹp hơn). Cụm \"năng suất lao động\", ứng viên \"nâng cao năng suất lao động\" (một bên là đại lượng, một bên là hành động).\nVí dụ chọn: cụm \"người lao động\", ứng viên \"người lao động là\" (cùng một thứ).\nChỉ dựa vào chữ được đưa. Cùng chữ nhưng khác nghĩa thì chọn 0. Đừng chọn ứng viên chỉ vì chung vài chữ.\n\nĐầu ra: chỉ một đối tượng JSON, không chữ nào khác: {\"chon\":[<số cho cụm 1>, <số cho cụm 2>, ...]}\nSố phần tử đúng bằng số cụm.\n",
+ "user": "[don_vi] Thực hiện các công việc nhằm bảo vệ tính mạng con người, tài sản của cơ quan, tổ chức, cá nhân trong phòng ngừa, khắc phục hậu quả thiên tai, hỏa hoạn, dịch bệnh nguy hiểm và thảm họa, trừ trường hợp có nguy cơ ảnh hưởng đến tính mạng, sức khỏe của người lao động theo quy định của pháp luật về an toàn, vệ sinh lao động.\n[cum 1, hanh_vi] Thực hiện các công việc nhằm bảo vệ tính mạng con người, tài sản của cơ quan, tổ chức, cá nhân trong phòng ngừa, khắc phục hậu quả thiên tai, hỏa hoạn, dịch bệnh nguy hiểm và thảm họa\n  1. vai trò đại diện bảo vệ quyền và lợi ích hợp pháp của người sử dụng lao động tham gia xây dựng quan hệ lao động tiến bộ hài hòa và ổn định\n  2. cùng với cơ quan nhà nước có thẩm quyền hỗ trợ xây dựng quan hệ lao động tiến bộ hài hòa và ổn định\n  3. thực hiện hợp đồng lao động thỏa ước lao động tập thể và thỏa thuận hợp pháp khác\n  4. có nguy cơ rõ ràng đe dọa trực tiếp đến tính mạng sức khỏe trong quá trình thực hiện công việc\n  5. thực hiện theo hợp đồng lao động\n  6. sự hỗ trợ của cơ quan nhà nước có thẩm quyền\n  7. thúc đẩy người lao động và người sử dụng lao động đối thoại thương lượng tập thể xây dựng quan hệ lao động tiến bộ hài hòa và ổn định\n  8. tổ chức đối thoại tại nơi làm việc\n[cum 2, hanh_vi] được từ chối trong\n  1. từ chối làm việc\n  2. chấm dứt\n  3. trường hợp phải ngừng việc\n  4. cho thuê lại lao động\n  5. trong khi đang giải quyết tranh chấp lao động\n  6. có thể thỏa thuận\n  7. một bên từ chối thương lượng hoặc không tiến hành thương lượng trong thời hạn quy định tại khoản 1 điều 70 của bộ luật này\n  8. trường hợp thỏa thuận nội dung thử việc ghi trong hợp đồng lao động mà thử việc không đạt yêu cầu hoặc một bên hủy bỏ thỏa thuận thử việc\n[cum 3, dieu_kien] trường hợp sau đây\n  1. trong trường hợp này\n  2. toàn bộ thuộc một trong các trường hợp sau đây\n  3. trường hợp vi phạm\n  4. trường hợp hai bên không thỏa thuận được\n  5. không được sử dụng lao động thuê lại trong trường hợp sau đây\n  6. trường hợp phải ngừng việc\n  7. bảo đảm điều kiện sau đây\n  8. trường hợp không có yêu cầu\n  9. trước khi\n",
+ "model": "deepseek-v4.1-flash",
+ "request_id": "req_5df3ae70d8c17c40ef5c342e",
+ "output": {
+  "chon": [
+   0,
+   0,
+   0
+  ]
+ },
+ "usage": {
+  "input_tokens": 1033,
+  "output_tokens": 11,
+  "cost_vnd": 154.81
+ },
+ "boc_rao": false,
+ "khoi_phan_hoi": {
+  "khoi": [
+   {
+    "type": "text",
+    "ky_tu": 16
+   }
+  ],
+  "usage_khac": {
+   "cache_creation_input_tokens": 1024,
+   "cache_read_input_tokens": 256
+  }
+ },
+ "temperature": 0
+}

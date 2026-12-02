@@ -1,0 +1,38 @@
+{
+ "task": "concept_selection",
+ "prompt_version": "chon-khai-niem-2",
+ "role": "api",
+ "requested_model": "deepseek-v4.1-flash",
+ "created": "2026-12-02T18:11:51+00:00",
+ "system": "Bạn gắn các cụm chữ của một đơn vị luật tiếng Việt vào khái niệm đã có.\n\nĐầu vào gồm chữ của đơn vị rồi một danh sách CỤM, mỗi cụm có các ỨNG VIÊN đánh số từ 1.\nVới mỗi cụm, chọn số thứ tự của ứng viên mang ĐÚNG NGHĨA với cụm trong đơn vị này, hoặc 0 nếu không ứng viên nào đúng nghĩa.\nĐÚNG NGHĨA là cụm và ứng viên cùng chỉ MỘT thứ, thay chỗ cho nhau mà câu luật không đổi nghĩa. Ứng viên rộng hơn, hẹp hơn, chỉ là một phần, hoặc chỉ có liên quan thì chọn 0.\nVí dụ chọn 0: cụm \"có mặt tại nơi làm việc\", ứng viên \"làm việc\" (hẹp hơn). Cụm \"năng suất lao động\", ứng viên \"nâng cao năng suất lao động\" (một bên là đại lượng, một bên là hành động).\nVí dụ chọn: cụm \"người lao động\", ứng viên \"người lao động là\" (cùng một thứ).\nChỉ dựa vào chữ được đưa. Cùng chữ nhưng khác nghĩa thì chọn 0. Đừng chọn ứng viên chỉ vì chung vài chữ.\n\nĐầu ra: chỉ một đối tượng JSON, không chữ nào khác: {\"chon\":[<số cho cụm 1>, <số cho cụm 2>, ...]}\nSố phần tử đúng bằng số cụm.\n",
+ "user": "[don_vi] Hai bên phải ký kết hợp đồng đào tạo nghề trong trường hợp người lao động được đào tạo nâng cao trình độ, kỹ năng nghề, đào tạo lại ở trong nước hoặc nước ngoài từ kinh phí của người sử dụng lao động, kể cả kinh phí do đối tác tài trợ cho người sử dụng lao động. Hợp đồng đào tạo nghề phải làm thành 02 bản, mỗi bên giữ 01 bản.\n[cum 1, hanh_vi] phải ký kết hợp đồng đào tạo nghề\n  1. giao kết hợp đồng lao động\n  2. trực tiếp giao kết hợp đồng lao động\n  3. giao kết hợp đồng lao động với\n  4. hợp đồng lao động\n  5. thể giao kết hợp đồng lao động bằng lời\n  6. do người lao động đã giao kết hợp đồng thực hiện\n  7. hợp đồng lao động do\n  8. giao kết nhiều hợp đồng lao động\n[cum 2, dieu_kien] trong trường hợp người lao động được đào tạo nâng cao trình độ, kỹ năng nghề, đào tạo lại ở trong nước hoặc nước ngoài từ kinh phí của người sử dụng lao động, kể cả kinh phí do đối tác tài trợ cho người sử dụng lao động\n  1. trường hợp có chỗ làm việc mới thì ưu tiên đào tạo lại người lao động để tiếp tục sử\n  2. đào tạo bồi dưỡng và nâng cao trình độ kỹ năng nghề cho người lao động\n  3. đào tạo đào tạo lại bồi dưỡng nâng cao trình độ kỹ năng nghề nhằm duy trì chuyển đổi nghề nghiệp việc làm cho người lao động\n  4. hoàn trả cho người sử dụng lao động chi phí đào tạo quy định tại điều 62 của bộ luật này\n  5. hưởng lương phù hợp với trình độ kỹ năng nghề trên cơ sở thỏa thuận với người sử dụng lao động\n  6. sử dụng lao động chưa qua đào tạo hoặc chưa có chứng chỉ kỹ năng nghề quốc gia đối với nghề công việc phải sử dụng lao động đã được đào tạo hoặc phải có chứng chỉ kỹ năng nghề quốc gia\n  7. có trách nhiệm trả trợ cấp thôi việc cho người lao động\n  8. có nhu cầu sử dụng lao động trình độ chuyên môn kỹ thuật cao\n[cum 3, chu_the] Hợp đồng đào tạo nghề\n  1. hợp đồng lao động\n  2. hợp đồng lao động do\n  3. theo hợp đồng lao động để chấm dứt hợp đồng lao động\n  4. trực tiếp giao kết hợp đồng lao động\n  5. giao kết hợp đồng lao động\n  6. tạo điều kiện thuận lợi đối với hoạt động tạo việc làm tự tạo việc làm dạy nghề và học nghề để có việc làm\n  7. hợp đồng lao động còn thời hạn\n  8. trường hợp có chỗ làm việc mới thì ưu tiên đào tạo lại người lao động để tiếp tục sử\n[cum 4, hanh_vi] phải làm thành 02\n  1. làm thành 02 bản người lao động giữ 01 bản người sử dụng lao động giữ 01 bản\n  2. cũng chỉ được ký thêm 01 lần\n  3. làm việc\n  4. vô hiệu toàn bộ\n  5. chấm dứt\n  6. vô hiệu\n  7. chấp hành quyết\n  8. có thể thỏa thuận\n  9. 02\n[cum 5, dieu_kien] bản, mỗi bên giữ 01 bản\n  1. làm thành 02 bản người lao động giữ 01 bản người sử dụng lao động giữ 01 bản\n  2. mỗi bên\n  3. cũng chỉ được ký thêm 01 lần\n  4. chỉ được thử việc một lần\n",
+ "model": "deepseek-v4.1-flash",
+ "request_id": "req_940c81c4fcf08bf9bdca678e",
+ "output": {
+  "chon": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ]
+ },
+ "usage": {
+  "input_tokens": 1240,
+  "output_tokens": 15,
+  "cost_vnd": 155.04
+ },
+ "boc_rao": false,
+ "khoi_phan_hoi": {
+  "khoi": [
+   {
+    "type": "text",
+    "ky_tu": 20
+   }
+  ],
+  "usage_khac": {
+   "cache_creation_input_tokens": 1536
+  }
+ },
+ "temperature": 0
+}

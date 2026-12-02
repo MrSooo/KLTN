@@ -1,0 +1,37 @@
+{
+ "task": "concept_selection",
+ "prompt_version": "chon-khai-niem-2",
+ "role": "api",
+ "requested_model": "deepseek-v4.1-flash",
+ "created": "2026-12-02T18:17:36+00:00",
+ "system": "Bạn gắn các cụm chữ của một đơn vị luật tiếng Việt vào khái niệm đã có.\n\nĐầu vào gồm chữ của đơn vị rồi một danh sách CỤM, mỗi cụm có các ỨNG VIÊN đánh số từ 1.\nVới mỗi cụm, chọn số thứ tự của ứng viên mang ĐÚNG NGHĨA với cụm trong đơn vị này, hoặc 0 nếu không ứng viên nào đúng nghĩa.\nĐÚNG NGHĨA là cụm và ứng viên cùng chỉ MỘT thứ, thay chỗ cho nhau mà câu luật không đổi nghĩa. Ứng viên rộng hơn, hẹp hơn, chỉ là một phần, hoặc chỉ có liên quan thì chọn 0.\nVí dụ chọn 0: cụm \"có mặt tại nơi làm việc\", ứng viên \"làm việc\" (hẹp hơn). Cụm \"năng suất lao động\", ứng viên \"nâng cao năng suất lao động\" (một bên là đại lượng, một bên là hành động).\nVí dụ chọn: cụm \"người lao động\", ứng viên \"người lao động là\" (cùng một thứ).\nChỉ dựa vào chữ được đưa. Cùng chữ nhưng khác nghĩa thì chọn 0. Đừng chọn ứng viên chỉ vì chung vài chữ.\n\nĐầu ra: chỉ một đối tượng JSON, không chữ nào khác: {\"chon\":[<số cho cụm 1>, <số cho cụm 2>, ...]}\nSố phần tử đúng bằng số cụm.\n",
+ "user": "[don_vi] Tổ chức của người lao động tại doanh nghiệp bị thu hồi đăng ký khi vi phạm về tôn chỉ, mục đích của tổ chức quy định tại điểm b khoản 1 Điều 174 của Bộ luật này hoặc tổ chức của người lao động tại doanh nghiệp chấm dứt sự tồn tại trong trường hợp chia, tách, hợp nhất, sáp nhập, giải thể hoặc doanh nghiệp giải thể, phá sản.\n[cum 1, doi_tuong] Tổ chức của người lao động tại doanh nghiệp\n  1. có sự đồng thuận của tất cả người sử dụng lao động và tổ chức đại diện người lao động tại doanh nghiệp là thành viên của thỏa ước\n  2. tổ chức đại diện người lao động\n  3. đạt tỷ lệ thành viên tối thiểu trên tổng số người lao động trong doanh nghiệp\n  4. đối với thỏa ước lao động tập thể có nhiều doanh nghiệp đối tượng lấy ý kiến bao gồm toàn bộ người lao động tại các doanh nghiệp tham gia thương lượng hoặc toàn bộ thành viên ban lãnh đạo của các tổ chức đại diện người lao động tại các doanh nghiệp tham gia thương lượng\n  5. tổ chức đại diện người sử dụng lao động\n  6. so với người lao động của mình\n  7. đối với thỏa ước lao động tập thể ngành đối tượng lấy ý kiến bao gồm toàn bộ thành viên ban lãnh đạo của các tổ chức đại diện người lao động tại các doanh nghiệp tham gia thương lượng\n  8. trường hợp doanh nghiệp có nhiều tổ chức đại diện người lao động tại cơ sở đáp ứng quy định tại khoản 1 điều này\n[cum 2, trang_thai] bị thu hồi đăng ký\n  1. nộp hồ sơ đăng ký nội quy lao động\n  2. gửi nội quy lao động đã được đăng ký đến\n  3. không phải đăng ký hoạt động giáo dục nghề nghiệp\n  4. cho thuê lại lao động\n  5. báo hướng dẫn người sử dụng lao động sửa đổi bổ sung và đăng ký lại\n  6. giấy phép lao động hết hiệu lực\n  7. bị tính lãi\n  8. hết thời hạn 30 ngày kể từ ngày hợp đồng lao động hết hạn mà hai bên không ký kết hợp đồng lao động mới\n[cum 3, dieu_kien] khi vi phạm về tôn chỉ, mục đích của tổ chức quy định tại điểm b khoản 1 Điều 174 của Bộ luật này hoặc tổ chức của người lao động tại doanh nghiệp chấm dứt sự tồn tại trong trường hợp chia, tách, hợp nhất, sáp nhập, giải thể hoặc doanh nghiệp giải thể, phá sản\n  1. vi phạm kỷ luật lao động cho doanh nghiệp cho thuê lại lao động\n  2. khi hợp đồng lao động chấm dứt theo quy định của bộ luật này\n  3. đối với một hành vi vi phạm kỷ luật lao động\n  4. trường hợp hành vi vi phạm liên quan trực tiếp đến tài chính tài sản tiết lộ bí mật công nghệ bí mật kinh doanh của người sử dụng lao động\n  5. người giao kết hợp đồng lao động không đúng thẩm quyền hoặc vi phạm nguyên tắc giao kết hợp đồng lao động quy định tại khoản 1 điều 15 của bộ luật này\n  6. lấy ý kiến theo quy định tại điều 76 của bộ luật này\n  7. trong trường hợp doanh nghiệp hợp tác xã bị chấm dứt hoạt động bị giải thể phá sản\n  8. để bồi thường thiệt hại do làm hư hỏng dụng cụ thiết bị tài sản của người sử dụng lao động theo quy định tại điều 129 của bộ luật này\n",
+ "model": "deepseek-v4.1-flash",
+ "request_id": "req_9a6ad2d2ca998056a6cd6c6e",
+ "output": {
+  "chon": [
+   2,
+   0,
+   0
+  ]
+ },
+ "usage": {
+  "input_tokens": 1289,
+  "output_tokens": 11,
+  "cost_vnd": 155.02
+ },
+ "boc_rao": false,
+ "khoi_phan_hoi": {
+  "khoi": [
+   {
+    "type": "text",
+    "ky_tu": 16
+   }
+  ],
+  "usage_khac": {
+   "cache_creation_input_tokens": 1280,
+   "cache_read_input_tokens": 256
+  }
+ },
+ "temperature": 0
+}

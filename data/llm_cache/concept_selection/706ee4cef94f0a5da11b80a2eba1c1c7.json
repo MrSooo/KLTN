@@ -1,0 +1,38 @@
+{
+ "task": "concept_selection",
+ "prompt_version": "chon-khai-niem-2",
+ "role": "api",
+ "requested_model": "deepseek-v4.1-flash",
+ "created": "2026-12-02T18:13:41+00:00",
+ "system": "Bạn gắn các cụm chữ của một đơn vị luật tiếng Việt vào khái niệm đã có.\n\nĐầu vào gồm chữ của đơn vị rồi một danh sách CỤM, mỗi cụm có các ỨNG VIÊN đánh số từ 1.\nVới mỗi cụm, chọn số thứ tự của ứng viên mang ĐÚNG NGHĨA với cụm trong đơn vị này, hoặc 0 nếu không ứng viên nào đúng nghĩa.\nĐÚNG NGHĨA là cụm và ứng viên cùng chỉ MỘT thứ, thay chỗ cho nhau mà câu luật không đổi nghĩa. Ứng viên rộng hơn, hẹp hơn, chỉ là một phần, hoặc chỉ có liên quan thì chọn 0.\nVí dụ chọn 0: cụm \"có mặt tại nơi làm việc\", ứng viên \"làm việc\" (hẹp hơn). Cụm \"năng suất lao động\", ứng viên \"nâng cao năng suất lao động\" (một bên là đại lượng, một bên là hành động).\nVí dụ chọn: cụm \"người lao động\", ứng viên \"người lao động là\" (cùng một thứ).\nChỉ dựa vào chữ được đưa. Cùng chữ nhưng khác nghĩa thì chọn 0. Đừng chọn ứng viên chỉ vì chung vài chữ.\n\nĐầu ra: chỉ một đối tượng JSON, không chữ nào khác: {\"chon\":[<số cho cụm 1>, <số cho cụm 2>, ...]}\nSố phần tử đúng bằng số cụm.\n",
+ "user": "[don_vi] Chế độ nâng lương, nâng bậc, phụ cấp, trợ cấp và các chế độ khuyến khích đối với người lao động được thỏa thuận trong hợp đồng lao động, thỏa ước lao động tập thể hoặc quy định của người sử dụng lao động.\n[cum 1, cum_khac] Chế độ nâng lương, nâng bậc, phụ cấp, trợ cấp\n  1. chế độ nâng bậc nâng lương\n  2. tiền lương trợ cấp nâng lương thưởng bữa ăn và các chế độ khác\n  3. tiền lương để tính trợ cấp thôi việc là\n  4. có trách nhiệm trả trợ cấp thôi việc cho người lao động\n  5. nghỉ theo chế độ nghỉ hằng năm có hưởng lương\n  6. trợ cấp thôi việc\n  7. phụ cấp lương và các khoản bổ sung khác\n  8. giữ nguyên tiền lương của công việc cũ\n[cum 2, cum_khac] các chế độ khuyến khích đối với người lao động\n  1. đối với người lao động\n  2. yêu cầu của người sử dụng lao động đối với người lao động\n  3. mà người lao động yêu cầu\n  4. so với người lao động của mình\n  5. thêm cho người lao động nhưng\n  6. có trách nhiệm trả trợ cấp thôi việc cho người lao động\n  7. bảo đảm việc làm đối với người lao động\n  8. giá trị như hợp đồng lao động\n  9. khuyến khích\n[cum 3, cum_khac] được thỏa thuận trong hợp đồng lao động\n  1. với trường hợp thỏa thuận thử việc trong hợp đồng lao động\n  2. hợp đồng lao động\n  3. hợp đồng lao động do\n  4. nội dung thử việc ghi trong hợp đồng lao động\n  5. thỏa thuận với người lao động thuê lại\n  6. nội dung của hợp đồng lao động\n  7. thực hiện theo hợp đồng lao động\n  8. trở thành hợp đồng lao động không xác định\n[cum 4, cum_khac] quy định của người sử dụng lao động\n  1. yêu cầu của người sử dụng lao động đối với người lao động\n  2. tham gia quản lý theo nội quy của người sử dụng lao động\n  3. người sử dụng lao động\n  4. do phía người sử dụng lao động chi\n  5. mà người sử dụng lao động yêu cầu\n  6. bảo đảm quyền và lợi ích hợp pháp của người sử dụng lao động\n  7. người sử dụng lao động cho người lao động thôi việc\n  8. chấp hành kỷ luật lao động nội quy lao động tuân theo sự quản lý điều hành giám sát của người sử dụng lao động\n  9. người sử dụng lao động và người lao động\n  10. người sử dụng lao động đã giữ của người lao động\n",
+ "model": "deepseek-v4.1-flash",
+ "request_id": "req_d58cf42bfaa970812bf25ea4",
+ "output": {
+  "chon": [
+   1,
+   9,
+   2,
+   3
+  ]
+ },
+ "usage": {
+  "input_tokens": 1041,
+  "output_tokens": 13,
+  "cost_vnd": 154.85
+ },
+ "boc_rao": false,
+ "khoi_phan_hoi": {
+  "khoi": [
+   {
+    "type": "text",
+    "ky_tu": 18
+   }
+  ],
+  "usage_khac": {
+   "cache_creation_input_tokens": 1024,
+   "cache_read_input_tokens": 256
+  }
+ },
+ "temperature": 0
+}

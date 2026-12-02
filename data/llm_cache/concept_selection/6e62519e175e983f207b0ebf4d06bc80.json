@@ -1,0 +1,36 @@
+{
+ "task": "concept_selection",
+ "prompt_version": "chon-khai-niem-2",
+ "role": "api",
+ "requested_model": "deepseek-v4.1-flash",
+ "created": "2026-12-02T18:11:07+00:00",
+ "system": "Bạn gắn các cụm chữ của một đơn vị luật tiếng Việt vào khái niệm đã có.\n\nĐầu vào gồm chữ của đơn vị rồi một danh sách CỤM, mỗi cụm có các ỨNG VIÊN đánh số từ 1.\nVới mỗi cụm, chọn số thứ tự của ứng viên mang ĐÚNG NGHĨA với cụm trong đơn vị này, hoặc 0 nếu không ứng viên nào đúng nghĩa.\nĐÚNG NGHĨA là cụm và ứng viên cùng chỉ MỘT thứ, thay chỗ cho nhau mà câu luật không đổi nghĩa. Ứng viên rộng hơn, hẹp hơn, chỉ là một phần, hoặc chỉ có liên quan thì chọn 0.\nVí dụ chọn 0: cụm \"có mặt tại nơi làm việc\", ứng viên \"làm việc\" (hẹp hơn). Cụm \"năng suất lao động\", ứng viên \"nâng cao năng suất lao động\" (một bên là đại lượng, một bên là hành động).\nVí dụ chọn: cụm \"người lao động\", ứng viên \"người lao động là\" (cùng một thứ).\nChỉ dựa vào chữ được đưa. Cùng chữ nhưng khác nghĩa thì chọn 0. Đừng chọn ứng viên chỉ vì chung vài chữ.\n\nĐầu ra: chỉ một đối tượng JSON, không chữ nào khác: {\"chon\":[<số cho cụm 1>, <số cho cụm 2>, ...]}\nSố phần tử đúng bằng số cụm.\n",
+ "user": "[don_vi] Hai bên tiến hành sửa đổi, bổ sung phần của hợp đồng lao động bị tuyên bố vô hiệu để phù hợp với thỏa ước lao động tập thể hoặc pháp luật về lao động.\n[cum 1, hanh_vi] tiến hành sửa đổi, bổ sung phần của hợp đồng lao động bị tuyên bố vô hiệu để phù hợp với thỏa ước lao động tập thể hoặc pháp luật về lao động\n  1. sửa đổi bổ sung một số điều khoản của hợp đồng lao động\n  2. thực hiện hợp đồng lao động thỏa ước lao động tập thể và thỏa thuận hợp pháp khác\n  3. trường hợp phụ lục hợp đồng lao động sửa đổi bổ sung một số điều khoản của hợp đồng lao động thì phải ghi rõ nội dung điều khoản sửa đổi bổ sung và thời điểm có hiệu lực\n  4. ủy quyền lại cho người khác giao kết hợp đồng lao động\n  5. tiếp tục thực hiện hợp đồng lao động đã giao kết đối\n  6. khi hợp đồng lao động chấm dứt theo quy định của bộ luật này\n  7. giao kết hợp đồng lao động với\n  8. giao kết hợp đồng lao động\n[cum 2, dieu_kien] Khi hợp đồng lao động bị tuyên bố vô hiệu từng phần\n  1. hợp đồng lao động do\n  2. hợp đồng lao động\n  3. khi hợp đồng lao động chấm dứt theo quy định của bộ luật này\n  4. trong thời gian tạm hoãn thực hiện hợp đồng lao động\n  5. giao kết hợp đồng lao động\n  6. người được ủy quyền giao kết hợp đồng lao động\n  7. tiếp tục thực hiện hợp đồng lao động đã giao kết đối\n  8. giao kết nhiều hợp đồng lao động\n",
+ "model": "deepseek-v4.1-flash",
+ "request_id": "req_adbc8f17379a4c33bc3a8a2f",
+ "output": {
+  "chon": [
+   1,
+   0
+  ]
+ },
+ "usage": {
+  "input_tokens": 795,
+  "output_tokens": 9,
+  "cost_vnd": 154.6
+ },
+ "boc_rao": false,
+ "khoi_phan_hoi": {
+  "khoi": [
+   {
+    "type": "text",
+    "ky_tu": 14
+   }
+  ],
+  "usage_khac": {
+   "cache_creation_input_tokens": 640,
+   "cache_read_input_tokens": 256
+  }
+ },
+ "temperature": 0
+}

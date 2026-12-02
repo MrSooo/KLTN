@@ -1,0 +1,36 @@
+{
+ "task": "concept_selection",
+ "prompt_version": "chon-khai-niem-2",
+ "role": "api",
+ "requested_model": "deepseek-v4.1-flash",
+ "created": "2026-12-02T18:09:56+00:00",
+ "system": "Bạn gắn các cụm chữ của một đơn vị luật tiếng Việt vào khái niệm đã có.\n\nĐầu vào gồm chữ của đơn vị rồi một danh sách CỤM, mỗi cụm có các ỨNG VIÊN đánh số từ 1.\nVới mỗi cụm, chọn số thứ tự của ứng viên mang ĐÚNG NGHĨA với cụm trong đơn vị này, hoặc 0 nếu không ứng viên nào đúng nghĩa.\nĐÚNG NGHĨA là cụm và ứng viên cùng chỉ MỘT thứ, thay chỗ cho nhau mà câu luật không đổi nghĩa. Ứng viên rộng hơn, hẹp hơn, chỉ là một phần, hoặc chỉ có liên quan thì chọn 0.\nVí dụ chọn 0: cụm \"có mặt tại nơi làm việc\", ứng viên \"làm việc\" (hẹp hơn). Cụm \"năng suất lao động\", ứng viên \"nâng cao năng suất lao động\" (một bên là đại lượng, một bên là hành động).\nVí dụ chọn: cụm \"người lao động\", ứng viên \"người lao động là\" (cùng một thứ).\nChỉ dựa vào chữ được đưa. Cùng chữ nhưng khác nghĩa thì chọn 0. Đừng chọn ứng viên chỉ vì chung vài chữ.\n\nĐầu ra: chỉ một đối tượng JSON, không chữ nào khác: {\"chon\":[<số cho cụm 1>, <số cho cụm 2>, ...]}\nSố phần tử đúng bằng số cụm.\n",
+ "user": "[don_vi] Trường hợp hai bên thỏa thuận được thì việc sửa đổi, bổ sung nội dung hợp đồng lao động được tiến hành bằng việc ký kết phụ lục hợp đồng lao động hoặc giao kết hợp đồng lao động mới.\n[cum 1, chu_the] hai bên thỏa\n  1. hai bên\n  2. do hai bên thỏa thuận\n  3. do hai bên thỏa thuận nhưng\n  4. không\n  5. bên ký\n  6. mỗi bên\n  7. có thể thỏa thuận\n[cum 2, hanh_vi] việc sửa đổi, bổ sung nội dung hợp đồng lao động được tiến hành\n  1. sửa đổi bổ sung một số điều khoản của hợp đồng lao động\n  2. trường hợp phụ lục hợp đồng lao động sửa đổi bổ sung một số điều khoản của hợp đồng lao động thì phải ghi rõ nội dung điều khoản sửa đổi bổ sung và thời điểm có hiệu lực\n  3. giao kết hợp đồng lao động\n  4. nội dung của hợp đồng lao động\n  5. hợp đồng lao động\n  6. tùy theo loại công việc mà hai bên có thể giảm một số nội dung chủ yếu của hợp đồng lao động\n  7. giao kết nhiều hợp đồng lao động\n  8. giao kết hợp đồng lao động với\n[cum 3, dieu_kien] hai bên thỏa thuận được thì\n  1. do hai bên thỏa thuận\n  2. do hai bên thỏa thuận nhưng\n  3. có thể thỏa thuận\n  4. hai bên\n  5. thỏa thuận về thử việc bằng\n  6. xác lập qua đối thoại thương lượng thỏa thuận theo\n  7. với trường hợp thỏa thuận thử việc trong hợp đồng lao động\n  8. thực hiện hợp đồng lao động thỏa ước lao động tập thể và thỏa thuận hợp pháp khác\n",
+ "model": "deepseek-v4.1-flash",
+ "request_id": "req_e355b207ce871b7d715ac029",
+ "output": {
+  "chon": [
+   1,
+   1,
+   0
+  ]
+ },
+ "usage": {
+  "input_tokens": 781,
+  "output_tokens": 11,
+  "cost_vnd": 154.6
+ },
+ "boc_rao": false,
+ "khoi_phan_hoi": {
+  "khoi": [
+   {
+    "type": "text",
+    "ky_tu": 16
+   }
+  ],
+  "usage_khac": {
+   "cache_creation_input_tokens": 896
+  }
+ },
+ "temperature": 0
+}

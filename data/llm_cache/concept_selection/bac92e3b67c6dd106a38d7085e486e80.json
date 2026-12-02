@@ -1,0 +1,36 @@
+{
+ "task": "concept_selection",
+ "prompt_version": "chon-khai-niem-2",
+ "role": "api",
+ "requested_model": "deepseek-v4.1-flash",
+ "created": "2026-12-02T18:13:35+00:00",
+ "system": "Bạn gắn các cụm chữ của một đơn vị luật tiếng Việt vào khái niệm đã có.\n\nĐầu vào gồm chữ của đơn vị rồi một danh sách CỤM, mỗi cụm có các ỨNG VIÊN đánh số từ 1.\nVới mỗi cụm, chọn số thứ tự của ứng viên mang ĐÚNG NGHĨA với cụm trong đơn vị này, hoặc 0 nếu không ứng viên nào đúng nghĩa.\nĐÚNG NGHĨA là cụm và ứng viên cùng chỉ MỘT thứ, thay chỗ cho nhau mà câu luật không đổi nghĩa. Ứng viên rộng hơn, hẹp hơn, chỉ là một phần, hoặc chỉ có liên quan thì chọn 0.\nVí dụ chọn 0: cụm \"có mặt tại nơi làm việc\", ứng viên \"làm việc\" (hẹp hơn). Cụm \"năng suất lao động\", ứng viên \"nâng cao năng suất lao động\" (một bên là đại lượng, một bên là hành động).\nVí dụ chọn: cụm \"người lao động\", ứng viên \"người lao động là\" (cùng một thứ).\nChỉ dựa vào chữ được đưa. Cùng chữ nhưng khác nghĩa thì chọn 0. Đừng chọn ứng viên chỉ vì chung vài chữ.\n\nĐầu ra: chỉ một đối tượng JSON, không chữ nào khác: {\"chon\":[<số cho cụm 1>, <số cho cụm 2>, ...]}\nSố phần tử đúng bằng số cụm.\n",
+ "user": "[don_vi] Trường hợp phải ngừng việc, người lao động được trả lương như sau:\n[cum 1, hanh_vi] được trả lương\n  1. trả lương theo công việc mới\n  2. hình thức trả lương thời hạn trả lương\n  3. người sử dụng lao động trả lương\n  4. trả lại người lao động thuê lại\n  5. hưởng lương\n  6. tiền lương để tính trợ cấp thôi việc là\n  7. bảo đảm trả lương cho người lao động thuê lại không thấp hơn tiền lương của người lao động của bên thuê lại lao động có\n  8. chế độ nâng bậc nâng lương\n  9. không được trả đủ lương hoặc trả lương không đúng thời hạn\n[cum 2, dieu_kien] Trường hợp phải ngừng việc\n  1. trường hợp vi phạm\n  2. trường hợp thử việc không đạt yêu cầu\n  3. từ chối làm việc\n  4. trường hợp người lao động không muốn tiếp tục làm việc\n  5. trường hợp không còn vị trí công việc đã giao kết trong hợp đồng lao động mà người lao động vẫn muốn làm việc\n  6. trong trường hợp người sử dụng lao động không thể giải quyết được việc làm mà phải cho người lao động thôi việc\n  7. trường hợp không có yêu cầu\n  8. trường hợp thỏa thuận nội dung thử việc ghi trong hợp đồng lao động mà thử việc không đạt yêu cầu hoặc một bên hủy bỏ thỏa thuận thử việc\n",
+ "model": "deepseek-v4.1-flash",
+ "request_id": "req_256e5d8ad5d75472fc69ff3f",
+ "output": {
+  "chon": [
+   5,
+   0
+  ]
+ },
+ "usage": {
+  "input_tokens": 730,
+  "output_tokens": 9,
+  "cost_vnd": 154.6
+ },
+ "boc_rao": false,
+ "khoi_phan_hoi": {
+  "khoi": [
+   {
+    "type": "text",
+    "ky_tu": 14
+   }
+  ],
+  "usage_khac": {
+   "cache_creation_input_tokens": 640,
+   "cache_read_input_tokens": 256
+  }
+ },
+ "temperature": 0
+}

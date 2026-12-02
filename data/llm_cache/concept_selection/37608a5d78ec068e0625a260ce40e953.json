@@ -1,0 +1,39 @@
+{
+ "task": "concept_selection",
+ "prompt_version": "chon-khai-niem-2",
+ "role": "api",
+ "requested_model": "deepseek-v4.1-flash",
+ "created": "2026-12-02T18:18:51+00:00",
+ "system": "Bạn gắn các cụm chữ của một đơn vị luật tiếng Việt vào khái niệm đã có.\n\nĐầu vào gồm chữ của đơn vị rồi một danh sách CỤM, mỗi cụm có các ỨNG VIÊN đánh số từ 1.\nVới mỗi cụm, chọn số thứ tự của ứng viên mang ĐÚNG NGHĨA với cụm trong đơn vị này, hoặc 0 nếu không ứng viên nào đúng nghĩa.\nĐÚNG NGHĨA là cụm và ứng viên cùng chỉ MỘT thứ, thay chỗ cho nhau mà câu luật không đổi nghĩa. Ứng viên rộng hơn, hẹp hơn, chỉ là một phần, hoặc chỉ có liên quan thì chọn 0.\nVí dụ chọn 0: cụm \"có mặt tại nơi làm việc\", ứng viên \"làm việc\" (hẹp hơn). Cụm \"năng suất lao động\", ứng viên \"nâng cao năng suất lao động\" (một bên là đại lượng, một bên là hành động).\nVí dụ chọn: cụm \"người lao động\", ứng viên \"người lao động là\" (cùng một thứ).\nChỉ dựa vào chữ được đưa. Cùng chữ nhưng khác nghĩa thì chọn 0. Đừng chọn ứng viên chỉ vì chung vài chữ.\n\nĐầu ra: chỉ một đối tượng JSON, không chữ nào khác: {\"chon\":[<số cho cụm 1>, <số cho cụm 2>, ...]}\nSố phần tử đúng bằng số cụm.\n",
+ "user": "[don_vi] Hòa giải viên lao động có trách nhiệm hướng dẫn, hỗ trợ các bên thương lượng để giải quyết tranh chấp. Trường hợp các bên thỏa thuận được, hòa giải viên lao động lập biên bản hòa giải thành. Biên bản hòa giải thành phải có chữ ký của các bên tranh chấp và hòa giải viên lao động. Trường hợp các bên không thỏa thuận được, hòa giải viên lao động đưa ra phương án hòa giải để các bên xem xét. Trường hợp các bên chấp nhận phương án hòa giải thì hòa giải viên lao động lập biên bản hòa giải thành. Biên bản hòa giải thành phải có chữ ký của các bên tranh chấp và hòa giải viên lao động. Trường hợp phương án hòa giải không được chấp nhận hoặc có bên tranh chấp đã được triệu tập hợp lệ đến lần thứ hai mà vẫn vắng mặt không có lý do chính đáng thì hòa giải viên lao động lập biên bản hòa giải không thành. Biên bản hòa giải không thành phải có chữ ký của bên tranh chấp có mặt và hòa giải viên lao động.\n[cum 1, hanh_vi] hướng dẫn, hỗ trợ các bên thương lượng để giải quyết tranh chấp\n  1. có trách nhiệm phân loại hướng dẫn hỗ trợ giúp đỡ các bên trong giải quyết tranh chấp lao động\n  2. hỗ trợ các bên đạt được thỏa thuận trong quá trình thương lượng tập thể\n  3. để giải quyết tranh chấp như\n  4. việc giải quyết tranh chấp lao động\n  5. trường hợp các bên tranh chấp cùng lựa chọn một trọng tài viên để giải quyết tranh chấp lao động\n  6. phối hợp với tổ chức đại diện người lao động tổ chức đại diện người sử dụng lao động hướng dẫn hỗ trợ và giúp đỡ các bên trong giải quyết tranh chấp lao động\n  7. khi có yêu cầu giải quyết tranh chấp lao động\n  8. việc chủ động hỗ trợ của\n[cum 2, chu_the] Biên bản hòa giải thành\n  1. biên bản thương lượng tập thể\n  2. lập biên bản\n  3. làm thành 02\n  4. bản mỗi bên giữ 01 bản\n  5. thay đổi sản phẩm hoặc cơ cấu sản phẩm\n  6. sửa đổi bổ sung\n  7. sửa đổi cho phù hợp\n[cum 3, hanh_vi] phải có chữ ký của các bên tranh chấp và hòa giải viên lao động\n  1. tranh chấp lao động\n  2. tranh chấp lao động tập thể\n  3. việc giải quyết tranh chấp lao động\n  4. có chữ ký của đại diện các bên thương lượng và của người ghi biên bản\n  5. trọng tài viên lao động khác\n  6. trong khi đang giải quyết tranh chấp lao động\n  7. trường hợp các bên tranh chấp cùng lựa chọn một trọng tài viên để giải quyết tranh chấp lao động\n  8. tranh chấp lao động cá nhân giữa người lao động với người sử dụng lao động\n  9. hòa giải viên lao động\n[cum 4, chu_the] Biên bản hòa giải không thành\n  1. không\n  2. không tính\n  3. biên bản thương lượng tập thể\n  4. thương lượng không thành\n  5. không phải bồi thường\n[cum 5, hanh_vi] phải có chữ ký của bên tranh chấp có mặt và hòa giải viên lao động\n  1. có chữ ký của đại diện các bên thương lượng và của người ghi biên bản\n  2. tranh chấp lao động\n  3. tranh chấp lao động tập thể\n  4. việc giải quyết tranh chấp lao động\n  5. trong khi đang giải quyết tranh chấp lao động\n  6. cơ quan tiếp nhận yêu cầu giải quyết tranh chấp lao động có\n  7. trường hợp các bên tranh chấp cùng lựa chọn một trọng tài viên để giải quyết tranh chấp lao động\n  8. khi có yêu cầu giải quyết tranh chấp lao động\n  9. hòa giải viên lao động\n",
+ "model": "deepseek-v4.1-flash",
+ "request_id": "req_6d68b9d348f631571872a53a",
+ "output": {
+  "chon": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ]
+ },
+ "usage": {
+  "input_tokens": 1353,
+  "output_tokens": 15,
+  "cost_vnd": 155.16
+ },
+ "boc_rao": false,
+ "khoi_phan_hoi": {
+  "khoi": [
+   {
+    "type": "text",
+    "ky_tu": 20
+   }
+  ],
+  "usage_khac": {
+   "cache_creation_input_tokens": 1408,
+   "cache_read_input_tokens": 256
+  }
+ },
+ "temperature": 0
+}

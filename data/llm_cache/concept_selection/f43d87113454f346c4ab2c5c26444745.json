@@ -1,0 +1,38 @@
+{
+ "task": "concept_selection",
+ "prompt_version": "chon-khai-niem-2",
+ "role": "api",
+ "requested_model": "deepseek-v4.1-flash",
+ "created": "2026-12-02T18:14:13+00:00",
+ "system": "Bạn gắn các cụm chữ của một đơn vị luật tiếng Việt vào khái niệm đã có.\n\nĐầu vào gồm chữ của đơn vị rồi một danh sách CỤM, mỗi cụm có các ỨNG VIÊN đánh số từ 1.\nVới mỗi cụm, chọn số thứ tự của ứng viên mang ĐÚNG NGHĨA với cụm trong đơn vị này, hoặc 0 nếu không ứng viên nào đúng nghĩa.\nĐÚNG NGHĨA là cụm và ứng viên cùng chỉ MỘT thứ, thay chỗ cho nhau mà câu luật không đổi nghĩa. Ứng viên rộng hơn, hẹp hơn, chỉ là một phần, hoặc chỉ có liên quan thì chọn 0.\nVí dụ chọn 0: cụm \"có mặt tại nơi làm việc\", ứng viên \"làm việc\" (hẹp hơn). Cụm \"năng suất lao động\", ứng viên \"nâng cao năng suất lao động\" (một bên là đại lượng, một bên là hành động).\nVí dụ chọn: cụm \"người lao động\", ứng viên \"người lao động là\" (cùng một thứ).\nChỉ dựa vào chữ được đưa. Cùng chữ nhưng khác nghĩa thì chọn 0. Đừng chọn ứng viên chỉ vì chung vài chữ.\n\nĐầu ra: chỉ một đối tượng JSON, không chữ nào khác: {\"chon\":[<số cho cụm 1>, <số cho cụm 2>, ...]}\nSố phần tử đúng bằng số cụm.\n",
+ "user": "[don_vi] 14 ngày làm việc đối với người lao động chưa thành niên, lao động là người khuyết tật, người làm nghề, công việc nặng nhọc, độc hại, nguy hiểm;\n[cum 1, cum_khac] 14 ngày\n  1. ít nhất 30 ngày\n  2. ít nhất 45 ngày\n  3. đủ 14 tuổi\n  4. đủ 14 tuổi trở lên\n  5. trong thời hạn 30 ngày làm việc\n  6. thời hạn bảo\n[cum 2, cum_khac] người lao động chưa thành niên\n  1. sử dụng lao động chưa thành niên trái pháp luật\n  2. người lao động\n  3. làm việc cho bất kỳ người sử dụng lao động nào\n  4. người làm việc không có quan hệ lao động\n  5. người lao động người học nghề người tập nghề và người làm việc không có quan hệ lao động\n  6. người lao động làm việc không trọn thời gian\n  7. thêm cho người lao động nhưng\n  8. bảo vệ lao động nữ lao động là người khuyết tật người lao động cao tuổi lao động chưa thành niên\n[cum 3, cum_khac] lao động là người khuyết tật, người\n  1. bảo vệ lao động nữ lao động là người khuyết tật người lao động cao tuổi lao động chưa thành niên\n  2. người lao động\n  3. người sử dụng lao động đồng ý\n  4. người sử dụng lao động cho người lao động thôi việc\n  5. ngoài khoản tiền người sử dụng lao động\n  6. so với người lao động của mình\n  7. làm việc cho bất kỳ người sử dụng lao động nào\n  8. thêm cho người lao động nhưng\n[cum 4, cum_khac] làm nghề, công việc nặng nhọc, độc hại, nguy hiểm\n  1. thuộc danh mục nghề công việc nặng nhọc độc hại nguy hiểm hoặc đặc biệt nặng nhọc độc hại nguy hiểm do\n  2. tập nghề để làm việc cho người sử dụng lao động\n  3. thay thế người lao động trong thời gian nghỉ thai sản bị tai nạn lao động bệnh nghề nghiệp hoặc phải thực hiện các nghĩa vụ công dân\n  4. rút khỏi thỏa ước lao động tập thể\n  5. làm việc cho bất kỳ người sử dụng lao động nào\n  6. tham gia giải quyết tranh chấp lao động đình công\n  7. học nghề để làm việc cho người sử dụng lao động\n  8. như việc thương lượng ký kết thỏa ước lao động tập thể\n",
+ "model": "deepseek-v4.1-flash",
+ "request_id": "req_c854d307d2767a2b40738461",
+ "output": {
+  "chon": [
+   0,
+   2,
+   0,
+   1
+  ]
+ },
+ "usage": {
+  "input_tokens": 960,
+  "output_tokens": 13,
+  "cost_vnd": 154.77
+ },
+ "boc_rao": false,
+ "khoi_phan_hoi": {
+  "khoi": [
+   {
+    "type": "text",
+    "ky_tu": 18
+   }
+  ],
+  "usage_khac": {
+   "cache_creation_input_tokens": 896,
+   "cache_read_input_tokens": 256
+  }
+ },
+ "temperature": 0
+}

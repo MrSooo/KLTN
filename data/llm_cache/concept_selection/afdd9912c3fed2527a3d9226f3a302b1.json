@@ -1,0 +1,36 @@
+{
+ "task": "concept_selection",
+ "prompt_version": "chon-khai-niem-2",
+ "role": "api",
+ "requested_model": "deepseek-v4.1-flash",
+ "created": "2026-12-02T18:11:36+00:00",
+ "system": "Bạn gắn các cụm chữ của một đơn vị luật tiếng Việt vào khái niệm đã có.\n\nĐầu vào gồm chữ của đơn vị rồi một danh sách CỤM, mỗi cụm có các ỨNG VIÊN đánh số từ 1.\nVới mỗi cụm, chọn số thứ tự của ứng viên mang ĐÚNG NGHĨA với cụm trong đơn vị này, hoặc 0 nếu không ứng viên nào đúng nghĩa.\nĐÚNG NGHĨA là cụm và ứng viên cùng chỉ MỘT thứ, thay chỗ cho nhau mà câu luật không đổi nghĩa. Ứng viên rộng hơn, hẹp hơn, chỉ là một phần, hoặc chỉ có liên quan thì chọn 0.\nVí dụ chọn 0: cụm \"có mặt tại nơi làm việc\", ứng viên \"làm việc\" (hẹp hơn). Cụm \"năng suất lao động\", ứng viên \"nâng cao năng suất lao động\" (một bên là đại lượng, một bên là hành động).\nVí dụ chọn: cụm \"người lao động\", ứng viên \"người lao động là\" (cùng một thứ).\nChỉ dựa vào chữ được đưa. Cùng chữ nhưng khác nghĩa thì chọn 0. Đừng chọn ứng viên chỉ vì chung vài chữ.\n\nĐầu ra: chỉ một đối tượng JSON, không chữ nào khác: {\"chon\":[<số cho cụm 1>, <số cho cụm 2>, ...]}\nSố phần tử đúng bằng số cụm.\n",
+ "user": "[don_vi] Cung cấp cho doanh nghiệp cho thuê lại lao động chứng cứ về hành vi vi phạm kỷ luật lao động của người lao động thuê lại để xem xét xử lý kỷ luật lao động.\n[cum 1, cum_khac] Cung cấp cho doanh nghiệp cho thuê lại lao động\n  1. doanh nghiệp hoạt động cho thuê lại lao động để tuyển dụng lao động\n  2. đối với người lao động được thuê làm giám đốc trong doanh nghiệp có vốn nhà nước\n  3. chia tách hợp nhất sáp nhập bán cho thuê chuyển đổi loại hình doanh nghiệp chuyển nhượng quyền sở hữu quyền sử dụng tài sản của doanh nghiệp hợp tác xã\n  4. hợp đồng lao động\n  5. trực tiếp giao kết hợp đồng lao động\n  6. đối với công việc của người quản lý doanh nghiệp theo quy định của luật doanh nghiệp luật quản lý sử dụng vốn nhà nước đầu tư vào sản xuất kinh doanh tại doanh nghiệp\n  7. hợp đồng lao động do\n  8. thực hiện theo hợp đồng lao động\n[cum 2, cum_khac] chứng cứ về hành vi vi phạm kỷ luật\n  1. khen thưởng và xử lý vi phạm kỷ luật lao động\n  2. nội dung của phần đó vi phạm pháp luật\n  3. phạm pháp luật\n  4. sử dụng lao động chưa thành niên trái pháp luật\n  5. pháp luật không cấm\n  6. trường hợp vi phạm\n  7. thực hiện phương án sử dụng lao động đã được thông qua\n  8. người lao động bị xử lý kỷ luật sa thải\n[cum 3, cum_khac] lao động của người lao động thuê lại để xem xét xử lý kỷ luật lao động\n  1. đối với người lao động được thuê làm giám đốc trong doanh nghiệp có vốn nhà nước\n  2. doanh nghiệp hoạt động cho thuê lại lao động để tuyển dụng lao động\n  3. người sử dụng lao động đã giữ của người lao động\n  4. ngoài khoản tiền người sử dụng lao động\n  5. buộc người lao động thực hiện hợp đồng lao động để trả nợ cho người sử dụng lao động\n  6. khi sức khỏe của người lao động bình phục thì người sử dụng lao động xem xét để tiếp tục giao kết hợp đồng lao động với người lao động\n  7. nhận người lao động trở lại làm công việc theo hợp đồng lao động đã giao kết\n  8. giám sát việc thi hành quy định của pháp luật về lao động\n",
+ "model": "deepseek-v4.1-flash",
+ "request_id": "req_b0594fddb8b9c809f977cf98",
+ "output": {
+  "chon": [
+   1,
+   0,
+   0
+  ]
+ },
+ "usage": {
+  "input_tokens": 988,
+  "output_tokens": 11,
+  "cost_vnd": 154.72
+ },
+ "boc_rao": false,
+ "khoi_phan_hoi": {
+  "khoi": [
+   {
+    "type": "text",
+    "ky_tu": 16
+   }
+  ],
+  "usage_khac": {
+   "cache_creation_input_tokens": 1152
+  }
+ },
+ "temperature": 0
+}

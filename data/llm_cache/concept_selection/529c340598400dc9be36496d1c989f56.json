@@ -1,0 +1,39 @@
+{
+ "task": "concept_selection",
+ "prompt_version": "chon-khai-niem-2",
+ "role": "api",
+ "requested_model": "deepseek-v4.1-flash",
+ "created": "2026-12-02T18:09:56+00:00",
+ "system": "Bạn gắn các cụm chữ của một đơn vị luật tiếng Việt vào khái niệm đã có.\n\nĐầu vào gồm chữ của đơn vị rồi một danh sách CỤM, mỗi cụm có các ỨNG VIÊN đánh số từ 1.\nVới mỗi cụm, chọn số thứ tự của ứng viên mang ĐÚNG NGHĨA với cụm trong đơn vị này, hoặc 0 nếu không ứng viên nào đúng nghĩa.\nĐÚNG NGHĨA là cụm và ứng viên cùng chỉ MỘT thứ, thay chỗ cho nhau mà câu luật không đổi nghĩa. Ứng viên rộng hơn, hẹp hơn, chỉ là một phần, hoặc chỉ có liên quan thì chọn 0.\nVí dụ chọn 0: cụm \"có mặt tại nơi làm việc\", ứng viên \"làm việc\" (hẹp hơn). Cụm \"năng suất lao động\", ứng viên \"nâng cao năng suất lao động\" (một bên là đại lượng, một bên là hành động).\nVí dụ chọn: cụm \"người lao động\", ứng viên \"người lao động là\" (cùng một thứ).\nChỉ dựa vào chữ được đưa. Cùng chữ nhưng khác nghĩa thì chọn 0. Đừng chọn ứng viên chỉ vì chung vài chữ.\n\nĐầu ra: chỉ một đối tượng JSON, không chữ nào khác: {\"chon\":[<số cho cụm 1>, <số cho cụm 2>, ...]}\nSố phần tử đúng bằng số cụm.\n",
+ "user": "[don_vi] Người lao động làm việc không trọn thời gian được hưởng lương; bình đẳng trong thực hiện quyền và nghĩa vụ với người lao động làm việc trọn thời gian; bình đẳng về cơ hội, không bị phân biệt đối xử, bảo đảm an toàn, vệ sinh lao động.\n[cum 1, chu_the] Người lao động làm việc không trọn thời gian\n  1. người lao động\n  2. người làm việc không có quan hệ lao động\n  3. làm việc cho bất kỳ người sử dụng lao động nào\n  4. người lao động người học nghề người tập nghề và người làm việc không có quan hệ lao động\n  5. hợp đồng lao động không xác định thời hạn\n  6. sau đó nếu người lao động vẫn tiếp tục làm việc\n  7. người lao động vẫn tiếp tục làm\n  8. thời giờ làm việc thời giờ nghỉ ngơi\n  9. thời gian\n[cum 2, hanh_vi] được hưởng lương\n  1. hưởng lương phù hợp với trình độ kỹ năng nghề trên cơ sở thỏa thuận với người sử dụng lao động\n  2. hưởng phúc lợi tập thể\n  3. chế độ nâng bậc nâng lương\n  4. nghỉ theo chế độ nghỉ hằng năm có hưởng lương\n  5. phụ cấp lương và các khoản bổ sung khác\n  6. trực tiếp giao kết hợp đồng lao động\n  7. giao kết nhiều hợp đồng lao động\n  8. nâng cao năng suất lao động\n[cum 3, cum_khac] bình đẳng trong thực hiện quyền và nghĩa vụ với\n  1. bảo đảm bình đẳng giới\n  2. thiện chí bình đẳng hợp tác tôn trọng\n  3. có khả năng lao động đều\n  4. có năng lực hành vi dân sự đầy đủ\n  5. bảo đảm quyền và lợi ích hợp pháp chính đáng của người lao động\n  6. bảo đảm quyền và lợi ích hợp pháp của người sử dụng lao động\n  7. quyền thỏa thuận bằng văn bản với người lao động về\n  8. vai trò đại diện bảo vệ quyền và lợi ích hợp pháp của người sử dụng lao động tham gia xây dựng quan hệ lao động tiến bộ hài hòa và ổn định\n[cum 4, cum_khac] người lao động làm việc trọn thời gian\n  1. người lao động\n  2. người lao động vẫn tiếp tục làm\n  3. thời giờ làm việc thời giờ nghỉ ngơi\n  4. làm việc cho bất kỳ người sử dụng lao động nào\n  5. người làm việc không có quan hệ lao động\n  6. sau đó nếu người lao động vẫn tiếp tục làm việc\n  7. người sử dụng lao động\n  8. người lao động từ đủ 18 tuổi trở lên\n  9. thời gian\n[cum 5, cum_khac] bình đẳng về cơ hội, không bị phân biệt đối xử\n  1. bảo đảm bình đẳng giới\n  2. việc phân biệt loại trừ hoặc ưu tiên xuất phát từ yêu cầu đặc thù của công việc và các hành vi duy trì bảo vệ việc làm cho người lao động dễ bị tổn thương thì không bị xem là phân biệt đối xử\n  3. không bị phân biệt đối xử cưỡng bức lao động quấy rối tình dục tại nơi làm việc\n  4. không\n  5. phân biệt đối xử trong lao động\n  6. người làm việc không có quan hệ lao động\n  7. xây dựng quan hệ lao động tiến bộ hài hòa và ổn định với\n  8. có khả năng lao động đều\n[cum 6, cum_khac] bảo đảm an toàn, vệ sinh lao động\n  1. bảo hộ lao động làm việc trong điều kiện bảo đảm về an toàn vệ sinh lao động\n  2. bảo đảm bình đẳng giới\n  3. làm việc cho bất kỳ người sử dụng lao động nào\n  4. bảo đảm điều kiện sau đây\n  5. bảo vệ lao động nữ lao động là người khuyết tật người lao động cao tuổi lao động chưa thành niên\n  6. cung cấp thông tin trung thực cho người lao động về công việc địa điểm làm việc điều kiện làm việc thời giờ làm việc thời giờ nghỉ ngơi an toàn vệ sinh lao động tiền lương hình thức trả lương bảo hiểm xã hội bảo hiểm y tế bảo hiểm thất nghiệp quy định về bảo vệ bí mật kinh doanh bảo vệ bí mật công nghệ và vấn đề khác liên quan trực tiếp đến việc giao kết hợp đồng lao động\n  7. trang bị bảo hộ lao động cho người lao động\n  8. tham gia giải quyết việc làm bảo đảm cho\n",
+ "model": "deepseek-v4.1-flash",
+ "request_id": "req_83524afccca69453822fd8f5",
+ "output": {
+  "chon": [
+   1,
+   0,
+   0,
+   1,
+   0,
+   0
+  ]
+ },
+ "usage": {
+  "input_tokens": 1488,
+  "output_tokens": 17,
+  "cost_vnd": 155.34
+ },
+ "boc_rao": false,
+ "khoi_phan_hoi": {
+  "khoi": [
+   {
+    "type": "text",
+    "ky_tu": 22
+   }
+  ],
+  "usage_khac": {
+   "cache_creation_input_tokens": 1920
+  }
+ },
+ "temperature": 0
+}

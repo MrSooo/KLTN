@@ -1,0 +1,39 @@
+{
+ "task": "concept_selection",
+ "prompt_version": "chon-khai-niem-2",
+ "role": "api",
+ "requested_model": "deepseek-v4.1-flash",
+ "created": "2026-12-02T18:16:16+00:00",
+ "system": "Bạn gắn các cụm chữ của một đơn vị luật tiếng Việt vào khái niệm đã có.\n\nĐầu vào gồm chữ của đơn vị rồi một danh sách CỤM, mỗi cụm có các ỨNG VIÊN đánh số từ 1.\nVới mỗi cụm, chọn số thứ tự của ứng viên mang ĐÚNG NGHĨA với cụm trong đơn vị này, hoặc 0 nếu không ứng viên nào đúng nghĩa.\nĐÚNG NGHĨA là cụm và ứng viên cùng chỉ MỘT thứ, thay chỗ cho nhau mà câu luật không đổi nghĩa. Ứng viên rộng hơn, hẹp hơn, chỉ là một phần, hoặc chỉ có liên quan thì chọn 0.\nVí dụ chọn 0: cụm \"có mặt tại nơi làm việc\", ứng viên \"làm việc\" (hẹp hơn). Cụm \"năng suất lao động\", ứng viên \"nâng cao năng suất lao động\" (một bên là đại lượng, một bên là hành động).\nVí dụ chọn: cụm \"người lao động\", ứng viên \"người lao động là\" (cùng một thứ).\nChỉ dựa vào chữ được đưa. Cùng chữ nhưng khác nghĩa thì chọn 0. Đừng chọn ứng viên chỉ vì chung vài chữ.\n\nĐầu ra: chỉ một đối tượng JSON, không chữ nào khác: {\"chon\":[<số cho cụm 1>, <số cho cụm 2>, ...]}\nSố phần tử đúng bằng số cụm.\n",
+ "user": "[don_vi] Nhà nước khuyến khích sử dụng người lao động cao tuổi làm việc phù hợp với sức khỏe để bảo đảm quyền lao động và sử dụng hiệu quả nguồn nhân lực.\n[cum 1, cum_khac] Nhà nước khuyến khích sử\n  1. khuyến khích\n  2. nhà nước người sử dụng lao động và xã hội\n  3. sự hỗ trợ của cơ quan nhà nước có thẩm quyền\n  4. xuất trình khi cơ quan nhà nước có thẩm quyền yêu cầu\n  5. yêu cầu của người sử dụng lao động đối với người lao động\n  6. trách nhiệm hữu hạn một thành viên do nhà nước nắm giữ 100 vốn điều\n  7. có năng lực hành vi dân sự đầy đủ\n[cum 2, cum_khac] người lao động cao tuổi làm việc\n  1. người lao động từ đủ 18 tuổi trở lên\n  2. nhóm người lao động từ đủ 18 tuổi trở lên\n  3. người lao động\n  4. cấm sử dụng người lao động từ đủ 15 tuổi đến chưa đủ 18 tuổi làm các công việc sau\n  5. người lao động làm việc chưa đủ 12 tháng\n  6. độ tuổi lao động tối thiểu của người lao động\n  7. người lao động đủ tuổi nghỉ hưu theo quy định tại điều 169 của bộ luật này\n  8. cấm sử dụng người lao động từ đủ 15 tuổi đến chưa đủ 18 tuổi\n[cum 3, cum_khac] phù hợp với sức khỏe để\n  1. làm công việc phù hợp với sức khỏe để bảo đảm sự phát triển thể lực trí lực nhân cách\n  2. có đủ sức khỏe phù hợp với yêu cầu học nghề tập nghề\n  3. chăm sóc sức khỏe\n  4. khi sức khỏe của người lao động bình phục thì người sử dụng lao động xem xét để tiếp tục giao kết hợp đồng lao động với người lao động\n  5. hai bên thỏa thuận được\n  6. sửa đổi cho phù hợp\n  7. nghỉ ốm đau điều dưỡng nghỉ việc được sự đồng ý của người sử dụng lao động\n  8. có thể thỏa thuận\n[cum 4, cum_khac] bảo đảm quyền lao động và\n  1. bảo đảm việc làm đối với người lao động\n  2. bảo đảm quyền và lợi ích hợp pháp chính đáng của người lao động\n  3. bảo đảm quyền và lợi ích hợp pháp của người sử dụng lao động\n  4. ban hành nội quy lao động\n  5. sự đồng ý của người lao động\n  6. người có thẩm quyền xử lý kỷ luật lao động\n  7. quyền tuyên bố hợp đồng lao động vô hiệu\n  8. bảo đảm đưa người lao động có trình độ phù hợp với những yêu cầu của bên thuê lại lao động và nội dung của hợp đồng lao động đã ký với người lao động\n[cum 5, cum_khac] sử dụng hiệu quả nguồn nhân lực\n  1. có hiệu lực\n  2. giúp lao động nữ phát huy có hiệu quả năng lực nghề nghiệp\n  3. sản xuất sử dụng hoặc vận chuyển hóa chất khí gas chất nổ\n  4. hết hiệu lực\n  5. nghề lĩnh vực trong khu công nghiệp khu kinh tế khu chế xuất khu công nghệ cao\n  6. nâng cao năng suất lao động\n  7. sản xuất cung cấp điện viễn thông lọc dầu cấp thoát nước\n  8. có năng lực hành vi dân sự đầy đủ\n",
+ "model": "deepseek-v4.1-flash",
+ "request_id": "req_1c7271973a155228be2f59a2",
+ "output": {
+  "chon": [
+   1,
+   0,
+   0,
+   0,
+   0
+  ]
+ },
+ "usage": {
+  "input_tokens": 1192,
+  "output_tokens": 15,
+  "cost_vnd": 155.01
+ },
+ "boc_rao": false,
+ "khoi_phan_hoi": {
+  "khoi": [
+   {
+    "type": "text",
+    "ky_tu": 20
+   }
+  ],
+  "usage_khac": {
+   "cache_creation_input_tokens": 1280,
+   "cache_read_input_tokens": 256
+  }
+ },
+ "temperature": 0
+}

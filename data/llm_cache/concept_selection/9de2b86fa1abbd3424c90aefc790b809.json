@@ -1,0 +1,37 @@
+{
+ "task": "concept_selection",
+ "prompt_version": "chon-khai-niem-2",
+ "role": "api",
+ "requested_model": "deepseek-v4.1-flash",
+ "created": "2026-12-02T18:18:52+00:00",
+ "system": "Bạn gắn các cụm chữ của một đơn vị luật tiếng Việt vào khái niệm đã có.\n\nĐầu vào gồm chữ của đơn vị rồi một danh sách CỤM, mỗi cụm có các ỨNG VIÊN đánh số từ 1.\nVới mỗi cụm, chọn số thứ tự của ứng viên mang ĐÚNG NGHĨA với cụm trong đơn vị này, hoặc 0 nếu không ứng viên nào đúng nghĩa.\nĐÚNG NGHĨA là cụm và ứng viên cùng chỉ MỘT thứ, thay chỗ cho nhau mà câu luật không đổi nghĩa. Ứng viên rộng hơn, hẹp hơn, chỉ là một phần, hoặc chỉ có liên quan thì chọn 0.\nVí dụ chọn 0: cụm \"có mặt tại nơi làm việc\", ứng viên \"làm việc\" (hẹp hơn). Cụm \"năng suất lao động\", ứng viên \"nâng cao năng suất lao động\" (một bên là đại lượng, một bên là hành động).\nVí dụ chọn: cụm \"người lao động\", ứng viên \"người lao động là\" (cùng một thứ).\nChỉ dựa vào chữ được đưa. Cùng chữ nhưng khác nghĩa thì chọn 0. Đừng chọn ứng viên chỉ vì chung vài chữ.\n\nĐầu ra: chỉ một đối tượng JSON, không chữ nào khác: {\"chon\":[<số cho cụm 1>, <số cho cụm 2>, ...]}\nSố phần tử đúng bằng số cụm.\n",
+ "user": "[don_vi] Trường hợp không bắt buộc phải qua thủ tục hòa giải quy định tại khoản 1 Điều này hoặc trường hợp hết thời hạn hòa giải quy định tại khoản 2 Điều này mà hòa giải viên lao động không tiến hành hòa giải hoặc trường hợp hòa giải không thành theo quy định tại khoản 4 Điều này thì các bên tranh chấp có quyền lựa chọn một trong các phương thức sau để giải quyết tranh chấp:\n[cum 1, chu_the] bên tranh chấp có\n  1. các bên có\n  2. trường hợp các bên tranh chấp cùng lựa chọn một trọng tài viên để giải quyết tranh chấp lao động\n  3. để giải quyết tranh chấp như\n  4. các bên\n  5. do các bên lựa chọn\n  6. trợ cấp thôi việc\n  7. mỗi bên\n  8. tôn trọng quyền và lợi ích của hai bên tranh chấp\n  9. tranh chấp lao động\n[cum 2, hanh_vi] quyền lựa chọn một trong các phương thức sau để giải quyết tranh chấp\n  1. trường hợp các bên tranh chấp cùng lựa chọn một trọng tài viên để giải quyết tranh chấp lao động\n  2. việc giải quyết tranh chấp lao động\n  3. do các bên lựa chọn\n  4. quyền yêu cầu giải quyết tranh chấp lao động tập thể\n  5. để giải quyết tranh chấp như\n  6. cơ chế phương thức phòng ngừa giải quyết tranh chấp lao động\n  7. tiến hành thủ tục giải quyết tranh chấp lao động theo quy định của bộ luật này\n  8. có trách nhiệm phân loại hướng dẫn hỗ trợ giúp đỡ các bên trong giải quyết tranh chấp lao động\n[cum 3, dieu_kien] Trường hợp không bắt buộc phải qua thủ tục hòa giải quy định tại khoản 1 Điều này hoặc trường hợp hết thời hạn hòa giải quy định tại khoản 2 Điều này mà hòa giải viên lao động không tiến hành hòa giải hoặc trường hợp hòa giải không thành theo quy định tại khoản 4 Điều này thì\n  1. trách nhiệm chuyển yêu cầu đến hòa giải viên lao động đối với trường hợp bắt buộc phải qua thủ tục hòa giải lao động chuyển đến hội đồng trọng tài trong trường hợp yêu cầu hội đồng trọng tài giải quyết hoặc hướng dẫn gửi đến tòa án để giải quyết\n  2. đã hết thời hạn quy định tại khoản 2 điều 70 của bộ luật này mà các bên không đạt được thỏa thuận\n  3. trường hợp đơn phương chấm dứt hợp đồng lao động hoặc tạm hoãn thực hiện hợp đồng lao động\n  4. khi hết thời gian quy định tại khoản 4 điều 122 của bộ luật này\n  5. trường hợp hai bên không thỏa thuận được\n  6. ít nhất 03 ngày làm việc đối với hợp đồng lao động xác định thời hạn có thời hạn dưới 12 tháng và đối với trường hợp quy định tại điểm b khoản 1 điều này\n  7. những trường hợp quy định tại khoản 2 điều này\n  8. trường hợp không nhất trí với quyết định của người sử dụng lao động\n  9. hòa giải viên lao động\n",
+ "model": "deepseek-v4.1-flash",
+ "request_id": "req_169ce65494efb83328ce661b",
+ "output": {
+  "chon": [
+   4,
+   0,
+   0
+  ]
+ },
+ "usage": {
+  "input_tokens": 1170,
+  "output_tokens": 11,
+  "cost_vnd": 154.9
+ },
+ "boc_rao": false,
+ "khoi_phan_hoi": {
+  "khoi": [
+   {
+    "type": "text",
+    "ky_tu": 16
+   }
+  ],
+  "usage_khac": {
+   "cache_creation_input_tokens": 1152,
+   "cache_read_input_tokens": 256
+  }
+ },
+ "temperature": 0
+}

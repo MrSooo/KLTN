@@ -1,0 +1,38 @@
+{
+ "task": "concept_selection",
+ "prompt_version": "chon-khai-niem-2",
+ "role": "api",
+ "requested_model": "deepseek-v4.1-flash",
+ "created": "2026-12-02T18:13:00+00:00",
+ "system": "Bạn gắn các cụm chữ của một đơn vị luật tiếng Việt vào khái niệm đã có.\n\nĐầu vào gồm chữ của đơn vị rồi một danh sách CỤM, mỗi cụm có các ỨNG VIÊN đánh số từ 1.\nVới mỗi cụm, chọn số thứ tự của ứng viên mang ĐÚNG NGHĨA với cụm trong đơn vị này, hoặc 0 nếu không ứng viên nào đúng nghĩa.\nĐÚNG NGHĨA là cụm và ứng viên cùng chỉ MỘT thứ, thay chỗ cho nhau mà câu luật không đổi nghĩa. Ứng viên rộng hơn, hẹp hơn, chỉ là một phần, hoặc chỉ có liên quan thì chọn 0.\nVí dụ chọn 0: cụm \"có mặt tại nơi làm việc\", ứng viên \"làm việc\" (hẹp hơn). Cụm \"năng suất lao động\", ứng viên \"nâng cao năng suất lao động\" (một bên là đại lượng, một bên là hành động).\nVí dụ chọn: cụm \"người lao động\", ứng viên \"người lao động là\" (cùng một thứ).\nChỉ dựa vào chữ được đưa. Cùng chữ nhưng khác nghĩa thì chọn 0. Đừng chọn ứng viên chỉ vì chung vài chữ.\n\nĐầu ra: chỉ một đối tượng JSON, không chữ nào khác: {\"chon\":[<số cho cụm 1>, <số cho cụm 2>, ...]}\nSố phần tử đúng bằng số cụm.\n",
+ "user": "[don_vi] Khi một thỏa ước lao động tập thể ngành hoặc thỏa ước lao động tập thể có nhiều doanh nghiệp có phạm vi áp dụng chiếm trên 75% người lao động hoặc trên 75% doanh nghiệp cùng ngành, nghề, lĩnh vực trong khu công nghiệp, khu kinh tế, khu chế xuất, khu công nghệ cao thì người sử dụng lao động hoặc tổ chức đại diện của người lao động tại đó đề nghị cơ quan nhà nước có thẩm quyền quyết định mở rộng phạm vi áp dụng một phần hoặc toàn bộ thỏa ước đó đối với các doanh nghiệp cùng ngành, nghề, lĩnh vực trong khu công nghiệp, khu kinh tế, khu chế xuất, khu công nghệ cao.\n[cum 1, cum_khac] Khi một thỏa ước lao động tập thể ngành hoặc thỏa ước lao động tập thể có nhiều doanh nghiệp có phạm vi áp dụng chiếm trên 75% người lao động hoặc trên 75% doanh nghiệp cùng\n  1. thỏa ước lao động tập thể có nhiều doanh nghiệp tham gia được ký kết\n  2. có yêu cầu của các bên thương lượng tập thể có nhiều doanh nghiệp theo quy định tại điều 73 của bộ luật này\n  3. các bên thương lượng tập thể có nhiều doanh nghiệp tham gia có\n  4. thương lượng tập thể có nhiều doanh nghiệp tham gia\n  5. giải quyết theo thỏa ước lao động tập thể đang áp dụng\n  6. đạt tỷ lệ thành viên tối thiểu trên tổng số người lao động trong doanh nghiệp\n  7. trường hợp không có thỏa ước lao động tập thể thì thực hiện theo quy định của pháp luật\n  8. trong trường hợp vì lý do kinh tế mà nhiều người lao động có nguy cơ mất việc làm phải thôi việc\n[cum 2, cum_khac] nghề, lĩnh vực trong khu công nghiệp, khu kinh tế, khu chế xuất, khu công nghệ cao thì\n  1. có nhu cầu sử dụng lao động trình độ chuyên môn kỹ thuật cao\n  2. thay đổi quy trình công nghệ máy móc thiết bị sản xuất kinh doanh gắn với ngành nghề sản xuất kinh doanh của người sử dụng lao động\n  3. hoạt động sản xuất kinh doanh thu hút nhiều lao động\n  4. nâng cao năng suất lao động\n  5. tự do lựa chọn việc làm nơi làm việc nghề nghiệp học nghề nâng cao trình độ nghề nghiệp\n  6. ưu đãi đối với người lao động có trình độ chuyên môn kỹ thuật cao đáp ứng yêu cầu của cách mạng công nghiệp sự nghiệp công nghiệp hóa hiện đại hóa đất nước\n  7. thông báo kết quả đào tạo bồi dưỡng nâng cao trình độ kỹ năng nghề\n  8. tự do lựa chọn đào tạo nghề nghiệp tham gia đánh giá công nhận kỹ năng nghề quốc gia phát triển năng lực nghề nghiệp phù hợp với nhu cầu việc làm và khả năng của mình\n[cum 3, cum_khac] người sử dụng lao động hoặc tổ chức đại diện của người lao động tại đó đề nghị cơ quan nhà nước có thẩm quyền quyết định\n  1. yêu cầu của người lao động tổ chức đại diện người lao động đối với người sử dụng lao động\n  2. tổ chức đại diện người sử dụng lao động\n  3. sự hỗ trợ của cơ quan nhà nước có thẩm quyền\n  4. người sử dụng lao động\n  5. thiết lập cơ chế và thực hiện đối thoại trao đổi với người lao động và tổ chức đại diện người lao động thực hiện quy chế dân chủ ở cơ sở tại nơi làm việc\n  6. tham khảo ý kiến tổ chức đại diện người lao động tại cơ sở đối với nơi có tổ chức đại diện người lao động tại cơ sở\n  7. yêu cầu của người sử dụng lao động đối với người lao động\n  8. nhà nước người sử dụng lao động và xã hội\n[cum 4, cum_khac] mở rộng phạm vi áp dụng một phần hoặc toàn bộ thỏa ước đó đối với các doanh nghiệp cùng ngành, nghề, lĩnh vực trong khu công nghiệp, khu kinh tế, khu chế xuất, khu công nghệ cao\n  1. có yêu cầu của các bên thương lượng tập thể có nhiều doanh nghiệp theo quy định tại điều 73 của bộ luật này\n  2. đối với công việc của người quản lý doanh nghiệp theo quy định của luật doanh nghiệp luật quản lý sử dụng vốn nhà nước đầu tư vào sản xuất kinh doanh tại doanh nghiệp\n  3. khiếu nại với doanh nghiệp cho thuê lại lao động trong trường hợp bị bên thuê lại lao động vi phạm các thỏa thuận trong hợp đồng cho thuê lại lao động\n  4. giải quyết theo thỏa ước lao động tập thể đang áp dụng\n  5. trong trường hợp doanh nghiệp hợp tác xã bị chấm dứt hoạt động bị giải thể phá sản\n  6. do thiên tai hỏa hoạn dịch bệnh nguy hiểm địch họa hoặc di dời thu hẹp sản xuất kinh doanh theo yêu cầu của cơ quan nhà nước có thẩm quyền mà người sử dụng lao động đã tìm mọi biện pháp khắc phục nhưng vẫn buộc phải giảm chỗ làm việc\n  7. bao gồm cả việc thỏa thuận tiến hành thương lượng tập thể thông qua hội đồng thương lượng tập thể quy định tại điều 73 của bộ luật này\n  8. thay đổi quy trình công nghệ máy móc thiết bị sản xuất kinh doanh gắn với ngành nghề sản xuất kinh doanh của người sử dụng lao động\n",
+ "model": "deepseek-v4.1-flash",
+ "request_id": "req_b4ca882b3e172d5fc2827abc",
+ "output": {
+  "chon": [
+   0,
+   0,
+   0,
+   0
+  ]
+ },
+ "usage": {
+  "input_tokens": 1790,
+  "output_tokens": 13,
+  "cost_vnd": 155.5
+ },
+ "boc_rao": false,
+ "khoi_phan_hoi": {
+  "khoi": [
+   {
+    "type": "text",
+    "ky_tu": 18
+   }
+  ],
+  "usage_khac": {
+   "cache_creation_input_tokens": 1920,
+   "cache_read_input_tokens": 256
+  }
+ },
+ "temperature": 0
+}

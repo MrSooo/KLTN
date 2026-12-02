@@ -1,0 +1,40 @@
+{
+ "task": "concept_selection",
+ "prompt_version": "chon-khai-niem-2",
+ "role": "api",
+ "requested_model": "deepseek-v4.1-flash",
+ "created": "2026-12-02T18:15:32+00:00",
+ "system": "Bạn gắn các cụm chữ của một đơn vị luật tiếng Việt vào khái niệm đã có.\n\nĐầu vào gồm chữ của đơn vị rồi một danh sách CỤM, mỗi cụm có các ỨNG VIÊN đánh số từ 1.\nVới mỗi cụm, chọn số thứ tự của ứng viên mang ĐÚNG NGHĨA với cụm trong đơn vị này, hoặc 0 nếu không ứng viên nào đúng nghĩa.\nĐÚNG NGHĨA là cụm và ứng viên cùng chỉ MỘT thứ, thay chỗ cho nhau mà câu luật không đổi nghĩa. Ứng viên rộng hơn, hẹp hơn, chỉ là một phần, hoặc chỉ có liên quan thì chọn 0.\nVí dụ chọn 0: cụm \"có mặt tại nơi làm việc\", ứng viên \"làm việc\" (hẹp hơn). Cụm \"năng suất lao động\", ứng viên \"nâng cao năng suất lao động\" (một bên là đại lượng, một bên là hành động).\nVí dụ chọn: cụm \"người lao động\", ứng viên \"người lao động là\" (cùng một thứ).\nChỉ dựa vào chữ được đưa. Cùng chữ nhưng khác nghĩa thì chọn 0. Đừng chọn ứng viên chỉ vì chung vài chữ.\n\nĐầu ra: chỉ một đối tượng JSON, không chữ nào khác: {\"chon\":[<số cho cụm 1>, <số cho cụm 2>, ...]}\nSố phần tử đúng bằng số cụm.\n",
+ "user": "[don_vi] Khuyến khích người sử dụng lao động tạo điều kiện để lao động nữ, lao động nam có việc làm thường xuyên, áp dụng rộng rãi chế độ làm việc theo thời gian biểu linh hoạt, làm việc không trọn thời gian, giao việc làm tại nhà.\n[cum 1, cum_khac] người sử dụng lao động tạo\n  1. người sử dụng lao động\n  2. người sử dụng lao động và người lao động\n  3. người sử dụng lao động cho người lao động thôi việc\n  4. sử dụng người lao động làm thêm\n  5. người sử dụng lao động đồng ý\n  6. người sử dụng lao động là cá nhân\n  7. người sử dụng lao động bố trí cho người lao động\n  8. người sử dụng lao động trả lương\n[cum 2, cum_khac] điều kiện để lao động nữ\n  1. điều kiện làm việc\n  2. mà người sử dụng lao động yêu cầu\n  3. yêu cầu của người sử dụng lao động đối với người lao động\n  4. mà người lao động yêu cầu\n  5. với trường hợp thỏa thuận thử việc trong hợp đồng lao động\n  6. lao động nữ mang thai theo quy định tại điều 138 của bộ luật này\n  7. đối với người lao động\n  8. hợp đồng lao động do\n[cum 3, cum_khac] lao động nam có việc làm thường xuyên\n  1. người lao động làm việc không trọn thời gian\n  2. làm việc không trọn thời gian\n  3. làm việc cho bất kỳ người sử dụng lao động nào\n  4. đã làm việc thường xuyên cho mình từ đủ 12 tháng trở lên\n  5. có việc làm\n  6. việc tạm đình chỉ công việc của người lao động\n  7. thời giờ làm việc bình thường\n  8. tập nghề để làm việc cho người sử dụng lao động\n[cum 4, cum_khac] áp dụng rộng rãi chế độ làm việc theo thời gian biểu\n  1. làm việc không trọn thời gian\n  2. người lao động làm việc không trọn thời gian\n  3. không phải kéo dài thời giờ làm việc bình thường\n  4. không được bố trí theo đúng công việc địa điểm làm việc hoặc không được bảo đảm điều kiện làm việc theo thỏa thuận\n  5. giải quyết theo thỏa ước lao động tập thể đang áp dụng\n  6. công việc phải thường trực 24 24 giờ\n  7. tương ứng với số ngày người lao động tạm thời nghỉ việc để thực hiện nghĩa vụ công dân từ\n  8. giờ làm việc ban đêm\n[cum 5, cum_khac] linh hoạt, làm việc không trọn thời gian\n  1. làm việc không trọn thời gian\n  2. người lao động làm việc không trọn thời gian\n  3. không phải kéo dài thời giờ làm việc bình thường\n  4. tính là thời gian làm việc có hưởng lương\n  5. thời giờ làm việc bình thường\n  6. giờ làm việc ban đêm\n  7. làm việc vào ban đêm\n  8. đã làm việc thường xuyên cho mình từ đủ 12 tháng trở lên\n[cum 6, cum_khac] giao việc làm tại nhà\n  1. đối thoại tại nơi làm việc\n  2. công việc và địa điểm làm việc\n  3. có việc làm\n  4. việc làm\n  5. người lao động nước ngoài làm việc tại việt nam\n  6. làm việc\n  7. tuyển người vào học nghề tập nghề để làm việc\n  8. nơi làm việc\n",
+ "model": "deepseek-v4.1-flash",
+ "request_id": "req_0c64687f1b0ad71aeec127cd",
+ "output": {
+  "chon": [
+   1,
+   0,
+   0,
+   0,
+   1,
+   0
+  ]
+ },
+ "usage": {
+  "input_tokens": 1209,
+  "output_tokens": 17,
+  "cost_vnd": 155.06
+ },
+ "boc_rao": false,
+ "khoi_phan_hoi": {
+  "khoi": [
+   {
+    "type": "text",
+    "ky_tu": 22
+   }
+  ],
+  "usage_khac": {
+   "cache_creation_input_tokens": 1280,
+   "cache_read_input_tokens": 256
+  }
+ },
+ "temperature": 0
+}

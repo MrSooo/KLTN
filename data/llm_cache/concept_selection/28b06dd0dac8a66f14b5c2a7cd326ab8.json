@@ -1,0 +1,38 @@
+{
+ "task": "concept_selection",
+ "prompt_version": "chon-khai-niem-2",
+ "role": "api",
+ "requested_model": "deepseek-v4.1-flash",
+ "created": "2026-12-02T18:16:37+00:00",
+ "system": "Bạn gắn các cụm chữ của một đơn vị luật tiếng Việt vào khái niệm đã có.\n\nĐầu vào gồm chữ của đơn vị rồi một danh sách CỤM, mỗi cụm có các ỨNG VIÊN đánh số từ 1.\nVới mỗi cụm, chọn số thứ tự của ứng viên mang ĐÚNG NGHĨA với cụm trong đơn vị này, hoặc 0 nếu không ứng viên nào đúng nghĩa.\nĐÚNG NGHĨA là cụm và ứng viên cùng chỉ MỘT thứ, thay chỗ cho nhau mà câu luật không đổi nghĩa. Ứng viên rộng hơn, hẹp hơn, chỉ là một phần, hoặc chỉ có liên quan thì chọn 0.\nVí dụ chọn 0: cụm \"có mặt tại nơi làm việc\", ứng viên \"làm việc\" (hẹp hơn). Cụm \"năng suất lao động\", ứng viên \"nâng cao năng suất lao động\" (một bên là đại lượng, một bên là hành động).\nVí dụ chọn: cụm \"người lao động\", ứng viên \"người lao động là\" (cùng một thứ).\nChỉ dựa vào chữ được đưa. Cùng chữ nhưng khác nghĩa thì chọn 0. Đừng chọn ứng viên chỉ vì chung vài chữ.\n\nĐầu ra: chỉ một đối tượng JSON, không chữ nào khác: {\"chon\":[<số cho cụm 1>, <số cho cụm 2>, ...]}\nSố phần tử đúng bằng số cụm.\n",
+ "user": "[don_vi] Vào Việt Nam với thời hạn dưới 03 tháng để thực hiện chào bán dịch vụ.\n[cum 1, cum_khac] Vào Việt Nam với\n  1. tiền lương trả cho người lao động bằng tiền đồng việt nam\n[cum 2, cum_khac] thời hạn dưới\n  1. thời hạn bảo\n  2. xét giảm thời hạn\n  3. thời hạn cam kết\n  4. thời hạn tập nghề\n  5. hết thời hạn tạm đình chỉ công việc\n  6. thời hạn báo trước được\n  7. thời hạn tạm đình chỉ công việc\n  8. trước khi hết thời hạn báo trước\n  9. giao kết hợp đồng lao động có thời hạn dưới 01 tháng\n  10. đối với hợp đồng có thời hạn dưới 01 tháng\n[cum 3, cum_khac] 03 tháng\n  1. 06 tháng\n  2. tháng\n  3. nghỉ 03 ngày\n  4. đã nghỉ ít nhất được 04 tháng\n  5. theo khối lượng công việc đã làm trong tháng\n  6. ngày 30 tháng 4 dương lịch\n  7. cứ đủ 05 năm\n  8. ngày 01 tháng 5 dương lịch\n[cum 4, cum_khac] để thực hiện chào bán dịch vụ\n  1. trực tiếp hoặc thông qua tổ chức dịch vụ việc làm\n  2. đối với một công việc\n  3. thực hiện như sau\n  4. thực hiện\n  5. công bố công khai tại nơi làm việc trước khi thực hiện\n  6. đáp ứng đầy đủ các yêu cầu sau đây\n  7. khi nhận được yêu cầu của các bên thương lượng tập thể có nhiều doanh nghiệp tham gia\n  8. thực hiện theo hợp đồng lao động\n",
+ "model": "deepseek-v4.1-flash",
+ "request_id": "req_79d467b12d1f99d53edae0c6",
+ "output": {
+  "chon": [
+   0,
+   0,
+   0,
+   0
+  ]
+ },
+ "usage": {
+  "input_tokens": 728,
+  "output_tokens": 13,
+  "cost_vnd": 154.6
+ },
+ "boc_rao": false,
+ "khoi_phan_hoi": {
+  "khoi": [
+   {
+    "type": "text",
+    "ky_tu": 18
+   }
+  ],
+  "usage_khac": {
+   "cache_creation_input_tokens": 640,
+   "cache_read_input_tokens": 256
+  }
+ },
+ "temperature": 0
+}

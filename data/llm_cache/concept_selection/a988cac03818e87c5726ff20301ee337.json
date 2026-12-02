@@ -1,0 +1,39 @@
+{
+ "task": "concept_selection",
+ "prompt_version": "chon-khai-niem-2",
+ "role": "api",
+ "requested_model": "deepseek-v4.1-flash",
+ "created": "2026-12-02T18:14:14+00:00",
+ "system": "Bạn gắn các cụm chữ của một đơn vị luật tiếng Việt vào khái niệm đã có.\n\nĐầu vào gồm chữ của đơn vị rồi một danh sách CỤM, mỗi cụm có các ỨNG VIÊN đánh số từ 1.\nVới mỗi cụm, chọn số thứ tự của ứng viên mang ĐÚNG NGHĨA với cụm trong đơn vị này, hoặc 0 nếu không ứng viên nào đúng nghĩa.\nĐÚNG NGHĨA là cụm và ứng viên cùng chỉ MỘT thứ, thay chỗ cho nhau mà câu luật không đổi nghĩa. Ứng viên rộng hơn, hẹp hơn, chỉ là một phần, hoặc chỉ có liên quan thì chọn 0.\nVí dụ chọn 0: cụm \"có mặt tại nơi làm việc\", ứng viên \"làm việc\" (hẹp hơn). Cụm \"năng suất lao động\", ứng viên \"nâng cao năng suất lao động\" (một bên là đại lượng, một bên là hành động).\nVí dụ chọn: cụm \"người lao động\", ứng viên \"người lao động là\" (cùng một thứ).\nChỉ dựa vào chữ được đưa. Cùng chữ nhưng khác nghĩa thì chọn 0. Đừng chọn ứng viên chỉ vì chung vài chữ.\n\nĐầu ra: chỉ một đối tượng JSON, không chữ nào khác: {\"chon\":[<số cho cụm 1>, <số cho cụm 2>, ...]}\nSố phần tử đúng bằng số cụm.\n",
+ "user": "[don_vi] Người lao động làm việc đủ 12 tháng cho một người sử dụng lao động thì được nghỉ hằng năm, hưởng nguyên lương theo hợp đồng lao động như sau:\n[cum 1, hanh_vi] được nghỉ hằng năm, hưởng nguyên lương\n  1. nghỉ theo chế độ nghỉ hằng năm có hưởng lương\n  2. hưởng lương\n  3. hằng năm\n  4. hưởng lương và quyền lợi ích\n  5. mỗi năm làm việc trả 01 tháng tiền lương\n  6. mức khấu trừ tiền lương hằng tháng\n  7. tính là thời gian làm việc có hưởng lương\n  8. tiền lương\n[cum 2, dieu_kien] làm việc đủ 12 tháng cho một người sử dụng lao động thì\n  1. ít nhất 03 ngày làm việc đối với hợp đồng lao động xác định thời hạn có thời hạn dưới 12 tháng và đối với trường hợp quy định tại điểm b khoản 1 điều này\n  2. đã làm việc thường xuyên cho mình từ đủ 12 tháng trở lên\n  3. tập nghề để làm việc cho người sử dụng lao động\n  4. do phía người sử dụng lao động chi\n  5. đã làm việc thường xuyên cho mình từ đủ 12 tháng trở lên mà bị mất việc làm theo quy định tại khoản 11 điều 34 của bộ luật này\n  6. người lao động đang nghỉ thai sản hoặc nuôi con dưới 12 tháng tuổi\n  7. đối với công việc theo mùa vụ công việc nhất định có thời hạn dưới 12 tháng\n  8. người lao động bị ốm đau tai nạn đã điều trị 12 tháng liên tục đối với người làm việc theo hợp đồng lao động không xác định thời hạn hoặc đã điều trị 06 tháng liên tục đối với người làm việc theo hợp đồng lao động xác định thời hạn có thời hạn từ 12 tháng đến 36 tháng hoặc quá nửa thời hạn hợp đồng lao động đối với người làm việc theo hợp đồng lao động xác định thời hạn có thời hạn dưới 12 tháng mà khả năng lao động chưa hồi phục\n[cum 3, cum_khac] làm việc đủ 12 tháng cho một người sử dụng lao động thì\n  1. ít nhất 03 ngày làm việc đối với hợp đồng lao động xác định thời hạn có thời hạn dưới 12 tháng và đối với trường hợp quy định tại điểm b khoản 1 điều này\n  2. đã làm việc thường xuyên cho mình từ đủ 12 tháng trở lên\n  3. tập nghề để làm việc cho người sử dụng lao động\n  4. do phía người sử dụng lao động chi\n  5. đã làm việc thường xuyên cho mình từ đủ 12 tháng trở lên mà bị mất việc làm theo quy định tại khoản 11 điều 34 của bộ luật này\n  6. người lao động đang nghỉ thai sản hoặc nuôi con dưới 12 tháng tuổi\n  7. đối với công việc theo mùa vụ công việc nhất định có thời hạn dưới 12 tháng\n  8. người lao động bị ốm đau tai nạn đã điều trị 12 tháng liên tục đối với người làm việc theo hợp đồng lao động không xác định thời hạn hoặc đã điều trị 06 tháng liên tục đối với người làm việc theo hợp đồng lao động xác định thời hạn có thời hạn từ 12 tháng đến 36 tháng hoặc quá nửa thời hạn hợp đồng lao động đối với người làm việc theo hợp đồng lao động xác định thời hạn có thời hạn dưới 12 tháng mà khả năng lao động chưa hồi phục\n[cum 4, cum_khac] được nghỉ hằng năm, hưởng nguyên lương\n  1. nghỉ theo chế độ nghỉ hằng năm có hưởng lương\n  2. hưởng lương\n  3. hằng năm\n  4. hưởng lương và quyền lợi ích\n  5. mỗi năm làm việc trả 01 tháng tiền lương\n  6. mức khấu trừ tiền lương hằng tháng\n  7. tính là thời gian làm việc có hưởng lương\n  8. tiền lương\n[cum 5, cum_khac] theo hợp đồng lao động như sau\n  1. theo hợp đồng lao động để chấm dứt hợp đồng lao động\n  2. hợp đồng lao động\n  3. giá trị như hợp đồng lao động\n  4. hợp đồng lao động do\n  5. thực hiện theo hợp đồng lao động\n  6. giao kết hợp đồng lao động\n  7. trực tiếp giao kết hợp đồng lao động\n  8. thực hiện công việc theo hợp đồng lao động đã ký với doanh nghiệp hoạt động cho thuê lại lao động\n  9. thực hiện như sau\n",
+ "model": "deepseek-v4.1-flash",
+ "request_id": "req_1daf8f708225012501a4c4e3",
+ "output": {
+  "chon": [
+   1,
+   2,
+   2,
+   1,
+   0
+  ]
+ },
+ "usage": {
+  "input_tokens": 1497,
+  "output_tokens": 15,
+  "cost_vnd": 155.32
+ },
+ "boc_rao": false,
+ "khoi_phan_hoi": {
+  "khoi": [
+   {
+    "type": "text",
+    "ky_tu": 20
+   }
+  ],
+  "usage_khac": {
+   "cache_creation_input_tokens": 1536,
+   "cache_read_input_tokens": 256
+  }
+ },
+ "temperature": 0
+}

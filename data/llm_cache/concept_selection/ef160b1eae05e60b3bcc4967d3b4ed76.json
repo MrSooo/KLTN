@@ -1,0 +1,36 @@
+{
+ "task": "concept_selection",
+ "prompt_version": "chon-khai-niem-2",
+ "role": "api",
+ "requested_model": "deepseek-v4.1-flash",
+ "created": "2026-12-02T18:13:24+00:00",
+ "system": "Bạn gắn các cụm chữ của một đơn vị luật tiếng Việt vào khái niệm đã có.\n\nĐầu vào gồm chữ của đơn vị rồi một danh sách CỤM, mỗi cụm có các ỨNG VIÊN đánh số từ 1.\nVới mỗi cụm, chọn số thứ tự của ứng viên mang ĐÚNG NGHĨA với cụm trong đơn vị này, hoặc 0 nếu không ứng viên nào đúng nghĩa.\nĐÚNG NGHĨA là cụm và ứng viên cùng chỉ MỘT thứ, thay chỗ cho nhau mà câu luật không đổi nghĩa. Ứng viên rộng hơn, hẹp hơn, chỉ là một phần, hoặc chỉ có liên quan thì chọn 0.\nVí dụ chọn 0: cụm \"có mặt tại nơi làm việc\", ứng viên \"làm việc\" (hẹp hơn). Cụm \"năng suất lao động\", ứng viên \"nâng cao năng suất lao động\" (một bên là đại lượng, một bên là hành động).\nVí dụ chọn: cụm \"người lao động\", ứng viên \"người lao động là\" (cùng một thứ).\nChỉ dựa vào chữ được đưa. Cùng chữ nhưng khác nghĩa thì chọn 0. Đừng chọn ứng viên chỉ vì chung vài chữ.\n\nĐầu ra: chỉ một đối tượng JSON, không chữ nào khác: {\"chon\":[<số cho cụm 1>, <số cho cụm 2>, ...]}\nSố phần tử đúng bằng số cụm.\n",
+ "user": "[don_vi] Người sử dụng lao động không được hạn chế hoặc can thiệp vào quyền tự quyết chi tiêu lương của người lao động; không được ép buộc người lao động chi tiêu lương vào việc mua hàng hóa, sử dụng dịch vụ của người sử dụng lao động hoặc của đơn vị khác mà người sử dụng lao động chỉ định.\n[cum 1, hanh_vi] không được hạn chế hoặc can thiệp vào quyền tự quyết chi tiêu lương của người lao động\n  1. trở thành hợp đồng lao động không xác định\n  2. quyền đơn phương chấm dứt hợp đồng lao động\n  3. hợp đồng lao động không xác định thời hạn\n  4. nội quy lao động\n  5. có quyền hủy bỏ việc đơn phương chấm dứt hợp đồng lao động\n  6. đối với người lao động\n  7. ký kết hợp đồng lao động không xác định thời hạn\n  8. hợp đồng lao động do\n[cum 2, hanh_vi] không được ép buộc người lao động chi tiêu lương vào việc mua hàng hóa, sử dụng dịch vụ của người sử dụng lao động hoặc của đơn vị khác mà người sử dụng lao động chỉ\n  1. làm việc cho bất kỳ người sử dụng lao động nào\n  2. người sử dụng lao động cho người lao động thôi việc\n  3. lôi kéo dụ dỗ hứa hẹn quảng cáo gian dối hoặc thủ đoạn khác để lừa gạt người lao động hoặc để tuyển dụng người lao động với mục đích mua bán người bóc lột cưỡng bức lao động hoặc lợi dụng dịch vụ việc làm hoạt động đưa người lao động đi làm việc ở nước ngoài theo hợp đồng để thực hiện hành vi trái pháp luật\n  4. trong trường hợp người sử dụng lao động không thể giải quyết được việc làm mà phải cho người lao động thôi việc\n  5. ngoài khoản tiền người sử dụng lao động\n  6. do phía người sử dụng lao động chi\n  7. buộc người lao động thực hiện hợp đồng lao động để trả nợ cho người sử dụng lao động\n  8. người sử dụng lao động\n",
+ "model": "deepseek-v4.1-flash",
+ "request_id": "req_360cf8dde419df78cb46fa00",
+ "output": {
+  "chon": [
+   0,
+   0
+  ]
+ },
+ "usage": {
+  "input_tokens": 910,
+  "output_tokens": 9,
+  "cost_vnd": 154.61
+ },
+ "boc_rao": false,
+ "khoi_phan_hoi": {
+  "khoi": [
+   {
+    "type": "text",
+    "ky_tu": 14
+   }
+  ],
+  "usage_khac": {
+   "cache_creation_input_tokens": 768,
+   "cache_read_input_tokens": 256
+  }
+ },
+ "temperature": 0
+}

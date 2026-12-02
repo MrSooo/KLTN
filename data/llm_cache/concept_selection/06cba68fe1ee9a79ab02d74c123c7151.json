@@ -1,0 +1,36 @@
+{
+ "task": "concept_selection",
+ "prompt_version": "chon-khai-niem-2",
+ "role": "api",
+ "requested_model": "deepseek-v4.1-flash",
+ "created": "2026-12-02T18:19:46+00:00",
+ "system": "Bạn gắn các cụm chữ của một đơn vị luật tiếng Việt vào khái niệm đã có.\n\nĐầu vào gồm chữ của đơn vị rồi một danh sách CỤM, mỗi cụm có các ỨNG VIÊN đánh số từ 1.\nVới mỗi cụm, chọn số thứ tự của ứng viên mang ĐÚNG NGHĨA với cụm trong đơn vị này, hoặc 0 nếu không ứng viên nào đúng nghĩa.\nĐÚNG NGHĨA là cụm và ứng viên cùng chỉ MỘT thứ, thay chỗ cho nhau mà câu luật không đổi nghĩa. Ứng viên rộng hơn, hẹp hơn, chỉ là một phần, hoặc chỉ có liên quan thì chọn 0.\nVí dụ chọn 0: cụm \"có mặt tại nơi làm việc\", ứng viên \"làm việc\" (hẹp hơn). Cụm \"năng suất lao động\", ứng viên \"nâng cao năng suất lao động\" (một bên là đại lượng, một bên là hành động).\nVí dụ chọn: cụm \"người lao động\", ứng viên \"người lao động là\" (cùng một thứ).\nChỉ dựa vào chữ được đưa. Cùng chữ nhưng khác nghĩa thì chọn 0. Đừng chọn ứng viên chỉ vì chung vài chữ.\n\nĐầu ra: chỉ một đối tượng JSON, không chữ nào khác: {\"chon\":[<số cho cụm 1>, <số cho cụm 2>, ...]}\nSố phần tử đúng bằng số cụm.\n",
+ "user": "[don_vi] Tiếp tục thỏa thuận để giải quyết nội dung tranh chấp lao động tập thể hoặc cùng đề nghị hòa giải viên lao động, Hội đồng trọng tài lao động tiến hành hòa giải, giải quyết tranh chấp lao động.\n[cum 1, cum_khac] Tiếp tục thỏa thuận để giải quyết nội dung tranh chấp lao động tập thể hoặc cùng đề nghị hòa giải viên lao động\n  1. tiếp tục thực hiện hợp đồng lao động đã giao kết đối\n  2. thực hiện hợp đồng lao động thỏa ước lao động tập thể và thỏa thuận hợp pháp khác\n  3. trực tiếp hoặc thông qua đại diện để tham gia vào quá trình giải quyết\n  4. việc giải quyết tranh chấp lao động\n  5. bảo đảm sự tham gia của đại diện các bên trong quá trình giải quyết tranh chấp lao động\n  6. trường hợp một trong các bên không thi hành quyết định giải quyết tranh chấp của ban trọng tài lao động\n  7. giải quyết thông qua thủ tục hòa giải của hòa giải viên lao động trước khi yêu cầu hội đồng trọng tài lao động hoặc tòa án giải quyết\n  8. phối hợp với tổ chức đại diện người lao động tổ chức đại diện người sử dụng lao động hướng dẫn hỗ trợ và giúp đỡ các bên trong giải quyết tranh chấp lao động\n[cum 2, cum_khac] Hội đồng trọng tài lao động tiến hành hòa giải, giải quyết tranh chấp lao động\n  1. hội đồng trọng tài lao động\n  2. chủ tịch ủy ban nhân dân cấp tỉnh quyết định thành lập hội đồng trọng tài lao động\n  3. có quyền yêu cầu hội đồng trọng tài lao động hoặc tòa án giải quyết\n  4. thời hiệu yêu cầu hội đồng trọng tài lao động giải quyết tranh chấp lao động cá nhân là\n  5. việc giải quyết tranh chấp lao động\n  6. tổ chức việc tập huấn nâng cao năng lực chuyên môn của hòa giải viên lao động trọng tài viên lao động trong giải quyết tranh chấp lao động\n  7. coi trọng giải quyết tranh chấp lao động thông qua hòa giải\n  8. trường hợp một trong các bên không thi hành quyết định giải quyết tranh chấp của ban trọng tài lao động\n  9. giải quyết thông qua thủ tục hòa giải của hòa giải viên lao động trước khi yêu cầu hội đồng trọng tài lao động hoặc tòa án giải quyết\n",
+ "model": "deepseek-v4.1-flash",
+ "request_id": "req_e8be2c201de08cf91b2b757a",
+ "output": {
+  "chon": [
+   0,
+   0
+  ]
+ },
+ "usage": {
+  "input_tokens": 998,
+  "output_tokens": 9,
+  "cost_vnd": 154.68
+ },
+ "boc_rao": false,
+ "khoi_phan_hoi": {
+  "khoi": [
+   {
+    "type": "text",
+    "ky_tu": 14
+   }
+  ],
+  "usage_khac": {
+   "cache_creation_input_tokens": 896,
+   "cache_read_input_tokens": 256
+  }
+ },
+ "temperature": 0
+}

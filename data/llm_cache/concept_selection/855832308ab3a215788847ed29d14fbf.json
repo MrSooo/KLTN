@@ -1,0 +1,39 @@
+{
+ "task": "concept_selection",
+ "prompt_version": "chon-khai-niem-2",
+ "role": "api",
+ "requested_model": "deepseek-v4.1-flash",
+ "created": "2026-12-02T18:17:22+00:00",
+ "system": "Bạn gắn các cụm chữ của một đơn vị luật tiếng Việt vào khái niệm đã có.\n\nĐầu vào gồm chữ của đơn vị rồi một danh sách CỤM, mỗi cụm có các ỨNG VIÊN đánh số từ 1.\nVới mỗi cụm, chọn số thứ tự của ứng viên mang ĐÚNG NGHĨA với cụm trong đơn vị này, hoặc 0 nếu không ứng viên nào đúng nghĩa.\nĐÚNG NGHĨA là cụm và ứng viên cùng chỉ MỘT thứ, thay chỗ cho nhau mà câu luật không đổi nghĩa. Ứng viên rộng hơn, hẹp hơn, chỉ là một phần, hoặc chỉ có liên quan thì chọn 0.\nVí dụ chọn 0: cụm \"có mặt tại nơi làm việc\", ứng viên \"làm việc\" (hẹp hơn). Cụm \"năng suất lao động\", ứng viên \"nâng cao năng suất lao động\" (một bên là đại lượng, một bên là hành động).\nVí dụ chọn: cụm \"người lao động\", ứng viên \"người lao động là\" (cùng một thứ).\nChỉ dựa vào chữ được đưa. Cùng chữ nhưng khác nghĩa thì chọn 0. Đừng chọn ứng viên chỉ vì chung vài chữ.\n\nĐầu ra: chỉ một đối tượng JSON, không chữ nào khác: {\"chon\":[<số cho cụm 1>, <số cho cụm 2>, ...]}\nSố phần tử đúng bằng số cụm.\n",
+ "user": "[don_vi] Người lao động bị suy giảm khả năng lao động; làm nghề, công việc đặc biệt nặng nhọc, độc hại, nguy hiểm; làm nghề, công việc nặng nhọc, độc hại, nguy hiểm; làm việc ở vùng có điều kiện kinh tế - xã hội đặc biệt khó khăn có thể nghỉ hưu ở tuổi thấp hơn nhưng không quá 05 tuổi so với quy định tại khoản 2 Điều này tại thời điểm nghỉ hưu, trừ trường hợp pháp luật có quy định khác.\n[cum 1, chu_the] Người lao động bị\n  1. người lao động bị xử lý kỷ luật sa thải\n  2. người lao động\n  3. trang bị bảo hộ lao động cho người lao động\n  4. đối với người lao động\n  5. người lao động bị xử lý kỷ luật kéo dài thời hạn nâng lương hoặc cách chức mà tái phạm trong thời gian chưa xóa kỷ luật\n  6. thêm cho người lao động nhưng\n  7. người lao động chết bị tòa án tuyên bố mất năng lực hành vi dân sự mất tích hoặc đã chết\n  8. bị người sử dụng lao động ngược đãi đánh đập hoặc có lời nói hành vi nhục mạ hành vi làm ảnh hưởng đến sức khỏe nhân phẩm danh dự bị cưỡng bức lao động\n[cum 2, hanh_vi] có thể nghỉ hưu\n  1. nghỉ ít\n  2. nghỉ làm việc hưởng nguyên lương\n  3. nghỉ mỗi ngày 60 phút\n  4. nghỉ mỗi ngày 30 phút\n  5. nghỉ không hưởng lương\n  6. nghỉ việc hưởng chế độ thai sản\n  7. nghỉ ít nhất\n  8. nghỉ việc riêng mà vẫn hưởng nguyên lương\n[cum 3, dieu_kien] suy giảm khả năng lao động; làm nghề, công việc đặc biệt nặng nhọc, độc hại, nguy hiểm; làm nghề, công việc nặng nhọc, độc hại, nguy hiểm; làm việc ở vùng có điều kiện kinh tế - xã hội đặc biệt khó khăn\n  1. sử dụng người lao động cao tuổi làm nghề công việc nặng nhọc độc hại nguy hiểm hoặc đặc biệt nặng nhọc độc hại nguy hiểm có ảnh hưởng xấu tới sức khỏe người lao động cao tuổi\n  2. thuộc danh mục nghề công việc nặng nhọc độc hại nguy hiểm hoặc đặc biệt nặng nhọc độc hại nguy hiểm do\n  3. sử dụng người lao động là người khuyết tật làm công việc nặng nhọc độc hại nguy hiểm theo danh mục do\n  4. làm hỏng mất tài sản của người sử dụng lao động\n  5. do thiên tai hỏa hoạn dịch bệnh nguy hiểm địch họa hoặc di dời thu hẹp sản xuất kinh doanh theo yêu cầu của cơ quan nhà nước có thẩm quyền mà người sử dụng lao động đã tìm mọi biện pháp khắc phục nhưng vẫn buộc phải giảm chỗ làm việc\n  6. sử dụng người lao động là người khuyết tật nhẹ suy giảm khả năng lao động từ 51 trở lên khuyết tật nặng hoặc khuyết tật đặc biệt nặng làm thêm giờ làm việc vào ban đêm\n  7. thay thế người lao động trong thời gian nghỉ thai sản bị tai nạn lao động bệnh nghề nghiệp hoặc phải thực hiện các nghĩa vụ công dân\n  8. tập nghề để làm việc cho người sử dụng lao động\n[cum 4, dieu_kien] ở tuổi thấp hơn nhưng không quá 05 tuổi so với quy định tại khoản 2 Điều này tại thời điểm nghỉ hưu\n  1. đủ tuổi nghỉ hưu theo quy định tại điều 169 của bộ luật này\n  2. người lao động đủ tuổi nghỉ hưu theo quy định tại điều 169 của bộ luật này\n  3. đã hết thời hạn quy định tại khoản 2 điều 70 của bộ luật này mà các bên không đạt được thỏa thuận\n  4. ngoài thời gian nghỉ quy định tại khoản 1 điều này\n  5. chưa hết thời hạn quy định tại khoản 2 điều 70 của bộ luật này nhưng\n  6. người lao động đang nghỉ thai sản hoặc nuôi con dưới 12 tháng tuổi\n  7. không thấp hơn mức lương tối\n  8. những trường hợp quy định tại khoản 2 điều này\n[cum 5, dai_luong] tuổi thấp hơn\n  1. từ đủ 18 tuổi trở lên\n  2. đủ 14 tuổi trở lên\n  3. từ đủ 18 tuổi\n  4. tiền lương của công việc mới thấp hơn tiền lương của công việc cũ\n  5. trước ít\n  6. nhóm người lao động từ đủ 18 tuổi trở lên\n  7. đủ 14 tuổi\n  8. đủ 15 tuổi đến chưa đủ 18 tuổi\n",
+ "model": "deepseek-v4.1-flash",
+ "request_id": "req_e6c397a049ea46dc6f5a49c8",
+ "output": {
+  "chon": [
+   2,
+   0,
+   0,
+   0,
+   0
+  ]
+ },
+ "usage": {
+  "input_tokens": 1499,
+  "output_tokens": 15,
+  "cost_vnd": 155.38
+ },
+ "boc_rao": false,
+ "khoi_phan_hoi": {
+  "khoi": [
+   {
+    "type": "text",
+    "ky_tu": 20
+   }
+  ],
+  "usage_khac": {
+   "cache_creation_input_tokens": 1664,
+   "cache_read_input_tokens": 256
+  }
+ },
+ "temperature": 0
+}

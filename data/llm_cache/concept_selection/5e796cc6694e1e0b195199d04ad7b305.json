@@ -1,0 +1,37 @@
+{
+ "task": "concept_selection",
+ "prompt_version": "chon-khai-niem-2",
+ "role": "api",
+ "requested_model": "deepseek-v4.1-flash",
+ "created": "2026-12-02T18:09:22+00:00",
+ "system": "Bạn gắn các cụm chữ của một đơn vị luật tiếng Việt vào khái niệm đã có.\n\nĐầu vào gồm chữ của đơn vị rồi một danh sách CỤM, mỗi cụm có các ỨNG VIÊN đánh số từ 1.\nVới mỗi cụm, chọn số thứ tự của ứng viên mang ĐÚNG NGHĨA với cụm trong đơn vị này, hoặc 0 nếu không ứng viên nào đúng nghĩa.\nĐÚNG NGHĨA là cụm và ứng viên cùng chỉ MỘT thứ, thay chỗ cho nhau mà câu luật không đổi nghĩa. Ứng viên rộng hơn, hẹp hơn, chỉ là một phần, hoặc chỉ có liên quan thì chọn 0.\nVí dụ chọn 0: cụm \"có mặt tại nơi làm việc\", ứng viên \"làm việc\" (hẹp hơn). Cụm \"năng suất lao động\", ứng viên \"nâng cao năng suất lao động\" (một bên là đại lượng, một bên là hành động).\nVí dụ chọn: cụm \"người lao động\", ứng viên \"người lao động là\" (cùng một thứ).\nChỉ dựa vào chữ được đưa. Cùng chữ nhưng khác nghĩa thì chọn 0. Đừng chọn ứng viên chỉ vì chung vài chữ.\n\nĐầu ra: chỉ một đối tượng JSON, không chữ nào khác: {\"chon\":[<số cho cụm 1>, <số cho cụm 2>, ...]}\nSố phần tử đúng bằng số cụm.\n",
+ "user": "[don_vi] Trường hợp hai bên ký kết hợp đồng lao động mới là hợp đồng lao động xác định thời hạn thì cũng chỉ được ký thêm 01 lần, sau đó nếu người lao động vẫn tiếp tục làm việc thì phải ký kết hợp đồng lao động không xác định thời hạn, trừ hợp đồng lao động đối với người được thuê làm giám đốc trong doanh nghiệp có vốn nhà nước và trường hợp quy định tại khoản 1 Điều 149, khoản 2 Điều 151 và khoản 4 Điều 177 của Bộ luật này.\n[cum 1, hanh_vi] cũng chỉ được ký thêm 01 lần\n  1. tham gia cùng\n[cum 2, dieu_kien] Trường hợp hai bên ký kết hợp đồng lao động mới là hợp đồng lao động xác định thời hạn thì\n  1. đa dạng các hình thức kết nối cung cầu lao động\n  2. đơn phương chấm dứt hợp đồng lao động\n  3. thực hiện hợp đồng lao động thỏa ước lao động tập thể và thỏa thuận hợp pháp khác\n[cum 3, hanh_vi] phải ký kết hợp đồng lao động không xác định thời hạn\n  1. người làm việc không có quan hệ lao động\n  2. đơn phương chấm dứt hợp đồng lao động\n  3. quan hệ lao động\n  4. có liên quan trực tiếp đến quan hệ lao động\n  5. áp dụng một số quy định của bộ luật này đối với người làm việc không có quan hệ lao động\n  6. có khả năng lao động đều\n  7. việc phân biệt loại trừ hoặc ưu tiên xuất phát từ yêu cầu đặc thù của công việc và các hành vi duy trì bảo vệ việc làm cho người lao động dễ bị tổn thương thì không bị xem là phân biệt đối xử\n  8. thực hiện hợp đồng lao động thỏa ước lao động tập thể và thỏa thuận hợp pháp khác\n[cum 4, dieu_kien] sau đó nếu người lao động vẫn tiếp tục làm việc thì\n  1. người lao động\n  2. làm việc cho bất kỳ người sử dụng lao động nào\n  3. người sử dụng lao động\n  4. có khả năng lao động đều\n  5. người làm việc không có quan hệ lao động\n  6. có liên quan trực tiếp đến quan hệ lao động\n  7. đào tạo đào tạo lại bồi dưỡng nâng cao trình độ kỹ năng nghề nhằm duy trì chuyển đổi nghề nghiệp việc làm cho người lao động\n  8. người lao động nước ngoài làm việc tại việt nam\n",
+ "model": "deepseek-v4.1-flash",
+ "request_id": "req_75760a491c9fc46bfa91b87c",
+ "output": {
+  "chon": [
+   0,
+   0,
+   0,
+   0
+  ]
+ },
+ "usage": {
+  "input_tokens": 983,
+  "output_tokens": 13,
+  "cost_vnd": 154.73
+ },
+ "boc_rao": false,
+ "khoi_phan_hoi": {
+  "khoi": [
+   {
+    "type": "text",
+    "ky_tu": 18
+   }
+  ],
+  "usage_khac": {
+   "cache_creation_input_tokens": 1152
+  }
+ },
+ "temperature": 0
+}

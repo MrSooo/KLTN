@@ -1,0 +1,37 @@
+{
+ "task": "concept_selection",
+ "prompt_version": "chon-khai-niem-2",
+ "role": "api",
+ "requested_model": "deepseek-v4.1-flash",
+ "created": "2026-12-02T18:20:05+00:00",
+ "system": "Bạn gắn các cụm chữ của một đơn vị luật tiếng Việt vào khái niệm đã có.\n\nĐầu vào gồm chữ của đơn vị rồi một danh sách CỤM, mỗi cụm có các ỨNG VIÊN đánh số từ 1.\nVới mỗi cụm, chọn số thứ tự của ứng viên mang ĐÚNG NGHĨA với cụm trong đơn vị này, hoặc 0 nếu không ứng viên nào đúng nghĩa.\nĐÚNG NGHĨA là cụm và ứng viên cùng chỉ MỘT thứ, thay chỗ cho nhau mà câu luật không đổi nghĩa. Ứng viên rộng hơn, hẹp hơn, chỉ là một phần, hoặc chỉ có liên quan thì chọn 0.\nVí dụ chọn 0: cụm \"có mặt tại nơi làm việc\", ứng viên \"làm việc\" (hẹp hơn). Cụm \"năng suất lao động\", ứng viên \"nâng cao năng suất lao động\" (một bên là đại lượng, một bên là hành động).\nVí dụ chọn: cụm \"người lao động\", ứng viên \"người lao động là\" (cùng một thứ).\nChỉ dựa vào chữ được đưa. Cùng chữ nhưng khác nghĩa thì chọn 0. Đừng chọn ứng viên chỉ vì chung vài chữ.\n\nĐầu ra: chỉ một đối tượng JSON, không chữ nào khác: {\"chon\":[<số cho cụm 1>, <số cho cụm 2>, ...]}\nSố phần tử đúng bằng số cụm.\n",
+ "user": "[don_vi] Khi xét thấy cuộc đình công có nguy cơ gây thiệt hại nghiêm trọng cho nền kinh tế quốc dân, lợi ích công cộng, đe dọa đến quốc phòng, an ninh, trật tự công cộng, sức khỏe của con người thì Chủ tịch Ủy ban nhân dân cấp tỉnh quyết định hoãn hoặc ngừng đình công.\n[cum 1, chu_the] Chủ tịch Ủy ban nhân dân cấp tỉnh\n  1. đại diện ủy ban nhân dân cấp tỉnh\n  2. ủy ban nhân dân cấp tỉnh\n  3. cơ quan chuyên môn về lao động thuộc ủy ban nhân dân cấp tỉnh\n  4. cơ quan chuyên môn về lao động thuộc ủy ban nhân dân cấp tỉnh thông\n  5. cơ quan chuyên môn về lao động thuộc ủy ban nhân dân là\n  6. chủ tịch ủy ban nhân dân cấp tỉnh quyết định thành lập hội đồng trọng tài lao động\n  7. do cơ quan chuyên môn về lao động thuộc ủy ban nhân dân cấp tỉnh đề cử\n  8. định kỳ báo cáo cơ quan chuyên môn về lao động thuộc ủy ban nhân dân cấp tỉnh\n  9. báo cáo với cơ quan chuyên môn về lao động thuộc ủy ban nhân dân cấp tỉnh\n[cum 2, hanh_vi] quyết định hoãn hoặc ngừng đình công\n  1. do người sử dụng lao động quyết định\n  2. trước khi yêu cầu hội đồng trọng tài lao động giải quyết hoặc tiến hành thủ tục đình công\n  3. không tiếp tục giao kết hoặc gia hạn hợp đồng lao động\n  4. chấp hành quyết\n  5. quyết định theo đa số\n  6. quyết định của ban trọng tài lao động\n  7. trường hợp phải ngừng việc\n  8. quyền quyết định\n[cum 3, dieu_kien] Khi xét thấy cuộc đình công có nguy cơ gây thiệt hại nghiêm trọng cho nền kinh tế quốc dân, lợi ích công cộng, đe dọa đến quốc phòng, an ninh, trật tự công cộng, sức khỏe của con người thì\n  1. suy giảm khả năng lao động làm nghề công việc đặc biệt nặng nhọc độc hại nguy hiểm làm nghề công việc nặng nhọc độc hại nguy hiểm làm việc ở vùng có điều kiện kinh tế xã hội đặc biệt khó khăn\n  2. làm hỏng mất tài sản của người sử dụng lao động\n  3. cản trở gây khó khăn liên quan đến công việc nhằm làm suy yếu hoạt động của tổ chức đại diện người lao động tại cơ sở\n  4. có hành vi gây thiệt hại nghiêm trọng hoặc đe dọa gây thiệt hại đặc biệt nghiêm trọng về tài sản lợi ích của người sử dụng lao động\n  5. có nguy cơ rõ ràng đe dọa trực tiếp đến tính mạng sức khỏe trong quá trình thực hiện công việc\n  6. vụ việc vi phạm có những tình tiết phức tạp nếu xét thấy để người lao động tiếp tục làm việc sẽ gây khó khăn cho việc xác minh\n  7. trong trường hợp vì lý do kinh tế mà nhiều người lao động có nguy cơ mất việc làm phải thôi việc\n  8. sử dụng người lao động cao tuổi làm nghề công việc nặng nhọc độc hại nguy hiểm hoặc đặc biệt nặng nhọc độc hại nguy hiểm có ảnh hưởng xấu tới sức khỏe người lao động cao tuổi\n",
+ "model": "deepseek-v4.1-flash",
+ "request_id": "req_6b43f4c788237993ccbd9f2a",
+ "output": {
+  "chon": [
+   0,
+   0,
+   0
+  ]
+ },
+ "usage": {
+  "input_tokens": 1184,
+  "output_tokens": 11,
+  "cost_vnd": 154.97
+ },
+ "boc_rao": false,
+ "khoi_phan_hoi": {
+  "khoi": [
+   {
+    "type": "text",
+    "ky_tu": 16
+   }
+  ],
+  "usage_khac": {
+   "cache_creation_input_tokens": 1280,
+   "cache_read_input_tokens": 256
+  }
+ },
+ "temperature": 0
+}

@@ -1,0 +1,37 @@
+{
+ "task": "concept_selection",
+ "prompt_version": "chon-khai-niem-2",
+ "role": "api",
+ "requested_model": "deepseek-v4.1-flash",
+ "created": "2026-12-02T18:18:37+00:00",
+ "system": "Bạn gắn các cụm chữ của một đơn vị luật tiếng Việt vào khái niệm đã có.\n\nĐầu vào gồm chữ của đơn vị rồi một danh sách CỤM, mỗi cụm có các ỨNG VIÊN đánh số từ 1.\nVới mỗi cụm, chọn số thứ tự của ứng viên mang ĐÚNG NGHĨA với cụm trong đơn vị này, hoặc 0 nếu không ứng viên nào đúng nghĩa.\nĐÚNG NGHĨA là cụm và ứng viên cùng chỉ MỘT thứ, thay chỗ cho nhau mà câu luật không đổi nghĩa. Ứng viên rộng hơn, hẹp hơn, chỉ là một phần, hoặc chỉ có liên quan thì chọn 0.\nVí dụ chọn 0: cụm \"có mặt tại nơi làm việc\", ứng viên \"làm việc\" (hẹp hơn). Cụm \"năng suất lao động\", ứng viên \"nâng cao năng suất lao động\" (một bên là đại lượng, một bên là hành động).\nVí dụ chọn: cụm \"người lao động\", ứng viên \"người lao động là\" (cùng một thứ).\nChỉ dựa vào chữ được đưa. Cùng chữ nhưng khác nghĩa thì chọn 0. Đừng chọn ứng viên chỉ vì chung vài chữ.\n\nĐầu ra: chỉ một đối tượng JSON, không chữ nào khác: {\"chon\":[<số cho cụm 1>, <số cho cụm 2>, ...]}\nSố phần tử đúng bằng số cụm.\n",
+ "user": "[don_vi] Ban trọng tài lao động làm việc theo nguyên tắc tập thể và quyết định theo đa số, trừ trường hợp quy định tại điểm c khoản 4 Điều này.\n[cum 1, cum_khac] Ban trọng tài lao động làm việc theo\n  1. tạm đình chỉ công việc của người lao động\n  2. việc tạm đình chỉ công việc của người lao động\n  3. tập nghề để làm việc cho người sử dụng lao động\n  4. làm công việc nhẹ theo\n  5. sử dụng người lao động là người khuyết tật làm công việc nặng nhọc độc hại nguy hiểm theo danh mục do\n  6. tôn trọng danh dự nhân phẩm của người lao động\n  7. theo hợp đồng lao động như sau\n  8. đối với người lao động\n[cum 2, cum_khac] nguyên tắc tập thể\n  1. thỏa ước lao động tập thể\n  2. thương lượng tập thể\n  3. cho các bên thương lượng tập thể\n  4. thể tham gia thương lượng tập thể\n  5. việc thương lượng tập thể\n  6. giải quyết theo thỏa ước lao động tập thể đang áp dụng\n  7. thỏa ước lao động tập thể ngành\n  8. biên bản thương lượng tập thể\n  9. nguyên tắc tự nguyện\n[cum 3, cum_khac] quyết định theo đa số\n  1. quy định chi tiết\n  2. trả theo quy định\n  3. quyền quyết định\n  4. bắt buộc theo quy định tại\n  5. chấp hành quyết\n  6. theo quy định tại các điều 172 173 và 174 của bộ luật này\n  7. những nội dung phải do thành viên quyết định theo đa số bao gồm thông\n  8. quy định của bộ luật này\n",
+ "model": "deepseek-v4.1-flash",
+ "request_id": "req_7b4a7165023e2729968cea3b",
+ "output": {
+  "chon": [
+   0,
+   0,
+   0
+  ]
+ },
+ "usage": {
+  "input_tokens": 765,
+  "output_tokens": 11,
+  "cost_vnd": 154.6
+ },
+ "boc_rao": false,
+ "khoi_phan_hoi": {
+  "khoi": [
+   {
+    "type": "text",
+    "ky_tu": 16
+   }
+  ],
+  "usage_khac": {
+   "cache_creation_input_tokens": 640,
+   "cache_read_input_tokens": 256
+  }
+ },
+ "temperature": 0
+}

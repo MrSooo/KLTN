@@ -1,0 +1,38 @@
+{
+ "task": "concept_selection",
+ "prompt_version": "chon-khai-niem-2",
+ "role": "api",
+ "requested_model": "deepseek-v4.1-flash",
+ "created": "2026-12-02T18:15:04+00:00",
+ "system": "Bạn gắn các cụm chữ của một đơn vị luật tiếng Việt vào khái niệm đã có.\n\nĐầu vào gồm chữ của đơn vị rồi một danh sách CỤM, mỗi cụm có các ỨNG VIÊN đánh số từ 1.\nVới mỗi cụm, chọn số thứ tự của ứng viên mang ĐÚNG NGHĨA với cụm trong đơn vị này, hoặc 0 nếu không ứng viên nào đúng nghĩa.\nĐÚNG NGHĨA là cụm và ứng viên cùng chỉ MỘT thứ, thay chỗ cho nhau mà câu luật không đổi nghĩa. Ứng viên rộng hơn, hẹp hơn, chỉ là một phần, hoặc chỉ có liên quan thì chọn 0.\nVí dụ chọn 0: cụm \"có mặt tại nơi làm việc\", ứng viên \"làm việc\" (hẹp hơn). Cụm \"năng suất lao động\", ứng viên \"nâng cao năng suất lao động\" (một bên là đại lượng, một bên là hành động).\nVí dụ chọn: cụm \"người lao động\", ứng viên \"người lao động là\" (cùng một thứ).\nChỉ dựa vào chữ được đưa. Cùng chữ nhưng khác nghĩa thì chọn 0. Đừng chọn ứng viên chỉ vì chung vài chữ.\n\nĐầu ra: chỉ một đối tượng JSON, không chữ nào khác: {\"chon\":[<số cho cụm 1>, <số cho cụm 2>, ...]}\nSố phần tử đúng bằng số cụm.\n",
+ "user": "[don_vi] Phạt tiền, cắt lương thay việc xử lý kỷ luật lao động.\n[cum 1, cum_khac] Phạt tiền\n  1. thanh toán tiền\n  2. trường hợp vi phạm\n  3. hai bên thỏa thuận về tiền lương ngừng việc như sau\n  4. bị tính lãi\n  5. chỉ được khấu trừ tiền lương\n  6. khoản tiền bồi thường\n  7. hoàn trả số tiền đã tạm ứng\n  8. tạm ứng tiền lương\n[cum 2, cum_khac] cắt lương\n  1. lương\n  2. tiền lương\n  3. tiền lương để tính trợ cấp mất việc làm là\n  4. tiền lương theo công việc mới\n  5. chấm dứt\n  6. tạm ứng tiền lương\n  7. chỉ được khấu trừ tiền lương\n  8. mỗi lần trả lương\n[cum 3, cum_khac] thay việc\n  1. việc cho thôi việc\n  2. việc làm\n  3. có việc làm\n  4. làm việc\n  5. bị thôi việc\n  6. đối với một công việc\n  7. thực hiện\n  8. ngày\n[cum 4, cum_khac] xử lý kỷ luật lao động\n  1. xử lý kỷ luật lao động đối với người lao động vi phạm kỷ luật lao động\n  2. khen thưởng và xử lý vi phạm kỷ luật lao động\n  3. lao động của người lao động thuê lại để xem xét xử lý kỷ luật lao động\n  4. người lao động bị xử lý kỷ luật sa thải\n  5. khi hợp đồng lao động chấm dứt theo quy định của bộ luật này\n  6. quản lý lao động đúng pháp luật\n  7. chấp hành kỷ luật lao động nội quy lao động tuân theo sự quản lý điều hành giám sát của người sử dụng lao động\n  8. do lỗi của người sử dụng lao động\n",
+ "model": "deepseek-v4.1-flash",
+ "request_id": "req_a8ff84fcabbf2260e4a80ad2",
+ "output": {
+  "chon": [
+   0,
+   0,
+   0,
+   1
+  ]
+ },
+ "usage": {
+  "input_tokens": 763,
+  "output_tokens": 13,
+  "cost_vnd": 154.62
+ },
+ "boc_rao": false,
+ "khoi_phan_hoi": {
+  "khoi": [
+   {
+    "type": "text",
+    "ky_tu": 18
+   }
+  ],
+  "usage_khac": {
+   "cache_creation_input_tokens": 768,
+   "cache_read_input_tokens": 256
+  }
+ },
+ "temperature": 0
+}

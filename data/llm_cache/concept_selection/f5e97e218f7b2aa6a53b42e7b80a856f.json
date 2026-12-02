@@ -1,0 +1,37 @@
+{
+ "task": "concept_selection",
+ "prompt_version": "chon-khai-niem-2",
+ "role": "api",
+ "requested_model": "deepseek-v4.1-flash",
+ "created": "2026-12-02T18:09:53+00:00",
+ "system": "Bạn gắn các cụm chữ của một đơn vị luật tiếng Việt vào khái niệm đã có.\n\nĐầu vào gồm chữ của đơn vị rồi một danh sách CỤM, mỗi cụm có các ỨNG VIÊN đánh số từ 1.\nVới mỗi cụm, chọn số thứ tự của ứng viên mang ĐÚNG NGHĨA với cụm trong đơn vị này, hoặc 0 nếu không ứng viên nào đúng nghĩa.\nĐÚNG NGHĨA là cụm và ứng viên cùng chỉ MỘT thứ, thay chỗ cho nhau mà câu luật không đổi nghĩa. Ứng viên rộng hơn, hẹp hơn, chỉ là một phần, hoặc chỉ có liên quan thì chọn 0.\nVí dụ chọn 0: cụm \"có mặt tại nơi làm việc\", ứng viên \"làm việc\" (hẹp hơn). Cụm \"năng suất lao động\", ứng viên \"nâng cao năng suất lao động\" (một bên là đại lượng, một bên là hành động).\nVí dụ chọn: cụm \"người lao động\", ứng viên \"người lao động là\" (cùng một thứ).\nChỉ dựa vào chữ được đưa. Cùng chữ nhưng khác nghĩa thì chọn 0. Đừng chọn ứng viên chỉ vì chung vài chữ.\n\nĐầu ra: chỉ một đối tượng JSON, không chữ nào khác: {\"chon\":[<số cho cụm 1>, <số cho cụm 2>, ...]}\nSố phần tử đúng bằng số cụm.\n",
+ "user": "[don_vi] Người lao động thỏa thuận với người sử dụng lao động làm việc không trọn thời gian khi giao kết hợp đồng lao động.\n[cum 1, cum_khac] Người lao động thỏa\n  1. người lao động\n  2. người sử dụng lao động\n  3. người lao động vẫn tiếp tục làm\n  4. làm việc cho bất kỳ người sử dụng lao động nào\n  5. mà người lao động yêu cầu\n  6. quan hệ lao động\n  7. người lao động từ đủ 18 tuổi trở lên\n  8. quan hệ lao động bao\n[cum 2, cum_khac] thuận với người sử dụng lao động\n  1. người sử dụng lao động\n  2. tham gia quản lý theo nội quy của người sử dụng lao động\n  3. mà người sử dụng lao động yêu cầu\n  4. tổ chức đại diện người sử dụng lao động\n  5. người sử dụng lao động là cá nhân\n  6. bảo đảm quyền và lợi ích hợp pháp của người sử dụng lao động\n  7. buộc người lao động thực hiện hợp đồng lao động để trả nợ cho người sử dụng lao động\n  8. làm việc cho bất kỳ người sử dụng lao động nào\n  9. hưởng lương phù hợp với trình độ kỹ năng nghề trên cơ sở thỏa thuận với người sử dụng lao động\n[cum 3, cum_khac] làm việc không trọn thời gian\n  1. làm việc\n  2. thời giờ làm việc thời giờ nghỉ ngơi\n  3. người làm việc không có quan hệ lao động\n  4. không quá 06 ngày làm việc\n  5. có việc làm\n  6. làm việc cho bất kỳ người sử dụng lao động nào\n  7. việc làm\n  8. không phải bồi thường\n  9. thời gian\n[cum 4, cum_khac] khi giao kết hợp đồng lao động\n  1. giao kết hợp đồng lao động\n  2. trực tiếp giao kết hợp đồng lao động\n  3. giao kết hợp đồng lao động với\n  4. giao kết nhiều hợp đồng lao động\n  5. thể giao kết hợp đồng lao động bằng lời\n  6. hợp đồng lao động\n  7. hợp đồng lao động do\n  8. giá trị như hợp đồng lao động\n  9. giao kết hợp đồng lao động đối với trường hợp giao kết hợp đồng thử việc\n",
+ "model": "deepseek-v4.1-flash",
+ "request_id": "req_1acbf6fc0ae9e037e405def3",
+ "output": {
+  "chon": [
+   1,
+   1,
+   0,
+   1
+  ]
+ },
+ "usage": {
+  "input_tokens": 909,
+  "output_tokens": 13,
+  "cost_vnd": 154.71
+ },
+ "boc_rao": false,
+ "khoi_phan_hoi": {
+  "khoi": [
+   {
+    "type": "text",
+    "ky_tu": 18
+   }
+  ],
+  "usage_khac": {
+   "cache_creation_input_tokens": 1152
+  }
+ },
+ "temperature": 0
+}

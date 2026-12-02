@@ -1,0 +1,40 @@
+{
+ "task": "concept_selection",
+ "prompt_version": "chon-khai-niem-2",
+ "role": "api",
+ "requested_model": "deepseek-v4.1-flash",
+ "created": "2026-12-02T18:20:25+00:00",
+ "system": "Bạn gắn các cụm chữ của một đơn vị luật tiếng Việt vào khái niệm đã có.\n\nĐầu vào gồm chữ của đơn vị rồi một danh sách CỤM, mỗi cụm có các ỨNG VIÊN đánh số từ 1.\nVới mỗi cụm, chọn số thứ tự của ứng viên mang ĐÚNG NGHĨA với cụm trong đơn vị này, hoặc 0 nếu không ứng viên nào đúng nghĩa.\nĐÚNG NGHĨA là cụm và ứng viên cùng chỉ MỘT thứ, thay chỗ cho nhau mà câu luật không đổi nghĩa. Ứng viên rộng hơn, hẹp hơn, chỉ là một phần, hoặc chỉ có liên quan thì chọn 0.\nVí dụ chọn 0: cụm \"có mặt tại nơi làm việc\", ứng viên \"làm việc\" (hẹp hơn). Cụm \"năng suất lao động\", ứng viên \"nâng cao năng suất lao động\" (một bên là đại lượng, một bên là hành động).\nVí dụ chọn: cụm \"người lao động\", ứng viên \"người lao động là\" (cùng một thứ).\nChỉ dựa vào chữ được đưa. Cùng chữ nhưng khác nghĩa thì chọn 0. Đừng chọn ứng viên chỉ vì chung vài chữ.\n\nĐầu ra: chỉ một đối tượng JSON, không chữ nào khác: {\"chon\":[<số cho cụm 1>, <số cho cụm 2>, ...]}\nSố phần tử đúng bằng số cụm.\n",
+ "user": "[don_vi] Thanh tra lao động có quyền thanh tra, điều tra nơi thuộc đối tượng, phạm vi thanh tra được giao theo quyết định thanh tra. Khi thanh tra đột xuất theo quyết định của người có thẩm quyền trong trường hợp khẩn cấp có nguy cơ đe dọa an toàn, tính mạng, sức khỏe, danh dự, nhân phẩm của người lao động tại nơi làm việc thì không cần báo trước.\n[cum 1, chu_the] Thanh tra lao động\n  1. tranh chấp lao động\n  2. tranh chấp lao động tập thể\n  3. trọng tài viên lao động\n  4. ban trọng tài lao động\n  5. người lao động\n  6. cho thuê lại lao động\n  7. việc giải quyết tranh chấp lao động\n  8. trọng tài viên lao động khác\n[cum 2, hanh_vi] thanh tra\n  1. thanh toán tiền\n  2. khiển trách\n  3. trợ cấp thôi việc\n  4. không\n  5. kiểm tra thanh tra xử lý vi phạm pháp luật và giải quyết khiếu nại tố cáo về lao động\n[cum 3, hanh_vi] điều tra nơi\n  1. đối thoại tại nơi làm việc\n  2. ở bất kỳ nơi nào mà\n  3. nơi làm việc\n  4. chỗ ở\n  5. niêm yết ở những nơi cần thiết tại nơi làm việc\n  6. có mặt tại nơi làm việc\n  7. trật tự tại nơi làm việc\n  8. trường hợp\n[cum 4, hanh_vi] phạm vi thanh tra được giao theo quyết định thanh tra\n  1. trả theo quy định\n  2. ra quyết định về việc giải quyết tranh chấp và gửi\n  3. quyết định theo đa số\n  4. là bên tranh chấp không thực hiện quyết định giải quyết tranh chấp\n  5. theo quy định của bộ luật này\n  6. bắt buộc theo quy định tại\n  7. xác lập qua đối thoại thương lượng thỏa thuận theo\n  8. vi phạm các quy định về trình tự thủ tục tiến hành đình công theo quy định của bộ luật này\n[cum 5, hanh_vi] báo trước\n  1. cần báo trước\n  2. trước khi hết thời hạn báo trước\n  3. báo trước được người sử dụng lao động đồng ý\n  4. thời hạn báo trước được\n  5. trước khi\n  6. trước ít\n  7. thời hạn báo trước được thực hiện\n  8. thông báo bằng văn bản\n[cum 6, dieu_kien] Khi thanh tra đột xuất theo quyết định của người có thẩm quyền trong trường hợp khẩn cấp có nguy cơ đe dọa an toàn, tính mạng, sức khỏe, danh dự, nhân phẩm của người lao động tại nơi làm việc thì\n  1. do thiên tai hỏa hoạn dịch bệnh nguy hiểm địch họa hoặc di dời thu hẹp sản xuất kinh doanh theo yêu cầu của cơ quan nhà nước có thẩm quyền mà người sử dụng lao động đã tìm mọi biện pháp khắc phục nhưng vẫn buộc phải giảm chỗ làm việc\n  2. xâm phạm sức khỏe danh dự tính mạng uy tín nhân phẩm của người lao động\n  3. do lỗi của người sử dụng lao động\n  4. làm mất dụng cụ thiết bị tài sản của người sử dụng lao động hoặc tài sản khác do người sử dụng lao động giao hoặc tiêu hao vật tư quá định mức cho phép\n  5. làm hỏng mất tài sản của người sử dụng lao động\n  6. trường hợp được coi là có lý do chính đáng bao gồm thiên tai hỏa hoạn bản thân thân nhân bị ốm có xác nhận của cơ sở khám bệnh chữa bệnh có thẩm quyền và trường hợp khác được quy định trong nội quy lao động\n  7. trường hợp không nhất trí với quyết định của người sử dụng lao động\n  8. người sử dụng lao động đã giữ của người lao động\n",
+ "model": "deepseek-v4.1-flash",
+ "request_id": "req_d95ce8cfb6200e259f40b75e",
+ "output": {
+  "chon": [
+   0,
+   0,
+   0,
+   0,
+   1,
+   0
+  ]
+ },
+ "usage": {
+  "input_tokens": 1287,
+  "output_tokens": 17,
+  "cost_vnd": 155.15
+ },
+ "boc_rao": false,
+ "khoi_phan_hoi": {
+  "khoi": [
+   {
+    "type": "text",
+    "ky_tu": 22
+   }
+  ],
+  "usage_khac": {
+   "cache_creation_input_tokens": 1408,
+   "cache_read_input_tokens": 256
+  }
+ },
+ "temperature": 0
+}

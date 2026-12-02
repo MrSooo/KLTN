@@ -1,0 +1,36 @@
+{
+ "task": "concept_selection",
+ "prompt_version": "chon-khai-niem-2",
+ "role": "api",
+ "requested_model": "deepseek-v4.1-flash",
+ "created": "2026-12-02T18:18:29+00:00",
+ "system": "Bạn gắn các cụm chữ của một đơn vị luật tiếng Việt vào khái niệm đã có.\n\nĐầu vào gồm chữ của đơn vị rồi một danh sách CỤM, mỗi cụm có các ỨNG VIÊN đánh số từ 1.\nVới mỗi cụm, chọn số thứ tự của ứng viên mang ĐÚNG NGHĨA với cụm trong đơn vị này, hoặc 0 nếu không ứng viên nào đúng nghĩa.\nĐÚNG NGHĨA là cụm và ứng viên cùng chỉ MỘT thứ, thay chỗ cho nhau mà câu luật không đổi nghĩa. Ứng viên rộng hơn, hẹp hơn, chỉ là một phần, hoặc chỉ có liên quan thì chọn 0.\nVí dụ chọn 0: cụm \"có mặt tại nơi làm việc\", ứng viên \"làm việc\" (hẹp hơn). Cụm \"năng suất lao động\", ứng viên \"nâng cao năng suất lao động\" (một bên là đại lượng, một bên là hành động).\nVí dụ chọn: cụm \"người lao động\", ứng viên \"người lao động là\" (cùng một thứ).\nChỉ dựa vào chữ được đưa. Cùng chữ nhưng khác nghĩa thì chọn 0. Đừng chọn ứng viên chỉ vì chung vài chữ.\n\nĐầu ra: chỉ một đối tượng JSON, không chữ nào khác: {\"chon\":[<số cho cụm 1>, <số cho cụm 2>, ...]}\nSố phần tử đúng bằng số cụm.\n",
+ "user": "[don_vi] Tối thiểu 05 thành viên do công đoàn cấp tỉnh đề cử;\n[cum 1, dai_luong] Tối thiểu\n  1. đạt tỷ lệ tối thiểu\n  2. mức lương tối thiểu\n  3. xét giảm thời hạn\n  4. nghỉ ít nhất\n  5. vô hiệu toàn bộ\n  6. chấm dứt\n  7. trước khi\n  8. độ tuổi lao động tối thiểu của người lao động\n  9. nghỉ ít\n  10. mức sống tối thiểu của người lao động và gia đình họ\n[cum 2, dieu_kien] do công đoàn cấp tỉnh đề cử\n  1. đại diện ủy ban nhân dân cấp tỉnh\n  2. ủy ban nhân dân cấp tỉnh\n  3. cơ quan chuyên môn về lao động thuộc ủy ban nhân dân cấp tỉnh\n  4. cơ quan chuyên môn về lao động thuộc ủy ban nhân dân cấp tỉnh thông\n  5. công đoàn tham\n  6. ủy ban nhân dân cấp tỉnh quyết định thành lập hội đồng thương lượng tập thể để tổ chức việc thương lượng tập thể\n  7. công đoàn cơ sở thuộc hệ thống tổ chức công đoàn việt nam\n  8. trường hợp doanh nghiệp có nhiều tổ chức đại diện người lao động tại cơ sở đáp ứng quy định tại khoản 1 điều này\n",
+ "model": "deepseek-v4.1-flash",
+ "request_id": "req_d39030767a87c4e69bf2453e",
+ "output": {
+  "chon": [
+   4,
+   0
+  ]
+ },
+ "usage": {
+  "input_tokens": 652,
+  "output_tokens": 9,
+  "cost_vnd": 154.6
+ },
+ "boc_rao": false,
+ "khoi_phan_hoi": {
+  "khoi": [
+   {
+    "type": "text",
+    "ky_tu": 14
+   }
+  ],
+  "usage_khac": {
+   "cache_creation_input_tokens": 512,
+   "cache_read_input_tokens": 256
+  }
+ },
+ "temperature": 0
+}

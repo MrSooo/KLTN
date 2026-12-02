@@ -1,0 +1,39 @@
+{
+ "task": "concept_selection",
+ "prompt_version": "chon-khai-niem-2",
+ "role": "api",
+ "requested_model": "deepseek-v4.1-flash",
+ "created": "2026-12-02T18:15:09+00:00",
+ "system": "Bạn gắn các cụm chữ của một đơn vị luật tiếng Việt vào khái niệm đã có.\n\nĐầu vào gồm chữ của đơn vị rồi một danh sách CỤM, mỗi cụm có các ỨNG VIÊN đánh số từ 1.\nVới mỗi cụm, chọn số thứ tự của ứng viên mang ĐÚNG NGHĨA với cụm trong đơn vị này, hoặc 0 nếu không ứng viên nào đúng nghĩa.\nĐÚNG NGHĨA là cụm và ứng viên cùng chỉ MỘT thứ, thay chỗ cho nhau mà câu luật không đổi nghĩa. Ứng viên rộng hơn, hẹp hơn, chỉ là một phần, hoặc chỉ có liên quan thì chọn 0.\nVí dụ chọn 0: cụm \"có mặt tại nơi làm việc\", ứng viên \"làm việc\" (hẹp hơn). Cụm \"năng suất lao động\", ứng viên \"nâng cao năng suất lao động\" (một bên là đại lượng, một bên là hành động).\nVí dụ chọn: cụm \"người lao động\", ứng viên \"người lao động là\" (cùng một thứ).\nChỉ dựa vào chữ được đưa. Cùng chữ nhưng khác nghĩa thì chọn 0. Đừng chọn ứng viên chỉ vì chung vài chữ.\n\nĐầu ra: chỉ một đối tượng JSON, không chữ nào khác: {\"chon\":[<số cho cụm 1>, <số cho cụm 2>, ...]}\nSố phần tử đúng bằng số cụm.\n",
+ "user": "[don_vi] Người lao động làm mất dụng cụ, thiết bị, tài sản của người sử dụng lao động hoặc tài sản khác do người sử dụng lao động giao hoặc tiêu hao vật tư quá định mức cho phép thì phải bồi thường thiệt hại một phần hoặc toàn bộ theo thời giá thị trường hoặc nội quy lao động; trường hợp có hợp đồng trách nhiệm thì phải bồi thường theo hợp đồng trách nhiệm; trường hợp do thiên tai, hỏa hoạn, địch họa, dịch bệnh nguy hiểm, thảm họa, sự kiện xảy ra khách quan không thể lường trước được và không thể khắc phục được mặc dù đã áp dụng mọi biện pháp cần thiết và khả năng cho phép thì không phải bồi thường.\n[cum 1, hanh_vi] phải bồi thường thiệt hại một phần hoặc toàn bộ theo thời giá thị trường hoặc nội quy lao động\n  1. để bồi thường thiệt hại do làm hư hỏng dụng cụ thiết bị tài sản của người sử dụng lao động theo quy định tại điều 129 của bộ luật này\n  2. mở rộng phạm vi áp dụng một phần hoặc toàn bộ thỏa ước đó đối với các doanh nghiệp cùng ngành nghề lĩnh vực trong khu công nghiệp khu kinh tế khu chế xuất khu công nghệ cao\n  3. giá trị như hợp đồng lao động\n  4. một bên từ chối thương lượng hoặc không tiến hành thương lượng trong thời hạn quy định tại khoản 1 điều 70 của bộ luật này\n  5. quyền nghĩa vụ và lợi ích của các bên ghi trong thỏa ước lao động tập thể tương ứng với toàn bộ hoặc phần bị tuyên bố vô hiệu được\n  6. mức lao động\n  7. khủng hoảng hoặc suy thoái kinh tế\n  8. tính theo đơn giá tiền lương hoặc tiền lương theo công việc làm vào ban ngày của ngày làm việc bình thường hoặc của ngày nghỉ hằng tuần hoặc của ngày nghỉ lễ\n[cum 2, hanh_vi] làm mất dụng cụ, thiết bị, tài sản của người sử dụng lao động hoặc tài sản khác do người sử dụng lao động giao hoặc tiêu hao vật tư quá định mức cho phép thì\n  1. để bồi thường thiệt hại do làm hư hỏng dụng cụ thiết bị tài sản của người sử dụng lao động theo quy định tại điều 129 của bộ luật này\n  2. người sử dụng lao động thay đổi cơ cấu công nghệ hoặc vì lý do kinh tế\n  3. hoàn trả cho người sử dụng lao động các khoản tiền trợ cấp thôi việc trợ cấp mất việc làm nếu đã nhận của người sử dụng lao động\n  4. không được ép buộc người lao động chi tiêu lương vào việc mua hàng hóa sử dụng dịch vụ của người sử dụng lao động hoặc của đơn vị khác mà người sử dụng lao động chỉ\n  5. do lỗi của người sử dụng lao động\n  6. người giao kết hợp đồng lao động không đúng thẩm quyền hoặc vi phạm nguyên tắc giao kết hợp đồng lao động quy định tại khoản 1 điều 15 của bộ luật này\n  7. thay thế người lao động trong thời gian nghỉ thai sản bị tai nạn lao động bệnh nghề nghiệp hoặc phải thực hiện các nghĩa vụ công dân\n  8. một bên cho rằng bên kia thực hiện không đầy đủ hoặc vi phạm thỏa ước lao động tập thể\n[cum 3, hanh_vi] phải bồi thường theo hợp đồng trách nhiệm\n  1. thực hiện theo hợp đồng lao động\n  2. trực tiếp giao kết hợp đồng lao động\n  3. ký kết hợp đồng đào tạo nghề\n  4. theo hợp đồng lao động như sau\n  5. chủ động hoặc khi có yêu cầu của cả hai bên thương lượng tập thể\n  6. giao kết hợp đồng lao động với\n  7. tổ hợp tác tổ chức khác\n  8. trường hợp hai bên thỏa thuận bằng tên gọi khác nhưng có nội dung thể hiện về việc làm có trả công tiền lương và sự quản lý điều hành giám sát của một bên thì được coi là hợp đồng lao động\n[cum 4, hanh_vi] trường hợp có hợp đồng trách nhiệm thì\n  1. hợp đồng đào tạo nghề\n  2. trường hợp hai bên thỏa thuận bằng tên gọi khác nhưng có nội dung thể hiện về việc làm có trả công tiền lương và sự quản lý điều hành giám sát của một bên thì được coi là hợp đồng lao động\n  3. ký kết hợp đồng đào tạo nghề\n  4. trường hợp hai bên không thỏa thuận được\n  5. trường hợp sau đây\n  6. ký hợp đồng đào tạo theo quy định\n  7. trường hợp hai bên ký kết hợp đồng lao động mới là hợp đồng lao động xác định thời hạn\n  8. trong trường hợp hợp đồng lao động của người lao động thuê lại với doanh nghiệp cho thuê lại lao động chưa chấm dứt\n[cum 5, dieu_kien] trường hợp do thiên tai, hỏa hoạn, địch họa, dịch bệnh nguy hiểm, thảm họa, sự kiện xảy ra khách quan không thể lường trước được và không thể khắc phục được mặc dù đã áp dụng mọi biện pháp cần thiết và khả năng cho phép thì\n  1. do thiên tai hỏa hoạn địch họa hoặc dịch bệnh nguy hiểm\n  2. do thiên tai hỏa hoạn dịch bệnh nguy hiểm địch họa hoặc di dời thu hẹp sản xuất kinh doanh theo yêu cầu của cơ quan nhà nước có thẩm quyền mà người sử dụng lao động đã tìm mọi biện pháp khắc phục nhưng vẫn buộc phải giảm chỗ làm việc\n  3. trường hợp vi phạm\n  4. pháp luật không cấm\n  5. một bên cho rằng bên kia thực hiện không đầy đủ hoặc vi phạm thỏa ước lao động tập thể\n  6. trường hợp phải ngừng việc\n  7. định áp dụng biện pháp đưa vào trường giáo dưỡng cơ sở cai nghiện bắt buộc hoặc cơ sở giáo dục bắt buộc\n  8. có quyền yêu cầu thi hành đúng thỏa ước lao động tập thể\n",
+ "model": "deepseek-v4.1-flash",
+ "request_id": "req_e75e7bb8d6c20420057a432e",
+ "output": {
+  "chon": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ]
+ },
+ "usage": {
+  "input_tokens": 1931,
+  "output_tokens": 15,
+  "cost_vnd": 155.71
+ },
+ "boc_rao": false,
+ "khoi_phan_hoi": {
+  "khoi": [
+   {
+    "type": "text",
+    "ky_tu": 20
+   }
+  ],
+  "usage_khac": {
+   "cache_creation_input_tokens": 2048,
+   "cache_read_input_tokens": 256
+  }
+ },
+ "temperature": 0
+}

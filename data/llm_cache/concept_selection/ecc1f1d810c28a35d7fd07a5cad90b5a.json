@@ -1,0 +1,36 @@
+{
+ "task": "concept_selection",
+ "prompt_version": "chon-khai-niem-2",
+ "role": "api",
+ "requested_model": "deepseek-v4.1-flash",
+ "created": "2026-12-02T18:18:36+00:00",
+ "system": "Bạn gắn các cụm chữ của một đơn vị luật tiếng Việt vào khái niệm đã có.\n\nĐầu vào gồm chữ của đơn vị rồi một danh sách CỤM, mỗi cụm có các ỨNG VIÊN đánh số từ 1.\nVới mỗi cụm, chọn số thứ tự của ứng viên mang ĐÚNG NGHĨA với cụm trong đơn vị này, hoặc 0 nếu không ứng viên nào đúng nghĩa.\nĐÚNG NGHĨA là cụm và ứng viên cùng chỉ MỘT thứ, thay chỗ cho nhau mà câu luật không đổi nghĩa. Ứng viên rộng hơn, hẹp hơn, chỉ là một phần, hoặc chỉ có liên quan thì chọn 0.\nVí dụ chọn 0: cụm \"có mặt tại nơi làm việc\", ứng viên \"làm việc\" (hẹp hơn). Cụm \"năng suất lao động\", ứng viên \"nâng cao năng suất lao động\" (một bên là đại lượng, một bên là hành động).\nVí dụ chọn: cụm \"người lao động\", ứng viên \"người lao động là\" (cùng một thứ).\nChỉ dựa vào chữ được đưa. Cùng chữ nhưng khác nghĩa thì chọn 0. Đừng chọn ứng viên chỉ vì chung vài chữ.\n\nĐầu ra: chỉ một đối tượng JSON, không chữ nào khác: {\"chon\":[<số cho cụm 1>, <số cho cụm 2>, ...]}\nSố phần tử đúng bằng số cụm.\n",
+ "user": "[don_vi] Trường hợp các bên tranh chấp cùng lựa chọn một trọng tài viên để giải quyết tranh chấp lao động thì Ban trọng tài lao động chỉ gồm 01 trọng tài viên lao động đã được lựa chọn.\n[cum 1, cum_khac] Trường hợp các bên tranh chấp cùng lựa chọn một trọng tài viên để giải quyết tranh chấp lao động\n  1. trong khi đang giải quyết tranh chấp lao động\n  2. trường hợp hai bên thỏa thuận bằng tên gọi khác nhưng có nội dung thể hiện về việc làm có trả công tiền lương và sự quản lý điều hành giám sát của một bên thì được coi là hợp đồng lao động\n  3. trường hợp thương lượng tập thể ngành thì đại diện thương lượng là tổ chức công đoàn ngành và tổ chức đại diện người sử dụng lao động cấp ngành quyết định\n  4. có thể ủy quyền cho một người lao động trong nhóm để giao kết hợp đồng lao động\n  5. trường hợp bên người lao động có nhiều tổ chức đại diện tham gia thương lượng tập thể theo quy định tại khoản 2 điều 68 của bộ luật này thì tổ chức đại diện có quyền yêu cầu thương lượng quyết định số lượng đại diện của mỗi tổ chức tham gia thương lượng\n  6. trường hợp thỏa ước lao động tập thể có nhiều doanh nghiệp được tiến hành thông qua hội đồng thương lượng tập thể thì được ký kết bởi chủ tịch hội đồng thương lượng tập thể và đại diện hợp pháp của các bên thương lượng\n  7. trường hợp phải giải quyết công việc cấp bách\n  8. trường hợp hai bên không thỏa thuận được\n  9. quyền yêu cầu giải quyết tranh chấp lao động tập thể\n[cum 2, cum_khac] Ban trọng tài lao động chỉ gồm 01 trọng tài viên lao động đã được lựa chọn\n  1. làm thành 02 bản người lao động giữ 01 bản người sử dụng lao động giữ 01 bản\n  2. nguy cơ yêu cầu của công việc để người lao động lựa chọn\n  3. bao gồm cả người lao động vào làm việc sau ngày thỏa ước lao động tập thể\n  4. khi hợp đồng lao động quy định tại điểm b khoản 1 điều này hết hạn\n  5. trường hợp người sử dụng lao động sử dụng dưới 10 người\n  6. tùy theo loại công việc mà hai bên có thể giảm một số nội dung chủ yếu của hợp đồng lao động\n  7. tổ chức đại diện người lao động có quyền yêu cầu thương lượng tập thể đồng ý\n  8. làm thành 02\n",
+ "model": "deepseek-v4.1-flash",
+ "request_id": "req_ef7bf0731755b66dcda25bb3",
+ "output": {
+  "chon": [
+   0,
+   0
+  ]
+ },
+ "usage": {
+  "input_tokens": 1046,
+  "output_tokens": 9,
+  "cost_vnd": 154.72
+ },
+ "boc_rao": false,
+ "khoi_phan_hoi": {
+  "khoi": [
+   {
+    "type": "text",
+    "ky_tu": 14
+   }
+  ],
+  "usage_khac": {
+   "cache_creation_input_tokens": 896,
+   "cache_read_input_tokens": 256
+  }
+ },
+ "temperature": 0
+}

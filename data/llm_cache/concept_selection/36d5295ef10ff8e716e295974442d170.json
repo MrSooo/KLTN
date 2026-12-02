@@ -1,0 +1,37 @@
+{
+ "task": "concept_selection",
+ "prompt_version": "chon-khai-niem-2",
+ "role": "api",
+ "requested_model": "deepseek-v4.1-flash",
+ "created": "2026-12-02T18:15:45+00:00",
+ "system": "Bạn gắn các cụm chữ của một đơn vị luật tiếng Việt vào khái niệm đã có.\n\nĐầu vào gồm chữ của đơn vị rồi một danh sách CỤM, mỗi cụm có các ỨNG VIÊN đánh số từ 1.\nVới mỗi cụm, chọn số thứ tự của ứng viên mang ĐÚNG NGHĨA với cụm trong đơn vị này, hoặc 0 nếu không ứng viên nào đúng nghĩa.\nĐÚNG NGHĨA là cụm và ứng viên cùng chỉ MỘT thứ, thay chỗ cho nhau mà câu luật không đổi nghĩa. Ứng viên rộng hơn, hẹp hơn, chỉ là một phần, hoặc chỉ có liên quan thì chọn 0.\nVí dụ chọn 0: cụm \"có mặt tại nơi làm việc\", ứng viên \"làm việc\" (hẹp hơn). Cụm \"năng suất lao động\", ứng viên \"nâng cao năng suất lao động\" (một bên là đại lượng, một bên là hành động).\nVí dụ chọn: cụm \"người lao động\", ứng viên \"người lao động là\" (cùng một thứ).\nChỉ dựa vào chữ được đưa. Cùng chữ nhưng khác nghĩa thì chọn 0. Đừng chọn ứng viên chỉ vì chung vài chữ.\n\nĐầu ra: chỉ một đối tượng JSON, không chữ nào khác: {\"chon\":[<số cho cụm 1>, <số cho cụm 2>, ...]}\nSố phần tử đúng bằng số cụm.\n",
+ "user": "[don_vi] Thời gian nghỉ việc khi chăm sóc con dưới 07 tuổi ốm đau, khám thai, sẩy thai, nạo, hút thai, thai chết lưu, phá thai bệnh lý, thực hiện các biện pháp tránh thai, triệt sản, người lao động được hưởng trợ cấp theo quy định của pháp luật về bảo hiểm xã hội.\n[cum 1, hanh_vi] được hưởng trợ\n  1. hưởng lương\n  2. hưởng lương và quyền lợi ích\n  3. hưởng phúc lợi tập thể\n  4. hưởng lương phù hợp với trình độ kỹ năng nghề trên cơ sở thỏa thuận với người sử dụng lao động\n  5. thưởng\n  6. việc chủ động hỗ trợ của\n  7. trợ cấp thôi việc\n  8. trực tiếp giao kết hợp đồng lao động\n[cum 2, dieu_kien] Thời gian nghỉ việc khi chăm sóc con dưới 07 tuổi ốm đau, khám thai, sẩy thai, nạo, hút thai, thai chết lưu, phá thai bệnh lý, thực hiện các biện pháp tránh thai, triệt sản\n  1. người lao động nữ mang thai người lao động nghỉ thai sản nuôi con dưới 12 tháng tuổi\n  2. người lao động đang nghỉ thai sản hoặc nuôi con dưới 12 tháng tuổi\n  3. lao động nữ mang thai phải nghỉ việc theo quy định tại khoản 1 điều 138 của bộ luật này\n  4. đủ tuổi nghỉ hưu theo quy định tại điều 169 của bộ luật này\n  5. thay thế người lao động trong thời gian nghỉ thai sản bị tai nạn lao động bệnh nghề nghiệp hoặc phải thực hiện các nghĩa vụ công dân\n  6. trước khi bị đình chỉ công việc\n  7. trong thời hạn 07 ngày\n  8. trường hợp do thôi việc bị mất việc làm mà chưa nghỉ hằng năm hoặc chưa nghỉ hết số ngày nghỉ hằng năm thì được\n[cum 3, dieu_kien] cấp theo quy định của pháp luật về bảo hiểm xã hội\n  1. việc tham gia bảo hiểm xã hội bảo hiểm y tế bảo hiểm thất nghiệp được thực hiện theo quy định của pháp luật về bảo hiểm xã hội bảo hiểm y tế bảo hiểm thất nghiệp và an toàn vệ sinh lao động\n  2. theo quy định của pháp luật\n  3. thực hiện quy định của pháp luật về lao động việc làm giáo dục nghề nghiệp bảo hiểm xã hội bảo hiểm y tế bảo hiểm thất nghiệp và an toàn vệ sinh lao động\n  4. thành lập gia nhập hoạt động trong tổ chức đại diện người lao động tổ chức nghề nghiệp và tổ chức khác theo quy định của pháp luật\n  5. thành lập theo quy định của pháp luật có\n  6. biện pháp và nguồn tài chính bảo đảm thực hiện phương án\n  7. trừ đi thời gian người lao động đã tham gia bảo hiểm thất nghiệp theo quy định của pháp luật về bảo hiểm thất nghiệp\n  8. quyền nghĩa vụ và lợi ích của người lao động được giải quyết theo quy định của pháp luật\n  9. đi thời gian người lao động đã tham gia bảo hiểm thất nghiệp theo quy định của pháp luật về bảo hiểm thất nghiệp\n",
+ "model": "deepseek-v4.1-flash",
+ "request_id": "req_1a5047348d0a20a3490556ed",
+ "output": {
+  "chon": [
+   0,
+   0,
+   0
+  ]
+ },
+ "usage": {
+  "input_tokens": 1149,
+  "output_tokens": 11,
+  "cost_vnd": 154.9
+ },
+ "boc_rao": false,
+ "khoi_phan_hoi": {
+  "khoi": [
+   {
+    "type": "text",
+    "ky_tu": 16
+   }
+  ],
+  "usage_khac": {
+   "cache_creation_input_tokens": 1280,
+   "cache_read_input_tokens": 256
+  }
+ },
+ "temperature": 0
+}

@@ -1,0 +1,38 @@
+{
+ "task": "concept_selection",
+ "prompt_version": "chon-khai-niem-2",
+ "role": "api",
+ "requested_model": "deepseek-v4.1-flash",
+ "created": "2026-12-02T18:12:58+00:00",
+ "system": "Bạn gắn các cụm chữ của một đơn vị luật tiếng Việt vào khái niệm đã có.\n\nĐầu vào gồm chữ của đơn vị rồi một danh sách CỤM, mỗi cụm có các ỨNG VIÊN đánh số từ 1.\nVới mỗi cụm, chọn số thứ tự của ứng viên mang ĐÚNG NGHĨA với cụm trong đơn vị này, hoặc 0 nếu không ứng viên nào đúng nghĩa.\nĐÚNG NGHĨA là cụm và ứng viên cùng chỉ MỘT thứ, thay chỗ cho nhau mà câu luật không đổi nghĩa. Ứng viên rộng hơn, hẹp hơn, chỉ là một phần, hoặc chỉ có liên quan thì chọn 0.\nVí dụ chọn 0: cụm \"có mặt tại nơi làm việc\", ứng viên \"làm việc\" (hẹp hơn). Cụm \"năng suất lao động\", ứng viên \"nâng cao năng suất lao động\" (một bên là đại lượng, một bên là hành động).\nVí dụ chọn: cụm \"người lao động\", ứng viên \"người lao động là\" (cùng một thứ).\nChỉ dựa vào chữ được đưa. Cùng chữ nhưng khác nghĩa thì chọn 0. Đừng chọn ứng viên chỉ vì chung vài chữ.\n\nĐầu ra: chỉ một đối tượng JSON, không chữ nào khác: {\"chon\":[<số cho cụm 1>, <số cho cụm 2>, ...]}\nSố phần tử đúng bằng số cụm.\n",
+ "user": "[don_vi] Khuyến khích doanh nghiệp chưa tham gia thỏa ước lao động tập thể ngành hoặc thỏa ước lao động tập thể có nhiều doanh nghiệp thực hiện nội dung có lợi hơn cho người lao động của thỏa ước lao động tập thể ngành hoặc thỏa ước lao động tập thể có nhiều doanh nghiệp.\n[cum 1, cum_khac] Khuyến khích doanh nghiệp chưa\n  1. khuyến khích\n  2. mật kinh doanh\n  3. trong trường hợp doanh nghiệp hợp tác xã bị chấm dứt hoạt động bị giải thể phá sản\n  4. doanh nghiệp cho thuê lại lao động\n  5. đối với công việc của người quản lý doanh nghiệp theo quy định của luật doanh nghiệp luật quản lý sử dụng vốn nhà nước đầu tư vào sản xuất kinh doanh tại doanh nghiệp\n  6. người quản lý doanh nghiệp của công ty\n  7. không phải đăng ký hoạt động giáo dục nghề nghiệp\n  8. khủng hoảng hoặc suy thoái kinh tế\n  9. không\n[cum 2, cum_khac] thỏa ước lao động tập thể ngành\n  1. thỏa ước lao động tập thể có nhiều doanh nghiệp tham gia được ký kết\n  2. giải quyết theo thỏa ước lao động tập thể đang áp dụng\n  3. quy trình tiến hành thương lượng tập thể ngành\n  4. tập nghề để làm việc cho người sử dụng lao động\n  5. tổ chức đào tạo bồi dưỡng kỹ năng thương lượng tập thể\n  6. có nhu cầu sử dụng lao động trình độ chuyên môn kỹ thuật cao\n  7. thương lượng tập thể có nhiều doanh nghiệp tham gia\n  8. người lao động\n  9. thực hiện hợp đồng lao động thỏa ước lao động tập thể và thỏa thuận hợp pháp khác\n  10. trường hợp không có thỏa ước lao động tập thể thì thực hiện theo quy định của pháp luật\n[cum 3, cum_khac] thỏa ước lao động tập thể có nhiều doanh nghiệp\n  1. thỏa ước lao động tập thể có nhiều doanh nghiệp tham gia được ký kết\n  2. thương lượng tập thể có nhiều doanh nghiệp tham gia\n  3. các bên thương lượng tập thể có nhiều doanh nghiệp tham gia có\n  4. khi nhận được yêu cầu của các bên thương lượng tập thể có nhiều doanh nghiệp tham gia\n  5. giải quyết theo thỏa ước lao động tập thể đang áp dụng\n  6. có yêu cầu của các bên thương lượng tập thể có nhiều doanh nghiệp theo quy định tại điều 73 của bộ luật này\n  7. doanh nghiệp cho thuê lại lao động\n  8. trong trường hợp vì lý do kinh tế mà nhiều người lao động có nguy cơ mất việc làm phải thôi việc\n  9. thực hiện hợp đồng lao động thỏa ước lao động tập thể và thỏa thuận hợp pháp khác\n  10. trường hợp không có thỏa ước lao động tập thể thì thực hiện theo quy định của pháp luật\n[cum 4, cum_khac] thực hiện nội dung có lợi hơn cho người lao động của\n  1. thực hiện theo hợp đồng lao động\n  2. đối với người lao động\n  3. nội quy lao động\n  4. khuyến khích những thỏa thuận bảo đảm cho người lao động có điều kiện thuận lợi hơn so với quy định của pháp luật về lao động\n  5. nội dung của hợp đồng lao động\n  6. xây dựng và thực hiện phương án sử dụng lao động theo quy định\n  7. yêu cầu của người sử dụng lao động đối với người lao động\n  8. so với người lao động của mình\n[cum 5, cum_khac] thỏa ước lao động tập thể ngành hoặc thỏa ước lao động tập thể có nhiều doanh nghiệp\n  1. thỏa ước lao động tập thể có nhiều doanh nghiệp tham gia được ký kết\n  2. thương lượng tập thể có nhiều doanh nghiệp tham gia\n  3. các bên thương lượng tập thể có nhiều doanh nghiệp tham gia có\n  4. giải quyết theo thỏa ước lao động tập thể đang áp dụng\n  5. khi nhận được yêu cầu của các bên thương lượng tập thể có nhiều doanh nghiệp tham gia\n  6. có yêu cầu của các bên thương lượng tập thể có nhiều doanh nghiệp theo quy định tại điều 73 của bộ luật này\n  7. quy trình tiến hành thương lượng tập thể ngành\n  8. tập nghề để làm việc cho người sử dụng lao động\n  9. thực hiện hợp đồng lao động thỏa ước lao động tập thể và thỏa thuận hợp pháp khác\n  10. trường hợp không có thỏa ước lao động tập thể thì thực hiện theo quy định của pháp luật\n",
+ "model": "deepseek-v4.1-flash",
+ "request_id": "req_708beecd02b25d6e466104d4",
+ "output": {
+  "chon": [
+   1,
+   0,
+   0,
+   0,
+   0
+  ]
+ },
+ "usage": {
+  "input_tokens": 1551,
+  "output_tokens": 15,
+  "cost_vnd": 155.35
+ },
+ "boc_rao": false,
+ "khoi_phan_hoi": {
+  "khoi": [
+   {
+    "type": "text",
+    "ky_tu": 20
+   }
+  ],
+  "usage_khac": {
+   "cache_creation_input_tokens": 1792
+  }
+ },
+ "temperature": 0
+}

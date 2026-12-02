@@ -8,6 +8,7 @@ Module KHÔNG gọi LLM, không chạm mạng: lời gọi đi qua sandbox_api.p
 Chạy:
   python -I src/pattern_selection.py xuat <thư mục> [--don-vi ID ...] [--chuong CIII] [--doc DOC]
   python -I src/pattern_selection.py nhap <thư mục> [--doc DOC] [--ra <thư mục đầu ra>]
+  python -I src/pattern_selection.py cong-lai [--doc DOC] [--ra <thư mục đầu ra>]                  (chạy lại cổng trên đầu ra thô đã lưu, không LLM)
   python -I src/pattern_selection.py do-gion <doc> [--chuong CIII]     (đo gióng cụm Q6/Q7, không cần LLM)
 """
 import argparse
@@ -701,6 +702,50 @@ def cmd_xuat(a):
     return 0
 
 
+def row_from(r):
+    """Dòng của pattern_selection_<doc>.jsonl; da_sua, muc_loi chỉ ghi khi không rỗng: hàng không đổi giữ nguyên byte (thẻ vòng 1, luật nhận b)."""
+    row = {k: r[k] for k in ("ma_don_vi", "trang_thai", "cong_truot", "ly_do", "muc", "chu_o", "da_cat", "canh_bao", "muc_bo", "khong_gion", "lo",
+                             "prompt_version", "tokenizer_version")}
+    row.update({k: r[k] for k in ("da_sua", "muc_loi") if r[k]})
+    return row
+
+
+def trace_from(b, r, raw, model, dau_vao):
+    trace = {"ma_don_vi": b.unit, "prompt_version": PROMPT_VERSION, "tokenizer_version": TOKENIZER_VERSION, "model": model,
+             "dau_vao": dau_vao, "dau_ra_tho": raw, "parse": r["parse"], "cong": r["cong"], "gion": r["gion"], "khong_gion": r["khong_gion"],
+             "da_cat": r["da_cat"], "muc_bo": r["muc_bo"], "canh_bao": r["canh_bao"], "trang_thai": r["trang_thai"]}
+    trace.update({k: r[k] for k in ("da_sua", "muc_loi") if r[k]})
+    return trace
+
+
+def cmd_cong_lai(a):
+    """Chạy lại các cổng (đã đổi mã) trên `dau_ra_tho` đã lưu ở traces/, không LLM, không hộp cát. Chỉ ghi lại đơn vị mà kết quả đổi (trạng thái, mục hay chữ ô);
+    đơn vị không đổi giữ nguyên byte. Giữ `lo` của dòng cũ và `dau_vao`, `model` của trace cũ."""
+    check_prompt()
+    ra, doc = Path(a.ra) if a.ra else OUT_DIR, a.doc or DEFAULT_DOC
+    out_file = ra / f"pattern_selection_{doc}.jsonl"
+    old = {json.loads(l)["ma_don_vi"]: json.loads(l) for l in out_file.read_text(encoding="utf-8").splitlines()}
+    phrases = load_phrases(doc)
+    new_rows, changed = {}, []
+    for uid, o in sorted(old.items()):
+        tf = ra / "traces" / f"{uid}.json"
+        tr = json.loads(tf.read_text(encoding="utf-8"))
+        b = build_unit(doc, uid)
+        r = run_gates(b, tr["dau_ra_tho"], phrases.get(uid, []))
+        r.update(lo=o["lo"], prompt_version=o["prompt_version"], tokenizer_version=o["tokenizer_version"])
+        row = row_from(r)
+        if row != o:
+            changed.append((uid, o["trang_thai"], r["trang_thai"]))
+            _write_text(tf, json.dumps(trace_from(b, r, tr["dau_ra_tho"], tr.get("model"), tr["dau_vao"]), ensure_ascii=False, indent=1) + "\n")
+        new_rows[uid] = row
+    _write_text(out_file, "".join(json.dumps(new_rows[k], ensure_ascii=False) + "\n" for k in sorted(new_rows)))
+    cnt = {}
+    for _, x, y in changed:
+        cnt[(x, y)] = cnt.get((x, y), 0) + 1
+    print(f"chạy lại cổng trên {len(old)} đơn vị; đổi {len(changed)}: {cnt}")
+    return 0
+
+
 # ---------------------------------------------------------------- CLI: nhap
 def read_ban_do(d):
     rows = []
@@ -751,10 +796,7 @@ def cmd_nhap(a):
             redo.append(n)
     (ra / "traces").mkdir(parents=True, exist_ok=True)
     for r, b, raw, model in results:
-        trace = {"ma_don_vi": b.unit, "prompt_version": PROMPT_VERSION, "tokenizer_version": TOKENIZER_VERSION, "model": model,
-                 "dau_vao": b.user, "dau_ra_tho": raw, "parse": r["parse"], "cong": r["cong"], "gion": r["gion"], "khong_gion": r["khong_gion"],
-                 "da_cat": r["da_cat"], "muc_bo": r["muc_bo"], "canh_bao": r["canh_bao"], "trang_thai": r["trang_thai"]}
-        trace.update({k: r[k] for k in ("da_sua", "muc_loi") if r[k]})  # chỉ ghi khi không rỗng: hàng không đổi giữ nguyên byte (thẻ vòng 1, luật nhận b)
+        trace = trace_from(b, r, raw, model, b.user)
         _write_text(ra / "traces" / f"{b.unit}.json", json.dumps(trace, ensure_ascii=False, indent=1) + "\n")
     out_file = ra / f"pattern_selection_{doc}.jsonl"
     old = {}
@@ -762,9 +804,7 @@ def cmd_nhap(a):
         for line in out_file.read_text(encoding="utf-8").splitlines():
             old[json.loads(line)["ma_don_vi"]] = line
     for r, _, _, _ in results:
-        row = {k: r[k] for k in ("ma_don_vi", "trang_thai", "cong_truot", "ly_do", "muc", "chu_o", "da_cat", "canh_bao", "muc_bo", "khong_gion", "lo",
-                                 "prompt_version", "tokenizer_version")}
-        row.update({k: r[k] for k in ("da_sua", "muc_loi") if r[k]})
+        row = row_from(r)
         old[r["ma_don_vi"]] = json.dumps(row, ensure_ascii=False)
     _write_text(out_file, "".join(old[k] + "\n" for k in sorted(old)))
     cnt = {k: 0 for k in ("ok", "tu_choi", "co_lap", "bo_het")}
@@ -842,11 +882,14 @@ def main(argv=None):
     n.add_argument("thu_muc")
     n.add_argument("--doc", default=None)
     n.add_argument("--ra", default=None, help=f"thư mục đầu ra (mặc định {OUT_DIR.relative_to(ROOT)})")
+    c = sub.add_parser("cong-lai", help="chạy lại các cổng trên dau_ra_tho đã lưu ở traces/ (không LLM), ghi lại đơn vị đổi kết quả")
+    c.add_argument("--doc", default=None)
+    c.add_argument("--ra", default=None)
     g = sub.add_parser("do-gion", help="đo gióng cụm Q6/Q7, không cần LLM")
     g.add_argument("doc", nargs="?", default=DEFAULT_DOC)
     g.add_argument("--chuong", default=None)
     a = ap.parse_args(argv)
-    return {"xuat": cmd_xuat, "nhap": cmd_nhap, "do-gion": cmd_do_gion}[a.lenh](a)
+    return {"xuat": cmd_xuat, "nhap": cmd_nhap, "cong-lai": cmd_cong_lai, "do-gion": cmd_do_gion}[a.lenh](a)
 
 
 if __name__ == "__main__":

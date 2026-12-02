@@ -1,0 +1,42 @@
+{
+ "task": "concept_selection",
+ "prompt_version": "chon-khai-niem-2",
+ "role": "api",
+ "requested_model": "deepseek-v4.1-flash",
+ "created": "2026-12-02T18:13:38+00:00",
+ "system": "Bạn gắn các cụm chữ của một đơn vị luật tiếng Việt vào khái niệm đã có.\n\nĐầu vào gồm chữ của đơn vị rồi một danh sách CỤM, mỗi cụm có các ỨNG VIÊN đánh số từ 1.\nVới mỗi cụm, chọn số thứ tự của ứng viên mang ĐÚNG NGHĨA với cụm trong đơn vị này, hoặc 0 nếu không ứng viên nào đúng nghĩa.\nĐÚNG NGHĨA là cụm và ứng viên cùng chỉ MỘT thứ, thay chỗ cho nhau mà câu luật không đổi nghĩa. Ứng viên rộng hơn, hẹp hơn, chỉ là một phần, hoặc chỉ có liên quan thì chọn 0.\nVí dụ chọn 0: cụm \"có mặt tại nơi làm việc\", ứng viên \"làm việc\" (hẹp hơn). Cụm \"năng suất lao động\", ứng viên \"nâng cao năng suất lao động\" (một bên là đại lượng, một bên là hành động).\nVí dụ chọn: cụm \"người lao động\", ứng viên \"người lao động là\" (cùng một thứ).\nChỉ dựa vào chữ được đưa. Cùng chữ nhưng khác nghĩa thì chọn 0. Đừng chọn ứng viên chỉ vì chung vài chữ.\n\nĐầu ra: chỉ một đối tượng JSON, không chữ nào khác: {\"chon\":[<số cho cụm 1>, <số cho cụm 2>, ...]}\nSố phần tử đúng bằng số cụm.\n",
+ "user": "[don_vi] Người sử dụng lao động phải cho người lao động tạm ứng tiền lương tương ứng với số ngày người lao động tạm thời nghỉ việc để thực hiện nghĩa vụ công dân từ 01 tuần trở lên nhưng tối đa không quá 01 tháng tiền lương theo hợp đồng lao động và người lao động phải hoàn trả số tiền đã tạm ứng. Người lao động nhập ngũ theo quy định của Luật Nghĩa vụ quân sự thì không được tạm ứng tiền lương.\n[cum 1, hanh_vi] phải cho người lao động tạm ứng tiền lương\n  1. ngoài khoản tiền người sử dụng lao động\n  2. người sử dụng lao động trả lương\n  3. người lao động\n  4. đối với người lao động\n  5. người sử dụng lao động đồng ý\n  6. người sử dụng lao động\n  7. do phía người sử dụng lao động chi\n  8. hợp đồng lao động\n[cum 2, hanh_vi] tương ứng với số ngày người lao động tạm thời nghỉ việc để thực hiện nghĩa vụ công dân từ\n  1. người lao động làm việc không trọn thời gian\n  2. đối với người lao động\n  3. trong thời gian tạm hoãn thực hiện hợp đồng lao động\n  4. người lao động\n  5. bồi thường cho người sử dụng lao động nửa tháng tiền lương theo hợp đồng lao động và một khoản tiền tương ứng với tiền lương theo hợp đồng lao động trong những ngày không báo trước\n  6. tổng thời gian người lao động đã làm việc thực tế cho người sử dụng lao động\n  7. trong thời hạn 15 ngày kể từ ngày hết thời hạn tạm hoãn thực hiện hợp đồng lao động\n  8. sau đó nếu người lao động vẫn tiếp tục làm việc\n[cum 3, dieu_kien] từ 01 tuần trở lên\n  1. mỗi năm làm việc trả 01 tháng tiền lương\n  2. hằng năm\n  3. đã làm việc thường xuyên cho mình từ đủ 12 tháng trở lên\n  4. ít nhất 30 ngày\n  5. định kỳ ít nhất 01 năm một lần\n  6. từ đủ 18 tuổi trở lên\n  7. ít nhất 45 ngày\n  8. nhận 01\n[cum 4, dai_luong] tiền lương\n  1. tiền lương của công việc cũ nhưng\n  2. tiền lương theo công việc mới\n  3. tiền lương để tính trợ cấp thôi việc là\n  4. tiền lương để tính trợ cấp mất việc làm là\n  5. giữ nguyên tiền lương của công việc cũ\n  6. hưởng lương\n  7. tiền lương của người lao động trong thời gian thử việc\n  8. tiền lương trợ cấp nâng lương thưởng bữa ăn và các chế độ khác\n  9. tiền lương của công việc mới thấp hơn tiền lương của công việc cũ\n  10. tiền lương bình quân của\n[cum 5, hanh_vi] phải hoàn trả số tiền đã tạm ứng\n  1. trả một khoản tiền tương ứng với tiền lương theo hợp đồng lao động trong những ngày không báo trước\n  2. hoàn trả cho người sử dụng lao động các khoản tiền trợ cấp thôi việc trợ cấp mất việc làm nếu đã nhận của người sử dụng lao động\n  3. ngoài khoản tiền người sử dụng lao động\n  4. ưu tiên thanh toán\n  5. khoản tiền bồi thường\n  6. trả chi phí cho\n  7. người sử dụng lao động trả lương\n  8. đã hết thời hạn quy định tại khoản 2 điều 70 của bộ luật này mà các bên không đạt được thỏa thuận\n[cum 6, hanh_vi] được tạm ứng tiền\n  1. khoản tiền bồi thường\n  2. trả một khoản tiền tương ứng với tiền lương theo hợp đồng lao động trong những ngày không báo trước\n  3. trả chi phí cho\n  4. ngoài khoản tiền người sử dụng lao động\n  5. ưu tiên thanh toán\n  6. hoàn trả cho người sử dụng lao động các khoản tiền trợ cấp thôi việc trợ cấp mất việc làm nếu đã nhận của người sử dụng lao động\n  7. không\n  8. mọi chi phí cho\n[cum 7, chu_the] Người lao động nhập\n  1. người lao động\n  2. người sử dụng lao động\n  3. người sử dụng lao động và người lao động\n  4. người sử dụng lao động trả lương\n  5. người sử dụng lao động cho người lao động thôi việc\n  6. trước khi nhận người lao động vào làm việc\n  7. mà người lao động yêu cầu\n  8. việc tuyển dụng lao động\n[cum 8, dieu_kien] nhập ngũ theo quy định của Luật Nghĩa vụ quân sự thì\n  1. nghĩa vụ tham gia dân quân tự vệ\n  2. quyền nghĩa vụ và lợi ích của các bên ghi trong thỏa ước lao động tập thể tương ứng với toàn bộ hoặc phần bị tuyên bố vô hiệu được\n  3. khi hợp đồng lao động chấm dứt theo quy định của bộ luật này\n  4. tổ chức đại diện người lao động có quyền yêu cầu thương lượng tập thể đồng ý\n  5. đủ các điều kiện theo quy định của bộ luật này\n  6. điều kiện phương tiện hoạt động của tổ chức đại diện người lao động\n  7. bình đẳng trong thực hiện quyền và nghĩa vụ với\n  8. quyền nghĩa vụ và lợi ích của người lao động được giải quyết theo quy định của pháp luật\n",
+ "model": "deepseek-v4.1-flash",
+ "request_id": "req_84b09efc7ab2c724535c49d5",
+ "output": {
+  "chon": [
+   6,
+   0,
+   0,
+   0,
+   0,
+   7,
+   1,
+   0
+  ]
+ },
+ "usage": {
+  "input_tokens": 1716,
+  "output_tokens": 21,
+  "cost_vnd": 155.63
+ },
+ "boc_rao": false,
+ "khoi_phan_hoi": {
+  "khoi": [
+   {
+    "type": "text",
+    "ky_tu": 26
+   }
+  ],
+  "usage_khac": {
+   "cache_creation_input_tokens": 1920,
+   "cache_read_input_tokens": 256
+  }
+ },
+ "temperature": 0
+}

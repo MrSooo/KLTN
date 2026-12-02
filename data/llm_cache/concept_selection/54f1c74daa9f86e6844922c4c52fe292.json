@@ -1,0 +1,37 @@
+{
+ "task": "concept_selection",
+ "prompt_version": "chon-khai-niem-2",
+ "role": "api",
+ "requested_model": "deepseek-v4.1-flash",
+ "created": "2026-12-02T18:13:05+00:00",
+ "system": "Bạn gắn các cụm chữ của một đơn vị luật tiếng Việt vào khái niệm đã có.\n\nĐầu vào gồm chữ của đơn vị rồi một danh sách CỤM, mỗi cụm có các ỨNG VIÊN đánh số từ 1.\nVới mỗi cụm, chọn số thứ tự của ứng viên mang ĐÚNG NGHĨA với cụm trong đơn vị này, hoặc 0 nếu không ứng viên nào đúng nghĩa.\nĐÚNG NGHĨA là cụm và ứng viên cùng chỉ MỘT thứ, thay chỗ cho nhau mà câu luật không đổi nghĩa. Ứng viên rộng hơn, hẹp hơn, chỉ là một phần, hoặc chỉ có liên quan thì chọn 0.\nVí dụ chọn 0: cụm \"có mặt tại nơi làm việc\", ứng viên \"làm việc\" (hẹp hơn). Cụm \"năng suất lao động\", ứng viên \"nâng cao năng suất lao động\" (một bên là đại lượng, một bên là hành động).\nVí dụ chọn: cụm \"người lao động\", ứng viên \"người lao động là\" (cùng một thứ).\nChỉ dựa vào chữ được đưa. Cùng chữ nhưng khác nghĩa thì chọn 0. Đừng chọn ứng viên chỉ vì chung vài chữ.\n\nĐầu ra: chỉ một đối tượng JSON, không chữ nào khác: {\"chon\":[<số cho cụm 1>, <số cho cụm 2>, ...]}\nSố phần tử đúng bằng số cụm.\n",
+ "user": "[don_vi] Thỏa ước lao động tập thể vô hiệu từng phần khi một hoặc một số nội dung trong thỏa ước lao động tập thể vi phạm pháp luật.\n[cum 1, doi_tuong] Thỏa ước lao động tập thể\n  1. thỏa ước lao động tập thể có nhiều doanh nghiệp tham gia được ký kết\n  2. giải quyết theo thỏa ước lao động tập thể đang áp dụng\n  3. việc thương lượng tập thể\n  4. hưởng phúc lợi tập thể\n  5. thương lượng tập thể\n  6. cho các bên thương lượng tập thể\n  7. tập nghề để làm việc cho người sử dụng lao động\n  8. người lao động\n  9. thực hiện hợp đồng lao động thỏa ước lao động tập thể và thỏa thuận hợp pháp khác\n  10. trường hợp không có thỏa ước lao động tập thể thì thực hiện theo quy định của pháp luật\n  11. yêu cầu tổ chức đại diện người lao động thương lượng với mục đích ký kết thỏa ước lao động tập thể\n  12. việc thực hiện hợp đồng lao động thỏa ước lao động tập thể nội quy lao động quy chế và cam kết thỏa thuận khác tại nơi làm việc\n[cum 2, trang_thai] vô hiệu từng phần\n  1. vô hiệu\n  2. vô hiệu toàn bộ\n  3. hợp đồng lao động bị tuyên bố vô hiệu từng phần\n  4. hết hiệu lực\n  5. làm thành 02\n  6. hằng năm\n  7. có hiệu lực\n  8. không\n  9. thành phần tham gia thương lượng tập thể của mỗi bên do bên đó quyết định\n[cum 3, dieu_kien] khi một hoặc một số nội dung trong thỏa ước lao động tập thể vi phạm pháp luật\n  1. nội dung của phần đó vi phạm pháp luật\n  2. chứng cứ về hành vi vi phạm kỷ luật\n  3. trường hợp vi phạm\n  4. pháp luật không cấm\n  5. phạm pháp luật\n  6. thực hiện phương án sử dụng lao động đã được thông qua\n  7. khen thưởng và xử lý vi phạm kỷ luật lao động\n  8. áp dụng một số quy định của bộ luật này đối với người làm việc không có quan hệ lao động\n",
+ "model": "deepseek-v4.1-flash",
+ "request_id": "req_a2db6bf225976df536222eb3",
+ "output": {
+  "chon": [
+   0,
+   1,
+   1
+  ]
+ },
+ "usage": {
+  "input_tokens": 899,
+  "output_tokens": 11,
+  "cost_vnd": 154.69
+ },
+ "boc_rao": false,
+ "khoi_phan_hoi": {
+  "khoi": [
+   {
+    "type": "text",
+    "ky_tu": 16
+   }
+  ],
+  "usage_khac": {
+   "cache_creation_input_tokens": 768,
+   "cache_read_input_tokens": 256
+  }
+ },
+ "temperature": 0
+}

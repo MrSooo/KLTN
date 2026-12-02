@@ -1,0 +1,37 @@
+{
+ "task": "concept_selection",
+ "prompt_version": "chon-khai-niem-2",
+ "role": "api",
+ "requested_model": "deepseek-v4.1-flash",
+ "created": "2026-12-02T18:11:37+00:00",
+ "system": "Bạn gắn các cụm chữ của một đơn vị luật tiếng Việt vào khái niệm đã có.\n\nĐầu vào gồm chữ của đơn vị rồi một danh sách CỤM, mỗi cụm có các ỨNG VIÊN đánh số từ 1.\nVới mỗi cụm, chọn số thứ tự của ứng viên mang ĐÚNG NGHĨA với cụm trong đơn vị này, hoặc 0 nếu không ứng viên nào đúng nghĩa.\nĐÚNG NGHĨA là cụm và ứng viên cùng chỉ MỘT thứ, thay chỗ cho nhau mà câu luật không đổi nghĩa. Ứng viên rộng hơn, hẹp hơn, chỉ là một phần, hoặc chỉ có liên quan thì chọn 0.\nVí dụ chọn 0: cụm \"có mặt tại nơi làm việc\", ứng viên \"làm việc\" (hẹp hơn). Cụm \"năng suất lao động\", ứng viên \"nâng cao năng suất lao động\" (một bên là đại lượng, một bên là hành động).\nVí dụ chọn: cụm \"người lao động\", ứng viên \"người lao động là\" (cùng một thứ).\nChỉ dựa vào chữ được đưa. Cùng chữ nhưng khác nghĩa thì chọn 0. Đừng chọn ứng viên chỉ vì chung vài chữ.\n\nĐầu ra: chỉ một đối tượng JSON, không chữ nào khác: {\"chon\":[<số cho cụm 1>, <số cho cụm 2>, ...]}\nSố phần tử đúng bằng số cụm.\n",
+ "user": "[don_vi] Được trả lương không thấp hơn tiền lương của người lao động của bên thuê lại lao động có cùng trình độ, làm cùng công việc hoặc công việc có giá trị như nhau;\n[cum 1, chu_the] người lao động thuê lại\n  1. doanh nghiệp hoạt động cho thuê lại lao động để tuyển dụng lao động\n  2. đối với người lao động được thuê làm giám đốc trong doanh nghiệp có vốn nhà nước\n  3. nhận người lao động trở lại làm công việc theo hợp đồng lao động đã giao kết\n  4. người lao động\n  5. do người lao động đã giao kết hợp đồng thực hiện\n  6. ngoài khoản tiền người sử dụng lao động\n  7. người sử dụng lao động đã giữ của người lao động\n  8. buộc người lao động thực hiện hợp đồng lao động để trả nợ cho người sử dụng lao động\n[cum 2, hanh_vi] Được trả lương\n  1. trả lương theo công việc mới\n  2. hình thức trả lương thời hạn trả lương\n  3. hưởng lương\n  4. tiền lương để tính trợ cấp thôi việc là\n  5. chế độ nâng bậc nâng lương\n  6. tiền lương theo công việc mới\n  7. trả chi phí cho\n  8. tiền lương để tính trợ cấp mất việc làm là\n  9. không được trả đủ lương hoặc trả lương không đúng thời hạn\n[cum 3, dieu_kien] không thấp hơn tiền lương của người lao động của bên thuê lại lao động có cùng trình độ, làm cùng công việc hoặc công việc có giá trị như nhau\n  1. không thấp hơn mức lương tối\n  2. tiền lương của công việc mới thấp hơn tiền lương của công việc cũ\n  3. tùy theo loại công việc mà hai bên có thể giảm một số nội dung chủ yếu của hợp đồng lao động\n  4. sau đó nếu người lao động vẫn tiếp tục làm việc\n  5. thêm cho người lao động nhưng\n  6. trong trường hợp chia tách hợp nhất sáp nhập bán cho thuê chuyển đổi loại hình doanh nghiệp chuyển nhượng quyền sở hữu quyền sử dụng tài sản của doanh nghiệp hợp tác xã mà ảnh hưởng đến việc làm của nhiều người lao động\n  7. tạm thời chuyển người lao động làm công việc khác so với hợp đồng lao động quy định tại khoản 1 điều này\n  8. trường hợp hai bên thỏa thuận bằng tên gọi khác nhưng có nội dung thể hiện về việc làm có trả công tiền lương và sự quản lý điều hành giám sát của một bên thì được coi là hợp đồng lao động\n",
+ "model": "deepseek-v4.1-flash",
+ "request_id": "req_b04ec7033afcbc460d29c24c",
+ "output": {
+  "chon": [
+   4,
+   3,
+   0
+  ]
+ },
+ "usage": {
+  "input_tokens": 1033,
+  "output_tokens": 11,
+  "cost_vnd": 154.77
+ },
+ "boc_rao": false,
+ "khoi_phan_hoi": {
+  "khoi": [
+   {
+    "type": "text",
+    "ky_tu": 16
+   }
+  ],
+  "usage_khac": {
+   "cache_creation_input_tokens": 1024,
+   "cache_read_input_tokens": 256
+  }
+ },
+ "temperature": 0
+}

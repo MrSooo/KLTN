@@ -1,0 +1,35 @@
+{
+ "task": "concept_selection",
+ "prompt_version": "chon-khai-niem-2",
+ "role": "api",
+ "requested_model": "deepseek-v4.1-flash",
+ "created": "2026-12-02T18:10:22+00:00",
+ "system": "Bạn gắn các cụm chữ của một đơn vị luật tiếng Việt vào khái niệm đã có.\n\nĐầu vào gồm chữ của đơn vị rồi một danh sách CỤM, mỗi cụm có các ỨNG VIÊN đánh số từ 1.\nVới mỗi cụm, chọn số thứ tự của ứng viên mang ĐÚNG NGHĨA với cụm trong đơn vị này, hoặc 0 nếu không ứng viên nào đúng nghĩa.\nĐÚNG NGHĨA là cụm và ứng viên cùng chỉ MỘT thứ, thay chỗ cho nhau mà câu luật không đổi nghĩa. Ứng viên rộng hơn, hẹp hơn, chỉ là một phần, hoặc chỉ có liên quan thì chọn 0.\nVí dụ chọn 0: cụm \"có mặt tại nơi làm việc\", ứng viên \"làm việc\" (hẹp hơn). Cụm \"năng suất lao động\", ứng viên \"nâng cao năng suất lao động\" (một bên là đại lượng, một bên là hành động).\nVí dụ chọn: cụm \"người lao động\", ứng viên \"người lao động là\" (cùng một thứ).\nChỉ dựa vào chữ được đưa. Cùng chữ nhưng khác nghĩa thì chọn 0. Đừng chọn ứng viên chỉ vì chung vài chữ.\n\nĐầu ra: chỉ một đối tượng JSON, không chữ nào khác: {\"chon\":[<số cho cụm 1>, <số cho cụm 2>, ...]}\nSố phần tử đúng bằng số cụm.\n",
+ "user": "[don_vi] Người lao động tự ý bỏ việc mà không có lý do chính đáng từ 05 ngày làm việc liên tục trở lên;\n[cum 1, hanh_vi] quyền đơn phương chấm dứt hợp đồng lao động\n  1. đơn phương chấm dứt hợp đồng lao động\n  2. ủy quyền lại cho người khác giao kết hợp đồng lao động\n  3. hợp đồng lao động do\n  4. người được ủy quyền giao kết hợp đồng lao động\n  5. hợp đồng lao động\n  6. giá trị như hợp đồng lao động\n  7. trong thời gian tạm hoãn thực hiện hợp đồng lao động\n  8. trở thành hợp đồng lao động không xác định\n  9. chấm dứt\n[cum 2, dieu_kien] Người lao động tự ý bỏ việc mà không có lý do chính đáng từ 05 ngày làm việc liên tục trở lên\n  1. người lao động làm việc không trọn thời gian\n  2. sau đó nếu người lao động vẫn tiếp tục làm việc\n  3. không quá 06 ngày làm việc\n  4. làm việc không trọn thời gian\n  5. làm việc cho bất kỳ người sử dụng lao động nào\n  6. trong thời hạn 15 ngày kể từ ngày hết thời hạn tạm hoãn thực hiện hợp đồng lao động\n  7. người lao động\n  8. từ chối làm việc\n",
+ "model": "deepseek-v4.1-flash",
+ "request_id": "req_e3c31b1b5e042e907b07f493",
+ "output": {
+  "chon": [
+   1,
+   0
+  ]
+ },
+ "usage": {
+  "input_tokens": 671,
+  "output_tokens": 9,
+  "cost_vnd": 154.6
+ },
+ "boc_rao": false,
+ "khoi_phan_hoi": {
+  "khoi": [
+   {
+    "type": "text",
+    "ky_tu": 14
+   }
+  ],
+  "usage_khac": {
+   "cache_creation_input_tokens": 768
+  }
+ },
+ "temperature": 0
+}

@@ -1,0 +1,38 @@
+{
+ "task": "concept_selection",
+ "prompt_version": "chon-khai-niem-2",
+ "role": "api",
+ "requested_model": "deepseek-v4.1-flash",
+ "created": "2026-12-02T18:12:59+00:00",
+ "system": "Bạn gắn các cụm chữ của một đơn vị luật tiếng Việt vào khái niệm đã có.\n\nĐầu vào gồm chữ của đơn vị rồi một danh sách CỤM, mỗi cụm có các ỨNG VIÊN đánh số từ 1.\nVới mỗi cụm, chọn số thứ tự của ứng viên mang ĐÚNG NGHĨA với cụm trong đơn vị này, hoặc 0 nếu không ứng viên nào đúng nghĩa.\nĐÚNG NGHĨA là cụm và ứng viên cùng chỉ MỘT thứ, thay chỗ cho nhau mà câu luật không đổi nghĩa. Ứng viên rộng hơn, hẹp hơn, chỉ là một phần, hoặc chỉ có liên quan thì chọn 0.\nVí dụ chọn 0: cụm \"có mặt tại nơi làm việc\", ứng viên \"làm việc\" (hẹp hơn). Cụm \"năng suất lao động\", ứng viên \"nâng cao năng suất lao động\" (một bên là đại lượng, một bên là hành động).\nVí dụ chọn: cụm \"người lao động\", ứng viên \"người lao động là\" (cùng một thứ).\nChỉ dựa vào chữ được đưa. Cùng chữ nhưng khác nghĩa thì chọn 0. Đừng chọn ứng viên chỉ vì chung vài chữ.\n\nĐầu ra: chỉ một đối tượng JSON, không chữ nào khác: {\"chon\":[<số cho cụm 1>, <số cho cụm 2>, ...]}\nSố phần tử đúng bằng số cụm.\n",
+ "user": "[don_vi] Thỏa ước lao động tập thể chỉ được sửa đổi, bổ sung theo thỏa thuận tự nguyện của các bên, thông qua thương lượng tập thể. Việc sửa đổi, bổ sung thỏa ước lao động tập thể được thực hiện như việc thương lượng, ký kết thỏa ước lao động tập thể.\n[cum 1, hanh_vi] được sửa đổi, bổ sung\n  1. sửa đổi bổ sung một số điều khoản của hợp đồng lao động\n  2. sửa đổi thời\n  3. cũng chỉ được ký thêm 01 lần\n  4. trường hợp phụ lục hợp đồng lao động sửa đổi bổ sung một số điều khoản của hợp đồng lao động thì phải ghi rõ nội dung điều khoản sửa đổi bổ sung và thời điểm có hiệu lực\n  5. bản mỗi bên giữ 01 bản\n  6. lập biên bản\n  7. phụ cấp lương và các khoản bổ sung khác\n  8. thay đổi sản phẩm hoặc cơ cấu sản phẩm\n[cum 2, dieu_kien] theo thỏa thuận tự nguyện của các bên, thông qua thương lượng tập thể\n  1. chức năng nhiệm vụ hoạt động của hội đồng thương lượng tập thể\n  2. hỗ trợ các bên đạt được thỏa thuận trong quá trình thương lượng tập thể\n  3. cho các bên thương lượng tập thể\n  4. thể tham gia thương lượng tập thể\n  5. hội đồng thương lượng tập thể\n  6. bao gồm cả việc thỏa thuận tiến hành thương lượng tập thể thông qua hội đồng thương lượng tập thể quy định tại điều 73 của bộ luật này\n  7. thương lượng tập thể\n  8. lập hội đồng thương lượng tập thể để tiến hành thương lượng tập\n[cum 3, chu_the] Thỏa ước lao động tập thể\n  1. thỏa ước lao động tập thể có nhiều doanh nghiệp tham gia được ký kết\n  2. giải quyết theo thỏa ước lao động tập thể đang áp dụng\n  3. việc thương lượng tập thể\n  4. hưởng phúc lợi tập thể\n  5. thương lượng tập thể\n  6. cho các bên thương lượng tập thể\n  7. tập nghề để làm việc cho người sử dụng lao động\n  8. người lao động\n  9. thực hiện hợp đồng lao động thỏa ước lao động tập thể và thỏa thuận hợp pháp khác\n  10. trường hợp không có thỏa ước lao động tập thể thì thực hiện theo quy định của pháp luật\n  11. yêu cầu tổ chức đại diện người lao động thương lượng với mục đích ký kết thỏa ước lao động tập thể\n  12. việc thực hiện hợp đồng lao động thỏa ước lao động tập thể nội quy lao động quy chế và cam kết thỏa thuận khác tại nơi làm việc\n[cum 4, dieu_kien] như việc thương lượng, ký kết thỏa ước lao động tập thể\n  1. việc thực hiện hợp đồng lao động thỏa ước lao động tập thể nội quy lao động quy chế và cam kết thỏa thuận khác tại nơi làm việc\n  2. yêu cầu tổ chức đại diện người lao động thương lượng với mục đích ký kết thỏa ước lao động tập thể\n  3. thực hiện hợp đồng lao động thỏa ước lao động tập thể và thỏa thuận hợp pháp khác\n  4. giải quyết theo thỏa ước lao động tập thể đang áp dụng\n  5. thỏa ước lao động tập thể có nhiều doanh nghiệp tham gia được ký kết\n  6. giao kết hợp đồng lao động\n  7. việc thương lượng tập thể\n  8. giá trị như hợp đồng lao động\n",
+ "model": "deepseek-v4.1-flash",
+ "request_id": "req_d3a3239415415c5c8e3d2ea7",
+ "output": {
+  "chon": [
+   0,
+   0,
+   0,
+   0
+  ]
+ },
+ "usage": {
+  "input_tokens": 1269,
+  "output_tokens": 13,
+  "cost_vnd": 155.05
+ },
+ "boc_rao": false,
+ "khoi_phan_hoi": {
+  "khoi": [
+   {
+    "type": "text",
+    "ky_tu": 18
+   }
+  ],
+  "usage_khac": {
+   "cache_creation_input_tokens": 1280,
+   "cache_read_input_tokens": 256
+  }
+ },
+ "temperature": 0
+}

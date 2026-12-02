@@ -1,0 +1,36 @@
+{
+ "task": "concept_selection",
+ "prompt_version": "chon-khai-niem-2",
+ "role": "api",
+ "requested_model": "deepseek-v4.1-flash",
+ "created": "2026-12-02T18:19:33+00:00",
+ "system": "Bạn gắn các cụm chữ của một đơn vị luật tiếng Việt vào khái niệm đã có.\n\nĐầu vào gồm chữ của đơn vị rồi một danh sách CỤM, mỗi cụm có các ỨNG VIÊN đánh số từ 1.\nVới mỗi cụm, chọn số thứ tự của ứng viên mang ĐÚNG NGHĨA với cụm trong đơn vị này, hoặc 0 nếu không ứng viên nào đúng nghĩa.\nĐÚNG NGHĨA là cụm và ứng viên cùng chỉ MỘT thứ, thay chỗ cho nhau mà câu luật không đổi nghĩa. Ứng viên rộng hơn, hẹp hơn, chỉ là một phần, hoặc chỉ có liên quan thì chọn 0.\nVí dụ chọn 0: cụm \"có mặt tại nơi làm việc\", ứng viên \"làm việc\" (hẹp hơn). Cụm \"năng suất lao động\", ứng viên \"nâng cao năng suất lao động\" (một bên là đại lượng, một bên là hành động).\nVí dụ chọn: cụm \"người lao động\", ứng viên \"người lao động là\" (cùng một thứ).\nChỉ dựa vào chữ được đưa. Cùng chữ nhưng khác nghĩa thì chọn 0. Đừng chọn ứng viên chỉ vì chung vài chữ.\n\nĐầu ra: chỉ một đối tượng JSON, không chữ nào khác: {\"chon\":[<số cho cụm 1>, <số cho cụm 2>, ...]}\nSố phần tử đúng bằng số cụm.\n",
+ "user": "[don_vi] Tổ chức đại diện người lao động là bên tranh chấp lao động tập thể về lợi ích có quyền tiến hành thủ tục quy định tại các điều 200, 201 và 202 của Bộ luật này để đình công trong trường hợp sau đây:\n[cum 1, hanh_vi] quyền tiến hành thủ tục quy\n  1. quyền quyết định\n  2. quyền tuyên bố\n  3. người được ủy quyền ký kết\n  4. người được ủy quyền\n  5. tiến hành thủ tục quy định tại các điều 200 201 và 202 của bộ luật này để đình\n  6. xuất trình khi cơ quan nhà nước có thẩm quyền yêu cầu\n  7. tiến hành thủ tục giải quyết tranh chấp lao động theo quy định của bộ luật này\n  8. của cơ quan nhà nước có thẩm quyền\n[cum 2, dieu_kien] trong trường hợp sau đây\n  1. trong trường hợp này\n  2. trường hợp sau đây\n  3. toàn bộ thuộc một trong các trường hợp sau đây\n  4. trường hợp\n  5. trường hợp khác\n  6. trong một số ngành nghề công việc hoặc trường hợp sau đây\n  7. trường hợp đặc biệt\n  8. trường hợp hai bên không thỏa thuận được\n  9. không được sử dụng lao động thuê lại trong trường hợp sau đây\n",
+ "model": "deepseek-v4.1-flash",
+ "request_id": "req_58544f5c5cda4018fa6bfddb",
+ "output": {
+  "chon": [
+   5,
+   2
+  ]
+ },
+ "usage": {
+  "input_tokens": 674,
+  "output_tokens": 9,
+  "cost_vnd": 154.6
+ },
+ "boc_rao": false,
+ "khoi_phan_hoi": {
+  "khoi": [
+   {
+    "type": "text",
+    "ky_tu": 14
+   }
+  ],
+  "usage_khac": {
+   "cache_creation_input_tokens": 512,
+   "cache_read_input_tokens": 256
+  }
+ },
+ "temperature": 0
+}

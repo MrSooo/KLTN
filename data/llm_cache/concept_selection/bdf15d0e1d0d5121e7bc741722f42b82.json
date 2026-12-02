@@ -1,0 +1,40 @@
+{
+ "task": "concept_selection",
+ "prompt_version": "chon-khai-niem-2",
+ "role": "api",
+ "requested_model": "deepseek-v4.1-flash",
+ "created": "2026-12-02T18:18:21+00:00",
+ "system": "Bạn gắn các cụm chữ của một đơn vị luật tiếng Việt vào khái niệm đã có.\n\nĐầu vào gồm chữ của đơn vị rồi một danh sách CỤM, mỗi cụm có các ỨNG VIÊN đánh số từ 1.\nVới mỗi cụm, chọn số thứ tự của ứng viên mang ĐÚNG NGHĨA với cụm trong đơn vị này, hoặc 0 nếu không ứng viên nào đúng nghĩa.\nĐÚNG NGHĨA là cụm và ứng viên cùng chỉ MỘT thứ, thay chỗ cho nhau mà câu luật không đổi nghĩa. Ứng viên rộng hơn, hẹp hơn, chỉ là một phần, hoặc chỉ có liên quan thì chọn 0.\nVí dụ chọn 0: cụm \"có mặt tại nơi làm việc\", ứng viên \"làm việc\" (hẹp hơn). Cụm \"năng suất lao động\", ứng viên \"nâng cao năng suất lao động\" (một bên là đại lượng, một bên là hành động).\nVí dụ chọn: cụm \"người lao động\", ứng viên \"người lao động là\" (cùng một thứ).\nChỉ dựa vào chữ được đưa. Cùng chữ nhưng khác nghĩa thì chọn 0. Đừng chọn ứng viên chỉ vì chung vài chữ.\n\nĐầu ra: chỉ một đối tượng JSON, không chữ nào khác: {\"chon\":[<số cho cụm 1>, <số cho cụm 2>, ...]}\nSố phần tử đúng bằng số cụm.\n",
+ "user": "[don_vi] Khi có yêu cầu, cơ quan chuyên môn về lao động thuộc Ủy ban nhân dân là đầu mối tiếp nhận yêu cầu giải quyết tranh chấp lao động và có trách nhiệm phân loại, hướng dẫn, hỗ trợ, giúp đỡ các bên trong giải quyết tranh chấp lao động. Trong thời hạn 05 ngày làm việc, cơ quan tiếp nhận yêu cầu giải quyết tranh chấp lao động có trách nhiệm chuyển yêu cầu đến hòa giải viên lao động đối với trường hợp bắt buộc phải qua thủ tục hòa giải lao động, chuyển đến Hội đồng trọng tài trong trường hợp yêu cầu Hội đồng trọng tài giải quyết hoặc hướng dẫn gửi đến Tòa án để giải quyết.\n[cum 1, chu_the] cơ quan chuyên môn về lao động thuộc Ủy ban nhân dân là\n  1. cơ quan chuyên môn về lao động thuộc ủy ban nhân dân cấp tỉnh\n  2. cơ quan chuyên môn về lao động thuộc ủy ban nhân dân cấp tỉnh thông\n  3. định kỳ báo cáo cơ quan chuyên môn về lao động thuộc ủy ban nhân dân cấp tỉnh\n  4. báo cáo với cơ quan chuyên môn về lao động thuộc ủy ban nhân dân cấp tỉnh\n  5. ủy ban nhân dân cấp tỉnh\n  6. đại diện ủy ban nhân dân cấp tỉnh\n  7. cùng với cơ quan nhà nước có thẩm quyền hỗ trợ xây dựng quan hệ lao động tiến bộ hài hòa và ổn định\n  8. người lao động ủy quyền\n  9. thể ủy quyền cho cơ quan chuyên môn về lao động thuộc ủy ban nhân dân cấp huyện thực hiện việc đăng ký nội quy lao động\n  10. sau 30 ngày kể từ ngày báo cho cơ quan chuyên môn về lao động thuộc ủy ban nhân dân cấp tỉnh biết\n  11. đăng ký nội quy lao động tại cơ quan chuyên môn về lao động thuộc ủy ban nhân dân cấp tỉnh nơi người sử dụng lao động đăng ký kinh doanh\n  12. gửi cho mỗi bên ký kết và cho cơ quan chuyên môn về lao động thuộc ủy ban nhân dân cấp tỉnh theo quy định tại điều 77 của bộ luật này\n[cum 2, hanh_vi] có trách nhiệm phân loại, hướng dẫn, hỗ trợ, giúp đỡ các bên trong giải quyết tranh chấp lao động\n  1. trong khi đang giải quyết tranh chấp lao động\n  2. có trách nhiệm trả trợ cấp thôi việc cho người lao động\n  3. tham gia giải quyết tranh chấp lao động đình công\n  4. cơ chế phương thức phòng ngừa giải quyết tranh chấp lao động\n  5. tiến hành thủ tục giải quyết tranh chấp lao động theo quy định của bộ luật này\n  6. quyền yêu cầu giải quyết tranh chấp lao động tập thể\n  7. có quyền yêu cầu thi hành đúng thỏa ước lao động tập thể\n  8. giải quyết theo thỏa ước lao động tập thể đang áp dụng\n[cum 3, hanh_vi] Khi có yêu cầu\n  1. thể yêu cầu\n  2. trường hợp không có yêu cầu\n  3. trường hợp thử việc đạt yêu cầu\n  4. có yêu cầu của một hoặc các bên\n  5. đáp ứng đầy đủ các yêu cầu sau đây\n  6. quyền yêu cầu thương lượng\n  7. mà người lao động yêu cầu\n  8. trong thời hạn 10 ngày kể từ ngày nhận được yêu cầu\n  9. chủ động hoặc khi có yêu cầu của cả hai bên thương lượng tập thể\n[cum 4, chu_the] cơ quan tiếp nhận yêu cầu giải quyết tranh chấp lao động có\n  1. quyền yêu cầu giải quyết tranh chấp lao động tập thể\n  2. mà người sử dụng lao động yêu cầu\n  3. mà người lao động yêu cầu\n  4. có quyền yêu cầu thi hành đúng thỏa ước lao động tập thể\n  5. yêu cầu của người sử dụng lao động đối với người lao động\n  6. trong khi đang giải quyết tranh chấp lao động\n  7. yêu cầu cơ quan nhà nước có thẩm quyền giải quyết tranh chấp theo\n  8. tiến hành thủ tục giải quyết tranh chấp lao động theo quy định của bộ luật này\n  9. tham gia giải quyết tranh chấp lao động đình công\n[cum 5, hanh_vi] trách nhiệm chuyển yêu cầu đến hòa giải viên lao động đối với trường hợp bắt buộc phải qua thủ tục hòa giải lao động, chuyển đến Hội đồng trọng tài trong trường hợp yêu cầu Hội đồng trọng tài giải quyết hoặc hướng dẫn gửi đến Tòa án để giải quyết\n  1. trường hợp đơn phương chấm dứt hợp đồng lao động hoặc tạm hoãn thực hiện hợp đồng lao động\n  2. trường hợp tạm hoãn thực hiện hợp đồng lao động\n  3. trường hợp thử việc đạt yêu cầu\n  4. mà người sử dụng lao động yêu cầu\n  5. trường hợp thỏa thuận nội dung thử việc ghi trong hợp đồng lao động mà thử việc không đạt yêu cầu hoặc một bên hủy bỏ thỏa thuận thử việc\n  6. yêu cầu của người sử dụng lao động đối với người lao động\n  7. quyền yêu cầu giải quyết tranh chấp lao động tập thể\n  8. có quyền yêu cầu thi hành đúng thỏa ước lao động tập thể\n[cum 6, dieu_kien] Trong thời hạn 05 ngày làm việc\n  1. trong thời hạn 30 ngày làm việc\n  2. trong thời hạn 07 ngày\n  3. không quá 06 ngày làm việc\n  4. người lao động tự ý bỏ việc mà không có lý do chính đáng từ 05 ngày làm việc liên tục trở lên\n  5. hết thời hạn tạm đình chỉ công việc\n  6. thời hạn tạm đình chỉ công việc\n  7. trong thời hạn 15 ngày kể từ ngày hết thời hạn tạm hoãn thực hiện hợp đồng lao động\n  8. cứ đủ 05 năm\n",
+ "model": "deepseek-v4.1-flash",
+ "request_id": "req_124cbc19bc811f9bcfae5d1a",
+ "output": {
+  "chon": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ]
+ },
+ "usage": {
+  "input_tokens": 1826,
+  "output_tokens": 17,
+  "cost_vnd": 155.69
+ },
+ "boc_rao": false,
+ "khoi_phan_hoi": {
+  "khoi": [
+   {
+    "type": "text",
+    "ky_tu": 22
+   }
+  ],
+  "usage_khac": {
+   "cache_creation_input_tokens": 2176,
+   "cache_read_input_tokens": 256
+  }
+ },
+ "temperature": 0
+}

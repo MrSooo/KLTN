@@ -1,0 +1,37 @@
+{
+ "task": "concept_selection",
+ "prompt_version": "chon-khai-niem-2",
+ "role": "api",
+ "requested_model": "deepseek-v4.1-flash",
+ "created": "2026-12-02T18:13:30+00:00",
+ "system": "Bạn gắn các cụm chữ của một đơn vị luật tiếng Việt vào khái niệm đã có.\n\nĐầu vào gồm chữ của đơn vị rồi một danh sách CỤM, mỗi cụm có các ỨNG VIÊN đánh số từ 1.\nVới mỗi cụm, chọn số thứ tự của ứng viên mang ĐÚNG NGHĨA với cụm trong đơn vị này, hoặc 0 nếu không ứng viên nào đúng nghĩa.\nĐÚNG NGHĨA là cụm và ứng viên cùng chỉ MỘT thứ, thay chỗ cho nhau mà câu luật không đổi nghĩa. Ứng viên rộng hơn, hẹp hơn, chỉ là một phần, hoặc chỉ có liên quan thì chọn 0.\nVí dụ chọn 0: cụm \"có mặt tại nơi làm việc\", ứng viên \"làm việc\" (hẹp hơn). Cụm \"năng suất lao động\", ứng viên \"nâng cao năng suất lao động\" (một bên là đại lượng, một bên là hành động).\nVí dụ chọn: cụm \"người lao động\", ứng viên \"người lao động là\" (cùng một thứ).\nChỉ dựa vào chữ được đưa. Cùng chữ nhưng khác nghĩa thì chọn 0. Đừng chọn ứng viên chỉ vì chung vài chữ.\n\nĐầu ra: chỉ một đối tượng JSON, không chữ nào khác: {\"chon\":[<số cho cụm 1>, <số cho cụm 2>, ...]}\nSố phần tử đúng bằng số cụm.\n",
+ "user": "[don_vi] Người lao động hưởng lương theo tháng được trả một tháng một lần hoặc nửa tháng một lần. Thời điểm trả lương do hai bên thỏa thuận và phải được ấn định vào một thời điểm có tính chu kỳ.\n[cum 1, hanh_vi] được trả một tháng một lần hoặc nửa tháng một lần\n  1. trợ cấp một nửa tháng tiền lương\n  2. mỗi năm làm việc trả 01 tháng tiền lương\n  3. định kỳ ít nhất 01 năm một lần\n  4. cũng chỉ được ký thêm 01 lần\n  5. hằng năm\n  6. bồi thường cho người sử dụng lao động nửa tháng tiền lương theo hợp đồng lao động và một khoản tiền tương ứng với tiền lương theo hợp đồng lao động trong những ngày không báo trước\n  7. ít nhất 30 ngày\n  8. chỉ được thử việc một lần\n[cum 2, cum_khac] Thời điểm trả lương do hai bên thỏa thuận và\n  1. hình thức trả lương thời hạn trả lương\n  2. đã hết thời hạn quy định tại khoản 2 điều 70 của bộ luật này mà các bên không đạt được thỏa thuận\n  3. do hai bên thỏa thuận\n  4. thời hạn của hợp đồng lao động\n  5. thời hạn cho thuê lại lao động\n  6. tính là thời gian làm việc có hưởng lương\n  7. không được trả đủ lương hoặc trả lương không đúng thời hạn\n  8. trả một khoản tiền tương ứng với tiền lương theo hợp đồng lao động trong những ngày không báo trước\n  9. mức lao động và thời giờ làm việc\n  10. do hai bên thỏa thuận nhưng\n  11. hai bên thỏa thuận được\n[cum 3, cum_khac] phải được ấn định vào một thời điểm có tính chu kỳ\n  1. hợp đồng lao động xác định thời hạn\n  2. kết thúc thời gian thử việc\n  3. có thể thỏa thuận\n  4. thời hạn của hợp đồng lao động\n  5. thời hạn cam kết\n  6. thời hạn bảo\n  7. trách nhiệm hữu hạn một thành viên do nhà nước nắm giữ 100 vốn điều\n  8. hợp đồng lao động không xác định thời hạn\n",
+ "model": "deepseek-v4.1-flash",
+ "request_id": "req_53d5d5bf5f183a29ff8b3c83",
+ "output": {
+  "chon": [
+   0,
+   3,
+   0
+  ]
+ },
+ "usage": {
+  "input_tokens": 897,
+  "output_tokens": 11,
+  "cost_vnd": 154.68
+ },
+ "boc_rao": false,
+ "khoi_phan_hoi": {
+  "khoi": [
+   {
+    "type": "text",
+    "ky_tu": 16
+   }
+  ],
+  "usage_khac": {
+   "cache_creation_input_tokens": 768,
+   "cache_read_input_tokens": 256
+  }
+ },
+ "temperature": 0
+}

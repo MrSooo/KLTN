@@ -1,0 +1,40 @@
+{
+ "task": "concept_selection",
+ "prompt_version": "chon-khai-niem-2",
+ "role": "api",
+ "requested_model": "deepseek-v4.1-flash",
+ "created": "2026-12-02T18:12:53+00:00",
+ "system": "Bạn gắn các cụm chữ của một đơn vị luật tiếng Việt vào khái niệm đã có.\n\nĐầu vào gồm chữ của đơn vị rồi một danh sách CỤM, mỗi cụm có các ỨNG VIÊN đánh số từ 1.\nVới mỗi cụm, chọn số thứ tự của ứng viên mang ĐÚNG NGHĨA với cụm trong đơn vị này, hoặc 0 nếu không ứng viên nào đúng nghĩa.\nĐÚNG NGHĨA là cụm và ứng viên cùng chỉ MỘT thứ, thay chỗ cho nhau mà câu luật không đổi nghĩa. Ứng viên rộng hơn, hẹp hơn, chỉ là một phần, hoặc chỉ có liên quan thì chọn 0.\nVí dụ chọn 0: cụm \"có mặt tại nơi làm việc\", ứng viên \"làm việc\" (hẹp hơn). Cụm \"năng suất lao động\", ứng viên \"nâng cao năng suất lao động\" (một bên là đại lượng, một bên là hành động).\nVí dụ chọn: cụm \"người lao động\", ứng viên \"người lao động là\" (cùng một thứ).\nChỉ dựa vào chữ được đưa. Cùng chữ nhưng khác nghĩa thì chọn 0. Đừng chọn ứng viên chỉ vì chung vài chữ.\n\nĐầu ra: chỉ một đối tượng JSON, không chữ nào khác: {\"chon\":[<số cho cụm 1>, <số cho cụm 2>, ...]}\nSố phần tử đúng bằng số cụm.\n",
+ "user": "[don_vi] Khi một bên cho rằng bên kia thực hiện không đầy đủ hoặc vi phạm thỏa ước lao động tập thể thì có quyền yêu cầu thi hành đúng thỏa ước lao động tập thể và các bên có trách nhiệm cùng xem xét giải quyết; nếu không giải quyết được, mỗi bên đều có quyền yêu cầu giải quyết tranh chấp lao động tập thể theo quy định của pháp luật.\n[cum 1, chu_the] một bên\n  1. mỗi bên\n  2. hai bên\n  3. một hoặc các bên quan tâm\n  4. bản mỗi bên giữ 01 bản\n  5. bên ký\n  6. có yêu cầu của một hoặc các bên\n  7. mọi người\n  8. hai bên thỏa thuận được\n[cum 2, hanh_vi] có quyền yêu cầu thi hành đúng thỏa ước lao động tập thể\n  1. mà người sử dụng lao động yêu cầu\n  2. tổ chức đại diện người lao động có quyền yêu cầu thương lượng tập thể đồng ý\n  3. mà người lao động yêu cầu\n  4. yêu cầu tổ chức đại diện người lao động thương lượng với mục đích ký kết thỏa ước lao động tập thể\n  5. thực hiện hợp đồng lao động thỏa ước lao động tập thể và thỏa thuận hợp pháp khác\n  6. yêu cầu của người sử dụng lao động đối với người lao động\n  7. quyền tuyên bố hợp đồng lao động vô hiệu\n  8. giải quyết theo thỏa ước lao động tập thể đang áp dụng\n[cum 3, dieu_kien] Khi một bên cho rằng bên kia thực hiện không đầy đủ hoặc vi phạm thỏa ước lao động tập thể thì\n  1. người lao động bị xử lý kỷ luật sa thải\n  2. khen thưởng và xử lý vi phạm kỷ luật lao động\n  3. giải quyết theo thỏa ước lao động tập thể đang áp dụng\n  4. người lao động bị kết án phạt tù nhưng không được hưởng án treo hoặc không thuộc trường hợp được trả tự do theo quy định tại khoản 5 điều 328 của bộ luật tố tụng hình sự tử hình hoặc bị cấm làm công việc ghi trong hợp đồng lao động theo bản án quyết định của tòa án đã có hiệu lực pháp luật\n  5. trường hợp không có thỏa ước lao động tập thể thì thực hiện theo quy định của pháp luật\n  6. khi bên thuê lại lao động trả lại người lao động do vi phạm kỷ luật lao động\n  7. người giao kết hợp đồng lao động không đúng thẩm quyền hoặc vi phạm nguyên tắc giao kết hợp đồng lao động quy định tại khoản 1 điều 15 của bộ luật này\n  8. chứng cứ về hành vi vi phạm kỷ luật\n[cum 4, chu_the] các bên\n  1. mỗi bên\n  2. hai bên\n  3. bên ký\n  4. một hoặc các bên quan tâm\n  5. có yêu cầu của một hoặc các bên\n  6. cho các bên thương lượng tập thể\n  7. bản mỗi bên giữ 01 bản\n  8. mọi người\n[cum 5, hanh_vi] cùng xem xét giải quyết\n  1. tham gia giải quyết việc làm bảo đảm cho\n  2. giải quyết theo thỏa ước lao động tập thể đang áp dụng\n  3. chấp hành quyết\n  4. làm thành 02\n  5. có hiệu lực\n  6. tham gia cùng\n  7. có thể thỏa thuận\n  8. quyền nghĩa vụ và lợi ích của hai bên được\n[cum 6, hanh_vi] quyền yêu cầu giải quyết tranh chấp lao động tập thể\n  1. tổ chức đại diện người lao động có quyền yêu cầu thương lượng tập thể đồng ý\n  2. mà người sử dụng lao động yêu cầu\n  3. tham gia giải quyết tranh chấp lao động đình công\n  4. trong khi đang giải quyết tranh chấp lao động\n  5. yêu cầu tổ chức đại diện người lao động thương lượng với mục đích ký kết thỏa ước lao động tập thể\n  6. tiến hành thủ tục giải quyết tranh chấp lao động theo quy định của bộ luật này\n  7. quyền đơn phương chấm dứt hợp đồng lao động\n  8. cơ chế phương thức phòng ngừa giải quyết tranh chấp lao động\n[cum 7, dieu_kien] nếu không giải quyết được\n  1. không tính\n  2. không\n  3. trong trường hợp người sử dụng lao động không thể giải quyết được việc làm mà phải cho người lao động thôi việc\n  4. tham gia giải quyết việc làm bảo đảm cho\n  5. chấp hành quyết\n  6. không đáp ứng yêu cầu như đã thỏa thuận\n  7. thương lượng không thành\n  8. trong khi đang giải quyết tranh chấp lao động\n",
+ "model": "deepseek-v4.1-flash",
+ "request_id": "req_e5d07e0afbddbcecc6ff6700",
+ "output": {
+  "chon": [
+   1,
+   0,
+   0,
+   2,
+   0,
+   0,
+   7
+  ]
+ },
+ "usage": {
+  "input_tokens": 1514,
+  "output_tokens": 19,
+  "cost_vnd": 155.41
+ },
+ "boc_rao": false,
+ "khoi_phan_hoi": {
+  "khoi": [
+   {
+    "type": "text",
+    "ky_tu": 24
+   }
+  ],
+  "usage_khac": {
+   "cache_creation_input_tokens": 1920
+  }
+ },
+ "temperature": 0
+}

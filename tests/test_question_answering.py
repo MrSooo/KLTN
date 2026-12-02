@@ -54,12 +54,12 @@ def stub_prove(kb):
     return prove
 
 
-def ask(kb, op, a, x, text, dk=(), ngay=None, today=None):
+def ask(kb, op, a, x, text, dk=(), ngay=None, today=None, hoan_tat=False):
     """Một câu qua B2 và B3 với B1 giả: dữ kiện là các khoá (loại, atom...) do test chọn."""
     cond_map = {f"c{i}": k for i, k in enumerate(dk)}
     row = {"mid": "m1", "tinh_huong": "tình huống bịa", "menh_de": text, "ngay_hoi": ngay}
     return qa.answer(kb, row, {"op": op, "A": "A1" if a else None, "X": "X1" if x else None}, {"A1": a}, {"X1": x}, cond_map, list(cond_map),
-                     stub_prove(kb), today=today)
+                     stub_prove(kb), today=today, hoan_tat=hoan_tat)
 
 
 def test_parse_lit_and_holds_with_cam_axiom():
@@ -102,6 +102,26 @@ def test_exception_unit_fires_only_with_its_facts():
     assert free["nhan"] == "ket_luan_duoc", free
     blocked = ask(kb, "duoc", "nguoi_lao_dong", "nghi", "Được nghỉ", dk=[("dk", "tinh_huong_dac_biet")])
     assert blocked["nhan"] == "chua_du_can_cu", blocked  # ngoại lệ bắn: luật bị chặn, không có phía bù để bi_bac
+
+
+def test_hoan_tat_phu_dinh_p4():
+    """P4 (A99): quy tắc có điều kiện hiểu là "khi và chỉ khi"; chỉ khi có mệnh đề DƯƠNG (duoc/phai) khớp đầu mà cả hai phía đều không chứng minh được."""
+    kb = make_kb(tempfile.mkdtemp())
+    off = ask(kb, "duoc", "nguoi_lao_dong", "lam_viec", "Được làm việc")
+    assert off["nhan"] == "chua_du_can_cu" and off["ly_do"] == "than_chua_du"  # không bật: hành vi cũ
+    on = ask(kb, "duoc", "nguoi_lao_dong", "lam_viec", "Được làm việc", hoan_tat=True)
+    assert on["nhan"] == "bi_bac" and on["ly_do"] == "hoan_tat" and on["can_cu"] == ["T.D10.K1"], on  # thiếu dữ kiện của điều kiện: không được
+    neg = ask(kb, "-duoc", "nguoi_lao_dong", "lam_viec", "Không được làm việc", hoan_tat=True)
+    assert neg["nhan"] == "ket_luan_duoc" and neg["ly_do"] == "hoan_tat" and neg["can_cu"] == ["T.D10.K1"], neg  # đối xứng cho câu phủ định
+    sat = ask(kb, "duoc", "nguoi_lao_dong", "lam_viec", "Được làm việc", dk=[("dk", "phap_luat_khong_cam")], hoan_tat=True)
+    assert sat["nhan"] == "ket_luan_duoc" and sat["ly_do"] == ""  # chứng minh được thì không dùng hoàn tất
+    only_cam = ask(kb, "duoc", "nguoi_lao_dong", "chi_cam", "Được làm việc bị cấm", hoan_tat=True)
+    assert only_cam["nhan"] == "chua_du_can_cu", only_cam  # chỉ có mệnh đề cam, không có mệnh đề duoc: không hoàn tất
+    ob = ask(kb, "phai", "nguoi_su_dung", "tra_luong", "Phải trả lương", hoan_tat=True)
+    assert ob["nhan"] == "bi_bac" and ob["can_cu"] == ["T.D20"], ob
+    nob = ask(kb, "-phai", "nguoi_su_dung", "tra_luong", "Không phải trả lương", hoan_tat=True)
+    assert nob["nhan"] == "ket_luan_duoc" and nob["can_cu"] == ["T.D20"], nob  # -phai: phai không chứng minh được và -phai (vang_mat) cũng không
+    assert ask(kb, "trang_thai", "nguoi_lao_dong", "lam_viec", "x", hoan_tat=True)["nhan"] in ("chua_du_can_cu", "khong_tra_loi")  # op khác không bị hoàn tất
 
 
 def test_conflict_is_loi_xung_dot():
@@ -316,11 +336,14 @@ def pipeline_body():
     run_args = types.SimpleNamespace(thu_muc=str(W), giau=False, ra="eval_pred.jsonl", song_song=1)
     qa.cmd_chay(run_args, kb=kb, prove=stub_prove(kb))
     preds = {json.loads(l)["mid"]: json.loads(l) for l in (W / "eval_pred.jsonl").open(encoding="utf-8")}
-    assert preds["m1"]["nhan"] == "chua_du_can_cu" and preds["m1"]["lan"] == 2, preds["m1"]
+    assert preds["m1"]["nhan"] == "bi_bac" and preds["m1"]["ly_do"] == "hoan_tat" and preds["m1"]["lan"] == 2, preds["m1"]  # P4 bật mặc định (A99)
     assert preds["m1"]["bo_ngay_hoi"] is True
     assert preds["m2"]["nhan"] == "ket_luan_duoc" and preds["m2"]["ly_do"] == "muc_tran", preds["m2"]
     tr = json.loads((W / "traces/m1.json").read_text(encoding="utf-8"))
     assert "dich_nguoc" in tr and tr["op"] == "duoc"
+    qa.cmd_chay(types.SimpleNamespace(thu_muc=str(W), giau=False, ra="eval_pred_0.jsonl", song_song=1, khong_hoan_tat=True), kb=kb, prove=stub_prove(kb))
+    off = {json.loads(l)["mid"]: json.loads(l) for l in (W / "eval_pred_0.jsonl").open(encoding="utf-8")}
+    assert off["m1"]["nhan"] == "chua_du_can_cu" and off["m2"]["nhan"] == preds["m2"]["nhan"]  # tắt P4 để đo riêng: chỉ câu bị hoàn tất đổi
     again = W / "eval_pred_2.jsonl"
     qa.cmd_chay(types.SimpleNamespace(thu_muc=str(W), giau=False, ra="eval_pred_2.jsonl", song_song=3), kb=kb, prove=stub_prove(kb))
     assert again.read_text(encoding="utf-8") == (W / "eval_pred.jsonl").read_text(encoding="utf-8")  # tất định

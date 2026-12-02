@@ -636,5 +636,26 @@ def test_pattern_selection_isolate_q4_not_when_alone_or_digits_uncovered_or_othe
     assert r["trang_thai"] == "co_lap" and r["cong_truot"] == 5 and "X" in r["ly_do"]
 
 
+def test_pattern_selection_cong_lai_rewrites_only_changed_units():
+    """cong-lai chạy lại cổng trên dau_ra_tho đã lưu: không đổi thì giữ nguyên byte; dòng cũ lệch kết quả (mô phỏng mã cổng cũ) thì được ghi lại."""
+    with tempfile.TemporaryDirectory() as t:
+        d, ra = Path(t) / "hc", Path(t) / "ra"
+        _run(["xuat", str(d), "--don-vi", "D50", "D16.K2"])
+        (d / "out").mkdir()
+        (d / "out" / "001.json").write_text(json.dumps({"muc": [{"mau": "Q1", "o": {"A": [[11, 14]], "X": [[16, 24]]}}]}, ensure_ascii=False), encoding="utf-8")
+        (d / "out" / "002.json").write_text(json.dumps({"muc": [{"mau": "khong_quy_tac"}]}), encoding="utf-8")
+        _run(["nhap", str(d), "--ra", str(ra)])
+        f = ra / f"pattern_selection_{DOC}.jsonl"
+        before = f.read_bytes()
+        code, out = _run(["cong-lai", "--ra", str(ra)])
+        assert code == 0 and "đổi 0" in out and f.read_bytes() == before, out
+        rows = [json.loads(l) for l in f.read_text(encoding="utf-8").splitlines()]
+        rows[1]["trang_thai"], rows[1]["cong_truot"] = "tu_choi", 3  # dòng cũ do mã cổng cũ ghi
+        f.write_text("".join(json.dumps(r, ensure_ascii=False) + chr(10) for r in rows), encoding="utf-8")
+        code, out = _run(["cong-lai", "--ra", str(ra)])
+        assert code == 0 and "đổi 1" in out and "('tu_choi', 'ok'): 1" in out, out
+        assert f.read_bytes() == before
+
+
 if __name__ == "__main__":
     _harness.run(globals())

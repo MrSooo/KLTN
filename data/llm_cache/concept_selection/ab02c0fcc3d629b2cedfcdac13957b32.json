@@ -1,0 +1,39 @@
+{
+ "task": "concept_selection",
+ "prompt_version": "chon-khai-niem-2",
+ "role": "api",
+ "requested_model": "deepseek-v4.1-flash",
+ "created": "2026-12-02T18:19:39+00:00",
+ "system": "Bạn gắn các cụm chữ của một đơn vị luật tiếng Việt vào khái niệm đã có.\n\nĐầu vào gồm chữ của đơn vị rồi một danh sách CỤM, mỗi cụm có các ỨNG VIÊN đánh số từ 1.\nVới mỗi cụm, chọn số thứ tự của ứng viên mang ĐÚNG NGHĨA với cụm trong đơn vị này, hoặc 0 nếu không ứng viên nào đúng nghĩa.\nĐÚNG NGHĨA là cụm và ứng viên cùng chỉ MỘT thứ, thay chỗ cho nhau mà câu luật không đổi nghĩa. Ứng viên rộng hơn, hẹp hơn, chỉ là một phần, hoặc chỉ có liên quan thì chọn 0.\nVí dụ chọn 0: cụm \"có mặt tại nơi làm việc\", ứng viên \"làm việc\" (hẹp hơn). Cụm \"năng suất lao động\", ứng viên \"nâng cao năng suất lao động\" (một bên là đại lượng, một bên là hành động).\nVí dụ chọn: cụm \"người lao động\", ứng viên \"người lao động là\" (cùng một thứ).\nChỉ dựa vào chữ được đưa. Cùng chữ nhưng khác nghĩa thì chọn 0. Đừng chọn ứng viên chỉ vì chung vài chữ.\n\nĐầu ra: chỉ một đối tượng JSON, không chữ nào khác: {\"chon\":[<số cho cụm 1>, <số cho cụm 2>, ...]}\nSố phần tử đúng bằng số cụm.\n",
+ "user": "[don_vi] Thời gian, địa điểm và cách thức tiến hành lấy ý kiến về đình công do tổ chức đại diện người lao động quyết định và phải thông báo cho người sử dụng lao động biết trước ít nhất 01 ngày. Việc lấy ý kiến không được làm ảnh hưởng đến hoạt động sản xuất, kinh doanh bình thường của người sử dụng lao động. Người sử dụng lao động không được gây khó khăn, cản trở hoặc can thiệp vào quá trình tổ chức đại diện người lao động tiến hành lấy ý kiến về đình công.\n[cum 1, chu_the] do tổ chức đại diện người lao động\n  1. tổ chức đại diện người lao động\n  2. tổ chức đại diện người sử dụng lao động\n  3. đại diện bên người lao động\n  4. tổ chức đại diện người lao động tại cơ sở\n  5. người sử dụng lao động kế tiếp và tổ chức đại diện người lao động\n  6. cho toàn bộ thành viên ban lãnh đạo của tổ chức đại diện người lao động\n  7. yêu cầu của người lao động tổ chức đại diện người lao động đối với người sử dụng lao động\n  8. phối hợp với tổ chức đại diện người lao động tổ chức đại diện người sử dụng lao động hướng dẫn hỗ trợ và giúp đỡ các bên trong giải quyết tranh chấp lao động\n  9. tham khảo ý kiến tổ chức đại diện người lao động tại cơ sở đối với nơi có tổ chức đại diện người lao động tại cơ sở\n  10. văn bản góp ý của tổ chức đại diện người lao động tại cơ sở đối với nơi có tổ chức đại diện người lao động tại cơ sở\n  11. nơi có tổ chức đại diện người lao động tại cơ sở khi\n[cum 2, hanh_vi] quyết định\n  1. quyền quyết định\n  2. quy định chi tiết\n  3. quyết định theo đa số\n  4. chấp hành quyết\n  5. trả theo quy định\n  6. do người sử dụng lao động quyết định\n  7. quy định của bộ luật này\n  8. quyết định của ban trọng tài lao động\n[cum 3, hanh_vi] phải thông báo cho người sử dụng lao động biết trước ít nhất 01 ngày\n  1. thông báo với người sử dụng lao động\n  2. báo trước được người sử dụng lao động đồng ý\n  3. thông báo cho người lao động biết nội dung của hợp đồng cho thuê lại lao động\n  4. thông báo đến người lao động\n  5. thông báo bằng văn bản cho người lao động về việc chấm dứt hợp đồng lao động\n  6. thông báo cho bên thuê lại lao động biết sơ yếu lý lịch của người lao động yêu cầu của người lao động\n  7. thông báo hướng dẫn cho người lao động thuê lại biết nội quy lao động và các quy chế khác của mình\n  8. thông báo kết quả thử việc cho người lao động\n  9. trước ít\n[cum 4, hanh_vi] Việc lấy ý kiến không được làm ảnh hưởng đến hoạt động sản xuất, kinh doanh bình thường của người sử dụng lao động\n  1. không được làm ảnh hưởng đến hoạt động sản xuất kinh doanh bình thường của\n  2. bảo đảm không ảnh hưởng đến hoạt động bình thường của người sử dụng lao động\n  3. tình hình sản xuất kinh doanh của người sử dụng lao động\n  4. không được gây khó khăn cản trở hoặc can thiệp vào quá trình tổ chức đại diện người lao động thảo luận lấy ý kiến người lao động\n  5. người sử dụng lao động đồng ý\n  6. trường hợp không nhất trí với quyết định của người sử dụng lao động\n  7. do lỗi của người sử dụng lao động\n  8. trong trường hợp người sử dụng lao động không thể giải quyết được việc làm mà phải cho người lao động thôi việc\n  9. không được xử lý kỷ luật lao động\n[cum 5, hanh_vi] được gây khó khăn, cản trở hoặc can thiệp vào quá trình tổ chức đại diện người lao động tiến hành lấy ý kiến về đình công\n  1. không được gây khó khăn cản trở hoặc can thiệp vào quá trình tổ chức đại diện người lao động thảo luận lấy ý kiến người lao động\n  2. cản trở gây khó khăn liên quan đến công việc nhằm làm suy yếu hoạt động của tổ chức đại diện người lao động tại cơ sở\n  3. cản trở gây khó khăn khi người lao động tiến hành các hoạt động hợp pháp nhằm thành lập gia nhập và tham gia các hoạt động của tổ chức đại diện người lao động tại cơ sở\n  4. tham khảo ý kiến của lao động nữ hoặc đại diện của họ khi\n  5. trước khi yêu cầu hội đồng trọng tài lao động giải quyết hoặc tiến hành thủ tục đình công\n  6. tham khảo ý kiến tổ chức đại diện người lao động tại cơ sở đối với nơi có tổ chức đại diện người lao động tại cơ sở\n  7. vụ việc vi phạm có những tình tiết phức tạp nếu xét thấy để người lao động tiếp tục làm việc sẽ gây khó khăn cho việc xác minh\n  8. quyền tổ chức thảo luận lấy ý kiến người lao động về nội dung cách thức tiến hành và kết quả của quá trình thương lượng tập thể\n",
+ "model": "deepseek-v4.1-flash",
+ "request_id": "req_659a3e77b101b410e840ccea",
+ "output": {
+  "chon": [
+   1,
+   0,
+   0,
+   1,
+   1
+  ]
+ },
+ "usage": {
+  "input_tokens": 1777,
+  "output_tokens": 15,
+  "cost_vnd": 155.49
+ },
+ "boc_rao": false,
+ "khoi_phan_hoi": {
+  "khoi": [
+   {
+    "type": "text",
+    "ky_tu": 20
+   }
+  ],
+  "usage_khac": {
+   "cache_creation_input_tokens": 1920,
+   "cache_read_input_tokens": 256
+  }
+ },
+ "temperature": 0
+}

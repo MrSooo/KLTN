@@ -1,0 +1,40 @@
+{
+ "task": "concept_selection",
+ "prompt_version": "chon-khai-niem-2",
+ "role": "api",
+ "requested_model": "deepseek-v4.1-flash",
+ "created": "2026-12-02T18:18:36+00:00",
+ "system": "Bạn gắn các cụm chữ của một đơn vị luật tiếng Việt vào khái niệm đã có.\n\nĐầu vào gồm chữ của đơn vị rồi một danh sách CỤM, mỗi cụm có các ỨNG VIÊN đánh số từ 1.\nVới mỗi cụm, chọn số thứ tự của ứng viên mang ĐÚNG NGHĨA với cụm trong đơn vị này, hoặc 0 nếu không ứng viên nào đúng nghĩa.\nĐÚNG NGHĨA là cụm và ứng viên cùng chỉ MỘT thứ, thay chỗ cho nhau mà câu luật không đổi nghĩa. Ứng viên rộng hơn, hẹp hơn, chỉ là một phần, hoặc chỉ có liên quan thì chọn 0.\nVí dụ chọn 0: cụm \"có mặt tại nơi làm việc\", ứng viên \"làm việc\" (hẹp hơn). Cụm \"năng suất lao động\", ứng viên \"nâng cao năng suất lao động\" (một bên là đại lượng, một bên là hành động).\nVí dụ chọn: cụm \"người lao động\", ứng viên \"người lao động là\" (cùng một thứ).\nChỉ dựa vào chữ được đưa. Cùng chữ nhưng khác nghĩa thì chọn 0. Đừng chọn ứng viên chỉ vì chung vài chữ.\n\nĐầu ra: chỉ một đối tượng JSON, không chữ nào khác: {\"chon\":[<số cho cụm 1>, <số cho cụm 2>, ...]}\nSố phần tử đúng bằng số cụm.\n",
+ "user": "[don_vi] Trọng tài viên lao động do các bên lựa chọn theo quy định tại điểm a khoản này thống nhất lựa chọn 01 trọng tài viên lao động khác làm Trưởng Ban trọng tài lao động;\n[cum 1, cum_khac] Trọng tài viên lao động\n  1. tổ chức đại diện người lao động có quyền yêu cầu thương lượng tập thể đồng ý\n  2. tôn trọng danh dự nhân phẩm của người lao động\n  3. người lao động\n  4. tạm đình chỉ công việc của người lao động\n  5. sự đồng ý của người lao động\n  6. đối với người lao động\n  7. tổ chức đại diện người lao động\n  8. tự tạo việc làm của người lao động là người khuyết tật\n[cum 2, cum_khac] do các bên lựa chọn\n  1. nguy cơ yêu cầu của công việc để người lao động lựa chọn\n  2. mỗi bên\n  3. tự do lựa chọn việc làm nơi làm việc nghề nghiệp học nghề nâng cao trình độ nghề nghiệp\n  4. lập biên bản\n  5. hai bên\n  6. chỉ được\n  7. chỉ được tiến hành nếu được các bên đồng ý\n  8. hai bên thỏa thuận được\n[cum 3, cum_khac] theo quy định tại điểm a khoản này\n  1. theo quy định tại khoản 1 điều này\n  2. theo quy định tại khoản 1 điều 113 của bộ luật này\n  3. có vụ việc quy định tại điểm a khoản 1 điều 36 các điều 42 44 93 104 118 và khoản 1 điều 128 của bộ luật này\n  4. theo quy định của bộ luật này\n  5. theo quy định tại điều 107 của bộ luật này\n  6. điểm b và điểm đ khoản 1 điều này\n  7. khi hết thời gian quy định tại khoản 4 điều 122 của bộ luật này\n  8. ngoài quy định tại khoản 1 và khoản 2 điều này\n[cum 4, cum_khac] thống nhất lựa chọn 01\n  1. làm thành 02\n  2. tương ứng 01\n  3. nhận 01\n  4. nghỉ 01 ngày\n[cum 5, cum_khac] trọng tài viên lao động khác\n  1. so với người lao động của mình\n  2. tạm đình chỉ công việc của người lao động\n  3. tổ chức đại diện người lao động có quyền yêu cầu thương lượng tập thể đồng ý\n  4. đối với người lao động\n  5. thêm cho người lao động nhưng\n  6. người lao động\n  7. sự đồng ý của người lao động\n  8. tổ chức đại diện người lao động\n[cum 6, cum_khac] làm Trưởng Ban trọng tài lao động\n  1. tổ chức đại diện người lao động\n  2. chịu trách nhiệm trả lương và bảo đảm các quyền lợi cho người lao động\n  3. đại diện bên người lao động\n  4. đối với người lao động\n  5. cho toàn bộ thành viên ban lãnh đạo của tổ chức đại diện người lao động\n  6. trong khi đang giải quyết tranh chấp lao động\n  7. người lao động\n  8. thành viên ban lãnh đạo là người lao động việt nam đang làm việc tại doanh nghiệp\n",
+ "model": "deepseek-v4.1-flash",
+ "request_id": "req_4e48fc55220caf6b5289c16e",
+ "output": {
+  "chon": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ]
+ },
+ "usage": {
+  "input_tokens": 1114,
+  "output_tokens": 17,
+  "cost_vnd": 154.99
+ },
+ "boc_rao": false,
+ "khoi_phan_hoi": {
+  "khoi": [
+   {
+    "type": "text",
+    "ky_tu": 22
+   }
+  ],
+  "usage_khac": {
+   "cache_creation_input_tokens": 1152,
+   "cache_read_input_tokens": 256
+  }
+ },
+ "temperature": 0
+}

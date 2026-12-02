@@ -1,0 +1,37 @@
+{
+ "task": "concept_selection",
+ "prompt_version": "chon-khai-niem-2",
+ "role": "api",
+ "requested_model": "deepseek-v4.1-flash",
+ "created": "2026-12-02T18:09:56+00:00",
+ "system": "Bạn gắn các cụm chữ của một đơn vị luật tiếng Việt vào khái niệm đã có.\n\nĐầu vào gồm chữ của đơn vị rồi một danh sách CỤM, mỗi cụm có các ỨNG VIÊN đánh số từ 1.\nVới mỗi cụm, chọn số thứ tự của ứng viên mang ĐÚNG NGHĨA với cụm trong đơn vị này, hoặc 0 nếu không ứng viên nào đúng nghĩa.\nĐÚNG NGHĨA là cụm và ứng viên cùng chỉ MỘT thứ, thay chỗ cho nhau mà câu luật không đổi nghĩa. Ứng viên rộng hơn, hẹp hơn, chỉ là một phần, hoặc chỉ có liên quan thì chọn 0.\nVí dụ chọn 0: cụm \"có mặt tại nơi làm việc\", ứng viên \"làm việc\" (hẹp hơn). Cụm \"năng suất lao động\", ứng viên \"nâng cao năng suất lao động\" (một bên là đại lượng, một bên là hành động).\nVí dụ chọn: cụm \"người lao động\", ứng viên \"người lao động là\" (cùng một thứ).\nChỉ dựa vào chữ được đưa. Cùng chữ nhưng khác nghĩa thì chọn 0. Đừng chọn ứng viên chỉ vì chung vài chữ.\n\nĐầu ra: chỉ một đối tượng JSON, không chữ nào khác: {\"chon\":[<số cho cụm 1>, <số cho cụm 2>, ...]}\nSố phần tử đúng bằng số cụm.\n",
+ "user": "[don_vi] Trong quá trình thực hiện hợp đồng lao động, nếu bên nào có yêu cầu sửa đổi, bổ sung nội dung hợp đồng lao động thì phải báo cho bên kia biết trước ít nhất 03 ngày làm việc về nội dung cần sửa đổi, bổ sung.\n[cum 1, chu_the] bên nào\n  1. hai bên\n  2. mỗi bên\n  3. bên ký\n  4. ở bất kỳ nơi nào mà\n  5. mọi người\n  6. không\n  7. do hai bên thỏa thuận\n[cum 2, hanh_vi] phải báo cho bên kia biết\n  1. cần báo trước\n  2. bên ký\n[cum 3, hanh_vi] yêu cầu sửa đổi, bổ sung\n  1. sửa đổi bổ sung một số điều khoản của hợp đồng lao động\n  2. sửa đổi thời\n  3. trường hợp phụ lục hợp đồng lao động sửa đổi bổ sung một số điều khoản của hợp đồng lao động thì phải ghi rõ nội dung điều khoản sửa đổi bổ sung và thời điểm có hiệu lực\n  4. cũng chỉ được ký thêm 01 lần\n  5. có thể thỏa thuận\n  6. phụ cấp lương và các khoản bổ sung khác\n  7. mà người lao động yêu cầu\n[cum 4, dai_luong] trước ít\n  1. không\n  2. cần báo trước\n  3. trước khi nhận người lao động vào làm việc\n  4. nội dung\n  5. thời gian\n  6. thực hiện như sau\n  7. làm việc\n  8. thời hạn bảo\n",
+ "model": "deepseek-v4.1-flash",
+ "request_id": "req_449fcb9b253706280dab4db5",
+ "output": {
+  "chon": [
+   2,
+   1,
+   1,
+   0
+  ]
+ },
+ "usage": {
+  "input_tokens": 686,
+  "output_tokens": 13,
+  "cost_vnd": 154.6
+ },
+ "boc_rao": false,
+ "khoi_phan_hoi": {
+  "khoi": [
+   {
+    "type": "text",
+    "ky_tu": 18
+   }
+  ],
+  "usage_khac": {
+   "cache_creation_input_tokens": 896
+  }
+ },
+ "temperature": 0
+}

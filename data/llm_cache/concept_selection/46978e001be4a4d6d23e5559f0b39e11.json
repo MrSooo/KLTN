@@ -1,0 +1,38 @@
+{
+ "task": "concept_selection",
+ "prompt_version": "chon-khai-niem-2",
+ "role": "api",
+ "requested_model": "deepseek-v4.1-flash",
+ "created": "2026-12-02T18:15:45+00:00",
+ "system": "Bạn gắn các cụm chữ của một đơn vị luật tiếng Việt vào khái niệm đã có.\n\nĐầu vào gồm chữ của đơn vị rồi một danh sách CỤM, mỗi cụm có các ỨNG VIÊN đánh số từ 1.\nVới mỗi cụm, chọn số thứ tự của ứng viên mang ĐÚNG NGHĨA với cụm trong đơn vị này, hoặc 0 nếu không ứng viên nào đúng nghĩa.\nĐÚNG NGHĨA là cụm và ứng viên cùng chỉ MỘT thứ, thay chỗ cho nhau mà câu luật không đổi nghĩa. Ứng viên rộng hơn, hẹp hơn, chỉ là một phần, hoặc chỉ có liên quan thì chọn 0.\nVí dụ chọn 0: cụm \"có mặt tại nơi làm việc\", ứng viên \"làm việc\" (hẹp hơn). Cụm \"năng suất lao động\", ứng viên \"nâng cao năng suất lao động\" (một bên là đại lượng, một bên là hành động).\nVí dụ chọn: cụm \"người lao động\", ứng viên \"người lao động là\" (cùng một thứ).\nChỉ dựa vào chữ được đưa. Cùng chữ nhưng khác nghĩa thì chọn 0. Đừng chọn ứng viên chỉ vì chung vài chữ.\n\nĐầu ra: chỉ một đối tượng JSON, không chữ nào khác: {\"chon\":[<số cho cụm 1>, <số cho cụm 2>, ...]}\nSố phần tử đúng bằng số cụm.\n",
+ "user": "[don_vi] Người sử dụng lao động phải cung cấp đầy đủ thông tin về tính chất nguy hiểm, nguy cơ, yêu cầu của công việc để người lao động lựa chọn và phải bảo đảm điều kiện an toàn, vệ sinh lao động cho người lao động theo quy định khi sử dụng họ làm công việc thuộc danh mục quy định tại khoản 1 Điều này.\n[cum 1, hanh_vi] phải cung cấp đầy đủ thông tin về tính chất nguy\n  1. cung cấp thông tin trung thực cho người sử dụng lao động\n[cum 2, hanh_vi] nguy cơ, yêu cầu của công việc để người lao động lựa chọn và\n  1. mà người lao động yêu cầu\n  2. yêu cầu của người sử dụng lao động đối với người lao động\n  3. mà người sử dụng lao động yêu cầu\n  4. học nghề để làm việc cho người sử dụng lao động\n  5. tự do lựa chọn việc làm nơi làm việc nghề nghiệp học nghề nâng cao trình độ nghề nghiệp\n  6. đối với người lao động\n  7. có trách nhiệm trả trợ cấp thôi việc cho người lao động\n  8. tập nghề để làm việc cho người sử dụng lao động\n[cum 3, hanh_vi] bảo đảm điều kiện an toàn, vệ sinh lao động cho người lao động theo quy định\n  1. bảo đảm an toàn vệ sinh lao động\n  2. bảo hộ lao động làm việc trong điều kiện bảo đảm về an toàn vệ sinh lao động\n  3. thực hiện đầy đủ các giải pháp nhằm bảo đảm an toàn vệ sinh lao động tại nơi làm việc\n  4. bảo đảm việc họ tuân thủ quy định của pháp luật về trả lương an toàn vệ sinh lao động\n  5. chấp hành quy định nội quy quy trình yêu cầu về an toàn vệ sinh lao động tuân thủ pháp luật và nắm vững kiến thức kỹ năng về các biện pháp bảo đảm an toàn vệ sinh lao động tại nơi làm việc\n  6. trình an toàn vệ sinh lao động của địa phương\n  7. thực hiện quy định của pháp luật về an toàn vệ sinh lao\n  8. chương trình quốc gia về an toàn vệ sinh lao động\n  9. an toàn vệ sinh lao động\n[cum 4, dieu_kien] khi sử dụng họ làm công việc thuộc danh mục quy định tại khoản 1 Điều này\n  1. theo quy định tại khoản 1 điều này\n  2. khi hợp đồng lao động quy định tại điểm b khoản 1 điều này hết hạn\n  3. tạm thời chuyển người lao động làm công việc khác so với hợp đồng lao động quy định tại khoản 1 điều này\n  4. ngoài quy định tại khoản 1 và khoản 2 điều này\n  5. ngoài các ngày nghỉ theo quy định tại khoản 1 điều này còn\n  6. theo quy định tại khoản 1 điều 113 của bộ luật này\n  7. ngoài khoản tiền người sử dụng lao động\n  8. giải quyết theo thỏa ước lao động tập thể đang áp dụng\n",
+ "model": "deepseek-v4.1-flash",
+ "request_id": "req_71670a51e79f6c2d76306c08",
+ "output": {
+  "chon": [
+   0,
+   0,
+   1,
+   0
+  ]
+ },
+ "usage": {
+  "input_tokens": 1106,
+  "output_tokens": 13,
+  "cost_vnd": 154.86
+ },
+ "boc_rao": false,
+ "khoi_phan_hoi": {
+  "khoi": [
+   {
+    "type": "text",
+    "ky_tu": 18
+   }
+  ],
+  "usage_khac": {
+   "cache_creation_input_tokens": 1152,
+   "cache_read_input_tokens": 256
+  }
+ },
+ "temperature": 0
+}

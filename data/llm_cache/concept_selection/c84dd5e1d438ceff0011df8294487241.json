@@ -1,0 +1,37 @@
+{
+ "task": "concept_selection",
+ "prompt_version": "chon-khai-niem-2",
+ "role": "api",
+ "requested_model": "deepseek-v4.1-flash",
+ "created": "2026-12-02T18:18:15+00:00",
+ "system": "Bạn gắn các cụm chữ của một đơn vị luật tiếng Việt vào khái niệm đã có.\n\nĐầu vào gồm chữ của đơn vị rồi một danh sách CỤM, mỗi cụm có các ỨNG VIÊN đánh số từ 1.\nVới mỗi cụm, chọn số thứ tự của ứng viên mang ĐÚNG NGHĨA với cụm trong đơn vị này, hoặc 0 nếu không ứng viên nào đúng nghĩa.\nĐÚNG NGHĨA là cụm và ứng viên cùng chỉ MỘT thứ, thay chỗ cho nhau mà câu luật không đổi nghĩa. Ứng viên rộng hơn, hẹp hơn, chỉ là một phần, hoặc chỉ có liên quan thì chọn 0.\nVí dụ chọn 0: cụm \"có mặt tại nơi làm việc\", ứng viên \"làm việc\" (hẹp hơn). Cụm \"năng suất lao động\", ứng viên \"nâng cao năng suất lao động\" (một bên là đại lượng, một bên là hành động).\nVí dụ chọn: cụm \"người lao động\", ứng viên \"người lao động là\" (cùng một thứ).\nChỉ dựa vào chữ được đưa. Cùng chữ nhưng khác nghĩa thì chọn 0. Đừng chọn ứng viên chỉ vì chung vài chữ.\n\nĐầu ra: chỉ một đối tượng JSON, không chữ nào khác: {\"chon\":[<số cho cụm 1>, <số cho cụm 2>, ...]}\nSố phần tử đúng bằng số cụm.\n",
+ "user": "[don_vi] Tôn trọng quyền tự định đoạt thông qua thương lượng của các bên trong suốt quá trình giải quyết tranh chấp lao động.\n[cum 1, cum_khac] Tôn trọng quyền tự định đoạt\n  1. quyền quyết định\n  2. người được ủy quyền\n  3. có quyền yêu cầu thi hành đúng thỏa ước lao động tập thể\n  4. người được ủy quyền ký kết\n  5. do người sử dụng lao động quyết định\n  6. bình đẳng trong thực hiện quyền và nghĩa vụ với\n  7. quyền yêu cầu giải quyết tranh chấp lao động tập thể\n  8. bảo đảm quyền lao động\n[cum 2, cum_khac] thông qua thương lượng\n  1. thương lượng không thành\n  2. thương lượng tập thể\n  3. hội đồng thương lượng tập thể\n  4. có quyền thương lượng\n  5. thể tham gia thương lượng tập thể\n  6. tương ứng 01\n  7. biên bản thương lượng tập thể\n  8. việc thương lượng tập thể\n  9. theo thỏa thuận tự nguyện của các bên thông qua thương lượng tập thể\n[cum 3, cum_khac] của các bên trong suốt quá trình giải quyết tranh chấp lao động\n  1. trong khi đang giải quyết tranh chấp lao động\n  2. tham gia giải quyết tranh chấp lao động đình công\n  3. để thay thế người lao động đang trong thời gian thực hiện quyền đình công giải quyết tranh chấp lao động\n  4. thời hiệu xử lý kỷ luật lao động là\n  5. tiến hành thủ tục giải quyết tranh chấp lao động theo quy định của bộ luật này\n  6. cơ chế phương thức phòng ngừa giải quyết tranh chấp lao động\n  7. xử lý kỷ luật lao động\n  8. thực hiện đầy đủ thỏa ước lao động tập thể đang có hiệu lực\n  9. quyền yêu cầu giải quyết tranh chấp lao động tập thể\n",
+ "model": "deepseek-v4.1-flash",
+ "request_id": "req_18bcd255a13a61bacdecf982",
+ "output": {
+  "chon": [
+   1,
+   4,
+   1
+  ]
+ },
+ "usage": {
+  "input_tokens": 831,
+  "output_tokens": 11,
+  "cost_vnd": 154.6
+ },
+ "boc_rao": false,
+ "khoi_phan_hoi": {
+  "khoi": [
+   {
+    "type": "text",
+    "ky_tu": 16
+   }
+  ],
+  "usage_khac": {
+   "cache_creation_input_tokens": 768,
+   "cache_read_input_tokens": 256
+  }
+ },
+ "temperature": 0
+}

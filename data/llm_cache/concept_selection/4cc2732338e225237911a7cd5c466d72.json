@@ -1,0 +1,37 @@
+{
+ "task": "concept_selection",
+ "prompt_version": "chon-khai-niem-2",
+ "role": "api",
+ "requested_model": "deepseek-v4.1-flash",
+ "created": "2026-12-02T18:19:34+00:00",
+ "system": "Bạn gắn các cụm chữ của một đơn vị luật tiếng Việt vào khái niệm đã có.\n\nĐầu vào gồm chữ của đơn vị rồi một danh sách CỤM, mỗi cụm có các ỨNG VIÊN đánh số từ 1.\nVới mỗi cụm, chọn số thứ tự của ứng viên mang ĐÚNG NGHĨA với cụm trong đơn vị này, hoặc 0 nếu không ứng viên nào đúng nghĩa.\nĐÚNG NGHĨA là cụm và ứng viên cùng chỉ MỘT thứ, thay chỗ cho nhau mà câu luật không đổi nghĩa. Ứng viên rộng hơn, hẹp hơn, chỉ là một phần, hoặc chỉ có liên quan thì chọn 0.\nVí dụ chọn 0: cụm \"có mặt tại nơi làm việc\", ứng viên \"làm việc\" (hẹp hơn). Cụm \"năng suất lao động\", ứng viên \"nâng cao năng suất lao động\" (một bên là đại lượng, một bên là hành động).\nVí dụ chọn: cụm \"người lao động\", ứng viên \"người lao động là\" (cùng một thứ).\nChỉ dựa vào chữ được đưa. Cùng chữ nhưng khác nghĩa thì chọn 0. Đừng chọn ứng viên chỉ vì chung vài chữ.\n\nĐầu ra: chỉ một đối tượng JSON, không chữ nào khác: {\"chon\":[<số cho cụm 1>, <số cho cụm 2>, ...]}\nSố phần tử đúng bằng số cụm.\n",
+ "user": "[don_vi] Hòa giải không thành hoặc hết thời hạn hòa giải quy định tại khoản 2 Điều 188 của Bộ luật này mà hòa giải viên lao động không tiến hành hòa giải;\n[cum 1, chu_the] Tổ chức đại diện người lao động là bên tranh chấp lao động tập thể\n  1. tổ chức đại diện người lao động\n  2. đại diện bên người lao động\n  3. tổ chức đại diện người lao động có quyền yêu cầu thương lượng tập thể đồng ý\n  4. tổ chức đại diện người sử dụng lao động\n  5. người sử dụng lao động kế tiếp và tổ chức đại diện người lao động\n  6. phối hợp với tổ chức đại diện người lao động tổ chức đại diện người sử dụng lao động hướng dẫn hỗ trợ và giúp đỡ các bên trong giải quyết tranh chấp lao động\n  7. yêu cầu tổ chức đại diện người lao động thương lượng với mục đích ký kết thỏa ước lao động tập thể\n  8. trong một tổ chức của người lao động tại doanh nghiệp không đồng thời có thành viên là người lao động thông thường và thành viên là người lao động trực tiếp tham gia vào quá trình ra quyết định liên quan đến điều kiện lao động tuyển dụng lao động kỷ luật lao động chấm dứt hợp đồng lao động hoặc chuyển người lao động làm công việc khác\n  9. tranh chấp lao động tập thể\n  10. tranh chấp lao động\n  11. tổ chức đại diện người lao động tại cơ sở\n[cum 2, hanh_vi] tiến hành thủ tục quy định tại các điều 200, 201 và 202 của Bộ luật này để đình công trong\n  1. tiến hành thủ tục quy định tại các điều 200 201 và 202 của bộ luật này để đình\n  2. tiến hành thủ tục giải quyết tranh chấp lao động theo quy định của bộ luật này\n  3. thực hiện theo quy định của luật công đoàn\n  4. quy định của bộ luật này\n  5. theo quy định của bộ luật này\n  6. theo quy định tại các điều 172 173 và 174 của bộ luật này\n  7. theo quy định của luật công đoàn\n  8. đối với công việc của người quản lý doanh nghiệp theo quy định của luật doanh nghiệp luật quản lý sử dụng vốn nhà nước đầu tư vào sản xuất kinh doanh tại doanh nghiệp\n[cum 3, dieu_kien] Hòa giải không thành hoặc hết thời hạn hòa giải quy định tại khoản 2 Điều 188 của Bộ luật này mà hòa giải viên lao động không tiến hành hòa giải\n  1. trong trường hợp hòa giải không thành hoặc hết thời hạn hòa giải quy định tại khoản 2 điều 188 của bộ luật này mà hòa giải viên lao động không tiến hành hòa giải hoặc một trong các bên không thực hiện thỏa thuận trong biên bản hòa giải thành\n  2. trường hợp không bắt buộc phải qua thủ tục hòa giải quy định tại khoản 1 điều này hoặc trường hợp hết thời hạn hòa giải quy định tại khoản 2 điều này mà hòa giải viên lao động không tiến hành hòa giải hoặc trường hợp hòa giải không thành theo quy định tại khoản 4 điều này\n  3. đã hết thời hạn quy định tại khoản 2 điều 70 của bộ luật này mà các bên không đạt được thỏa thuận\n  4. trong trường hợp quy định tại khoản 7 điều 188 của bộ luật này\n  5. không được xử lý kỷ luật lao động\n  6. trừ các tranh chấp lao động sau đây không bắt buộc phải qua thủ tục hòa giải\n  7. chưa hết thời hạn quy định tại khoản 2 điều 70 của bộ luật này nhưng\n  8. thực hiện theo quy định tại các khoản 2 3 4 và 5 điều 188 của bộ luật này\n  9. hòa giải viên lao động\n  10. biên bản hòa giải không thành\n",
+ "model": "deepseek-v4.1-flash",
+ "request_id": "req_89210bb60bb93cdd202f83fc",
+ "output": {
+  "chon": [
+   1,
+   0,
+   0
+  ]
+ },
+ "usage": {
+  "input_tokens": 1372,
+  "output_tokens": 11,
+  "cost_vnd": 155.1
+ },
+ "boc_rao": false,
+ "khoi_phan_hoi": {
+  "khoi": [
+   {
+    "type": "text",
+    "ky_tu": 16
+   }
+  ],
+  "usage_khac": {
+   "cache_creation_input_tokens": 1408,
+   "cache_read_input_tokens": 256
+  }
+ },
+ "temperature": 0
+}

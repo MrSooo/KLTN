@@ -1,0 +1,37 @@
+{
+ "task": "concept_selection",
+ "prompt_version": "chon-khai-niem-2",
+ "role": "api",
+ "requested_model": "deepseek-v4.1-flash",
+ "created": "2026-12-02T18:18:59+00:00",
+ "system": "Bạn gắn các cụm chữ của một đơn vị luật tiếng Việt vào khái niệm đã có.\n\nĐầu vào gồm chữ của đơn vị rồi một danh sách CỤM, mỗi cụm có các ỨNG VIÊN đánh số từ 1.\nVới mỗi cụm, chọn số thứ tự của ứng viên mang ĐÚNG NGHĨA với cụm trong đơn vị này, hoặc 0 nếu không ứng viên nào đúng nghĩa.\nĐÚNG NGHĨA là cụm và ứng viên cùng chỉ MỘT thứ, thay chỗ cho nhau mà câu luật không đổi nghĩa. Ứng viên rộng hơn, hẹp hơn, chỉ là một phần, hoặc chỉ có liên quan thì chọn 0.\nVí dụ chọn 0: cụm \"có mặt tại nơi làm việc\", ứng viên \"làm việc\" (hẹp hơn). Cụm \"năng suất lao động\", ứng viên \"nâng cao năng suất lao động\" (một bên là đại lượng, một bên là hành động).\nVí dụ chọn: cụm \"người lao động\", ứng viên \"người lao động là\" (cùng một thứ).\nChỉ dựa vào chữ được đưa. Cùng chữ nhưng khác nghĩa thì chọn 0. Đừng chọn ứng viên chỉ vì chung vài chữ.\n\nĐầu ra: chỉ một đối tượng JSON, không chữ nào khác: {\"chon\":[<số cho cụm 1>, <số cho cụm 2>, ...]}\nSố phần tử đúng bằng số cụm.\n",
+ "user": "[don_vi] Thời hiệu yêu cầu Hội đồng trọng tài lao động giải quyết tranh chấp lao động cá nhân là 09 tháng kể từ ngày phát hiện ra hành vi mà bên tranh chấp cho rằng quyền và lợi ích hợp pháp của mình bị vi phạm.\n[cum 1, cum_khac] Thời hiệu yêu cầu Hội đồng trọng tài lao động giải quyết tranh chấp lao động cá nhân là\n  1. khi có yêu cầu giải quyết tranh chấp lao động\n  2. quyền yêu cầu giải quyết tranh chấp lao động tập thể\n  3. mà người sử dụng lao động yêu cầu\n  4. cơ quan tiếp nhận yêu cầu giải quyết tranh chấp lao động có\n  5. việc giải quyết tranh chấp lao động\n  6. mà người lao động yêu cầu\n  7. yêu cầu của người sử dụng lao động đối với người lao động\n  8. do cơ quan tổ chức cá nhân có thẩm quyền giải quyết tranh chấp lao động tiến hành\n  9. hội đồng trọng tài lao động\n  10. tranh chấp lao động cá nhân khi\n[cum 2, cum_khac] 09 tháng\n  1. 06 tháng\n  2. 03 tháng\n  3. tháng\n  4. đã nghỉ ít nhất được 04 tháng\n  5. cứ đủ 05 năm\n  6. ngày 02 tháng 9 dương lịch và 01 ngày liền kề trước hoặc sau\n  7. sau đó cứ mỗi năm tăng thêm 03 tháng\n  8. 14 ngày\n[cum 3, cum_khac] kể từ ngày phát hiện ra hành vi mà bên tranh chấp cho rằng quyền và lợi ích hợp pháp của mình bị vi phạm\n  1. kể từ ngày xảy ra hành vi vi phạm\n  2. khi một người lao động đồng thời có nhiều hành vi vi phạm kỷ luật lao động\n  3. trong phạm vi nhiệm vụ quyền hạn của mình\n  4. nội dung của phần đó vi phạm pháp luật\n  5. chứng cứ về hành vi vi phạm kỷ luật\n  6. khen thưởng và xử lý vi phạm kỷ luật lao động\n  7. một bên cho rằng bên kia thực hiện không đầy đủ hoặc vi phạm thỏa ước lao động tập thể\n  8. không đang trong thời gian bị truy cứu trách nhiệm hình sự chấp hành hình phạt hoặc chưa được xóa án tích do phạm các tội xâm phạm an ninh quốc gia các tội xâm phạm quyền tự do của con người quyền tự do dân chủ của công dân các tội xâm phạm sở hữu theo quy định của bộ luật hình sự\n",
+ "model": "deepseek-v4.1-flash",
+ "request_id": "req_b8e225c43b86e9bc50153e0c",
+ "output": {
+  "chon": [
+   0,
+   0,
+   0
+  ]
+ },
+ "usage": {
+  "input_tokens": 947,
+  "output_tokens": 11,
+  "cost_vnd": 154.75
+ },
+ "boc_rao": false,
+ "khoi_phan_hoi": {
+  "khoi": [
+   {
+    "type": "text",
+    "ky_tu": 16
+   }
+  ],
+  "usage_khac": {
+   "cache_creation_input_tokens": 1024,
+   "cache_read_input_tokens": 256
+  }
+ },
+ "temperature": 0
+}

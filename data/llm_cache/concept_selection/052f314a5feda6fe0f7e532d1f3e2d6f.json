@@ -1,0 +1,37 @@
+{
+ "task": "concept_selection",
+ "prompt_version": "chon-khai-niem-2",
+ "role": "api",
+ "requested_model": "deepseek-v4.1-flash",
+ "created": "2026-12-02T18:17:36+00:00",
+ "system": "Bạn gắn các cụm chữ của một đơn vị luật tiếng Việt vào khái niệm đã có.\n\nĐầu vào gồm chữ của đơn vị rồi một danh sách CỤM, mỗi cụm có các ỨNG VIÊN đánh số từ 1.\nVới mỗi cụm, chọn số thứ tự của ứng viên mang ĐÚNG NGHĨA với cụm trong đơn vị này, hoặc 0 nếu không ứng viên nào đúng nghĩa.\nĐÚNG NGHĨA là cụm và ứng viên cùng chỉ MỘT thứ, thay chỗ cho nhau mà câu luật không đổi nghĩa. Ứng viên rộng hơn, hẹp hơn, chỉ là một phần, hoặc chỉ có liên quan thì chọn 0.\nVí dụ chọn 0: cụm \"có mặt tại nơi làm việc\", ứng viên \"làm việc\" (hẹp hơn). Cụm \"năng suất lao động\", ứng viên \"nâng cao năng suất lao động\" (một bên là đại lượng, một bên là hành động).\nVí dụ chọn: cụm \"người lao động\", ứng viên \"người lao động là\" (cùng một thứ).\nChỉ dựa vào chữ được đưa. Cùng chữ nhưng khác nghĩa thì chọn 0. Đừng chọn ứng viên chỉ vì chung vài chữ.\n\nĐầu ra: chỉ một đối tượng JSON, không chữ nào khác: {\"chon\":[<số cho cụm 1>, <số cho cụm 2>, ...]}\nSố phần tử đúng bằng số cụm.\n",
+ "user": "[don_vi] Việc thành lập, giải thể, tổ chức và hoạt động của Công đoàn cơ sở được thực hiện theo quy định của Luật Công đoàn.\n[cum 1, cum_khac] Việc thành lập, giải thể, tổ chức và hoạt động của\n  1. thành lập hội đồng thương lượng tập thể\n  2. chức năng nhiệm vụ hoạt động của hội đồng thương lượng tập thể\n  3. ủy ban nhân dân cấp tỉnh quyết định thành lập hội đồng thương lượng tập thể để tổ chức việc thương lượng tập thể\n  4. trực tiếp hoặc thông qua tổ chức dịch vụ việc làm\n  5. tổ hợp tác tổ chức khác\n  6. tạo cơ hội cho người giúp việc gia đình được tham gia học văn hóa giáo dục nghề nghiệp\n  7. tạo điều kiện thuận lợi đối với hoạt động tạo việc làm tự tạo việc làm dạy nghề và học nghề để có việc làm\n  8. việc chủ động hỗ trợ của\n[cum 2, cum_khac] Công đoàn cơ sở được\n  1. trên cơ sở đồng thuận\n  2. tổ chức đại diện người lao động tại cơ sở\n  3. nơi có tổ chức đại diện người lao động tại cơ sở khi\n  4. cơ sở đối với nơi có tổ chức đại diện người lao động tại cơ sở\n  5. công đoàn tham\n  6. có các chi nhánh đơn vị cơ sở sản xuất kinh doanh đặt ở nhiều địa bàn khác nhau\n  7. là trưởng văn phòng đại diện\n  8. cơ quan tổ chức cá nhân\n[cum 3, cum_khac] thực hiện theo quy định của Luật Công đoàn\n  1. đủ các điều kiện theo quy định của bộ luật này\n  2. bắt buộc theo quy định tại\n  3. thực hiện theo hợp đồng lao động\n  4. tiến hành thủ tục giải quyết tranh chấp lao động theo quy định của bộ luật này\n  5. xây dựng và thực hiện phương án sử dụng lao động theo quy định\n  6. chỉ được tiến hành nếu được các bên đồng ý\n  7. khi hợp đồng lao động chấm dứt theo quy định của bộ luật này\n  8. xây dựng và thực hiện phương án sử dụng lao động theo quy định tại điều 44 của bộ luật này\n  9. công đoàn tham\n",
+ "model": "deepseek-v4.1-flash",
+ "request_id": "req_cd051f458ce3e283bc3b61ba",
+ "output": {
+  "chon": [
+   0,
+   2,
+   0
+  ]
+ },
+ "usage": {
+  "input_tokens": 923,
+  "output_tokens": 11,
+  "cost_vnd": 154.67
+ },
+ "boc_rao": false,
+ "khoi_phan_hoi": {
+  "khoi": [
+   {
+    "type": "text",
+    "ky_tu": 16
+   }
+  ],
+  "usage_khac": {
+   "cache_creation_input_tokens": 896,
+   "cache_read_input_tokens": 256
+  }
+ },
+ "temperature": 0
+}

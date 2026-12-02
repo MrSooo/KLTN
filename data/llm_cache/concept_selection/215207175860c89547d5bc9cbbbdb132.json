@@ -1,0 +1,39 @@
+{
+ "task": "concept_selection",
+ "prompt_version": "chon-khai-niem-2",
+ "role": "api",
+ "requested_model": "deepseek-v4.1-flash",
+ "created": "2026-12-02T18:18:35+00:00",
+ "system": "Bạn gắn các cụm chữ của một đơn vị luật tiếng Việt vào khái niệm đã có.\n\nĐầu vào gồm chữ của đơn vị rồi một danh sách CỤM, mỗi cụm có các ỨNG VIÊN đánh số từ 1.\nVới mỗi cụm, chọn số thứ tự của ứng viên mang ĐÚNG NGHĨA với cụm trong đơn vị này, hoặc 0 nếu không ứng viên nào đúng nghĩa.\nĐÚNG NGHĨA là cụm và ứng viên cùng chỉ MỘT thứ, thay chỗ cho nhau mà câu luật không đổi nghĩa. Ứng viên rộng hơn, hẹp hơn, chỉ là một phần, hoặc chỉ có liên quan thì chọn 0.\nVí dụ chọn 0: cụm \"có mặt tại nơi làm việc\", ứng viên \"làm việc\" (hẹp hơn). Cụm \"năng suất lao động\", ứng viên \"nâng cao năng suất lao động\" (một bên là đại lượng, một bên là hành động).\nVí dụ chọn: cụm \"người lao động\", ứng viên \"người lao động là\" (cùng một thứ).\nChỉ dựa vào chữ được đưa. Cùng chữ nhưng khác nghĩa thì chọn 0. Đừng chọn ứng viên chỉ vì chung vài chữ.\n\nĐầu ra: chỉ một đối tượng JSON, không chữ nào khác: {\"chon\":[<số cho cụm 1>, <số cho cụm 2>, ...]}\nSố phần tử đúng bằng số cụm.\n",
+ "user": "[don_vi] Khi có yêu cầu giải quyết tranh chấp lao động theo quy định tại các điều 189, 193 và 197 của Bộ luật này, Hội đồng trọng tài lao động quyết định thành lập Ban trọng tài lao động để giải quyết tranh chấp như sau:\n[cum 1, cum_khac] Khi có yêu cầu giải quyết tranh chấp lao động\n  1. trong khi đang giải quyết tranh chấp lao động\n  2. quyền yêu cầu giải quyết tranh chấp lao động tập thể\n  3. mà người lao động yêu cầu\n  4. mà người sử dụng lao động yêu cầu\n  5. có quyền yêu cầu thi hành đúng thỏa ước lao động tập thể\n  6. yêu cầu của người sử dụng lao động đối với người lao động\n  7. nguy cơ yêu cầu của công việc để người lao động lựa chọn\n  8. yêu cầu tổ chức đại diện người lao động thương lượng với mục đích ký kết thỏa ước lao động tập thể\n  9. tham gia giải quyết tranh chấp lao động đình công\n  10. yêu cầu cơ quan nhà nước có thẩm quyền giải quyết tranh chấp theo\n  11. quyền yêu cầu giải\n  12. tiến hành thủ tục giải quyết tranh chấp lao động theo quy định của bộ luật này\n  13. cơ chế phương thức phòng ngừa giải quyết tranh chấp lao động\n[cum 2, cum_khac] theo quy định tại các điều 189, 193 và 197 của Bộ luật này\n  1. theo quy định tại các điều 172 173 và 174 của bộ luật này\n  2. theo quy định tại điều 107 của bộ luật này\n  3. theo quy định của bộ luật này\n  4. quy định của bộ luật này\n  5. theo quy định của pháp luật\n  6. quy định tại điều 42 và điều 43 của bộ luật này\n  7. theo quy định tại khoản 1 điều 113 của bộ luật này\n  8. tuân thủ quy định tại điều 109 của bộ luật này\n[cum 3, cum_khac] Hội đồng trọng tài lao động\n  1. tổ chức đại diện người lao động\n  2. hội đồng tiền lương quốc gia\n  3. hợp đồng lao động\n  4. hội đồng thương lượng tập thể\n  5. trực tiếp giao kết hợp đồng lao động\n  6. tổ chức đại diện người lao động có quyền yêu cầu thương lượng tập thể đồng ý\n  7. tổ chức đại diện người sử dụng lao động\n  8. lập hội đồng thương lượng tập thể để tiến hành thương lượng tập\n[cum 4, cum_khac] quyết định thành lập Ban trọng tài lao động\n  1. về trình tự thủ tục thành lập tổ chức đại diện người lao động và việc tiến hành các hoạt động đại diện trong quan hệ lao động sau khi được cấp đăng ký\n  2. tiến hành thủ tục giải quyết tranh chấp lao động theo quy định của bộ luật này\n  3. do người sử dụng lao động quyết định\n  4. đối với người lao động\n  5. điều kiện thủ tục gia nhập và ra khỏi tổ chức của người lao động tại doanh nghiệp\n  6. ủy ban nhân dân cấp tỉnh quyết định thành lập hội đồng thương lượng tập thể để tổ chức việc thương lượng tập thể\n  7. liên quan đến thành lập gia nhập và hoạt động của tổ chức đại diện người lao động tại cơ sở\n  8. công nhận và tôn trọng các quyền của tổ chức đại diện người lao động tại cơ sở đã được thành lập hợp pháp\n[cum 5, cum_khac] để giải quyết tranh chấp như\n  1. thực hiện như sau\n  2. trong khi đang giải quyết tranh chấp lao động\n  3. tham gia giải quyết tranh chấp lao động đình công\n  4. để xử lý kỷ luật lao động\n  5. cùng xem xét giải quyết\n  6. cách chức\n  7. tham gia giải quyết việc làm bảo đảm cho\n  8. yêu cầu cơ quan nhà nước có thẩm quyền giải quyết tranh chấp theo\n  9. quyền yêu cầu giải quyết tranh chấp lao động tập thể\n",
+ "model": "deepseek-v4.1-flash",
+ "request_id": "req_2c54947eca072283214423e0",
+ "output": {
+  "chon": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ]
+ },
+ "usage": {
+  "input_tokens": 1379,
+  "output_tokens": 15,
+  "cost_vnd": 155.2
+ },
+ "boc_rao": false,
+ "khoi_phan_hoi": {
+  "khoi": [
+   {
+    "type": "text",
+    "ky_tu": 20
+   }
+  ],
+  "usage_khac": {
+   "cache_creation_input_tokens": 1408,
+   "cache_read_input_tokens": 256
+  }
+ },
+ "temperature": 0
+}

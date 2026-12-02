@@ -1,0 +1,38 @@
+{
+ "task": "concept_selection",
+ "prompt_version": "chon-khai-niem-2",
+ "role": "api",
+ "requested_model": "deepseek-v4.1-flash",
+ "created": "2026-12-02T18:17:42+00:00",
+ "system": "Bạn gắn các cụm chữ của một đơn vị luật tiếng Việt vào khái niệm đã có.\n\nĐầu vào gồm chữ của đơn vị rồi một danh sách CỤM, mỗi cụm có các ỨNG VIÊN đánh số từ 1.\nVới mỗi cụm, chọn số thứ tự của ứng viên mang ĐÚNG NGHĨA với cụm trong đơn vị này, hoặc 0 nếu không ứng viên nào đúng nghĩa.\nĐÚNG NGHĨA là cụm và ứng viên cùng chỉ MỘT thứ, thay chỗ cho nhau mà câu luật không đổi nghĩa. Ứng viên rộng hơn, hẹp hơn, chỉ là một phần, hoặc chỉ có liên quan thì chọn 0.\nVí dụ chọn 0: cụm \"có mặt tại nơi làm việc\", ứng viên \"làm việc\" (hẹp hơn). Cụm \"năng suất lao động\", ứng viên \"nâng cao năng suất lao động\" (một bên là đại lượng, một bên là hành động).\nVí dụ chọn: cụm \"người lao động\", ứng viên \"người lao động là\" (cùng một thứ).\nChỉ dựa vào chữ được đưa. Cùng chữ nhưng khác nghĩa thì chọn 0. Đừng chọn ứng viên chỉ vì chung vài chữ.\n\nĐầu ra: chỉ một đối tượng JSON, không chữ nào khác: {\"chon\":[<số cho cụm 1>, <số cho cụm 2>, ...]}\nSố phần tử đúng bằng số cụm.\n",
+ "user": "[don_vi] Tôn chỉ, mục đích và phạm vi hoạt động là bảo vệ quyền, lợi ích hợp pháp, chính đáng của thành viên tổ chức mình trong quan hệ lao động tại doanh nghiệp; cùng với người sử dụng lao động giải quyết các vấn đề liên quan đến quyền, nghĩa vụ và lợi ích của người lao động và người sử dụng lao động; xây dựng quan hệ lao động tiến bộ, hài hòa và ổn định;\n[cum 1, cum_khac] Tôn chỉ, mục đích và phạm vi hoạt động là\n  1. đối với một hành vi vi phạm kỷ luật lao động\n  2. xây dựng và thực hiện phương án sử dụng lao động theo quy định\n  3. nội dung của phần đó vi phạm pháp luật\n  4. nội quy lao động\n  5. bổ nhiệm làm\n  6. xây dựng và thực hiện phương án sử dụng lao động theo quy định tại điều 44 của bộ luật này\n  7. xác lập qua đối thoại thương lượng thỏa thuận theo\n  8. chỉ được tiến hành nếu được các bên đồng ý\n[cum 2, cum_khac] bảo vệ quyền, lợi ích hợp pháp, chính đáng của thành viên tổ chức mình trong quan hệ lao động tại doanh nghiệp\n  1. bảo vệ quyền và lợi ích hợp pháp chính đáng của người lao động\n  2. có sự đồng thuận của tất cả người sử dụng lao động và tổ chức đại diện người lao động tại doanh nghiệp là thành viên của thỏa ước\n  3. bảo đảm quyền và lợi ích hợp pháp chính đáng của người lao động\n  4. người lao động được ủy quyền để thực hiện quyền trách nhiệm của doanh nghiệp đối với phần vốn của doanh nghiệp đầu tư tại doanh nghiệp khác\n  5. người lao động được ủy quyền để thực hiện quyền trách nhiệm của đại diện chủ sở hữu nhà nước đối với phần vốn nhà nước tại doanh nghiệp\n  6. yêu cầu và tham gia đối thoại thực hiện quy chế dân chủ thương lượng tập thể với người sử dụng lao động và được tham vấn tại nơi làm việc để bảo vệ quyền và lợi ích hợp pháp chính đáng của mình\n  7. việc bảo vệ tài sản và bí mật kinh doanh bí mật công nghệ sở hữu trí tuệ của người sử dụng lao động\n  8. bảo đảm quyền và lợi ích hợp pháp của người sử dụng lao động\n[cum 3, cum_khac] cùng với người sử dụng lao động giải quyết các vấn đề liên quan đến quyền, nghĩa vụ và lợi ích của người lao động và người sử dụng lao động\n  1. người sử dụng lao động kế tiếp và tổ chức đại diện người lao động\n  2. quy định về quyền nghĩa vụ và lợi ích của người lao động khác nhau thì thực hiện theo nội dung có lợi nhất cho người lao động\n  3. tổ chức đại diện người sử dụng lao động\n  4. người sử dụng lao động và người lao động\n  5. mối quan hệ giữa người sử dụng lao động và tổ chức đại diện người lao động\n  6. bảo đảm quyền và lợi ích hợp pháp của người sử dụng lao động\n  7. vai trò đại diện bảo vệ quyền và lợi ích hợp pháp của người sử dụng lao động tham gia xây dựng quan hệ lao động tiến bộ hài hòa và ổn định\n  8. yêu cầu của người lao động tổ chức đại diện người lao động đối với người sử dụng lao động\n  9. khi quyết định những vấn đề liên quan đến quyền và lợi ích của họ\n  10. quyết định những vấn đề liên quan đến quyền và lợi ích của phụ nữ\n  11. quyền nghĩa vụ và lợi ích của người lao động được giải quyết theo quy định của pháp luật\n  12. người sử dụng lao động\n[cum 4, cum_khac] xây dựng quan hệ lao động tiến bộ, hài hòa và ổn định\n  1. xây dựng quan hệ lao động tiến bộ hài hòa và ổn định với\n  2. thúc đẩy người lao động và người sử dụng lao động đối thoại thương lượng tập thể xây dựng quan hệ lao động tiến bộ hài hòa và ổn định\n  3. cùng với cơ quan nhà nước có thẩm quyền hỗ trợ xây dựng quan hệ lao động tiến bộ hài hòa và ổn định\n  4. vai trò đại diện bảo vệ quyền và lợi ích hợp pháp của người sử dụng lao động tham gia xây dựng quan hệ lao động tiến bộ hài hòa và ổn định\n  5. xây dựng và thực hiện phương án sử dụng lao động theo quy định\n  6. quan hệ lao động\n  7. nhà nước người sử dụng lao động và xã hội\n  8. xây dựng và cung cấp các thông tin dữ liệu về kinh tế xã hội thị trường lao động quan hệ lao động nhằm hỗ trợ thúc đẩy thương lượng tập thể\n",
+ "model": "deepseek-v4.1-flash",
+ "request_id": "req_5112e2e503512dece56a9751",
+ "output": {
+  "chon": [
+   0,
+   0,
+   0,
+   1
+  ]
+ },
+ "usage": {
+  "input_tokens": 1628,
+  "output_tokens": 13,
+  "cost_vnd": 155.35
+ },
+ "boc_rao": false,
+ "khoi_phan_hoi": {
+  "khoi": [
+   {
+    "type": "text",
+    "ky_tu": 18
+   }
+  ],
+  "usage_khac": {
+   "cache_creation_input_tokens": 1792,
+   "cache_read_input_tokens": 256
+  }
+ },
+ "temperature": 0
+}

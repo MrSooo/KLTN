@@ -1,0 +1,37 @@
+{
+ "task": "concept_selection",
+ "prompt_version": "chon-khai-niem-2",
+ "role": "api",
+ "requested_model": "deepseek-v4.1-flash",
+ "created": "2026-12-02T18:12:56+00:00",
+ "system": "Bạn gắn các cụm chữ của một đơn vị luật tiếng Việt vào khái niệm đã có.\n\nĐầu vào gồm chữ của đơn vị rồi một danh sách CỤM, mỗi cụm có các ỨNG VIÊN đánh số từ 1.\nVới mỗi cụm, chọn số thứ tự của ứng viên mang ĐÚNG NGHĨA với cụm trong đơn vị này, hoặc 0 nếu không ứng viên nào đúng nghĩa.\nĐÚNG NGHĨA là cụm và ứng viên cùng chỉ MỘT thứ, thay chỗ cho nhau mà câu luật không đổi nghĩa. Ứng viên rộng hơn, hẹp hơn, chỉ là một phần, hoặc chỉ có liên quan thì chọn 0.\nVí dụ chọn 0: cụm \"có mặt tại nơi làm việc\", ứng viên \"làm việc\" (hẹp hơn). Cụm \"năng suất lao động\", ứng viên \"nâng cao năng suất lao động\" (một bên là đại lượng, một bên là hành động).\nVí dụ chọn: cụm \"người lao động\", ứng viên \"người lao động là\" (cùng một thứ).\nChỉ dựa vào chữ được đưa. Cùng chữ nhưng khác nghĩa thì chọn 0. Đừng chọn ứng viên chỉ vì chung vài chữ.\n\nĐầu ra: chỉ một đối tượng JSON, không chữ nào khác: {\"chon\":[<số cho cụm 1>, <số cho cụm 2>, ...]}\nSố phần tử đúng bằng số cụm.\n",
+ "user": "[don_vi] Trường hợp thỏa ước lao động tập thể doanh nghiệp, thỏa ước lao động tập thể có nhiều doanh nghiệp, thỏa ước lao động tập thể ngành quy định về quyền, nghĩa vụ và lợi ích của người lao động khác nhau thì thực hiện theo nội dung có lợi nhất cho người lao động.\n[cum 1, cum_khac] Trường hợp thỏa ước lao động tập thể doanh nghiệp, thỏa ước lao động tập thể có nhiều doanh nghiệp\n  1. thỏa ước lao động tập thể có nhiều doanh nghiệp tham gia được ký kết\n  2. thương lượng tập thể có nhiều doanh nghiệp tham gia\n  3. các bên thương lượng tập thể có nhiều doanh nghiệp tham gia có\n  4. khi nhận được yêu cầu của các bên thương lượng tập thể có nhiều doanh nghiệp tham gia\n  5. trường hợp thương lượng tập thể có nhiều doanh nghiệp tham gia thì đại diện thương lượng do các bên thương lượng quyết định trên cơ sở tự nguyện thỏa thuận\n  6. có yêu cầu của các bên thương lượng tập thể có nhiều doanh nghiệp theo quy định tại điều 73 của bộ luật này\n  7. giải quyết theo thỏa ước lao động tập thể đang áp dụng\n  8. trong trường hợp hợp đồng lao động của người lao động thuê lại với doanh nghiệp cho thuê lại lao động chưa chấm dứt\n  9. trường hợp không có thỏa ước lao động tập thể thì thực hiện theo quy định của pháp luật\n  10. thực hiện hợp đồng lao động thỏa ước lao động tập thể và thỏa thuận hợp pháp khác\n[cum 2, cum_khac] thỏa ước lao động tập thể ngành\n  1. thỏa ước lao động tập thể có nhiều doanh nghiệp tham gia được ký kết\n  2. giải quyết theo thỏa ước lao động tập thể đang áp dụng\n  3. quy trình tiến hành thương lượng tập thể ngành\n  4. tập nghề để làm việc cho người sử dụng lao động\n  5. tổ chức đào tạo bồi dưỡng kỹ năng thương lượng tập thể\n  6. có nhu cầu sử dụng lao động trình độ chuyên môn kỹ thuật cao\n  7. thương lượng tập thể có nhiều doanh nghiệp tham gia\n  8. người lao động\n  9. thực hiện hợp đồng lao động thỏa ước lao động tập thể và thỏa thuận hợp pháp khác\n  10. trường hợp không có thỏa ước lao động tập thể thì thực hiện theo quy định của pháp luật\n[cum 3, cum_khac] quy định về quyền, nghĩa vụ và lợi ích của người lao động khác nhau thì thực hiện theo nội dung có lợi nhất cho người lao động\n  1. quyền nghĩa vụ và lợi ích của người lao động được giải quyết theo quy định của pháp luật\n  2. bảo đảm quyền và lợi ích hợp pháp chính đáng của người lao động\n  3. bảo vệ quyền và lợi ích hợp pháp chính đáng của người lao động\n  4. quyền thỏa thuận bằng văn bản với người lao động về\n  5. xây dựng và thực hiện phương án sử dụng lao động theo quy định\n  6. khuyến khích những thỏa thuận bảo đảm cho người lao động có điều kiện thuận lợi hơn so với quy định của pháp luật về lao động\n  7. quyền nghĩa vụ và lợi ích của hai bên được\n  8. điều kiện phương tiện hoạt động của tổ chức đại diện người lao động\n",
+ "model": "deepseek-v4.1-flash",
+ "request_id": "req_c04a90ba064d1267d1166aaf",
+ "output": {
+  "chon": [
+   0,
+   0,
+   0
+  ]
+ },
+ "usage": {
+  "input_tokens": 1255,
+  "output_tokens": 11,
+  "cost_vnd": 154.97
+ },
+ "boc_rao": false,
+ "khoi_phan_hoi": {
+  "khoi": [
+   {
+    "type": "text",
+    "ky_tu": 16
+   }
+  ],
+  "usage_khac": {
+   "cache_creation_input_tokens": 1152,
+   "cache_read_input_tokens": 256
+  }
+ },
+ "temperature": 0
+}

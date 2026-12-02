@@ -1,0 +1,37 @@
+{
+ "task": "concept_selection",
+ "prompt_version": "chon-khai-niem-2",
+ "role": "api",
+ "requested_model": "deepseek-v4.1-flash",
+ "created": "2026-12-02T18:16:43+00:00",
+ "system": "Bạn gắn các cụm chữ của một đơn vị luật tiếng Việt vào khái niệm đã có.\n\nĐầu vào gồm chữ của đơn vị rồi một danh sách CỤM, mỗi cụm có các ỨNG VIÊN đánh số từ 1.\nVới mỗi cụm, chọn số thứ tự của ứng viên mang ĐÚNG NGHĨA với cụm trong đơn vị này, hoặc 0 nếu không ứng viên nào đúng nghĩa.\nĐÚNG NGHĨA là cụm và ứng viên cùng chỉ MỘT thứ, thay chỗ cho nhau mà câu luật không đổi nghĩa. Ứng viên rộng hơn, hẹp hơn, chỉ là một phần, hoặc chỉ có liên quan thì chọn 0.\nVí dụ chọn 0: cụm \"có mặt tại nơi làm việc\", ứng viên \"làm việc\" (hẹp hơn). Cụm \"năng suất lao động\", ứng viên \"nâng cao năng suất lao động\" (một bên là đại lượng, một bên là hành động).\nVí dụ chọn: cụm \"người lao động\", ứng viên \"người lao động là\" (cùng một thứ).\nChỉ dựa vào chữ được đưa. Cùng chữ nhưng khác nghĩa thì chọn 0. Đừng chọn ứng viên chỉ vì chung vài chữ.\n\nĐầu ra: chỉ một đối tượng JSON, không chữ nào khác: {\"chon\":[<số cho cụm 1>, <số cho cụm 2>, ...]}\nSố phần tử đúng bằng số cụm.\n",
+ "user": "[don_vi] Có văn bản thông báo của phía nước ngoài thôi cử lao động là người nước ngoài làm việc tại Việt Nam.\n[cum 1, doi_tuong] giấy phép lao động hết hiệu\n  1. giấy phép lao động\n  2. cấp giấy phép hoạt động cho thuê lại lao động\n  3. khi hợp đồng lao động quy định tại điểm b khoản 1 điều này hết hạn\n  4. cho thuê lại lao động\n  5. hết hạn hợp đồng lao động\n  6. bảo đảm quyền lao động\n  7. đã hoàn thành công việc theo hợp đồng lao động\n  8. thực hiện đầy đủ thỏa ước lao động tập thể đang có hiệu lực\n  9. hết hiệu lực\n[cum 2, trang_thai] hết hiệu\n  1. hết hiệu lực\n  2. vô hiệu\n  3. nếu hết thời hiệu hoặc còn thời hiệu nhưng không đủ 60 ngày\n  4. có hiệu lực\n  5. không\n  6. trước ít\n  7. thưởng\n  8. không tính\n[cum 3, dieu_kien] Có văn bản thông báo của phía nước ngoài thôi cử lao động là người nước ngoài làm việc tại Việt Nam\n  1. người lao động nước ngoài làm việc tại việt nam\n  2. người lao động là người nước ngoài làm việc tại việt nam bị trục xuất theo bản án quyết định của tòa án đã có hiệu lực pháp luật quyết định của cơ quan nhà nước có thẩm quyền\n  3. ban hành nội quy lao động bằng văn bản\n  4. trường hợp người lao động là người nước ngoài tại việt nam thì có thể bằng ngoại tệ\n  5. thông báo bằng văn bản và phải được bên kia đồng ý\n  6. báo trước được người sử dụng lao động đồng ý\n  7. bằng văn bản\n  8. vào làm các công việc nhẹ theo quy định tại khoản 3 điều 143 của bộ luật này\n",
+ "model": "deepseek-v4.1-flash",
+ "request_id": "req_52584e9495fd4dd253d68df5",
+ "output": {
+  "chon": [
+   9,
+   1,
+   0
+  ]
+ },
+ "usage": {
+  "input_tokens": 811,
+  "output_tokens": 11,
+  "cost_vnd": 154.6
+ },
+ "boc_rao": false,
+ "khoi_phan_hoi": {
+  "khoi": [
+   {
+    "type": "text",
+    "ky_tu": 16
+   }
+  ],
+  "usage_khac": {
+   "cache_creation_input_tokens": 768,
+   "cache_read_input_tokens": 256
+  }
+ },
+ "temperature": 0
+}

@@ -1,0 +1,41 @@
+{
+ "task": "concept_selection",
+ "prompt_version": "chon-khai-niem-2",
+ "role": "api",
+ "requested_model": "deepseek-v4.1-flash",
+ "created": "2026-12-02T18:19:08+00:00",
+ "system": "Bạn gắn các cụm chữ của một đơn vị luật tiếng Việt vào khái niệm đã có.\n\nĐầu vào gồm chữ của đơn vị rồi một danh sách CỤM, mỗi cụm có các ỨNG VIÊN đánh số từ 1.\nVới mỗi cụm, chọn số thứ tự của ứng viên mang ĐÚNG NGHĨA với cụm trong đơn vị này, hoặc 0 nếu không ứng viên nào đúng nghĩa.\nĐÚNG NGHĨA là cụm và ứng viên cùng chỉ MỘT thứ, thay chỗ cho nhau mà câu luật không đổi nghĩa. Ứng viên rộng hơn, hẹp hơn, chỉ là một phần, hoặc chỉ có liên quan thì chọn 0.\nVí dụ chọn 0: cụm \"có mặt tại nơi làm việc\", ứng viên \"làm việc\" (hẹp hơn). Cụm \"năng suất lao động\", ứng viên \"nâng cao năng suất lao động\" (một bên là đại lượng, một bên là hành động).\nVí dụ chọn: cụm \"người lao động\", ứng viên \"người lao động là\" (cùng một thứ).\nChỉ dựa vào chữ được đưa. Cùng chữ nhưng khác nghĩa thì chọn 0. Đừng chọn ứng viên chỉ vì chung vài chữ.\n\nĐầu ra: chỉ một đối tượng JSON, không chữ nào khác: {\"chon\":[<số cho cụm 1>, <số cho cụm 2>, ...]}\nSố phần tử đúng bằng số cụm.\n",
+ "user": "[don_vi] Trong thời hạn 30 ngày kể từ ngày được thành lập, căn cứ vào quy định của pháp luật về lao động, thỏa ước lao động tập thể, nội quy lao động đã được đăng ký và các quy chế, thỏa thuận hợp pháp khác, Ban trọng tài phải ra quyết định về việc giải quyết tranh chấp và gửi cho các bên tranh chấp. Đối với tranh chấp quy định tại điểm b và điểm c khoản 2 Điều 179 của Bộ luật này mà xác định có hành vi vi phạm pháp luật thì Ban trọng tài lao động không ra quyết định giải quyết mà lập biên bản và chuyển hồ sơ, tài liệu đến cơ quan có thẩm quyền xem xét, xử lý theo quy định của pháp luật.\n[cum 1, chu_the] Ban trọng tài phải\n  1. ban trọng tài lao động làm việc theo\n  2. trọng tài viên lao động\n  3. quyết định của ban trọng tài lao động\n  4. làm trưởng ban trọng tài lao động\n  5. trọng tài viên lao động khác\n  6. trọng tài trên cơ sở tôn\n  7. hội đồng trọng tài lao động\n  8. ban trọng tài lao động chỉ gồm 01 trọng tài viên lao động đã được lựa chọn\n  9. có hành vi gây thiệt hại nghiêm trọng hoặc đe dọa gây thiệt hại đặc biệt nghiêm trọng về tài sản lợi ích của người sử dụng lao động\n  10. quyết định thành lập ban trọng tài lao động\n[cum 2, hanh_vi] ra quyết định về việc giải quyết tranh chấp và gửi cho các bên tranh chấp\n  1. ra quyết định về việc giải quyết tranh chấp và gửi\n  2. trường hợp một trong các bên không thi hành quyết định giải quyết tranh chấp của ban trọng tài lao động\n  3. thành lập để giải quyết tranh chấp\n  4. quyền lựa chọn một trong các phương thức sau để giải quyết tranh chấp\n  5. hướng dẫn hỗ trợ các bên thương lượng để giải quyết tranh chấp\n  6. để giải quyết tranh chấp như\n  7. yêu cầu cơ quan nhà nước có thẩm quyền giải quyết tranh chấp theo\n  8. tiến hành thủ tục giải quyết tranh chấp lao động theo quy định của bộ luật này\n  9. việc giải quyết tranh chấp lao động\n[cum 3, dieu_kien] Trong thời hạn 30 ngày kể từ ngày được thành lập, căn cứ vào quy định của pháp luật về lao động, thỏa ước lao động tập thể, nội quy lao động đã được đăng ký và các quy chế, thỏa thuận hợp pháp khác\n  1. trong thời hạn 30 ngày kể từ ngày ban trọng tài lao động được thành lập\n  2. hết thời hạn 30 ngày kể từ ngày hợp đồng lao động hết hạn mà hai bên không ký kết hợp đồng lao động mới\n  3. trong thời hạn 10 ngày kể từ ngày ban hành nội quy lao động\n  4. trong thời gian tạm hoãn thực hiện hợp đồng lao động\n  5. sau 15 ngày kể từ ngày cơ quan nhà nước có thẩm quyền quy định tại điều 119 của bộ luật này nhận được đầy đủ hồ sơ đăng ký nội quy lao động\n  6. trong thời hạn 15 ngày kể từ ngày hết thời hạn tạm hoãn thực hiện hợp đồng lao động\n  7. sau 30 ngày kể từ ngày báo cho cơ quan chuyên môn về lao động thuộc ủy ban nhân dân cấp tỉnh biết\n  8. trong thời hạn 90 ngày trước ngày thỏa ước lao động tập thể hết hạn\n[cum 4, hanh_vi] không ra quyết định giải quyết mà\n  1. cùng xem xét giải quyết\n  2. không được xử lý kỷ luật lao động\n  3. chấp hành quyết\n  4. không\n  5. không được quy định trong nội quy lao động\n  6. không được trái với quy định của pháp luật\n  7. trong quá trình giải quyết khiếu nại\n  8. không đáp ứng yêu cầu như đã thỏa thuận\n[cum 5, dieu_kien] Đối với tranh chấp quy định tại điểm b và điểm c khoản 2 Điều 179 của Bộ luật này mà xác định có hành vi vi phạm pháp luật thì\n  1. theo quy định tại các điều 172 173 và 174 của bộ luật này\n  2. theo quy định tại các điều 189 193 và 197 của bộ luật này\n  3. theo quy định của bộ luật này\n  4. quy định của bộ luật này\n  5. vi phạm về tôn chỉ mục đích của tổ chức quy định tại điểm b khoản 1 điều 174 của bộ luật này hoặc tổ chức của người lao động tại doanh nghiệp chấm dứt sự tồn tại trong trường hợp chia tách hợp nhất sáp nhập giải thể hoặc doanh nghiệp giải thể phá sản\n  6. trong trường hợp quy định tại khoản 7 điều 188 của bộ luật này\n  7. đối với một hành vi vi phạm kỷ luật lao động\n  8. đủ các điều kiện theo quy định của bộ luật này\n  9. điểm c khoản 2 điều 63 của bộ luật này\n[cum 6, chu_the] Ban trọng tài lao động\n  1. ban trọng tài lao động làm việc theo\n  2. làm trưởng ban trọng tài lao động\n  3. trọng tài viên lao động\n  4. quyết định của ban trọng tài lao động\n  5. trọng tài viên lao động khác\n  6. ban trọng tài lao động chỉ gồm 01 trọng tài viên lao động đã được lựa chọn\n  7. hội đồng trọng tài lao động\n  8. tôn trọng danh dự nhân phẩm của người lao động\n  9. đối với người lao động\n  10. quyết định thành lập ban trọng tài lao động\n  11. trong thời hạn 30 ngày kể từ ngày ban trọng tài lao động được thành lập\n[cum 7, hanh_vi] lập biên bản và chuyển hồ sơ, tài liệu đến cơ quan có thẩm quyền xem xét, xử lý theo\n  1. của cơ quan nhà nước có thẩm quyền\n  2. lập biên bản\n  3. xuất trình khi cơ quan nhà nước có thẩm quyền yêu cầu\n  4. tố cáo với cơ quan có thẩm quyền nếu\n  5. sự hỗ trợ của cơ quan nhà nước có thẩm quyền\n  6. sau khi cơ quan nhà nước có thẩm quyền cấp đăng ký\n  7. bằng văn bản\n  8. có chữ ký của đại diện các bên thương lượng và của người ghi biên bản\n",
+ "model": "deepseek-v4.1-flash",
+ "request_id": "req_c850d115cbdd58d351dbb094",
+ "output": {
+  "chon": [
+   7,
+   1,
+   1,
+   4,
+   0,
+   1,
+   2
+  ]
+ },
+ "usage": {
+  "input_tokens": 1947,
+  "output_tokens": 19,
+  "cost_vnd": 155.89
+ },
+ "boc_rao": false,
+ "khoi_phan_hoi": {
+  "khoi": [
+   {
+    "type": "text",
+    "ky_tu": 24
+   }
+  ],
+  "usage_khac": {
+   "cache_creation_input_tokens": 2176,
+   "cache_read_input_tokens": 256
+  }
+ },
+ "temperature": 0
+}

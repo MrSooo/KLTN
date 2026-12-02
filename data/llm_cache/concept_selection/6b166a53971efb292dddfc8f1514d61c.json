@@ -1,0 +1,37 @@
+{
+ "task": "concept_selection",
+ "prompt_version": "chon-khai-niem-2",
+ "role": "api",
+ "requested_model": "deepseek-v4.1-flash",
+ "created": "2026-12-02T18:18:29+00:00",
+ "system": "Bạn gắn các cụm chữ của một đơn vị luật tiếng Việt vào khái niệm đã có.\n\nĐầu vào gồm chữ của đơn vị rồi một danh sách CỤM, mỗi cụm có các ỨNG VIÊN đánh số từ 1.\nVới mỗi cụm, chọn số thứ tự của ứng viên mang ĐÚNG NGHĨA với cụm trong đơn vị này, hoặc 0 nếu không ứng viên nào đúng nghĩa.\nĐÚNG NGHĨA là cụm và ứng viên cùng chỉ MỘT thứ, thay chỗ cho nhau mà câu luật không đổi nghĩa. Ứng viên rộng hơn, hẹp hơn, chỉ là một phần, hoặc chỉ có liên quan thì chọn 0.\nVí dụ chọn 0: cụm \"có mặt tại nơi làm việc\", ứng viên \"làm việc\" (hẹp hơn). Cụm \"năng suất lao động\", ứng viên \"nâng cao năng suất lao động\" (một bên là đại lượng, một bên là hành động).\nVí dụ chọn: cụm \"người lao động\", ứng viên \"người lao động là\" (cùng một thứ).\nChỉ dựa vào chữ được đưa. Cùng chữ nhưng khác nghĩa thì chọn 0. Đừng chọn ứng viên chỉ vì chung vài chữ.\n\nĐầu ra: chỉ một đối tượng JSON, không chữ nào khác: {\"chon\":[<số cho cụm 1>, <số cho cụm 2>, ...]}\nSố phần tử đúng bằng số cụm.\n",
+ "user": "[don_vi] Tối thiểu 05 thành viên do cơ quan chuyên môn về lao động thuộc Ủy ban nhân dân cấp tỉnh đề cử, trong đó có Chủ tịch Hội đồng là đại diện lãnh đạo và thư ký Hội đồng là công chức của cơ quan chuyên môn về lao động thuộc Ủy ban nhân dân cấp tỉnh;\n[cum 1, dai_luong] Tối thiểu 05 thành viên\n  1. làm thành 02\n  2. cứ đủ 05 năm\n  3. số lượng thành viên của tổ chức\n  4. tết âm lịch 05 ngày\n  5. đạt tỷ lệ thành viên tối thiểu trên tổng số người lao động trong doanh nghiệp\n  6. mức lương tối thiểu\n  7. tương ứng 01\n  8. đạt tỷ lệ tối thiểu\n[cum 2, dieu_kien] do cơ quan chuyên môn về lao động thuộc Ủy ban nhân dân cấp tỉnh đề cử\n  1. cơ quan chuyên môn về lao động thuộc ủy ban nhân dân cấp tỉnh\n  2. cơ quan chuyên môn về lao động thuộc ủy ban nhân dân cấp tỉnh thông\n  3. định kỳ báo cáo cơ quan chuyên môn về lao động thuộc ủy ban nhân dân cấp tỉnh\n  4. báo cáo với cơ quan chuyên môn về lao động thuộc ủy ban nhân dân cấp tỉnh\n  5. đại diện ủy ban nhân dân cấp tỉnh\n  6. ủy ban nhân dân cấp tỉnh\n  7. thể ủy quyền cho cơ quan chuyên môn về lao động thuộc ủy ban nhân dân cấp huyện thực hiện việc đăng ký nội quy lao động\n  8. sau 30 ngày kể từ ngày báo cho cơ quan chuyên môn về lao động thuộc ủy ban nhân dân cấp tỉnh biết\n  9. đăng ký nội quy lao động tại cơ quan chuyên môn về lao động thuộc ủy ban nhân dân cấp tỉnh nơi người sử dụng lao động đăng ký kinh doanh\n[cum 3, cum_khac] trong đó có Chủ tịch Hội đồng là đại diện lãnh đạo và thư ký Hội đồng là công chức của cơ quan chuyên môn về lao động thuộc Ủy ban nhân dân cấp tỉnh\n  1. cơ quan chuyên môn về lao động thuộc ủy ban nhân dân cấp tỉnh thông\n  2. cho toàn bộ thành viên ban lãnh đạo của tổ chức đại diện người lao động\n  3. cơ quan chuyên môn về lao động thuộc ủy ban nhân dân cấp tỉnh\n  4. trong một tổ chức của người lao động tại doanh nghiệp không đồng thời có thành viên là người lao động thông thường và thành viên là người lao động trực tiếp tham gia vào quá trình ra quyết định liên quan đến điều kiện lao động tuyển dụng lao động kỷ luật lao động chấm dứt hợp đồng lao động hoặc chuyển người lao động làm công việc khác\n  5. có sự đồng thuận của tất cả người sử dụng lao động và tổ chức đại diện người lao động tại doanh nghiệp là thành viên của thỏa ước\n  6. trường hợp thỏa ước lao động tập thể có nhiều doanh nghiệp được tiến hành thông qua hội đồng thương lượng tập thể thì được ký kết bởi chủ tịch hội đồng thương lượng tập thể và đại diện hợp pháp của các bên thương lượng\n  7. trường hợp doanh nghiệp có nhiều tổ chức đại diện người lao động tại cơ sở đáp ứng quy định tại khoản 1 điều này\n  8. là chủ tịch hội đồng quản trị hoặc thành viên hội đồng quản trị của công ty cổ phần có giá trị góp vốn\n  9. báo cáo với cơ quan chuyên môn về lao động thuộc ủy ban nhân dân cấp tỉnh\n",
+ "model": "deepseek-v4.1-flash",
+ "request_id": "req_e2c8cc3314fb6be2c2ee685e",
+ "output": {
+  "chon": [
+   3,
+   0,
+   0
+  ]
+ },
+ "usage": {
+  "input_tokens": 1258,
+  "output_tokens": 11,
+  "cost_vnd": 155.02
+ },
+ "boc_rao": false,
+ "khoi_phan_hoi": {
+  "khoi": [
+   {
+    "type": "text",
+    "ky_tu": 16
+   }
+  ],
+  "usage_khac": {
+   "cache_creation_input_tokens": 1280,
+   "cache_read_input_tokens": 256
+  }
+ },
+ "temperature": 0
+}

@@ -1,0 +1,39 @@
+{
+ "task": "concept_selection",
+ "prompt_version": "chon-khai-niem-2",
+ "role": "api",
+ "requested_model": "deepseek-v4.1-flash",
+ "created": "2026-12-02T18:12:32+00:00",
+ "system": "Bạn gắn các cụm chữ của một đơn vị luật tiếng Việt vào khái niệm đã có.\n\nĐầu vào gồm chữ của đơn vị rồi một danh sách CỤM, mỗi cụm có các ỨNG VIÊN đánh số từ 1.\nVới mỗi cụm, chọn số thứ tự của ứng viên mang ĐÚNG NGHĨA với cụm trong đơn vị này, hoặc 0 nếu không ứng viên nào đúng nghĩa.\nĐÚNG NGHĨA là cụm và ứng viên cùng chỉ MỘT thứ, thay chỗ cho nhau mà câu luật không đổi nghĩa. Ứng viên rộng hơn, hẹp hơn, chỉ là một phần, hoặc chỉ có liên quan thì chọn 0.\nVí dụ chọn 0: cụm \"có mặt tại nơi làm việc\", ứng viên \"làm việc\" (hẹp hơn). Cụm \"năng suất lao động\", ứng viên \"nâng cao năng suất lao động\" (một bên là đại lượng, một bên là hành động).\nVí dụ chọn: cụm \"người lao động\", ứng viên \"người lao động là\" (cùng một thứ).\nChỉ dựa vào chữ được đưa. Cùng chữ nhưng khác nghĩa thì chọn 0. Đừng chọn ứng viên chỉ vì chung vài chữ.\n\nĐầu ra: chỉ một đối tượng JSON, không chữ nào khác: {\"chon\":[<số cho cụm 1>, <số cho cụm 2>, ...]}\nSố phần tử đúng bằng số cụm.\n",
+ "user": "[don_vi] Trên cơ sở đồng thuận, các bên thương lượng tập thể có nhiều doanh nghiệp tham gia có thể yêu cầu Ủy ban nhân dân cấp tỉnh nơi đặt trụ sở chính của các doanh nghiệp tham gia thương lượng hoặc nơi do các bên lựa chọn trong trường hợp các doanh nghiệp tham gia thương lượng có trụ sở chính tại nhiều tỉnh, thành phố trực thuộc Trung ương thành lập Hội đồng thương lượng tập thể để tiến hành thương lượng tập thể.\n[cum 1, chu_the] các bên thương lượng tập thể có nhiều doanh nghiệp tham gia có\n  1. trong trường hợp doanh nghiệp hợp tác xã bị chấm dứt hoạt động bị giải thể phá sản\n  2. không thấp hơn tiền lương của người lao động của bên thuê lại lao động có cùng trình độ làm cùng công việc hoặc công việc có giá trị như nhau\n  3. chia tách hợp nhất sáp nhập bán cho thuê chuyển đổi loại hình doanh nghiệp chuyển nhượng quyền sở hữu quyền sử dụng tài sản của doanh nghiệp hợp tác xã\n  4. giao kết nhiều hợp đồng lao động\n  5. trong trường hợp hợp đồng lao động của người lao động thuê lại với doanh nghiệp cho thuê lại lao động chưa chấm dứt\n  6. cùng trình độ làm cùng công việc hoặc công việc có giá trị như nhau\n  7. trong trường hợp chia tách hợp nhất sáp nhập bán cho thuê chuyển đổi loại hình doanh nghiệp chuyển nhượng quyền sở hữu quyền sử dụng tài sản của doanh nghiệp hợp tác xã mà ảnh hưởng đến việc làm của nhiều người lao động\n  8. trong trường hợp vì lý do kinh tế mà nhiều người lao động có nguy cơ mất việc làm phải thôi việc\n[cum 2, hanh_vi] thể yêu cầu\n  1. mà người lao động yêu cầu\n  2. trường hợp thử việc đạt yêu cầu\n  3. mà người sử dụng lao động yêu cầu\n  4. có yêu cầu của một hoặc các bên\n  5. không đáp ứng yêu cầu như đã thỏa thuận\n  6. trường hợp thử việc không đạt yêu cầu\n  7. yêu cầu của người sử dụng lao động đối với người lao động\n  8. yêu cầu tổ chức đại diện người lao động thương lượng với mục đích ký kết thỏa ước lao động tập thể\n[cum 3, hanh_vi] lập Hội đồng thương lượng tập thể để tiến hành thương lượng tập\n  1. hưởng phúc lợi tập thể\n  2. yêu cầu tổ chức đại diện người lao động thương lượng với mục đích ký kết thỏa ước lao động tập thể\n  3. thực hiện hợp đồng lao động thỏa ước lao động tập thể và thỏa thuận hợp pháp khác\n  4. phụ lục hợp đồng lao động\n  5. giải quyết theo thỏa ước lao động tập thể đang áp dụng\n  6. tổ hợp tác tổ chức khác\n  7. tập nghề để làm việc cho người sử dụng lao động\n  8. trực tiếp giao kết hợp đồng lao động\n[cum 4, dieu_kien] Trên cơ sở đồng thuận\n  1. tổ chức đại diện người lao động tại cơ sở\n  2. khoản tiền bồi thường\n  3. hai bên thỏa thuận được\n  4. trả chi phí cho\n  5. do hai bên thỏa thuận\n  6. hai bên\n  7. tại khoản 1 điều này và trợ cấp thôi việc theo quy định tại điều 46 của bộ luật này\n  8. hưởng lương phù hợp với trình độ kỹ năng nghề trên cơ sở thỏa thuận với người sử dụng lao động\n[cum 5, dieu_kien] Ủy ban nhân dân cấp tỉnh nơi đặt trụ sở chính của các doanh nghiệp tham gia thương lượng hoặc nơi do các bên lựa chọn trong trường hợp các doanh nghiệp tham gia thương lượng có trụ sở chính tại nhiều tỉnh, thành phố trực thuộc Trung ương thành\n  1. thành lập cơ sở giáo dục nghề nghiệp hoặc mở lớp đào tạo nghề tại nơi làm việc để đào tạo đào tạo lại bồi dưỡng nâng cao trình độ kỹ năng nghề cho người lao động\n  2. người lao động được ủy quyền để thực hiện quyền trách nhiệm của đại diện chủ sở hữu nhà nước đối với phần vốn nhà nước tại doanh nghiệp\n  3. trong trường hợp chia tách hợp nhất sáp nhập bán cho thuê chuyển đổi loại hình doanh nghiệp chuyển nhượng quyền sở hữu quyền sử dụng tài sản của doanh nghiệp hợp tác xã mà ảnh hưởng đến việc làm của nhiều người lao động\n  4. trường hợp người sử dụng lao động không phải là cá nhân bị cơ quan chuyên môn về đăng ký kinh doanh thuộc ủy ban nhân dân cấp tỉnh ra thông báo không có người đại diện theo pháp luật người được ủy quyền thực hiện quyền và nghĩa vụ của người đại diện theo pháp luật theo quy định tại khoản 7 điều 34 của bộ luật này thì thời điểm chấm dứt hợp đồng lao động tính từ ngày ra thông báo\n  5. trong trường hợp hợp đồng lao động của người lao động thuê lại với doanh nghiệp cho thuê lại lao động chưa chấm dứt\n  6. tổ chức đại diện người lao động tại cơ sở\n  7. bởi các doanh nghiệp có giấy phép hoạt động cho thuê lại lao động và áp dụng đối với một số công việc nhất định\n  8. trong trường hợp người lao động được đào tạo nâng cao trình độ kỹ năng nghề đào tạo lại ở trong nước hoặc nước ngoài từ kinh phí của người sử dụng lao động kể cả kinh phí do đối tác tài trợ cho người sử dụng lao động\n",
+ "model": "deepseek-v4.1-flash",
+ "request_id": "req_cb8b052e2ff0ee8ae660ba93",
+ "output": {
+  "chon": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ]
+ },
+ "usage": {
+  "input_tokens": 1843,
+  "output_tokens": 15,
+  "cost_vnd": 155.55
+ },
+ "boc_rao": false,
+ "khoi_phan_hoi": {
+  "khoi": [
+   {
+    "type": "text",
+    "ky_tu": 20
+   }
+  ],
+  "usage_khac": {
+   "cache_creation_input_tokens": 1920,
+   "cache_read_input_tokens": 256
+  }
+ },
+ "temperature": 0
+}

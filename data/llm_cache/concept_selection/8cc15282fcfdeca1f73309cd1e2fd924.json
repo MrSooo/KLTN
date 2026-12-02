@@ -1,0 +1,39 @@
+{
+ "task": "concept_selection",
+ "prompt_version": "chon-khai-niem-2",
+ "role": "api",
+ "requested_model": "deepseek-v4.1-flash",
+ "created": "2026-12-02T18:16:50+00:00",
+ "system": "Bạn gắn các cụm chữ của một đơn vị luật tiếng Việt vào khái niệm đã có.\n\nĐầu vào gồm chữ của đơn vị rồi một danh sách CỤM, mỗi cụm có các ỨNG VIÊN đánh số từ 1.\nVới mỗi cụm, chọn số thứ tự của ứng viên mang ĐÚNG NGHĨA với cụm trong đơn vị này, hoặc 0 nếu không ứng viên nào đúng nghĩa.\nĐÚNG NGHĨA là cụm và ứng viên cùng chỉ MỘT thứ, thay chỗ cho nhau mà câu luật không đổi nghĩa. Ứng viên rộng hơn, hẹp hơn, chỉ là một phần, hoặc chỉ có liên quan thì chọn 0.\nVí dụ chọn 0: cụm \"có mặt tại nơi làm việc\", ứng viên \"làm việc\" (hẹp hơn). Cụm \"năng suất lao động\", ứng viên \"nâng cao năng suất lao động\" (một bên là đại lượng, một bên là hành động).\nVí dụ chọn: cụm \"người lao động\", ứng viên \"người lao động là\" (cùng một thứ).\nChỉ dựa vào chữ được đưa. Cùng chữ nhưng khác nghĩa thì chọn 0. Đừng chọn ứng viên chỉ vì chung vài chữ.\n\nĐầu ra: chỉ một đối tượng JSON, không chữ nào khác: {\"chon\":[<số cho cụm 1>, <số cho cụm 2>, ...]}\nSố phần tử đúng bằng số cụm.\n",
+ "user": "[don_vi] Nhà nước bảo trợ quyền lao động, tự tạo việc làm của người lao động là người khuyết tật; có chính sách khuyến khích, ưu đãi phù hợp đối với người sử dụng lao động trong tạo việc làm và nhận người lao động là người khuyết tật vào làm việc theo quy định của pháp luật về người khuyết tật.\n[cum 1, cum_khac] Nhà nước bảo trợ quyền lao động\n  1. bảo đảm quyền lao động\n  2. hợp đồng lao động\n  3. hợp đồng lao động do\n  4. ban hành nội quy lao động\n  5. giá trị như hợp đồng lao động\n  6. trang bị bảo hộ lao động cho người lao động\n  7. nhà nước khuyến khích doanh nghiệp cơ quan tổ chức cá nhân tìm kiếm và mở rộng thị trường lao động để đưa người lao động việt nam đi làm việc ở nước ngoài\n  8. thực hiện theo hợp đồng lao động\n[cum 2, cum_khac] tự tạo việc làm của người lao động là người khuyết tật\n  1. lao động là người khuyết tật người\n  2. bảo đảm việc làm đối với người lao động\n  3. việc tạm đình chỉ công việc của người lao động\n  4. tạm đình chỉ công việc của người lao động\n  5. bảo vệ lao động nữ lao động là người khuyết tật người lao động cao tuổi lao động chưa thành niên\n  6. người lao động\n  7. người sử dụng lao động là cá nhân\n  8. trở thành hợp đồng lao động không xác định\n[cum 3, cum_khac] có chính sách khuyến khích, ưu đãi phù hợp đối\n  1. sửa đổi cho phù hợp\n  2. quy chế thưởng\n  3. có thể thỏa thuận\n  4. quyền và lợi ích hợp pháp của nhau\n  5. có thể ủy quyền cho một người lao động trong nhóm để giao kết hợp đồng lao động\n  6. giá trị như hợp đồng lao động\n  7. vẫn tiếp tục được hưởng\n  8. tương ứng 01\n  9. khuyến khích\n[cum 4, cum_khac] với người sử dụng lao động trong tạo việc làm và nhận người lao động là người khuyết tật vào làm việc\n  1. người sử dụng lao động cho người lao động thôi việc\n  2. người sử dụng lao động\n  3. người sử dụng lao động đồng ý\n  4. người sử dụng lao động là cá nhân\n  5. người sử dụng lao động và người lao động\n  6. buộc người lao động thực hiện hợp đồng lao động để trả nợ cho người sử dụng lao động\n  7. yêu cầu của người sử dụng lao động đối với người lao động\n  8. tập nghề để làm việc cho người sử dụng lao động\n  9. lao động là người khuyết tật người\n[cum 5, cum_khac] theo quy định của pháp luật về người khuyết tật\n  1. theo quy định của pháp luật\n  2. người đại diện theo pháp luật của người đó\n  3. tuân theo pháp luật việt nam\n  4. tuân theo quy định của pháp luật việt nam pháp luật nước sở tại\n  5. bị xử lý theo quy định của pháp luật\n  6. các quyền khác theo quy định của pháp luật\n  7. phạm pháp luật\n  8. theo quy định tại điều 107 của bộ luật này\n  9. lao động là người khuyết tật người\n",
+ "model": "deepseek-v4.1-flash",
+ "request_id": "req_bb6356bf855359f88fe95d7b",
+ "output": {
+  "chon": [
+   1,
+   0,
+   0,
+   2,
+   1
+  ]
+ },
+ "usage": {
+  "input_tokens": 1203,
+  "output_tokens": 15,
+  "cost_vnd": 155.05
+ },
+ "boc_rao": false,
+ "khoi_phan_hoi": {
+  "khoi": [
+   {
+    "type": "text",
+    "ky_tu": 20
+   }
+  ],
+  "usage_khac": {
+   "cache_creation_input_tokens": 1280,
+   "cache_read_input_tokens": 256
+  }
+ },
+ "temperature": 0
+}

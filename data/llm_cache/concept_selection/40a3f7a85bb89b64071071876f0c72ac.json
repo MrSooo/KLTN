@@ -1,0 +1,36 @@
+{
+ "task": "concept_selection",
+ "prompt_version": "chon-khai-niem-2",
+ "role": "api",
+ "requested_model": "deepseek-v4.1-flash",
+ "created": "2026-12-02T18:14:54+00:00",
+ "system": "Bạn gắn các cụm chữ của một đơn vị luật tiếng Việt vào khái niệm đã có.\n\nĐầu vào gồm chữ của đơn vị rồi một danh sách CỤM, mỗi cụm có các ỨNG VIÊN đánh số từ 1.\nVới mỗi cụm, chọn số thứ tự của ứng viên mang ĐÚNG NGHĨA với cụm trong đơn vị này, hoặc 0 nếu không ứng viên nào đúng nghĩa.\nĐÚNG NGHĨA là cụm và ứng viên cùng chỉ MỘT thứ, thay chỗ cho nhau mà câu luật không đổi nghĩa. Ứng viên rộng hơn, hẹp hơn, chỉ là một phần, hoặc chỉ có liên quan thì chọn 0.\nVí dụ chọn 0: cụm \"có mặt tại nơi làm việc\", ứng viên \"làm việc\" (hẹp hơn). Cụm \"năng suất lao động\", ứng viên \"nâng cao năng suất lao động\" (một bên là đại lượng, một bên là hành động).\nVí dụ chọn: cụm \"người lao động\", ứng viên \"người lao động là\" (cùng một thứ).\nChỉ dựa vào chữ được đưa. Cùng chữ nhưng khác nghĩa thì chọn 0. Đừng chọn ứng viên chỉ vì chung vài chữ.\n\nĐầu ra: chỉ một đối tượng JSON, không chữ nào khác: {\"chon\":[<số cho cụm 1>, <số cho cụm 2>, ...]}\nSố phần tử đúng bằng số cụm.\n",
+ "user": "[don_vi] Người sử dụng lao động phải ban hành quyết định xử lý kỷ luật lao động trong thời hạn quy định tại khoản 1 và khoản 2 Điều này.\n[cum 1, hanh_vi] phải ban hành quyết định xử lý kỷ luật lao động\n  1. tiến hành thủ tục giải quyết tranh chấp lao động theo quy định của bộ luật này\n  2. khi hợp đồng lao động chấm dứt theo quy định của bộ luật này\n  3. do người sử dụng lao động quyết định\n  4. xử lý kỷ luật lao động đối với người lao động vi phạm kỷ luật lao động\n  5. chấp hành kỷ luật lao động nội quy lao động tuân theo sự quản lý điều hành giám sát của người sử dụng lao động\n  6. xây dựng và thực hiện phương án sử dụng lao động theo quy định\n  7. thực hiện phương án sử dụng lao động đã được thông qua\n  8. giám sát việc thi hành quy định của pháp luật về lao động\n  9. lao động của người lao động thuê lại để xem xét xử lý kỷ luật lao động\n[cum 2, dieu_kien] trong thời hạn quy định tại khoản 1 và khoản 2 Điều này\n  1. ngoài quy định tại khoản 1 và khoản 2 điều này\n  2. theo quy định tại khoản 1 điều này\n  3. những trường hợp quy định tại khoản 2 điều này\n  4. khi hợp đồng lao động quy định tại điểm b khoản 1 điều này hết hạn\n  5. ngoài thời gian nghỉ quy định tại khoản 1 điều này\n  6. chưa hết thời hạn quy định tại khoản 2 điều 70 của bộ luật này nhưng\n  7. đã hết thời hạn quy định tại khoản 2 điều 70 của bộ luật này mà các bên không đạt được thỏa thuận\n  8. thì ngoài việc trả lương theo quy định tại khoản 1 và khoản 2 điều\n",
+ "model": "deepseek-v4.1-flash",
+ "request_id": "req_4e0c1d80a5578c153d1fef65",
+ "output": {
+  "chon": [
+   4,
+   0
+  ]
+ },
+ "usage": {
+  "input_tokens": 826,
+  "output_tokens": 9,
+  "cost_vnd": 154.6
+ },
+ "boc_rao": false,
+ "khoi_phan_hoi": {
+  "khoi": [
+   {
+    "type": "text",
+    "ky_tu": 14
+   }
+  ],
+  "usage_khac": {
+   "cache_creation_input_tokens": 768,
+   "cache_read_input_tokens": 256
+  }
+ },
+ "temperature": 0
+}

@@ -1,0 +1,37 @@
+{
+ "task": "concept_selection",
+ "prompt_version": "chon-khai-niem-2",
+ "role": "api",
+ "requested_model": "deepseek-v4.1-flash",
+ "created": "2026-12-02T18:18:11+00:00",
+ "system": "Bạn gắn các cụm chữ của một đơn vị luật tiếng Việt vào khái niệm đã có.\n\nĐầu vào gồm chữ của đơn vị rồi một danh sách CỤM, mỗi cụm có các ỨNG VIÊN đánh số từ 1.\nVới mỗi cụm, chọn số thứ tự của ứng viên mang ĐÚNG NGHĨA với cụm trong đơn vị này, hoặc 0 nếu không ứng viên nào đúng nghĩa.\nĐÚNG NGHĨA là cụm và ứng viên cùng chỉ MỘT thứ, thay chỗ cho nhau mà câu luật không đổi nghĩa. Ứng viên rộng hơn, hẹp hơn, chỉ là một phần, hoặc chỉ có liên quan thì chọn 0.\nVí dụ chọn 0: cụm \"có mặt tại nơi làm việc\", ứng viên \"làm việc\" (hẹp hơn). Cụm \"năng suất lao động\", ứng viên \"nâng cao năng suất lao động\" (một bên là đại lượng, một bên là hành động).\nVí dụ chọn: cụm \"người lao động\", ứng viên \"người lao động là\" (cùng một thứ).\nChỉ dựa vào chữ được đưa. Cùng chữ nhưng khác nghĩa thì chọn 0. Đừng chọn ứng viên chỉ vì chung vài chữ.\n\nĐầu ra: chỉ một đối tượng JSON, không chữ nào khác: {\"chon\":[<số cho cụm 1>, <số cho cụm 2>, ...]}\nSố phần tử đúng bằng số cụm.\n",
+ "user": "[don_vi] Khi người sử dụng lao động có hành vi phân biệt đối xử đối với người lao động, thành viên ban lãnh đạo của tổ chức đại diện người lao động vì lý do thành lập, gia nhập, hoạt động trong tổ chức đại diện người lao động; can thiệp, thao túng tổ chức đại diện người lao động; vi phạm nghĩa vụ về thương lượng thiện chí.\n[cum 1, cum_khac] Khi người sử dụng lao động có hành vi phân biệt đối xử đối với người lao động, thành viên ban lãnh đạo của tổ chức đại diện người lao động vì lý do thành lập, gia nhập, hoạt động trong tổ chức đại diện người lao động\n  1. phân biệt đối xử đối với người lao động thành viên ban lãnh đạo của tổ chức đại diện người lao động tại cơ sở vì lý do thành lập gia nhập hoặc hoạt động tổ chức đại diện người lao động bao gồm\n  2. đơn phương chấm dứt hợp đồng lao động chuyển làm công việc khác kỷ luật sa thải đối với người lao động là thành viên ban lãnh đạo của tổ chức đại diện người lao động tại cơ sở\n  3. thỏa thuận bằng văn bản với ban lãnh đạo của tổ chức đại diện người lao động tại cơ sở khi đơn phương chấm dứt hợp đồng lao động chuyển làm công việc khác kỷ luật sa thải đối với người lao động là thành viên ban lãnh đạo của tổ chức đại diện người lao động tại cơ sở\n  4. mối quan hệ giữa người sử dụng lao động và tổ chức đại diện người lao động\n  5. khi một người lao động đồng thời có nhiều hành vi vi phạm kỷ luật lao động\n  6. cản trở gây khó khăn khi người lao động tiến hành các hoạt động hợp pháp nhằm thành lập gia nhập và tham gia các hoạt động của tổ chức đại diện người lao động tại cơ sở\n  7. vi phạm về tôn chỉ mục đích của tổ chức quy định tại điểm b khoản 1 điều 174 của bộ luật này hoặc tổ chức của người lao động tại doanh nghiệp chấm dứt sự tồn tại trong trường hợp chia tách hợp nhất sáp nhập giải thể hoặc doanh nghiệp giải thể phá sản\n  8. trong một tổ chức của người lao động tại doanh nghiệp không đồng thời có thành viên là người lao động thông thường và thành viên là người lao động trực tiếp tham gia vào quá trình ra quyết định liên quan đến điều kiện lao động tuyển dụng lao động kỷ luật lao động chấm dứt hợp đồng lao động hoặc chuyển người lao động làm công việc khác\n  9. thành viên ban lãnh đạo của tổ chức đại diện người lao động tại cơ sở\n  10. tổ chức đại diện người lao động\n  11. thành lập gia nhập hoạt động trong tổ chức đại diện người sử dụng lao động tổ chức nghề nghiệp và tổ chức khác theo quy định của pháp luật\n  12. tổ chức đại diện người sử dụng lao động\n  13. cho toàn bộ thành viên ban lãnh đạo của tổ chức đại diện người lao động\n  14. thành lập gia nhập hoạt động trong tổ chức đại diện người lao động tổ chức nghề nghiệp và tổ chức khác theo quy định của pháp luật\n  15. người lao động ban lãnh đạo của tổ chức đại diện người lao động tại cơ sở\n[cum 2, cum_khac] can thiệp, thao túng tổ chức đại diện người lao động\n  1. tổ chức đại diện người lao động\n  2. tổ chức đại diện người sử dụng lao động\n  3. tổ chức đại diện người lao động có quyền yêu cầu thương lượng tập thể đồng ý\n  4. yêu cầu tổ chức đại diện người lao động thương lượng với mục đích ký kết thỏa ước lao động tập thể\n  5. đại diện bên người lao động\n  6. điều kiện phương tiện hoạt động của tổ chức đại diện người lao động\n  7. yêu cầu của người lao động tổ chức đại diện người lao động đối với người sử dụng lao động\n  8. tổ chức đại diện người lao động tại cơ sở\n  9. can thiệp thao túng quá trình thành lập bầu cử xây dựng kế hoạch công tác và tổ chức thực hiện các hoạt động của tổ chức đại diện người lao động tại cơ sở bao gồm cả việc hỗ trợ tài chính hoặc các biện pháp kinh tế khác nhằm làm vô hiệu hóa hoặc suy yếu việc thực hiện chức năng đại diện của tổ chức đại diện người lao động tại cơ sở hoặc phân biệt đối xử giữa các tổ chức đại diện người lao động tại cơ sở\n[cum 3, cum_khac] vi phạm nghĩa vụ về thương lượng thiện chí\n  1. chứng cứ về hành vi vi phạm kỷ luật\n  2. do lỗi của người sử dụng lao động\n  3. một bên cho rằng bên kia thực hiện không đầy đủ hoặc vi phạm thỏa ước lao động tập thể\n  4. do phía người sử dụng lao động chi\n  5. đối với một hành vi vi phạm kỷ luật lao động\n  6. có hành vi gây thiệt hại nghiêm trọng hoặc đe dọa gây thiệt hại đặc biệt nghiêm trọng về tài sản lợi ích của người sử dụng lao động\n  7. nội dung của phần đó vi phạm pháp luật\n  8. khi một người lao động đồng thời có nhiều hành vi vi phạm kỷ luật lao động\n",
+ "model": "deepseek-v4.1-flash",
+ "request_id": "req_8fe644baca7a45e6a509a0e3",
+ "output": {
+  "chon": [
+   1,
+   9,
+   0
+  ]
+ },
+ "usage": {
+  "input_tokens": 1820,
+  "output_tokens": 11,
+  "cost_vnd": 155.49
+ },
+ "boc_rao": false,
+ "khoi_phan_hoi": {
+  "khoi": [
+   {
+    "type": "text",
+    "ky_tu": 16
+   }
+  ],
+  "usage_khac": {
+   "cache_creation_input_tokens": 1920,
+   "cache_read_input_tokens": 256
+  }
+ },
+ "temperature": 0
+}

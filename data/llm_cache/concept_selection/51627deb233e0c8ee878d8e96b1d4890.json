@@ -1,0 +1,40 @@
+{
+ "task": "concept_selection",
+ "prompt_version": "chon-khai-niem-2",
+ "role": "api",
+ "requested_model": "deepseek-v4.1-flash",
+ "created": "2026-12-02T18:12:54+00:00",
+ "system": "Bạn gắn các cụm chữ của một đơn vị luật tiếng Việt vào khái niệm đã có.\n\nĐầu vào gồm chữ của đơn vị rồi một danh sách CỤM, mỗi cụm có các ỨNG VIÊN đánh số từ 1.\nVới mỗi cụm, chọn số thứ tự của ứng viên mang ĐÚNG NGHĨA với cụm trong đơn vị này, hoặc 0 nếu không ứng viên nào đúng nghĩa.\nĐÚNG NGHĨA là cụm và ứng viên cùng chỉ MỘT thứ, thay chỗ cho nhau mà câu luật không đổi nghĩa. Ứng viên rộng hơn, hẹp hơn, chỉ là một phần, hoặc chỉ có liên quan thì chọn 0.\nVí dụ chọn 0: cụm \"có mặt tại nơi làm việc\", ứng viên \"làm việc\" (hẹp hơn). Cụm \"năng suất lao động\", ứng viên \"nâng cao năng suất lao động\" (một bên là đại lượng, một bên là hành động).\nVí dụ chọn: cụm \"người lao động\", ứng viên \"người lao động là\" (cùng một thứ).\nChỉ dựa vào chữ được đưa. Cùng chữ nhưng khác nghĩa thì chọn 0. Đừng chọn ứng viên chỉ vì chung vài chữ.\n\nĐầu ra: chỉ một đối tượng JSON, không chữ nào khác: {\"chon\":[<số cho cụm 1>, <số cho cụm 2>, ...]}\nSố phần tử đúng bằng số cụm.\n",
+ "user": "[don_vi] Trường hợp chia, tách, hợp nhất, sáp nhập; bán, cho thuê, chuyển đổi loại hình doanh nghiệp; chuyển nhượng quyền sở hữu, quyền sử dụng tài sản của doanh nghiệp thì người sử dụng lao động kế tiếp và tổ chức đại diện người lao động có quyền thương lượng theo quy định tại Điều 68 của Bộ luật này căn cứ vào phương án sử dụng lao động để xem xét lựa chọn việc tiếp tục thực hiện, sửa đổi, bổ sung thỏa ước lao động tập thể doanh nghiệp cũ hoặc thương lượng để ký kết thỏa ước lao động tập thể mới.\n[cum 1, chu_the] người sử dụng lao động kế tiếp và tổ chức đại diện người lao động\n  1. người sử dụng lao động kế tiếp\n  2. tổ chức đại diện người sử dụng lao động\n  3. người sử dụng lao động và người lao động\n  4. tổ chức đại diện người lao động\n  5. yêu cầu của người lao động tổ chức đại diện người lao động đối với người sử dụng lao động\n  6. mối quan hệ giữa người sử dụng lao động và tổ chức đại diện người lao động\n  7. người sử dụng lao động\n  8. đại diện bên người lao động\n[cum 2, hanh_vi] có quyền thương lượng\n  1. quyền yêu cầu thương lượng\n  2. quyền đơn phương chấm dứt hợp đồng lao động\n  3. có thể ủy quyền cho một người lao động trong nhóm để giao kết hợp đồng lao động\n  4. tổ chức đại diện người lao động có quyền yêu cầu thương lượng tập thể đồng ý\n  5. ủy quyền lại cho người khác giao kết hợp đồng lao động\n  6. hưởng lương và quyền lợi ích\n  7. quyền và lợi ích hợp pháp của nhau\n  8. người được ủy quyền\n[cum 3, dieu_kien] Trường hợp chia, tách, hợp nhất, sáp nhập; bán, cho thuê, chuyển đổi loại hình doanh nghiệp; chuyển nhượng quyền sở hữu, quyền sử dụng tài sản của doanh nghiệp thì\n  1. chia tách hợp nhất sáp nhập bán cho thuê chuyển đổi loại hình doanh nghiệp chuyển nhượng quyền sở hữu quyền sử dụng tài sản của doanh nghiệp hợp tác xã\n  2. trong trường hợp chia tách hợp nhất sáp nhập bán cho thuê chuyển đổi loại hình doanh nghiệp chuyển nhượng quyền sở hữu quyền sử dụng tài sản của doanh nghiệp hợp tác xã mà ảnh hưởng đến việc làm của nhiều người lao động\n  3. với doanh nghiệp cho thuê lại lao động để giao kết hợp đồng lao động với bên thuê lại lao động\n  4. trong trường hợp hợp đồng lao động của người lao động thuê lại với doanh nghiệp cho thuê lại lao động chưa chấm dứt\n  5. thực hiện công việc theo hợp đồng lao động đã ký với doanh nghiệp hoạt động cho thuê lại lao động\n  6. doanh nghiệp cho thuê lại lao động\n  7. doanh nghiệp hoạt động cho thuê lại lao động để tuyển dụng lao động\n  8. trong trường hợp doanh nghiệp hợp tác xã bị chấm dứt hoạt động bị giải thể phá sản\n[cum 4, cum_khac] Trường hợp chia, tách, hợp nhất, sáp nhập; bán, cho thuê, chuyển đổi loại hình doanh nghiệp; chuyển nhượng quyền sở hữu, quyền sử dụng tài sản của doanh nghiệp thì\n  1. chia tách hợp nhất sáp nhập bán cho thuê chuyển đổi loại hình doanh nghiệp chuyển nhượng quyền sở hữu quyền sử dụng tài sản của doanh nghiệp hợp tác xã\n  2. trong trường hợp chia tách hợp nhất sáp nhập bán cho thuê chuyển đổi loại hình doanh nghiệp chuyển nhượng quyền sở hữu quyền sử dụng tài sản của doanh nghiệp hợp tác xã mà ảnh hưởng đến việc làm của nhiều người lao động\n  3. với doanh nghiệp cho thuê lại lao động để giao kết hợp đồng lao động với bên thuê lại lao động\n  4. trong trường hợp hợp đồng lao động của người lao động thuê lại với doanh nghiệp cho thuê lại lao động chưa chấm dứt\n  5. thực hiện công việc theo hợp đồng lao động đã ký với doanh nghiệp hoạt động cho thuê lại lao động\n  6. doanh nghiệp cho thuê lại lao động\n  7. doanh nghiệp hoạt động cho thuê lại lao động để tuyển dụng lao động\n  8. trong trường hợp doanh nghiệp hợp tác xã bị chấm dứt hoạt động bị giải thể phá sản\n[cum 5, cum_khac] người sử dụng lao động kế tiếp và tổ chức đại diện người lao động\n  1. người sử dụng lao động kế tiếp\n  2. tổ chức đại diện người sử dụng lao động\n  3. người sử dụng lao động và người lao động\n  4. tổ chức đại diện người lao động\n  5. yêu cầu của người lao động tổ chức đại diện người lao động đối với người sử dụng lao động\n  6. mối quan hệ giữa người sử dụng lao động và tổ chức đại diện người lao động\n  7. người sử dụng lao động\n  8. đại diện bên người lao động\n[cum 6, cum_khac] có quyền thương lượng\n  1. quyền yêu cầu thương lượng\n  2. quyền đơn phương chấm dứt hợp đồng lao động\n  3. có thể ủy quyền cho một người lao động trong nhóm để giao kết hợp đồng lao động\n  4. tổ chức đại diện người lao động có quyền yêu cầu thương lượng tập thể đồng ý\n  5. ủy quyền lại cho người khác giao kết hợp đồng lao động\n  6. hưởng lương và quyền lợi ích\n  7. quyền và lợi ích hợp pháp của nhau\n  8. người được ủy quyền\n[cum 7, cum_khac] theo quy định tại Điều 68 của Bộ luật này căn cứ vào phương án sử dụng lao động để xem xét lựa chọn việc tiếp tục thực hiện, sửa đổi, bổ sung thỏa ước lao động tập thể doanh nghiệp cũ hoặc thương lượng để ký kết thỏa ước lao động tập thể mới\n  1. giải quyết theo thỏa ước lao động tập thể đang áp dụng\n  2. có yêu cầu của các bên thương lượng tập thể có nhiều doanh nghiệp theo quy định tại điều 73 của bộ luật này\n  3. xây dựng phương án sử dụng lao động theo quy định tại điều 44 của bộ luật này\n  4. đối với công việc của người quản lý doanh nghiệp theo quy định của luật doanh nghiệp luật quản lý sử dụng vốn nhà nước đầu tư vào sản xuất kinh doanh tại doanh nghiệp\n  5. trường hợp bên người lao động có nhiều tổ chức đại diện tham gia thương lượng tập thể theo quy định tại khoản 2 điều 68 của bộ luật này thì tổ chức đại diện có quyền yêu cầu thương lượng quyết định số lượng đại diện của mỗi tổ chức tham gia thương lượng\n  6. tiến hành thủ tục giải quyết tranh chấp lao động theo quy định của bộ luật này\n  7. khi hợp đồng lao động chấm dứt theo quy định của bộ luật này\n  8. để thay thế người lao động đang trong thời gian thực hiện quyền đình công giải quyết tranh chấp lao động\n",
+ "model": "deepseek-v4.1-flash",
+ "request_id": "req_eb8bd7e1405b2fe4eccdee71",
+ "output": {
+  "chon": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ]
+ },
+ "usage": {
+  "input_tokens": 2273,
+  "output_tokens": 19,
+  "cost_vnd": 156.02
+ },
+ "boc_rao": false,
+ "khoi_phan_hoi": {
+  "khoi": [
+   {
+    "type": "text",
+    "ky_tu": 24
+   }
+  ],
+  "usage_khac": {
+   "cache_creation_input_tokens": 2688
+  }
+ },
+ "temperature": 0
+}

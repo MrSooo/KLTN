@@ -1,0 +1,40 @@
+{
+ "task": "concept_selection",
+ "prompt_version": "chon-khai-niem-2",
+ "role": "api",
+ "requested_model": "deepseek-v4.1-flash",
+ "created": "2026-12-02T18:13:38+00:00",
+ "system": "Bạn gắn các cụm chữ của một đơn vị luật tiếng Việt vào khái niệm đã có.\n\nĐầu vào gồm chữ của đơn vị rồi một danh sách CỤM, mỗi cụm có các ỨNG VIÊN đánh số từ 1.\nVới mỗi cụm, chọn số thứ tự của ứng viên mang ĐÚNG NGHĨA với cụm trong đơn vị này, hoặc 0 nếu không ứng viên nào đúng nghĩa.\nĐÚNG NGHĨA là cụm và ứng viên cùng chỉ MỘT thứ, thay chỗ cho nhau mà câu luật không đổi nghĩa. Ứng viên rộng hơn, hẹp hơn, chỉ là một phần, hoặc chỉ có liên quan thì chọn 0.\nVí dụ chọn 0: cụm \"có mặt tại nơi làm việc\", ứng viên \"làm việc\" (hẹp hơn). Cụm \"năng suất lao động\", ứng viên \"nâng cao năng suất lao động\" (một bên là đại lượng, một bên là hành động).\nVí dụ chọn: cụm \"người lao động\", ứng viên \"người lao động là\" (cùng một thứ).\nChỉ dựa vào chữ được đưa. Cùng chữ nhưng khác nghĩa thì chọn 0. Đừng chọn ứng viên chỉ vì chung vài chữ.\n\nĐầu ra: chỉ một đối tượng JSON, không chữ nào khác: {\"chon\":[<số cho cụm 1>, <số cho cụm 2>, ...]}\nSố phần tử đúng bằng số cụm.\n",
+ "user": "[don_vi] Trường hợp người cai thầu hoặc người có vai trò trung gian tương tự không trả lương hoặc trả lương không đầy đủ và không bảo đảm các quyền lợi khác cho người lao động thì người sử dụng lao động là chủ chính phải chịu trách nhiệm trả lương và bảo đảm các quyền lợi cho người lao động. Trong trường hợp này, người sử dụng lao động là chủ chính có quyền yêu cầu người cai thầu hoặc người có vai trò trung gian tương tự đền bù hoặc yêu cầu cơ quan nhà nước có thẩm quyền giải quyết tranh chấp theo quy định của pháp luật.\n[cum 1, chu_the] người sử dụng lao động là chủ chính\n  1. người sử dụng lao động\n  2. người sử dụng lao động là cá nhân\n  3. người sử dụng lao động cho người lao động thôi việc\n  4. người sử dụng lao động và người lao động\n  5. do phía người sử dụng lao động chi\n  6. người sử dụng lao động đồng ý\n  7. người sử dụng lao động kế tiếp\n  8. người sử dụng lao động trả lương\n[cum 2, hanh_vi] phải chịu trách nhiệm trả lương và bảo đảm các quyền lợi cho người lao động\n  1. bảo đảm quyền và lợi ích hợp pháp chính đáng của người lao động\n  2. có trách nhiệm trả trợ cấp thôi việc cho người lao động\n  3. bảo vệ quyền và lợi ích hợp pháp chính đáng của người lao động\n  4. bảo đảm việc làm đối với người lao động\n  5. trang bị bảo hộ lao động cho người lao động\n  6. đại diện bên người lao động\n  7. bảo đảm quyền và lợi ích hợp pháp của người sử dụng lao động\n  8. nội quy lao động\n[cum 3, dieu_kien] Trường hợp người cai thầu hoặc người có vai trò trung gian tương tự không trả lương hoặc trả lương không đầy đủ và không bảo đảm các quyền lợi khác cho người lao động thì\n  1. không thấp hơn tiền lương của người lao động của bên thuê lại lao động có cùng trình độ làm cùng công việc hoặc công việc có giá trị như nhau\n  2. trường hợp người lao động không muốn tiếp tục làm việc\n  3. người lao động người học nghề người tập nghề và người làm việc không có quan hệ lao động\n  4. trong trường hợp người sử dụng lao động không thể giải quyết được việc làm mà phải cho người lao động thôi việc\n  5. bảo đảm trả lương cho người lao động thuê lại không thấp hơn tiền lương của người lao động của bên thuê lại lao động có\n  6. không được trả đủ lương hoặc trả lương không đúng thời hạn\n  7. trả trợ cấp mất việc làm cho người lao động\n  8. đối với người lao động\n[cum 4, chu_the] người sử dụng lao động là chủ chính có\n  1. người sử dụng lao động\n  2. người sử dụng lao động là cá nhân\n  3. người sử dụng lao động cho người lao động thôi việc\n  4. người sử dụng lao động và người lao động\n  5. do phía người sử dụng lao động chi\n  6. người sử dụng lao động đồng ý\n  7. người sử dụng lao động kế tiếp\n  8. người sử dụng lao động đã giữ của người lao động\n[cum 5, hanh_vi] quyền yêu cầu người cai thầu hoặc người có vai trò trung gian tương tự đền bù hoặc\n  1. quyền yêu cầu thương lượng\n  2. quyền yêu cầu giải quyết tranh chấp lao động tập thể\n  3. có quyền yêu cầu thi hành đúng thỏa ước lao động tập thể\n  4. mà người sử dụng lao động yêu cầu\n  5. mà người lao động yêu cầu\n  6. có yêu cầu của một hoặc các bên\n  7. yêu cầu của người sử dụng lao động đối với người lao động\n  8. có quyền thương lượng\n[cum 6, hanh_vi] yêu cầu cơ quan nhà nước có thẩm quyền giải quyết tranh chấp theo\n  1. xuất trình khi cơ quan nhà nước có thẩm quyền yêu cầu\n  2. sự hỗ trợ của cơ quan nhà nước có thẩm quyền\n  3. quyền yêu cầu giải quyết tranh chấp lao động tập thể\n  4. tiến hành thủ tục giải quyết tranh chấp lao động theo quy định của bộ luật này\n  5. có quyền yêu cầu thi hành đúng thỏa ước lao động tập thể\n  6. người sử dụng lao động hoặc tổ chức đại diện của người lao động tại đó đề nghị cơ quan nhà nước có thẩm quyền quyết định\n  7. yêu cầu và tham gia đối thoại thực hiện quy chế dân chủ thương lượng tập thể với người sử dụng lao động và được tham vấn tại nơi làm việc để bảo vệ quyền và lợi ích hợp pháp chính đáng của mình\n  8. cùng với cơ quan nhà nước có thẩm quyền hỗ trợ xây dựng quan hệ lao động tiến bộ hài hòa và ổn định\n",
+ "model": "deepseek-v4.1-flash",
+ "request_id": "req_099a08e8fa55c0b5b637d7e7",
+ "output": {
+  "chon": [
+   1,
+   0,
+   6,
+   1,
+   0,
+   0
+  ]
+ },
+ "usage": {
+  "input_tokens": 1666,
+  "output_tokens": 17,
+  "cost_vnd": 155.44
+ },
+ "boc_rao": false,
+ "khoi_phan_hoi": {
+  "khoi": [
+   {
+    "type": "text",
+    "ky_tu": 22
+   }
+  ],
+  "usage_khac": {
+   "cache_creation_input_tokens": 1792,
+   "cache_read_input_tokens": 256
+  }
+ },
+ "temperature": 0
+}

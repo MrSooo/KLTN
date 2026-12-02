@@ -1,0 +1,38 @@
+{
+ "task": "concept_selection",
+ "prompt_version": "chon-khai-niem-2",
+ "role": "api",
+ "requested_model": "deepseek-v4.1-flash",
+ "created": "2026-12-02T18:20:13+00:00",
+ "system": "Bạn gắn các cụm chữ của một đơn vị luật tiếng Việt vào khái niệm đã có.\n\nĐầu vào gồm chữ của đơn vị rồi một danh sách CỤM, mỗi cụm có các ỨNG VIÊN đánh số từ 1.\nVới mỗi cụm, chọn số thứ tự của ứng viên mang ĐÚNG NGHĨA với cụm trong đơn vị này, hoặc 0 nếu không ứng viên nào đúng nghĩa.\nĐÚNG NGHĨA là cụm và ứng viên cùng chỉ MỘT thứ, thay chỗ cho nhau mà câu luật không đổi nghĩa. Ứng viên rộng hơn, hẹp hơn, chỉ là một phần, hoặc chỉ có liên quan thì chọn 0.\nVí dụ chọn 0: cụm \"có mặt tại nơi làm việc\", ứng viên \"làm việc\" (hẹp hơn). Cụm \"năng suất lao động\", ứng viên \"nâng cao năng suất lao động\" (một bên là đại lượng, một bên là hành động).\nVí dụ chọn: cụm \"người lao động\", ứng viên \"người lao động là\" (cùng một thứ).\nChỉ dựa vào chữ được đưa. Cùng chữ nhưng khác nghĩa thì chọn 0. Đừng chọn ứng viên chỉ vì chung vài chữ.\n\nĐầu ra: chỉ một đối tượng JSON, không chữ nào khác: {\"chon\":[<số cho cụm 1>, <số cho cụm 2>, ...]}\nSố phần tử đúng bằng số cụm.\n",
+ "user": "[don_vi] Tổ chức và tiến hành nghiên cứu khoa học về lao động; thống kê, thông tin về lao động và thị trường lao động, về mức sống, tiền lương và thu nhập của người lao động; quản lý lao động về số lượng, chất lượng và biến động lao động.\n[cum 1, cum_khac] Tổ chức và tiến hành nghiên cứu khoa học về lao động\n  1. tổ chức đại diện người lao động\n  2. hội đồng trọng tài lao động\n  3. bộ lao động thương binh và xã hội\n  4. hợp đồng lao động\n  5. nội quy lao động\n  6. cùng với người sử dụng lao động giải quyết các vấn đề liên quan đến quyền nghĩa vụ và lợi ích của người lao động và người sử dụng lao động\n  7. tổ chức đại diện người sử dụng lao động\n  8. đối thoại trao đổi với tổ chức đại diện người lao động về các vấn đề trong quan hệ lao động cải thiện đời sống vật chất và tinh thần của người lao động\n  9. nghiên cứu ứng dụng khoa học công nghệ tiên tiến\n[cum 2, cum_khac] thống kê, thông tin về lao động và thị trường lao động\n  1. xây dựng và cung cấp các thông tin dữ liệu về kinh tế xã hội thị trường lao động quan hệ lao động nhằm hỗ trợ thúc đẩy thương lượng tập thể\n  2. thang lương bảng lương và mức lao động\n  3. cung cấp thông tin trung thực cho người sử dụng lao động\n  4. thông báo kết quả thử việc cho người lao động\n  5. thông báo bảng kê trả lương cho người lao động\n  6. thông báo đến người lao động\n  7. mức lao động\n  8. đã được người sử dụng lao động cung cấp đầy đủ thông tin về công việc đó\n[cum 3, cum_khac] về mức sống, tiền lương và thu nhập của người lao động\n  1. mức sống tối thiểu của người lao động và gia đình họ\n  2. thang lương bảng lương và mức lao động\n  3. số ngày nghỉ hằng năm của người lao động\n  4. mức lao động\n  5. so với người lao động của mình\n  6. hoàn cảnh thực tế gia đình nhân thân và tài sản của người lao động\n  7. đối với người lao động\n  8. đạt tỷ lệ thành viên tối thiểu trên tổng số người lao động trong doanh nghiệp\n[cum 4, cum_khac] quản lý lao động về số lượng, chất lượng và biến động lao động\n  1. cơ quan quản lý nhà nước về lao động\n  2. việc thương lượng ký kết sửa đổi bổ sung gửi và công bố thỏa ước lao động tập thể\n  3. quản lý lao động đúng pháp luật\n  4. tham gia quản lý theo nội quy của người sử dụng lao động\n  5. trường hợp phụ lục hợp đồng lao động sửa đổi bổ sung một số điều khoản của hợp đồng lao động thì phải ghi rõ nội dung điều khoản sửa đổi bổ sung và thời điểm có hiệu lực\n  6. mức lao động\n  7. có sự khác nhau trong việc hiểu và thực hiện quy định của thỏa ước lao động tập thể nội quy lao động quy chế và thỏa thuận hợp pháp khác\n  8. báo hướng dẫn người sử dụng lao động sửa đổi bổ sung và đăng ký lại\n",
+ "model": "deepseek-v4.1-flash",
+ "request_id": "req_deaabfa2b31cef91b8252449",
+ "output": {
+  "chon": [
+   0,
+   0,
+   0,
+   0
+  ]
+ },
+ "usage": {
+  "input_tokens": 1214,
+  "output_tokens": 13,
+  "cost_vnd": 154.98
+ },
+ "boc_rao": false,
+ "khoi_phan_hoi": {
+  "khoi": [
+   {
+    "type": "text",
+    "ky_tu": 18
+   }
+  ],
+  "usage_khac": {
+   "cache_creation_input_tokens": 1152,
+   "cache_read_input_tokens": 256
+  }
+ },
+ "temperature": 0
+}

@@ -1,0 +1,36 @@
+{
+ "task": "concept_selection",
+ "prompt_version": "chon-khai-niem-2",
+ "role": "api",
+ "requested_model": "deepseek-v4.1-flash",
+ "created": "2026-12-02T18:14:46+00:00",
+ "system": "Bạn gắn các cụm chữ của một đơn vị luật tiếng Việt vào khái niệm đã có.\n\nĐầu vào gồm chữ của đơn vị rồi một danh sách CỤM, mỗi cụm có các ỨNG VIÊN đánh số từ 1.\nVới mỗi cụm, chọn số thứ tự của ứng viên mang ĐÚNG NGHĨA với cụm trong đơn vị này, hoặc 0 nếu không ứng viên nào đúng nghĩa.\nĐÚNG NGHĨA là cụm và ứng viên cùng chỉ MỘT thứ, thay chỗ cho nhau mà câu luật không đổi nghĩa. Ứng viên rộng hơn, hẹp hơn, chỉ là một phần, hoặc chỉ có liên quan thì chọn 0.\nVí dụ chọn 0: cụm \"có mặt tại nơi làm việc\", ứng viên \"làm việc\" (hẹp hơn). Cụm \"năng suất lao động\", ứng viên \"nâng cao năng suất lao động\" (một bên là đại lượng, một bên là hành động).\nVí dụ chọn: cụm \"người lao động\", ứng viên \"người lao động là\" (cùng một thứ).\nChỉ dựa vào chữ được đưa. Cùng chữ nhưng khác nghĩa thì chọn 0. Đừng chọn ứng viên chỉ vì chung vài chữ.\n\nĐầu ra: chỉ một đối tượng JSON, không chữ nào khác: {\"chon\":[<số cho cụm 1>, <số cho cụm 2>, ...]}\nSố phần tử đúng bằng số cụm.\n",
+ "user": "[don_vi] Việc xử lý kỷ luật lao động phải được ghi thành biên bản.\n[cum 1, chu_the] Việc xử lý kỷ luật lao động\n  1. xử lý kỷ luật lao động đối với người lao động vi phạm kỷ luật lao động\n  2. khen thưởng và xử lý vi phạm kỷ luật lao động\n  3. lao động của người lao động thuê lại để xem xét xử lý kỷ luật lao động\n  4. người lao động bị xử lý kỷ luật sa thải\n  5. khi hợp đồng lao động chấm dứt theo quy định của bộ luật này\n  6. do lỗi của người sử dụng lao động\n  7. quản lý lao động đúng pháp luật\n  8. chấp hành kỷ luật lao động nội quy lao động tuân theo sự quản lý điều hành giám sát của người sử dụng lao động\n[cum 2, hanh_vi] phải được ghi thành biên bản\n  1. lập biên bản\n  2. sửa đổi bổ sung\n  3. biên bản thương lượng tập thể\n  4. bản mỗi bên giữ 01 bản\n",
+ "model": "deepseek-v4.1-flash",
+ "request_id": "req_514aa320f703571222df98d0",
+ "output": {
+  "chon": [
+   1,
+   1
+  ]
+ },
+ "usage": {
+  "input_tokens": 600,
+  "output_tokens": 9,
+  "cost_vnd": 154.6
+ },
+ "boc_rao": false,
+ "khoi_phan_hoi": {
+  "khoi": [
+   {
+    "type": "text",
+    "ky_tu": 14
+   }
+  ],
+  "usage_khac": {
+   "cache_creation_input_tokens": 512,
+   "cache_read_input_tokens": 256
+  }
+ },
+ "temperature": 0
+}

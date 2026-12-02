@@ -1,0 +1,40 @@
+{
+ "task": "concept_selection",
+ "prompt_version": "chon-khai-niem-2",
+ "role": "api",
+ "requested_model": "deepseek-v4.1-flash",
+ "created": "2026-12-02T18:17:43+00:00",
+ "system": "Bạn gắn các cụm chữ của một đơn vị luật tiếng Việt vào khái niệm đã có.\n\nĐầu vào gồm chữ của đơn vị rồi một danh sách CỤM, mỗi cụm có các ỨNG VIÊN đánh số từ 1.\nVới mỗi cụm, chọn số thứ tự của ứng viên mang ĐÚNG NGHĨA với cụm trong đơn vị này, hoặc 0 nếu không ứng viên nào đúng nghĩa.\nĐÚNG NGHĨA là cụm và ứng viên cùng chỉ MỘT thứ, thay chỗ cho nhau mà câu luật không đổi nghĩa. Ứng viên rộng hơn, hẹp hơn, chỉ là một phần, hoặc chỉ có liên quan thì chọn 0.\nVí dụ chọn 0: cụm \"có mặt tại nơi làm việc\", ứng viên \"làm việc\" (hẹp hơn). Cụm \"năng suất lao động\", ứng viên \"nâng cao năng suất lao động\" (một bên là đại lượng, một bên là hành động).\nVí dụ chọn: cụm \"người lao động\", ứng viên \"người lao động là\" (cùng một thứ).\nChỉ dựa vào chữ được đưa. Cùng chữ nhưng khác nghĩa thì chọn 0. Đừng chọn ứng viên chỉ vì chung vài chữ.\n\nĐầu ra: chỉ một đối tượng JSON, không chữ nào khác: {\"chon\":[<số cho cụm 1>, <số cho cụm 2>, ...]}\nSố phần tử đúng bằng số cụm.\n",
+ "user": "[don_vi] Thể thức thông qua quyết định của tổ chức. Những nội dung phải do thành viên quyết định theo đa số bao gồm thông qua, sửa đổi, bổ sung điều lệ của tổ chức; bầu cử, miễn nhiệm người đứng đầu và thành viên ban lãnh đạo của tổ chức; chia, tách, hợp nhất, sáp nhập, đổi tên, giải thể, liên kết tổ chức; gia nhập Công đoàn Việt Nam;\n[cum 1, cum_khac] Thể thức thông qua quyết định của tổ chức\n  1. trường hợp không thỏa thuận được thì từng tổ chức xác định số lượng đại diện tham gia tương ứng theo số lượng thành viên của tổ chức mình trên tổng số thành viên của các tổ chức\n  2. tổ chức có tư cách pháp nhân\n  3. tổ hợp tác tổ chức khác\n  4. hội đồng nhân dân cùng cấp quyết\n  5. chấp hành quyết\n  6. điều kiện phương tiện hoạt động của tổ chức đại diện người lao động\n  7. bao gồm cả việc thỏa thuận tiến hành thương lượng tập thể thông qua hội đồng thương lượng tập thể quy định tại điều 73 của bộ luật này\n  8. thành phần tham gia thương lượng tập thể của mỗi bên do bên đó quyết định\n[cum 2, cum_khac] Những nội dung phải do thành viên quyết định theo đa số bao gồm thông\n  1. thành phần tham gia thương lượng tập thể của mỗi bên do bên đó quyết định\n  2. thành phần hội đồng thương lượng tập thể bao gồm\n  3. nội dung\n  4. thỏa thuận bổ sung nội dung về phương thức giải quyết trong trường hợp thực hiện hợp đồng chịu ảnh hưởng của thiên tai hỏa hoạn thời tiết\n  5. bao gồm cả việc thỏa thuận tiến hành thương lượng tập thể thông qua hội đồng thương lượng tập thể quy định tại điều 73 của bộ luật này\n  6. đáp ứng đầy đủ các yêu cầu sau đây\n  7. quy định chi tiết\n  8. nội dung chủ yếu của hợp đồng thử việc gồm\n[cum 3, cum_khac] qua, sửa đổi, bổ sung điều lệ của tổ chức\n  1. sửa đổi bổ sung\n  2. sửa đổi bổ sung một số điều khoản của hợp đồng lao động\n  3. thay đổi cơ cấu tổ chức tổ chức lại lao động\n  4. tổ hợp tác tổ chức khác\n  5. trong thời gian tiến hành sửa đổi bổ sung thỏa ước lao động tập thể\n  6. trường hợp không thỏa thuận được thì từng tổ chức xác định số lượng đại diện tham gia tương ứng theo số lượng thành viên của tổ chức mình trên tổng số thành viên của các tổ chức\n  7. việc thương lượng ký kết sửa đổi bổ sung gửi và công bố thỏa ước lao động tập thể\n  8. tổ chức làm thêm giờ theo quy định tại khoản 3 điều này\n[cum 4, cum_khac] bầu cử, miễn nhiệm người đứng đầu và thành viên ban lãnh đạo của tổ chức\n  1. người đứng đầu cơ quan\n  2. dân chủ công bằng văn minh và nâng cao trách nhiệm xã hội\n  3. người sử dụng lao động kế tiếp và tổ chức đại diện người lao động\n  4. là trưởng văn phòng đại diện\n[cum 5, cum_khac] chia, tách, hợp nhất, sáp nhập, đổi tên, giải thể, liên kết tổ chức\n  1. tổ hợp tác tổ chức khác\n  2. thay đổi cơ cấu tổ chức tổ chức lại lao động\n  3. chia tách hợp nhất sáp nhập bán cho thuê chuyển đổi loại hình doanh nghiệp chuyển nhượng quyền sở hữu quyền sử dụng tài sản của doanh nghiệp hợp tác xã\n  4. trực tiếp hoặc thông qua tổ chức dịch vụ việc làm\n  5. hội đồng thương lượng tập thể\n  6. tương ứng 01\n  7. tổ chức có tư cách pháp nhân\n  8. chấp hành quyết\n[cum 6, cum_khac] gia nhập Công đoàn Việt Nam\n  1. công dân việt nam\n  2. công đoàn tham\n  3. nghĩa vụ tham gia dân quân tự vệ\n",
+ "model": "deepseek-v4.1-flash",
+ "request_id": "req_6cb1296940f7dc1685aea696",
+ "output": {
+  "chon": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ]
+ },
+ "usage": {
+  "input_tokens": 1392,
+  "output_tokens": 17,
+  "cost_vnd": 155.19
+ },
+ "boc_rao": false,
+ "khoi_phan_hoi": {
+  "khoi": [
+   {
+    "type": "text",
+    "ky_tu": 22
+   }
+  ],
+  "usage_khac": {
+   "cache_creation_input_tokens": 1408,
+   "cache_read_input_tokens": 256
+  }
+ },
+ "temperature": 0
+}

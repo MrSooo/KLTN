@@ -1,0 +1,40 @@
+{
+ "task": "concept_selection",
+ "prompt_version": "chon-khai-niem-2",
+ "role": "api",
+ "requested_model": "deepseek-v4.1-flash",
+ "created": "2026-12-02T18:20:38+00:00",
+ "system": "Bạn gắn các cụm chữ của một đơn vị luật tiếng Việt vào khái niệm đã có.\n\nĐầu vào gồm chữ của đơn vị rồi một danh sách CỤM, mỗi cụm có các ỨNG VIÊN đánh số từ 1.\nVới mỗi cụm, chọn số thứ tự của ứng viên mang ĐÚNG NGHĨA với cụm trong đơn vị này, hoặc 0 nếu không ứng viên nào đúng nghĩa.\nĐÚNG NGHĨA là cụm và ứng viên cùng chỉ MỘT thứ, thay chỗ cho nhau mà câu luật không đổi nghĩa. Ứng viên rộng hơn, hẹp hơn, chỉ là một phần, hoặc chỉ có liên quan thì chọn 0.\nVí dụ chọn 0: cụm \"có mặt tại nơi làm việc\", ứng viên \"làm việc\" (hẹp hơn). Cụm \"năng suất lao động\", ứng viên \"nâng cao năng suất lao động\" (một bên là đại lượng, một bên là hành động).\nVí dụ chọn: cụm \"người lao động\", ứng viên \"người lao động là\" (cùng một thứ).\nChỉ dựa vào chữ được đưa. Cùng chữ nhưng khác nghĩa thì chọn 0. Đừng chọn ứng viên chỉ vì chung vài chữ.\n\nĐầu ra: chỉ một đối tượng JSON, không chữ nào khác: {\"chon\":[<số cho cụm 1>, <số cho cụm 2>, ...]}\nSố phần tử đúng bằng số cụm.\n",
+ "user": "[don_vi] Bộ luật này có hiệu lực thi hành từ ngày 01 tháng 01 năm 2021. Bộ luật Lao động số 10/2012/QH13 hết hiệu lực thi hành kể từ ngày Bộ luật này có hiệu lực.\n[cum 1, doi_tuong] Bộ luật này\n  1. quy định của bộ luật này\n  2. theo quy định của bộ luật này\n  3. đủ các điều kiện theo quy định của bộ luật này\n  4. khi hợp đồng lao động chấm dứt theo quy định của bộ luật này\n  5. quy định tại khoản 2 điều 201 của bộ luật này\n  6. tiến hành thủ tục giải quyết tranh chấp lao động theo quy định của bộ luật này\n  7. phạm pháp luật\n  8. theo quy định tại điều 202 của bộ luật này\n  9. làm thêm giờ theo quy định của bộ luật này\n[cum 2, trang_thai] có hiệu lực thi hành\n  1. có hiệu lực\n  2. hết hiệu lực\n  3. chấp hành quyết\n  4. có năng lực hành vi dân sự đầy đủ\n  5. sử dụng hiệu quả nguồn nhân lực\n  6. có khả năng lao động đều\n  7. thiện chí bình đẳng hợp tác tôn trọng\n  8. chỉ được tiến hành nếu được các bên đồng ý\n[cum 3, dieu_kien] từ ngày 01 tháng 01 năm 2021\n  1. kể từ năm 2021\n  2. từ 01 tuần trở lên\n  3. 01 năm\n  4. nghỉ 01 ngày\n  5. ngoài các ngày nghỉ theo quy định tại khoản 1 điều này còn\n  6. nhận 01\n  7. 01\n[cum 4, doi_tuong] Bộ luật Lao động số 10/2012/QH13\n  1. khi hợp đồng lao động chấm dứt theo quy định của bộ luật này\n  2. khi hợp đồng lao động chấm dứt theo quy định tại các khoản 1 2 3 4 6 7 9 và 10 điều 34 của bộ luật này\n  3. thông báo bằng văn bản cho người lao động về việc chấm dứt hợp đồng lao động\n  4. trong thời hạn 10 ngày kể từ ngày ban hành nội quy lao động\n  5. đối với người lao động\n  6. hợp đồng lao động do\n  7. quy định tại khoản 2 điều 201 của bộ luật này\n  8. quyền yêu cầu giải quyết tranh chấp lao động tập thể\n[cum 5, trang_thai] hết hiệu lực thi hành\n  1. hết hiệu lực\n  2. có hiệu lực\n  3. hết hiệu\n  4. vô hiệu toàn bộ\n  5. vô hiệu\n  6. có năng lực hành vi dân sự đầy đủ\n  7. chấp hành quyết\n  8. sử dụng hiệu quả nguồn nhân lực\n  9. giấy phép lao động hết hiệu lực\n[cum 6, dieu_kien] kể từ ngày Bộ luật này có hiệu\n  1. quy định của bộ luật này\n  2. theo quy định của bộ luật này\n  3. kể từ ngày xảy ra hành vi vi phạm\n  4. khi hợp đồng lao động chấm dứt theo quy định của bộ luật này\n  5. đủ các điều kiện theo quy định của bộ luật này\n  6. làm thêm giờ theo quy định của bộ luật này\n  7. khi đã có quyết định hoãn hoặc ngừng đình công của cơ quan có thẩm quyền theo quy định tại điều 210 của bộ luật này\n  8. theo quy định tại điều 202 của bộ luật này\n",
+ "model": "deepseek-v4.1-flash",
+ "request_id": "req_d0471b95e90c15ed9d96446a",
+ "output": {
+  "chon": [
+   0,
+   1,
+   0,
+   0,
+   1,
+   0
+  ]
+ },
+ "usage": {
+  "input_tokens": 1126,
+  "output_tokens": 17,
+  "cost_vnd": 155.09
+ },
+ "boc_rao": false,
+ "khoi_phan_hoi": {
+  "khoi": [
+   {
+    "type": "text",
+    "ky_tu": 22
+   }
+  ],
+  "usage_khac": {
+   "cache_creation_input_tokens": 1280,
+   "cache_read_input_tokens": 256
+  }
+ },
+ "temperature": 0
+}

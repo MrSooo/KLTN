@@ -1,0 +1,39 @@
+{
+ "task": "concept_selection",
+ "prompt_version": "chon-khai-niem-2",
+ "role": "api",
+ "requested_model": "deepseek-v4.1-flash",
+ "created": "2026-12-02T18:15:04+00:00",
+ "system": "Bạn gắn các cụm chữ của một đơn vị luật tiếng Việt vào khái niệm đã có.\n\nĐầu vào gồm chữ của đơn vị rồi một danh sách CỤM, mỗi cụm có các ỨNG VIÊN đánh số từ 1.\nVới mỗi cụm, chọn số thứ tự của ứng viên mang ĐÚNG NGHĨA với cụm trong đơn vị này, hoặc 0 nếu không ứng viên nào đúng nghĩa.\nĐÚNG NGHĨA là cụm và ứng viên cùng chỉ MỘT thứ, thay chỗ cho nhau mà câu luật không đổi nghĩa. Ứng viên rộng hơn, hẹp hơn, chỉ là một phần, hoặc chỉ có liên quan thì chọn 0.\nVí dụ chọn 0: cụm \"có mặt tại nơi làm việc\", ứng viên \"làm việc\" (hẹp hơn). Cụm \"năng suất lao động\", ứng viên \"nâng cao năng suất lao động\" (một bên là đại lượng, một bên là hành động).\nVí dụ chọn: cụm \"người lao động\", ứng viên \"người lao động là\" (cùng một thứ).\nChỉ dựa vào chữ được đưa. Cùng chữ nhưng khác nghĩa thì chọn 0. Đừng chọn ứng viên chỉ vì chung vài chữ.\n\nĐầu ra: chỉ một đối tượng JSON, không chữ nào khác: {\"chon\":[<số cho cụm 1>, <số cho cụm 2>, ...]}\nSố phần tử đúng bằng số cụm.\n",
+ "user": "[don_vi] Xử lý kỷ luật lao động đối với người lao động có hành vi vi phạm không được quy định trong nội quy lao động hoặc không thỏa thuận trong hợp đồng lao động đã giao kết hoặc pháp luật về lao động không có quy định.\n[cum 1, cum_khac] Xử lý kỷ luật lao động\n  1. xử lý kỷ luật lao động đối với người lao động vi phạm kỷ luật lao động\n  2. khen thưởng và xử lý vi phạm kỷ luật lao động\n  3. lao động của người lao động thuê lại để xem xét xử lý kỷ luật lao động\n  4. người lao động bị xử lý kỷ luật sa thải\n  5. khi hợp đồng lao động chấm dứt theo quy định của bộ luật này\n  6. quản lý lao động đúng pháp luật\n  7. chấp hành kỷ luật lao động nội quy lao động tuân theo sự quản lý điều hành giám sát của người sử dụng lao động\n  8. do lỗi của người sử dụng lao động\n[cum 2, cum_khac] hành vi vi phạm\n  1. trường hợp vi phạm\n  2. chứng cứ về hành vi vi phạm kỷ luật\n  3. nội dung của phần đó vi phạm pháp luật\n  4. vi\n  5. lôi kéo dụ dỗ hứa hẹn quảng cáo gian dối hoặc thủ đoạn khác để lừa gạt người lao động hoặc để tuyển dụng người lao động với mục đích mua bán người bóc lột cưỡng bức lao động hoặc lợi dụng dịch vụ việc làm hoạt động đưa người lao động đi làm việc ở nước ngoài theo hợp đồng để thực hiện hành vi trái pháp luật\n  6. do thiên tai hỏa hoạn địch họa hoặc dịch bệnh nguy hiểm\n  7. vi phạm kỷ luật lao động cho doanh nghiệp cho thuê lại lao động\n  8. do phía người sử dụng lao động chi\n  9. khen thưởng và xử lý vi phạm kỷ luật lao động\n[cum 3, cum_khac] không được quy định trong nội quy lao động\n  1. nội quy lao động\n  2. trở thành hợp đồng lao động không xác định\n  3. không được hạn chế hoặc can thiệp vào quyền tự quyết chi tiêu lương của người lao động\n  4. hợp đồng cho thuê lại lao động không được có những thỏa thuận về\n  5. không được bố trí theo đúng công việc địa điểm làm việc hoặc không được bảo đảm điều kiện làm việc theo thỏa thuận\n  6. áp dụng một số quy định của bộ luật này đối với người làm việc không có quan hệ lao động\n  7. hợp đồng lao động không xác định thời hạn\n  8. người làm việc không có quan hệ lao động\n[cum 4, cum_khac] không thỏa thuận trong hợp đồng lao động đã giao kết hoặc\n  1. trở thành hợp đồng lao động không xác định\n  2. hợp đồng cho thuê lại lao động không được có những thỏa thuận về\n  3. ký kết hợp đồng lao động không xác định thời hạn\n  4. hợp đồng lao động do\n  5. hợp đồng lao động không xác định thời hạn\n  6. do người lao động đã giao kết hợp đồng thực hiện\n  7. với trường hợp thỏa thuận thử việc trong hợp đồng lao động\n  8. giao kết hợp đồng lao động với\n  9. giao kết hợp đồng lao động\n  10. tiếp tục thực hiện hợp đồng lao động đã giao kết đối\n  11. hợp đồng đã giao kết theo\n[cum 5, cum_khac] pháp luật về lao động không có quy định\n  1. pháp luật không cấm\n  2. trở thành hợp đồng lao động không xác định\n  3. hợp đồng lao động không xác định thời hạn\n  4. áp dụng một số quy định của bộ luật này đối với người làm việc không có quan hệ lao động\n  5. sử dụng lao động chưa thành niên trái pháp luật\n  6. trường hợp quy định của pháp luật thay đổi dẫn đến thỏa ước lao động tập thể không còn phù hợp với quy định của pháp luật\n  7. người làm việc không có quan hệ lao động\n  8. ký kết hợp đồng lao động không xác định thời hạn\n",
+ "model": "deepseek-v4.1-flash",
+ "request_id": "req_a378658eaff3f2ac36aca4d7",
+ "output": {
+  "chon": [
+   1,
+   0,
+   0,
+   0,
+   0
+  ]
+ },
+ "usage": {
+  "input_tokens": 1413,
+  "output_tokens": 15,
+  "cost_vnd": 155.23
+ },
+ "boc_rao": false,
+ "khoi_phan_hoi": {
+  "khoi": [
+   {
+    "type": "text",
+    "ky_tu": 20
+   }
+  ],
+  "usage_khac": {
+   "cache_creation_input_tokens": 1408,
+   "cache_read_input_tokens": 256
+  }
+ },
+ "temperature": 0
+}

@@ -1,0 +1,39 @@
+{
+ "task": "concept_selection",
+ "prompt_version": "chon-khai-niem-2",
+ "role": "api",
+ "requested_model": "deepseek-v4.1-flash",
+ "created": "2026-12-02T18:12:47+00:00",
+ "system": "Bạn gắn các cụm chữ của một đơn vị luật tiếng Việt vào khái niệm đã có.\n\nĐầu vào gồm chữ của đơn vị rồi một danh sách CỤM, mỗi cụm có các ỨNG VIÊN đánh số từ 1.\nVới mỗi cụm, chọn số thứ tự của ứng viên mang ĐÚNG NGHĨA với cụm trong đơn vị này, hoặc 0 nếu không ứng viên nào đúng nghĩa.\nĐÚNG NGHĨA là cụm và ứng viên cùng chỉ MỘT thứ, thay chỗ cho nhau mà câu luật không đổi nghĩa. Ứng viên rộng hơn, hẹp hơn, chỉ là một phần, hoặc chỉ có liên quan thì chọn 0.\nVí dụ chọn 0: cụm \"có mặt tại nơi làm việc\", ứng viên \"làm việc\" (hẹp hơn). Cụm \"năng suất lao động\", ứng viên \"nâng cao năng suất lao động\" (một bên là đại lượng, một bên là hành động).\nVí dụ chọn: cụm \"người lao động\", ứng viên \"người lao động là\" (cùng một thứ).\nChỉ dựa vào chữ được đưa. Cùng chữ nhưng khác nghĩa thì chọn 0. Đừng chọn ứng viên chỉ vì chung vài chữ.\n\nĐầu ra: chỉ một đối tượng JSON, không chữ nào khác: {\"chon\":[<số cho cụm 1>, <số cho cụm 2>, ...]}\nSố phần tử đúng bằng số cụm.\n",
+ "user": "[don_vi] Thỏa ước lao động tập thể phải được gửi cho mỗi bên ký kết và cho cơ quan chuyên môn về lao động thuộc Ủy ban nhân dân cấp tỉnh theo quy định tại Điều 77 của Bộ luật này. Đối với thỏa ước lao động tập thể ngành hoặc thỏa ước lao động tập thể có nhiều doanh nghiệp thì từng người sử dụng lao động và từng tổ chức đại diện người lao động tại các doanh nghiệp tham gia thỏa ước phải được nhận 01 bản.\n[cum 1, chu_the] Thỏa ước lao động tập thể\n  1. thỏa ước lao động tập thể có nhiều doanh nghiệp tham gia được ký kết\n  2. giải quyết theo thỏa ước lao động tập thể đang áp dụng\n  3. việc thương lượng tập thể\n  4. hưởng phúc lợi tập thể\n  5. thương lượng tập thể\n  6. cho các bên thương lượng tập thể\n  7. tập nghề để làm việc cho người sử dụng lao động\n  8. người lao động\n  9. thực hiện hợp đồng lao động thỏa ước lao động tập thể và thỏa thuận hợp pháp khác\n  10. trường hợp không có thỏa ước lao động tập thể thì thực hiện theo quy định của pháp luật\n  11. yêu cầu tổ chức đại diện người lao động thương lượng với mục đích ký kết thỏa ước lao động tập thể\n  12. việc thực hiện hợp đồng lao động thỏa ước lao động tập thể nội quy lao động quy chế và cam kết thỏa thuận khác tại nơi làm việc\n[cum 2, hanh_vi] phải được gửi cho mỗi bên ký kết và cho cơ quan chuyên môn về lao động thuộc Ủy ban nhân dân cấp tỉnh theo quy định tại Điều 77 của Bộ luật này\n  1. định kỳ báo cáo cơ quan chuyên môn về lao động thuộc ủy ban nhân dân cấp tỉnh\n  2. có yêu cầu của các bên thương lượng tập thể có nhiều doanh nghiệp theo quy định tại điều 73 của bộ luật này\n  3. trường hợp doanh nghiệp có nhiều tổ chức đại diện người lao động tại cơ sở đáp ứng quy định tại khoản 1 điều này\n  4. bảo đảm đưa người lao động có trình độ phù hợp với những yêu cầu của bên thuê lại lao động và nội dung của hợp đồng lao động đã ký với người lao động\n  5. thực hiện theo hợp đồng lao động\n  6. nội dung thử việc ghi trong hợp đồng lao động\n  7. nội dung của hợp đồng lao động\n  8. việc thực hiện hợp đồng lao động thỏa ước lao động tập thể nội quy lao động quy chế và cam kết thỏa thuận khác tại nơi làm việc\n  9. ủy ban nhân dân cấp tỉnh\n[cum 3, chu_the] từng người sử dụng lao động\n  1. người sử dụng lao động\n  2. người sử dụng lao động cho người lao động thôi việc\n  3. người sử dụng lao động đồng ý\n  4. làm việc cho bất kỳ người sử dụng lao động nào\n  5. người sử dụng lao động đã giữ của người lao động\n  6. người sử dụng lao động và người lao động\n  7. mà người sử dụng lao động yêu cầu\n  8. tập nghề để làm việc cho người sử dụng lao động\n[cum 4, chu_the] và từng tổ chức đại diện người lao động\n  1. tổ chức đại diện người lao động\n  2. tổ chức đại diện người sử dụng lao động\n  3. đại diện bên người lao động\n  4. yêu cầu của người lao động tổ chức đại diện người lao động đối với người sử dụng lao động\n  5. tổ chức đại diện người lao động tại cơ sở\n  6. đối với người lao động\n  7. yêu cầu tổ chức đại diện người lao động thương lượng với mục đích ký kết thỏa ước lao động tập thể\n  8. so với người lao động của mình\n  9. tham khảo ý kiến tổ chức đại diện người lao động tại cơ sở đối với nơi có tổ chức đại diện người lao động tại cơ sở\n  10. thành lập gia nhập hoạt động trong tổ chức đại diện người lao động tổ chức nghề nghiệp và tổ chức khác theo quy định của pháp luật\n[cum 5, hanh_vi] phải được nhận 01\n  1. làm thành 02\n  2. bản mỗi bên giữ 01 bản\n  3. nhận trợ cấp mất việc làm\n  4. mỗi năm làm việc trả 01 tháng tiền lương\n  5. không tính\n  6. cũng chỉ được ký thêm 01 lần\n  7. là cá nhân\n  8. 01\n",
+ "model": "deepseek-v4.1-flash",
+ "request_id": "req_3d12d6c1a6718f379d74f66c",
+ "output": {
+  "chon": [
+   1,
+   0,
+   1,
+   1,
+   0
+  ]
+ },
+ "usage": {
+  "input_tokens": 1528,
+  "output_tokens": 15,
+  "cost_vnd": 155.34
+ },
+ "boc_rao": false,
+ "khoi_phan_hoi": {
+  "khoi": [
+   {
+    "type": "text",
+    "ky_tu": 20
+   }
+  ],
+  "usage_khac": {
+   "cache_creation_input_tokens": 1664,
+   "cache_read_input_tokens": 256
+  }
+ },
+ "temperature": 0
+}
