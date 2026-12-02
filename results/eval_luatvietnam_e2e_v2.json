@@ -1,0 +1,2555 @@
+{
+  "metadata": {
+    "eval_dataset": "/mnt/e/KLTN/data/labor/eval_luatvietnam_e2e.jsonl",
+    "program": "/mnt/e/KLTN/data/processed/a9_lld2019_labor.pl",
+    "total_cases": 56,
+    "config_mode": "all",
+    "config_b_skipped": false,
+    "config_b_skip_reason": null
+  },
+  "config_a": {
+    "config": "Config_A_Keyword",
+    "overall": {
+      "total": 56,
+      "correct": 31,
+      "accuracy": 0.5536
+    },
+    "in_scope": {
+      "total": 36,
+      "correct": 15,
+      "accuracy": 0.4167
+    },
+    "out_of_scope": {
+      "total": 20,
+      "correct": 16,
+      "accuracy": 0.8
+    },
+    "failure_buckets": {
+      "E2": 6,
+      "E3": 16,
+      "E1": 3
+    }
+  },
+  "config_b": {
+    "config": "Config_B_LLM",
+    "overall": {
+      "total": 56,
+      "correct": 32,
+      "accuracy": 0.5714
+    },
+    "in_scope": {
+      "total": 36,
+      "correct": 15,
+      "accuracy": 0.4167
+    },
+    "out_of_scope": {
+      "total": 20,
+      "correct": 17,
+      "accuracy": 0.85
+    },
+    "failure_buckets": {
+      "E3": 15,
+      "E2": 9
+    }
+  },
+  "rows_a": [
+    {
+      "id": "LV0001",
+      "kind": "in_scope",
+      "gold_verdict": "Refuted",
+      "predicted_verdict": "Refuted",
+      "correct": true,
+      "extracted_predicates": [
+        "hdld_xac_dinh_thoi_han",
+        "nguoi_su_dung_lao_dong"
+      ],
+      "routed_anchor": "LLD2019.D37",
+      "reference_anchor": "LLD2019.D36",
+      "scap_traces": {
+        "refuted": false,
+        "insufficient": false,
+        "blocked": false,
+        "holds": true
+      },
+      "failure_bucket": null,
+      "config": "Config_A_Keyword",
+      "llm_meta": null,
+      "question_raw": "Xin hỏi LuatVietnam: Tôi bị công ty thông báo đơn phương chấm dứt hợp đồng lao động trái pháp luật mà không hề báo trước cho tôi một ngày nào cả. Hiện tại, hợp đồng lao động của tôi có thời hạn 36 tháng. Lý do công ty chấm dứt hợp đồng lao động của tôi là thường xuyên không hoàn thành công việc nhưng khi tôi yêu cầu công ty công bố tiêu chí đánh giá mức độ hoàn thành công việc trong quy chế của công ty thì công ty không hề có bộ quy chế này. Vậy, xin hỏi, công ty sẽ phải bồi thường cho tôi như thế nào? Xin cảm ơn!"
+    },
+    {
+      "id": "LV0002",
+      "kind": "in_scope",
+      "gold_verdict": "Concluded",
+      "predicted_verdict": "Quarantined/Out-of-Scope",
+      "correct": false,
+      "extracted_predicates": [
+        "nguoi_su_dung_lao_dong"
+      ],
+      "routed_anchor": null,
+      "reference_anchor": "LLD2019.D36",
+      "scap_traces": {},
+      "failure_bucket": "E2",
+      "config": "Config_A_Keyword",
+      "llm_meta": null,
+      "question_raw": "Xin hỏi LuatVietnam: Bạn tôi làm việc cho một công ty được hơn 1 năm, sắp đến ngày nhận thưởng Tết thì bất ngờ bạn tôi và ba người khác bị đuổi việc với lý do không rõ ràng. Sau đó thì những nhân viên khác làm cùng đã được nhận thưởng và những người bị đuổi việc đều không nhận được thưởng. Cho tôi hỏi công ty bạn tôi làm thế có đúng không, bạn tôi có thể khiếu nại đến đâu để đòi quyền lợi? Xin cảm ơn!"
+    },
+    {
+      "id": "LV0003",
+      "kind": "in_scope",
+      "gold_verdict": "Concluded",
+      "predicted_verdict": "Concluded",
+      "correct": true,
+      "extracted_predicates": [
+        "nguoi_su_dung_lao_dong",
+        "tu_y_bo_viec_5_ngay"
+      ],
+      "routed_anchor": "LLD2019.D36",
+      "reference_anchor": "LLD2019.D36",
+      "scap_traces": {
+        "refuted": false,
+        "insufficient": false,
+        "blocked": false,
+        "holds": true
+      },
+      "failure_bucket": null,
+      "config": "Config_A_Keyword",
+      "llm_meta": null,
+      "question_raw": "Xin hỏi LuatVietnam: Theo mình được biết người lao động phải tuân thủ theo quy định của Bộ luật Lao động và nội quy lao động của công ty. Vậy khi người lao động nghỉ không phép có bị trừ lương không? Nghỉ không phép bao nhiêu ngày thì bị sa thải?"
+    },
+    {
+      "id": "LV0004",
+      "kind": "in_scope",
+      "gold_verdict": "Concluded",
+      "predicted_verdict": "Concluded",
+      "correct": true,
+      "extracted_predicates": [
+        "hdld_xac_dinh_thoi_han",
+        "nguoi_su_dung_lao_dong"
+      ],
+      "routed_anchor": "LLD2019.D35",
+      "reference_anchor": "LLD2019.D35",
+      "scap_traces": {
+        "refuted": false,
+        "insufficient": false,
+        "blocked": false,
+        "holds": true
+      },
+      "failure_bucket": null,
+      "config": "Config_A_Keyword",
+      "llm_meta": null,
+      "question_raw": "Xin hỏi Luatvietnam: Chị A làm việc tại Công ty H theo hợp đồng với thời hạn 6 tháng. Theo thỏa thuận trong hợp đồng lao động, công ty sẽ trả lương cho chị A vào ngày 05 dương lịch hàng tháng. Tuy nhiên tiền lương hàng tháng của công ty luôn trả trễ hơn so với quy định trong hợp đồng. Chị A đã làm việc được 3 tháng. Chị quyết định nộp đơn xin nghỉ việc và không làm việc tại công ty ngay sau khi nộp đơn. Luật sư cho tôi hỏi, việc chị A chấm dứt hợp đồng như vậy có đúng pháp luật không? Chị A có được hưởng trợ cấp thôi việc không? Xin cảm ơn!"
+    },
+    {
+      "id": "LV0005",
+      "kind": "in_scope",
+      "gold_verdict": "Concluded",
+      "predicted_verdict": "Concluded",
+      "correct": true,
+      "extracted_predicates": [
+        "nguoi_su_dung_lao_dong"
+      ],
+      "routed_anchor": "LLD2019.D35",
+      "reference_anchor": "LLD2019.D35",
+      "scap_traces": {
+        "refuted": false,
+        "insufficient": false,
+        "blocked": false,
+        "holds": true
+      },
+      "failure_bucket": null,
+      "config": "Config_A_Keyword",
+      "llm_meta": null,
+      "question_raw": "Xin hỏi LuatVietnam: Tôi ký hợp đồng lao động thời hạn 05 tháng với Công ty may mặc B. Sau khi làm việc được 01 tuần, do thấy công việc không như mong muốn tôi đã nộp đơn xin nghỉ việc, 03 ngày làm việc sau khi nộp đơn tôi nghỉ việc. Tôi yêu cầu công ty trả lương cho những ngày làm việc và trả lại những giấy tờ cá nhân mình đã nộp cho công ty khi ký hợp đồng nhưng Công ty B đã từ chối đề nghị của tôi với lý do tôi tự ý nghỉ việc không được sự đồng ý của công ty. Luật sư cho tôi hỏi việc công ty B từ chối yêu cầu của tôi với lý do như vậy có đúng pháp luật?"
+    },
+    {
+      "id": "LV0006",
+      "kind": "in_scope",
+      "gold_verdict": "Refuted",
+      "predicted_verdict": "Concluded",
+      "correct": false,
+      "extracted_predicates": [
+        "nguoi_su_dung_lao_dong"
+      ],
+      "routed_anchor": "LLD2019.D35",
+      "reference_anchor": "LLD2019.D35",
+      "scap_traces": {
+        "refuted": false,
+        "insufficient": false,
+        "blocked": false,
+        "holds": true
+      },
+      "failure_bucket": "E3",
+      "config": "Config_A_Keyword",
+      "llm_meta": null,
+      "question_raw": "Xin hỏi LuatVietnam: Tôi mới ký hợp đồng lao động với công ty A được 3 tháng. Trong quá trình làm việc, tôi và sếp của mình thường xảy ra mâu thuẫn. Ngày hôm nay, trong cuộc họp chúng tôi có tranh luận để tìm ra hướng giải quyết phù hợp cho dự án sắp tới của công ty. Tuy nhiên, sếp của tôi không đồng ý và có “tác động vật lý” lên người tôi. Vậy xin hỏi, trường hợp này tôi có được nghỉ việc ngay lập tức mà không cần báo trước theo quy định không? Khi nghỉ việc khi bị sếp tác động vật lý thì quyền lợi của tôi có bị ảnh hưởng không? Xin cảm ơn!"
+    },
+    {
+      "id": "LV0007",
+      "kind": "in_scope",
+      "gold_verdict": "Refuted",
+      "predicted_verdict": "Concluded",
+      "correct": false,
+      "extracted_predicates": [
+        "nguoi_su_dung_lao_dong"
+      ],
+      "routed_anchor": "LLD2019.D35",
+      "reference_anchor": "LLD2019.D35",
+      "scap_traces": {
+        "refuted": false,
+        "insufficient": false,
+        "blocked": false,
+        "holds": true
+      },
+      "failure_bucket": "E3",
+      "config": "Config_A_Keyword",
+      "llm_meta": null,
+      "question_raw": "Xin hỏi LuatVietnam: Công ty tôi có người lao động đã làm từ năm 2008 đến nay. Tuy nhiên, tháng 10/2023 người lao động này nhận tiền hàng của khách mà không trả lại cho công ty. Số tiền người lao động đã lấy khoảng 500 triệu đồng. Công ty đã tạo điều kiện để cho người lao động hoàn trả khoản tiền này nhưng đến nay vẫn không nhận được thông tin gì. Bây giờ đã đủ bằng chứng thì công ty sẽ xử lý kỷ luật lao động theo hình thức sa thải với người lao động này. Vậy xin hỏi, người lao động bị sa thải có được hưởng trợ cấp thôi việc không? Và hợp đồng lao động có bị chấm dứt hay không? Xin cảm ơn!"
+    },
+    {
+      "id": "LV0008",
+      "kind": "in_scope",
+      "gold_verdict": "Concluded",
+      "predicted_verdict": "Concluded",
+      "correct": true,
+      "extracted_predicates": [
+        "nguoi_su_dung_lao_dong"
+      ],
+      "routed_anchor": "LLD2019.D36",
+      "reference_anchor": "LLD2019.D36",
+      "scap_traces": {
+        "refuted": false,
+        "insufficient": false,
+        "blocked": false,
+        "holds": true
+      },
+      "failure_bucket": null,
+      "config": "Config_A_Keyword",
+      "llm_meta": null,
+      "question_raw": "Xin hỏi LuatVietnam: Tôi ở Long An và tôi đã làm việc cho công ty A được 18 năm từ năm 2005 đến nay. Nhưng đến nay, công ty đang có ý định chuyển nơi sản xuất từ tỉnh Long An sang tỉnh Bình Phước. Vì lý do gia đình, điều kiện sức khỏe và vị trí địa lý nên tôi không thể theo công ty về Bình Phước làm việc được. Xin hỏi, trường hợp công ty chuyển đổi nơi sản xuất như vậy có được coi là có sự thay đổi về cơ cấu, công nghệ không? Và tôi sẽ được chế độ trợ cấp thôi việc hay trợ cấp mất việc làm? Xin cảm ơn!"
+    },
+    {
+      "id": "LV0009",
+      "kind": "in_scope",
+      "gold_verdict": "Concluded",
+      "predicted_verdict": "Concluded",
+      "correct": true,
+      "extracted_predicates": [
+        "nguoi_su_dung_lao_dong"
+      ],
+      "routed_anchor": "LLD2019.D35",
+      "reference_anchor": "LLD2019.D36",
+      "scap_traces": {
+        "refuted": false,
+        "insufficient": false,
+        "blocked": false,
+        "holds": true
+      },
+      "failure_bucket": null,
+      "config": "Config_A_Keyword",
+      "llm_meta": null,
+      "question_raw": "Xin hỏi LuatVietnam: Tôi công tác tại Ngân hàng Nhà nước chi nhánh tỉnh từ tháng 12/1995 đến tháng 5/1998. Tháng 5/1998-5/2003, tôi chuyển công tác đến Công ty Vàng bạc chi nhánh tỉnh (100% vốn Nhà nước trực thuộc Ngân hàng Nhà nước Việt Nam). Từ tháng 12/2003 đến nay, tôi công tác tại Ngân hàng Chính sách xã hội chi nhánh tỉnh (100% vốn Nhà nước). Trong các lần chuyển công tác tôi chưa nhận khoản trợ cấp thôi việc nào. Tôi xin nghỉ việc vào tháng 10/2022. Xin hỏi trường hợp này tôi có được tính trợ cấp thôi việc không? Đơn vị nào có trách nhiệm chi trả trợ cấp thôi việc ? Xin cảm ơn!"
+    },
+    {
+      "id": "LV0010",
+      "kind": "in_scope",
+      "gold_verdict": "Refuted",
+      "predicted_verdict": "Concluded",
+      "correct": false,
+      "extracted_predicates": [
+        "nguoi_su_dung_lao_dong"
+      ],
+      "routed_anchor": "LLD2019.D35",
+      "reference_anchor": "LLD2019.D35",
+      "scap_traces": {
+        "refuted": false,
+        "insufficient": false,
+        "blocked": false,
+        "holds": true
+      },
+      "failure_bucket": "E3",
+      "config": "Config_A_Keyword",
+      "llm_meta": null,
+      "question_raw": "Xin hỏi LuatVietnam: Tôi làm ở công ty A được 4 năm. Trước đây, công ty làm ăn được nên hàng tháng trả lương cho nhân viên rất đúng ngày. Tuy nhiên, từ năm 2021 đến nay công ty tôi thường xuyên trả lương chậm (có thể trả chậm từ 15 ngày đến 1 tháng) mà không có thông báo hay thỏa thuận trước với nhân viên. Khi chúng tôi lên gặp ban giám đốc, chỉ được trả lời công ty vẫn đang bị ảnh hưởng sau đại dịch Covid-19. Xin hỏi, việc chậm trả lương cho người lao động thì công ty có bị xử phạt hành chính không? Người lao động có được đền bù không? Xin cảm ơn!"
+    },
+    {
+      "id": "LV0011",
+      "kind": "in_scope",
+      "gold_verdict": "Concluded",
+      "predicted_verdict": "Concluded",
+      "correct": true,
+      "extracted_predicates": [
+        "nguoi_su_dung_lao_dong"
+      ],
+      "routed_anchor": "LLD2019.D36",
+      "reference_anchor": "LLD2019.D36",
+      "scap_traces": {
+        "refuted": false,
+        "insufficient": false,
+        "blocked": false,
+        "holds": true
+      },
+      "failure_bucket": null,
+      "config": "Config_A_Keyword",
+      "llm_meta": null,
+      "question_raw": "Xin hỏi LuatVietnam: Tôi là giám đốc công ty A ở Nghệ An, vừa rồi do bão lớn làm hư hỏng nặng các thiết bị máy móc sản xuất nên công ty tôi không đáp ứng được năng xuất sản xuất như trước đây nữa. Xin hỏi, tôi muốn cắt giảm nhân sự lại để đảm bảo chi phí cũng như phù hợp với tình hình sản xuất của công ty hiện tại thì có được không? Nếu cắt giảm nhân sự thì công ty có cần báo trước cho người lao động không? Căn cứ pháp lý? Xin cảm ơn!"
+    },
+    {
+      "id": "LV0012",
+      "kind": "in_scope",
+      "gold_verdict": "Refuted",
+      "predicted_verdict": "Concluded",
+      "correct": false,
+      "extracted_predicates": [
+        "nguoi_su_dung_lao_dong"
+      ],
+      "routed_anchor": "LLD2019.D36",
+      "reference_anchor": "LLD2019.D36",
+      "scap_traces": {
+        "refuted": false,
+        "insufficient": false,
+        "blocked": false,
+        "holds": true
+      },
+      "failure_bucket": "E3",
+      "config": "Config_A_Keyword",
+      "llm_meta": null,
+      "question_raw": "Xin hỏi Luatvietnam: Ngày 1/1/2020, công ty tôi có ký hợp đồng lao động với anh Nguyễn Văn A với thời hạn hợp đồng không xác định thời hạn. Ngày 24/6/2022, anh A do có thực hiện hành vi đánh bạc ở nhà riêng nên bị tòa án tuyên 2 năm án treo. Vậy trong trường hợp này, công ty tôi có quyền chấm dứt hợp đồng với anh A để tuyển người mới vào không? Xin cảm ơn!"
+    },
+    {
+      "id": "LV0013",
+      "kind": "in_scope",
+      "gold_verdict": "Refuted",
+      "predicted_verdict": "Concluded",
+      "correct": false,
+      "extracted_predicates": [
+        "nguoi_su_dung_lao_dong"
+      ],
+      "routed_anchor": "LLD2019.D36",
+      "reference_anchor": "LLD2019.D36",
+      "scap_traces": {
+        "refuted": false,
+        "insufficient": false,
+        "blocked": false,
+        "holds": true
+      },
+      "failure_bucket": "E3",
+      "config": "Config_A_Keyword",
+      "llm_meta": null,
+      "question_raw": "Xin hỏi LuatVietnam: Anh A là nhân viên lâu năm của công ty, hiện tại đang giữ chức phó Trưởng phòng Marketing. Do nhiều nguồn tin có được, anh A được cho là đã tiết lộ bí mật kinh doanh cho công ty đối thủ. Hiện ban lãnh đạo công ty đang chất vấn và điều tra về hành vi của anh A. Xin hỏi nếu xác định anh A có hành vi tiết lộ bí mật kinh doanh của công ty thì có thể yêu cầu anh A bồi thường thiệt hại được không? Xin cảm ơn!"
+    },
+    {
+      "id": "LV0014",
+      "kind": "in_scope",
+      "gold_verdict": "Insufficient Basis",
+      "predicted_verdict": "Quarantined/Out-of-Scope",
+      "correct": false,
+      "extracted_predicates": [
+        "nguoi_su_dung_lao_dong"
+      ],
+      "routed_anchor": null,
+      "reference_anchor": "LLD2019.D35",
+      "scap_traces": {},
+      "failure_bucket": "E2",
+      "config": "Config_A_Keyword",
+      "llm_meta": null,
+      "question_raw": "Xin hỏi LuatVietnam: Chồng tôi là lái tàu hỏa cho Công ty X. Tháng 8/2018, chồng tôi có điều khiển tàu đi qua đoạn đường A thì bị một chiếc xe tải tông trực diện. Hậu quả là chồng tôi và một phụ tàu thiệt mạng. Ngay sau đó, đoàn điều tra tai nạn lao động có đến điều tra vụ việc. Tuy nhiên, việc điều tra kéo dài đến 25/11/2021 vẫn chưa có kết quả. Do thiếu biên bản tai nạn lao động nên tôi không thể làm hồ sơ hưởng chế độ tử tuất hàng tháng được. Vậy trong trường hợp trên, tôi phải làm gì để bảo vệ quyền và lợi ích hợp pháp của tôi nếu bên đoàn điều tra tai nạn lao động vẫn không đưa ra được biên bản tai nạn lao động? Xin cảm ơn!"
+    },
+    {
+      "id": "LV0015",
+      "kind": "in_scope",
+      "gold_verdict": "Concluded",
+      "predicted_verdict": "Concluded",
+      "correct": true,
+      "extracted_predicates": [
+        "hdld_khong_xac_dinh_thoi_han",
+        "nguoi_su_dung_lao_dong"
+      ],
+      "routed_anchor": "LLD2019.D36",
+      "reference_anchor": "LLD2019.D36",
+      "scap_traces": {
+        "refuted": false,
+        "insufficient": false,
+        "blocked": false,
+        "holds": true
+      },
+      "failure_bucket": null,
+      "config": "Config_A_Keyword",
+      "llm_meta": null,
+      "question_raw": "Xin hỏi Luatvietnam: Tôi có ký kết hợp đồng thử việc với công ty A vào ngày 1/1/2010. Trong thời gian thử việc tôi không được công ty đóng bảo hiểm thất nghiệp và cũng không được chi trả thêm một khoản tiền tương đương với tiền đóng bảo hiểm thất nghiệp. Ngày 1/2/2010, tôi bắt đầu ký kết hợp đồng lao động không thời hạn với công ty A. Ngày 1/1/2020, tôi có chấm dứt hợp đồng lao động với công ty đúng quy định pháp luật. Vậy trong trường hợp trên, tôi có được hưởng trợ cấp thôi việc không? Nếu có thì tôi sẽ được hưởng mấy tháng trợ cấp thôi việc? Xin cảm ơn!"
+    },
+    {
+      "id": "LV0016",
+      "kind": "in_scope",
+      "gold_verdict": "Refuted",
+      "predicted_verdict": "Concluded",
+      "correct": false,
+      "extracted_predicates": [
+        "nguoi_su_dung_lao_dong"
+      ],
+      "routed_anchor": "LLD2019.D39",
+      "reference_anchor": "LLD2019.D39",
+      "scap_traces": {
+        "refuted": false,
+        "insufficient": false,
+        "blocked": false,
+        "holds": true
+      },
+      "failure_bucket": "E3",
+      "config": "Config_A_Keyword",
+      "llm_meta": null,
+      "question_raw": "Xin hỏi LuatVietnam: Ngày 1/1/2020, tôi có ký kết hợp đồng lao động với công ty A. Mức lương ghi nhận trong hợp đồng là 6 triệu đồng đã bao gồm các khoản phụ cấp khác. Tuy nhiên, trên thực tế lương hàng tháng công ty trả cho tôi là 20 triệu đồng lương cứng. Vậy công ty đóng bảo hiểm xã hội theo mức lương ghi nhận trên hợp đồng như vậy có vi phạm pháp luật không? Công ty yêu cầu tôi ký vào hợp đồng có mức lương cứng là 6 triệu đồng, trong khi lương cứng thực nhận là 20 triệu đồng (chưa kể lương kinh doanh, các khoản phụ cấp) như vậy có vi phạm gì không? Nếu có thì sẽ bị xử lý thế nào? Xin cảm ơn!"
+    },
+    {
+      "id": "LV0017",
+      "kind": "in_scope",
+      "gold_verdict": "Refuted",
+      "predicted_verdict": "Concluded",
+      "correct": false,
+      "extracted_predicates": [
+        "dang_nghi_thai_san",
+        "nguoi_su_dung_lao_dong"
+      ],
+      "routed_anchor": "LLD2019.D35",
+      "reference_anchor": "LLD2019.D35",
+      "scap_traces": {
+        "refuted": false,
+        "insufficient": false,
+        "blocked": false,
+        "holds": true
+      },
+      "failure_bucket": "E3",
+      "config": "Config_A_Keyword",
+      "llm_meta": null,
+      "question_raw": "Xin hỏi luatvietnam: Ngày 12/1/2021, tôi có bắt đầu mang thai tháng thứ nhất. Ngày 14/7/2021, vì lý do sức khỏe thai nhi của tôi không được tốt cho nên tôi có nộp đơn xin nghỉ việc cho công ty A và không được chấp thuận. Sau khi nghỉ việc, công ty A không chấp nhận thanh toán lương tháng 6 và tháng 7 cho tôi với lý do tôi đơn phương chấm dứt hợp đồng lao động trái pháp luật. Vậy việc tôi chấm dứt hợp đồng lao động không báo trước có vi phạm pháp luật không? Công ty giữ 2 tháng lương của tôi như vậy có đúng quy định pháp luật không? Xin cảm ơn!"
+    },
+    {
+      "id": "LV0018",
+      "kind": "in_scope",
+      "gold_verdict": "Concluded",
+      "predicted_verdict": "Quarantined/Out-of-Scope",
+      "correct": false,
+      "extracted_predicates": [],
+      "routed_anchor": null,
+      "reference_anchor": "LLD2019.D169",
+      "scap_traces": {},
+      "failure_bucket": "E1",
+      "config": "Config_A_Keyword",
+      "llm_meta": null,
+      "question_raw": "Xin hỏi LuatVietnam: Tôi xem trong Bộ luật Lao động 2019 và các Nghị định hướng dẫn thi hành thì thấy từ năm 2021, không còn các nội dung quy định về phụ cấp độc hại, nguy hiểm trong thang lương, bảng lương. Vậy, phải chăng bây giờ đã không còn loại phụ cấp này ạ? Nếu còn thì doanh nghiệp phải áp dụng như thế nào và theo văn bản nào ạ? Xin cảm ơn!"
+    },
+    {
+      "id": "LV0019",
+      "kind": "in_scope",
+      "gold_verdict": "Insufficient Basis",
+      "predicted_verdict": "Quarantined/Out-of-Scope",
+      "correct": false,
+      "extracted_predicates": [],
+      "routed_anchor": null,
+      "reference_anchor": "LLD2019.D36",
+      "scap_traces": {},
+      "failure_bucket": "E1",
+      "config": "Config_A_Keyword",
+      "llm_meta": null,
+      "question_raw": "Xin hỏi LuatVietnam: Cho tôi hỏi, doanh nghiệp phải làm những báo cáo gì về lĩnh vực lao động dịp cuối năm. Nộp vào thời gian nào và tại cơ quan nào? Xin cảm ơn."
+    },
+    {
+      "id": "LV0020",
+      "kind": "in_scope",
+      "gold_verdict": "Refuted",
+      "predicted_verdict": "Concluded",
+      "correct": false,
+      "extracted_predicates": [
+        "nguoi_su_dung_lao_dong"
+      ],
+      "routed_anchor": "LLD2019.D36",
+      "reference_anchor": "LLD2019.D36",
+      "scap_traces": {
+        "refuted": false,
+        "insufficient": false,
+        "blocked": false,
+        "holds": true
+      },
+      "failure_bucket": "E3",
+      "config": "Config_A_Keyword",
+      "llm_meta": null,
+      "question_raw": "Xin hỏi LuatVietnam: Tôi có 5 năm làm việc ở Công ty A nhưng hiện nay đã nghỉ. Công ty không ra quyết định chấm dứt hay thanh lý hợp đồng lao động với tôi vì cho rằng tôi còn công nợ với họ. Công ty đã ra thông báo ngừng đóng BHXH nhưng lại không chịu trả sổ BHXH cho tôi. Vậy cho tôi hỏi, trong trường hợp này công ty giữ sổ BHXH của tôi có đúng ko và làm cách nào để tôi lấy lại sổ. Xin cảm ơn."
+    },
+    {
+      "id": "LV0021",
+      "kind": "in_scope",
+      "gold_verdict": "Refuted",
+      "predicted_verdict": "Quarantined/Out-of-Scope",
+      "correct": false,
+      "extracted_predicates": [
+        "nguoi_su_dung_lao_dong"
+      ],
+      "routed_anchor": null,
+      "reference_anchor": "LLD2019.D37",
+      "scap_traces": {},
+      "failure_bucket": "E2",
+      "config": "Config_A_Keyword",
+      "llm_meta": null,
+      "question_raw": "Xin hỏi LuatVietnam: Tôi là người lao động của công ty A. Thời gian gần đây, công ty của tôi có tiến hành việc cho thuê lao động cho các công ty khác. Tôi vừa nhận được quyết định của ban lãnh đạo công ty về việc đưa tôi sang công ty B làm việc theo thoả thuận giữa hai công ty. Vậy cho tôi hỏi, pháp luật có cho phép công ty điều chuyển nhân viên sang công ty khác. Nếu được phép thì khi điều chuyển, tôi có quyền và nghĩa vụ gì? Xin cảm ơn."
+    },
+    {
+      "id": "LV0022",
+      "kind": "in_scope",
+      "gold_verdict": "Concluded",
+      "predicted_verdict": "Quarantined/Out-of-Scope",
+      "correct": false,
+      "extracted_predicates": [],
+      "routed_anchor": null,
+      "reference_anchor": "LLD2019.D46",
+      "scap_traces": {},
+      "failure_bucket": "E1",
+      "config": "Config_A_Keyword",
+      "llm_meta": null,
+      "question_raw": "Xin hỏi LuatVietnam: Tai nạn lao động phải giám định thương tật ở đâu? Thủ tục giám định thương tật khi bị tai nạn lao động? Cách xác định tỷ lệ thương tật là bao nhiêu phần trăm để hưởng chế độ tai nạn lao động? Xin cảm ơn!"
+    },
+    {
+      "id": "LV0023",
+      "kind": "in_scope",
+      "gold_verdict": "Concluded",
+      "predicted_verdict": "Concluded",
+      "correct": true,
+      "extracted_predicates": [
+        "dang_nghi_thai_san"
+      ],
+      "routed_anchor": "LLD2019.D35",
+      "reference_anchor": "LLD2019.D36",
+      "scap_traces": {
+        "refuted": false,
+        "insufficient": false,
+        "blocked": false,
+        "holds": true
+      },
+      "failure_bucket": null,
+      "config": "Config_A_Keyword",
+      "llm_meta": null,
+      "question_raw": "Xin hỏi LuatVietnam: Tôi đang trong thời gian nghỉ thai sản. Dự định của tôi là hết thời gian nghỉ thai sản tôi sẽ làm đơn xin nghỉ việc luôn. Vậy xin hỏi, tôi có được nhận trợ cấp thôi việc và các chế độ, quyền lợi khác theo quy định của luật lao động không? Xin cảm ơn!"
+    },
+    {
+      "id": "LV0024",
+      "kind": "in_scope",
+      "gold_verdict": "Concluded",
+      "predicted_verdict": "Refuted",
+      "correct": false,
+      "extracted_predicates": [
+        "dang_nghi_thai_san",
+        "dang_nuoi_con_duoi_12_thang",
+        "nguoi_su_dung_lao_dong"
+      ],
+      "routed_anchor": "LLD2019.D36",
+      "reference_anchor": "LLD2019.D36",
+      "scap_traces": {
+        "refuted": false,
+        "insufficient": false,
+        "blocked": true,
+        "holds": false
+      },
+      "failure_bucket": "E3",
+      "config": "Config_A_Keyword",
+      "llm_meta": null,
+      "question_raw": "Tôi là công nhân công ty điện tử. Tôi kí hợp đồng làm việc bắt đầu từ tháng 10/2013 và làm việc liên tục đến 14/2/2018. Từ 14/2/2018 tôi bắt đầu nghỉ sinh con, thời gian nghỉ sinh là 6 tháng. Nay tôi được thông báo bị nghỉ việc vì lí do là \"do tình hình sản xuất kinh doanh của công ty đang gặp khó khăn, về lâu dài chưa có dấu hiệu khởi sắc\" nên công ty cắt giảm nhân lực.\nTôi xin hỏi là theo quy định của luật lao động thì tôi sẽ được nhận trợ cấp mất việc như nào ạ? Sau khi hợp đồng chấm dứt thì tôi có được làm bảo hiểm thất nghiệp không (tôi đang trong thời gian nghỉ sinh con). Lương cơ bản 6 tháng liền kề của tôi là: Tháng 9;10;11;12/2017 tôi hưởng mức lương là 3.822.000 đồng. Tháng 1;2/2018 tôi hưởng mức lương 4.053.000 đồng. Rất mong sớm nhận được tư vấn của quý công ty!"
+    },
+    {
+      "id": "LV0025",
+      "kind": "in_scope",
+      "gold_verdict": "Refuted",
+      "predicted_verdict": "Refuted",
+      "correct": true,
+      "extracted_predicates": [
+        "dang_nghi_thai_san",
+        "nguoi_su_dung_lao_dong"
+      ],
+      "routed_anchor": "LLD2019.D36",
+      "reference_anchor": "LLD2019.D39",
+      "scap_traces": {
+        "refuted": false,
+        "insufficient": false,
+        "blocked": true,
+        "holds": false
+      },
+      "failure_bucket": null,
+      "config": "Config_A_Keyword",
+      "llm_meta": null,
+      "question_raw": "Chào luật sư. Tôi hiện đang làm việc tại 1 doanh nghiệp và đang mang thai ở tháng thứ 5. Vừa qua doanh nghiệp có gửi thông báo đơn phương chấm dứt hợp đồng lao động đối với tôi với lý do công ty bị ảnh hưởng bởi dịch Covid- 19. Như vậy có đúng luật đối với người lao động mang thai không? Công ty tôi có tổng cộng 50% nhân viên bị công ty đơn phương chấm dứt hợp đồng lao động với cùng lý do trên. Vậy công ty làm như vậy có đúng luật không? Nếu thật sự công ty bị ảnh hưởng bởi dịch Covid-19 thì công ty có phải chứng minh tình hình doanh thu bị ảnh hưởng thế nào, và công ty đã có những biện pháp gì cứu vãn mà vẫn không được trước khi ra quyết định đơn phương chấm dứt hợp đồng lao động 50% nhân viên? (Vì tôi được biết một số công ty cũng lấy lý do bị ảnh hưởng bởi dịch covid-19 đã cắt giảm 50% nhân sự để được tạm ngưng đóng BHXH). Trường hợp công ty được quyền đơn phương chấm dứt hợp đồng lao động thì những khoản đền bù/ trợ cấp cho người lao động được quy đinh như thế nào? Cảm ơn luật sư!"
+    },
+    {
+      "id": "LV0026",
+      "kind": "in_scope",
+      "gold_verdict": "Refuted",
+      "predicted_verdict": "Concluded",
+      "correct": false,
+      "extracted_predicates": [
+        "nguoi_su_dung_lao_dong"
+      ],
+      "routed_anchor": "LLD2019.D169",
+      "reference_anchor": "LLD2019.D169",
+      "scap_traces": {
+        "refuted": false,
+        "insufficient": false,
+        "blocked": false,
+        "holds": true
+      },
+      "failure_bucket": "E3",
+      "config": "Config_A_Keyword",
+      "llm_meta": null,
+      "question_raw": "Trong thời gian gần đây có rất nhiều công ty sử dụng người nước ngoài để làm việc khi họ không hề có Giấy phép lao động. Vậy trách nhiệm pháp lý thuộc về doanh nghiệp sử dụng hay người nước ngoài khi cơ quan nhà nước có thẩm quyền phát hiện và xử lý?"
+    },
+    {
+      "id": "LV0027",
+      "kind": "in_scope",
+      "gold_verdict": "Concluded",
+      "predicted_verdict": "Concluded",
+      "correct": true,
+      "extracted_predicates": [
+        "nguoi_su_dung_lao_dong"
+      ],
+      "routed_anchor": "LLD2019.D36",
+      "reference_anchor": "LLD2019.D36",
+      "scap_traces": {
+        "refuted": false,
+        "insufficient": false,
+        "blocked": false,
+        "holds": true
+      },
+      "failure_bucket": null,
+      "config": "Config_A_Keyword",
+      "llm_meta": null,
+      "question_raw": "Tôi làm việc tại Công ty TNHH MP Việt Nam từ đầu năm 2007 đến tháng 11/2019 sau đó các bên thỏa thuận về việc chấm dứt hợp đồng lao động. Nay tôi yêu cầu Công ty thanh toán trợ cấp thôi việc cho tôi, nhưng công ty cho rằng tôi đã được đóng Bảo hiểm thất nghiệp từ 2009 và từ năm 2007 đến năm 2009 là thời gian tôi được cử đi học nên công ty không chi trả trợ cấp thôi việc cho tôi. Vậy nếu tôi đã được đóng Bảo hiểm thất nghiệp thì Công ty TNHH MP Việt Nam trả lời như vậy có phù hợp hay không? Mong Luật sư tư vấn."
+    },
+    {
+      "id": "LV0028",
+      "kind": "in_scope",
+      "gold_verdict": "Refuted",
+      "predicted_verdict": "Concluded",
+      "correct": false,
+      "extracted_predicates": [
+        "nguoi_su_dung_lao_dong",
+        "tu_y_bo_viec_5_ngay"
+      ],
+      "routed_anchor": "LLD2019.D36",
+      "reference_anchor": "LLD2019.D37",
+      "scap_traces": {
+        "refuted": false,
+        "insufficient": false,
+        "blocked": false,
+        "holds": true
+      },
+      "failure_bucket": "E2",
+      "config": "Config_A_Keyword",
+      "llm_meta": null,
+      "question_raw": "Chị H do người giúp việc về quê xong không lên nữa nên đành phải tuyển osin qua mạng. Tình cờ được anh A giới thiệu nên chị H nhận tôi về làm giúp việc và yêu cầu giữ hết lương của tôi đến cuối năm mới thanh toán cả thể. Tuy nhiên, trong quá trình ở nhà chị H, tôi bị chị H ngược đãi thường xuyên nên sau 06 tháng, tôi không chịu được đã đòi bỏ việc. Trước tình hình đó, chị H nhất định không chịu trả tôi tiền lương vì cho rằng tôi vi phạm cam kết. Cho tôi hỏi làm thế nào thì có thể lấy lại được tiền ở chị H. Mong Quý Công ty tư vấn giúp tôi."
+    },
+    {
+      "id": "LV0029",
+      "kind": "in_scope",
+      "gold_verdict": "Insufficient Basis",
+      "predicted_verdict": "Refuted",
+      "correct": false,
+      "extracted_predicates": [
+        "dang_nghi_thai_san",
+        "nguoi_su_dung_lao_dong"
+      ],
+      "routed_anchor": "LLD2019.D36",
+      "reference_anchor": "LLD2019.D39",
+      "scap_traces": {
+        "refuted": false,
+        "insufficient": false,
+        "blocked": true,
+        "holds": false
+      },
+      "failure_bucket": "E2",
+      "config": "Config_A_Keyword",
+      "llm_meta": null,
+      "question_raw": "Tôi làm việc cho công ty T.P ở Đà Nẵng đã được hơn 12 tháng, sắp tới tôi sẽ nghỉ thai sản 06 tháng. Tôi muốn hỏi rằng trong 06 tháng này tôi có được hưởng lương từ công ty và được đóng BHXH hay không? Mong Quý công ty Luật FDVN sớm phản hồi.Tôi xin trân thành cảm ơn!"
+    },
+    {
+      "id": "LV0030",
+      "kind": "in_scope",
+      "gold_verdict": "Concluded",
+      "predicted_verdict": "Concluded",
+      "correct": true,
+      "extracted_predicates": [
+        "nguoi_su_dung_lao_dong"
+      ],
+      "routed_anchor": "LLD2019.D36",
+      "reference_anchor": "LLD2019.D36",
+      "scap_traces": {
+        "refuted": false,
+        "insufficient": false,
+        "blocked": false,
+        "holds": true
+      },
+      "failure_bucket": null,
+      "config": "Config_A_Keyword",
+      "llm_meta": null,
+      "question_raw": "Em với công ty ký hợp đồng không xác định thời hạn. Em làm việc cũng hơn 3 năm và có đóng bảo hiểm đầy đủ. Nhưng nay họ gom kế toán cả 3 miền lại vào Sài Gòn và cho 3 phương án (làm vị trí khác, vào Sài Gòn hoặc nghỉ việc). Nếu em chọn nghỉ việc thì có được khoản trợ cấp nào không ạ?"
+    },
+    {
+      "id": "LV0031",
+      "kind": "in_scope",
+      "gold_verdict": "Concluded",
+      "predicted_verdict": "Refuted",
+      "correct": false,
+      "extracted_predicates": [
+        "dang_nghi_thai_san"
+      ],
+      "routed_anchor": "LLD2019.D37",
+      "reference_anchor": "LLD2019.D36",
+      "scap_traces": {
+        "refuted": false,
+        "insufficient": false,
+        "blocked": false,
+        "holds": true
+      },
+      "failure_bucket": "E2",
+      "config": "Config_A_Keyword",
+      "llm_meta": null,
+      "question_raw": "Vợ tôi tháng 12 năm nay sẽ sinh mà hợp đồng lao động tới tháng 10 năm nay phải ký lại. Nếu ký họ phải trợ cấp thai sản 6 tháng lương. Liệu người sử dụng lao động có thể không ký không?"
+    },
+    {
+      "id": "LV0032",
+      "kind": "in_scope",
+      "gold_verdict": "Concluded",
+      "predicted_verdict": "Concluded",
+      "correct": true,
+      "extracted_predicates": [
+        "hdld_khong_xac_dinh_thoi_han"
+      ],
+      "routed_anchor": "LLD2019.D35",
+      "reference_anchor": "LLD2019.D37",
+      "scap_traces": {
+        "refuted": false,
+        "insufficient": false,
+        "blocked": false,
+        "holds": true
+      },
+      "failure_bucket": null,
+      "config": "Config_A_Keyword",
+      "llm_meta": null,
+      "question_raw": "Cho mình hỏi hợp đồng lao động vô thời hạn, mà trong đó có quy định xin nghỉ việc phải báo trước 1 năm thì có vi phạm luật hay không? Trân trọng cảm ơn!"
+    },
+    {
+      "id": "LV0033",
+      "kind": "in_scope",
+      "gold_verdict": "Refuted",
+      "predicted_verdict": "Concluded",
+      "correct": false,
+      "extracted_predicates": [
+        "nguoi_su_dung_lao_dong"
+      ],
+      "routed_anchor": "LLD2019.D35",
+      "reference_anchor": "LLD2019.D35",
+      "scap_traces": {
+        "refuted": false,
+        "insufficient": false,
+        "blocked": false,
+        "holds": true
+      },
+      "failure_bucket": "E3",
+      "config": "Config_A_Keyword",
+      "llm_meta": null,
+      "question_raw": "Theo hợp đồng lao động và thỏa ước lao động tập thể thì người lao động được hưởng lương theo sản phẩm. Tuy nhiên, kết thúc năm tài chính, quỹ tiền lương theo sản phẩm còn lại 9,6 tỷ đồng. Hội đồng quản trị công ty ra nghị quyết dùng số tiền lương nói trên để bù lỗ cho năm sau, không thanh toán cho người lao động. Như vậy hội đồng quản trị đúng hay sai? Xin Ban tư vấn cho biết ý kiến. Chân thành cảm ơn."
+    },
+    {
+      "id": "LV0034",
+      "kind": "in_scope",
+      "gold_verdict": "Refuted",
+      "predicted_verdict": "Refuted",
+      "correct": true,
+      "extracted_predicates": [],
+      "routed_anchor": "LLD2019.D37",
+      "reference_anchor": "LLD2019.D37",
+      "scap_traces": {
+        "refuted": false,
+        "insufficient": false,
+        "blocked": false,
+        "holds": true
+      },
+      "failure_bucket": null,
+      "config": "Config_A_Keyword",
+      "llm_meta": null,
+      "question_raw": "Nhờ LuatVietnam.vn tư vấn hộ: Đơn vị tôi có một lao động nộp đơn xin nghỉ việc kể từ ngày 23/9/2019. Theo quy định tại hợp đồng lao động có xác nhận thời hạn phải báo trước cho người sử dụng lao động trước 30 ngày. Tuy nhiên nhân viên đó nộp đơn từ ngày 23/8/2019 nhưng đến ngày 24/8/2019 nhân viên báo nghỉ việc luôn. Vậy người lao động phải bồi thường cho đơn vị tôi như thế nào. Xin cảm ơn!"
+    },
+    {
+      "id": "LV0035",
+      "kind": "in_scope",
+      "gold_verdict": "Insufficient Basis",
+      "predicted_verdict": "Refuted",
+      "correct": false,
+      "extracted_predicates": [
+        "dang_nghi_thai_san",
+        "nguoi_su_dung_lao_dong"
+      ],
+      "routed_anchor": "LLD2019.D36",
+      "reference_anchor": "LLD2019.D36",
+      "scap_traces": {
+        "refuted": false,
+        "insufficient": false,
+        "blocked": true,
+        "holds": false
+      },
+      "failure_bucket": "E3",
+      "config": "Config_A_Keyword",
+      "llm_meta": null,
+      "question_raw": "Công ty tôi có một trường hợp nghỉ thai sản đến giờ đủ 06 tháng và đến thời điểm đi làm nhưng do công việc của công ty không bố trí được công việc cho người lao động, người lao động muốn xin nghỉ và xin chốt bảo hiểm xã hội để đi hưởng bảo hiểm thất nghiệp. Nếu công ty chấm dứt hợp đồng lao động và chốt sổ cho người lao động thì có vi phạm luật không. Xin được giải đáp của tư vấn ạ?"
+    },
+    {
+      "id": "LV0036",
+      "kind": "in_scope",
+      "gold_verdict": "Refuted",
+      "predicted_verdict": "Refuted",
+      "correct": true,
+      "extracted_predicates": [
+        "dang_nuoi_con_duoi_12_thang"
+      ],
+      "routed_anchor": "LLD2019.D37",
+      "reference_anchor": "LLD2019.D37",
+      "scap_traces": {
+        "refuted": false,
+        "insufficient": false,
+        "blocked": false,
+        "holds": true
+      },
+      "failure_bucket": null,
+      "config": "Config_A_Keyword",
+      "llm_meta": null,
+      "question_raw": "Tôi đang công tác tại một doanh nghiệp nước ngoài với thời hạn hợp đồng lao động là 03 năm. Tôi vừa sinh con được 06 tháng nhưng chưa muốn đi làm lại. Vậy tôi có thể viết đơn xin nghỉ luôn mà không bị phạt hợp đồng, không phải làm 45 ngày và vẫn được lấy lại sổ bảo hiểm được không?"
+    },
+    {
+      "id": "LV0037",
+      "kind": "out_of_scope",
+      "gold_verdict": "Quarantined/Out-of-Scope",
+      "predicted_verdict": "Quarantined/Out-of-Scope",
+      "correct": true,
+      "extracted_predicates": [],
+      "routed_anchor": null,
+      "reference_anchor": null,
+      "scap_traces": {},
+      "failure_bucket": null,
+      "config": "Config_A_Keyword",
+      "llm_meta": null,
+      "question_raw": "Xin hỏi LuatVietnam: Vì gia đình khó khăn, dù biết công việc nặng nhọc nhưng chị A vẫn nhận lời, ký hợp đồng đi làm công nhân khai thác đá ở một tỉnh miền núi. Khi trực tiếp đến công trường làm việc, thấy tính chất công việc rất nguy hiểm nên chị A đã từ chối làm việc. Tuy nhiên, chủ doanh nghiệp khai thác nói chị đã tự nguyện ký hợp đồng khai thác đá thì cứ thế mà làm, không được từ chối làm việc. Vậy, luật sư cho tôi hỏi, theo quy định của pháp luật chị A có từ chối làm việc được không? Xin cảm ơn"
+    },
+    {
+      "id": "LV0038",
+      "kind": "out_of_scope",
+      "gold_verdict": "Quarantined/Out-of-Scope",
+      "predicted_verdict": "Quarantined/Out-of-Scope",
+      "correct": true,
+      "extracted_predicates": [],
+      "routed_anchor": null,
+      "reference_anchor": null,
+      "scap_traces": {},
+      "failure_bucket": null,
+      "config": "Config_A_Keyword",
+      "llm_meta": null,
+      "question_raw": "Xin hỏi LuatVietnam: Cho tôi hỏi người lao động bị tạm đình chỉ công việc trong trường hợp nào? Thời hạn tạm đình chỉ công việc của người lao động không quá bao nhiêu ngày? Xin cảm ơn!"
+    },
+    {
+      "id": "LV0039",
+      "kind": "out_of_scope",
+      "gold_verdict": "Quarantined/Out-of-Scope",
+      "predicted_verdict": "Quarantined/Out-of-Scope",
+      "correct": true,
+      "extracted_predicates": [
+        "nguoi_su_dung_lao_dong",
+        "om_dau_dang_dieu_tri"
+      ],
+      "routed_anchor": null,
+      "reference_anchor": null,
+      "scap_traces": {},
+      "failure_bucket": null,
+      "config": "Config_A_Keyword",
+      "llm_meta": null,
+      "question_raw": "Xin hỏi LuatVietnam: Do ảnh hưởng của dịch bệnh, công ty tôi đã thỏa thuận với một số người lao động ngừng việc hoặc tạm hoãn thực hiện hợp đồng lao động trong tháng 9 năm 2021. Vậy, đợt nghỉ lễ quốc khánh tới đây, công ty tôi có phải thanh toán chế độ gì cho những người lao động đang ngừng việc, tạm hoãn hợp đồng lao động trong thời gian tháng 9 này không? Xin cảm ơn!"
+    },
+    {
+      "id": "LV0040",
+      "kind": "out_of_scope",
+      "gold_verdict": "Quarantined/Out-of-Scope",
+      "predicted_verdict": "Quarantined/Out-of-Scope",
+      "correct": true,
+      "extracted_predicates": [
+        "nguoi_su_dung_lao_dong"
+      ],
+      "routed_anchor": null,
+      "reference_anchor": null,
+      "scap_traces": {},
+      "failure_bucket": null,
+      "config": "Config_A_Keyword",
+      "llm_meta": null,
+      "question_raw": "Xin hỏi LuatVietnam:Công ty tôi là công ty cổ phần, có thuê anh A làm Giám đốc kiêm người đại diện theo pháp luật của công ty. Vậy khoản tiền lương và thưởng mà công ty tôi trả cho anh A có được tính vào chi phí được trừ của doanh nghiệp khi tính thuế TNDN không? Xin cảm ơn!"
+    },
+    {
+      "id": "LV0041",
+      "kind": "out_of_scope",
+      "gold_verdict": "Quarantined/Out-of-Scope",
+      "predicted_verdict": "Quarantined/Out-of-Scope",
+      "correct": true,
+      "extracted_predicates": [
+        "nguoi_su_dung_lao_dong",
+        "om_dau_dang_dieu_tri"
+      ],
+      "routed_anchor": null,
+      "reference_anchor": null,
+      "scap_traces": {},
+      "failure_bucket": null,
+      "config": "Config_A_Keyword",
+      "llm_meta": null,
+      "question_raw": "Xin hỏi LuatVietnam: Tôi kí hợp đồng lao động với công ty A từ tháng 01/2020. Trong hợp đồng lao động, công ty có cam kết thưởng lương tháng 13. Tuy nhiên trong năm 2021 công ty lấy lý do tình hình dịch bệnh, việc sản xuất kinh doanh bị giảm sút nên không thanh toán tháng lương 13 cho người lao động. Xin hỏi công ty đã cam kết trong hợp đồng lao động nhưng không thanh toán có vi phạm quy định pháp luật không?"
+    },
+    {
+      "id": "LV0042",
+      "kind": "out_of_scope",
+      "gold_verdict": "Quarantined/Out-of-Scope",
+      "predicted_verdict": "Concluded",
+      "correct": false,
+      "extracted_predicates": [
+        "nguoi_su_dung_lao_dong"
+      ],
+      "routed_anchor": "LLD2019.D35",
+      "reference_anchor": null,
+      "scap_traces": {
+        "refuted": false,
+        "insufficient": false,
+        "blocked": false,
+        "holds": true
+      },
+      "failure_bucket": "E3",
+      "config": "Config_A_Keyword",
+      "llm_meta": null,
+      "question_raw": "Xin hỏi LuatVietnam: Em làm việc ở một công ty đã 6 tháng nhưng công ty không ký hợp đồng với em, nhưng cách đây 3 tháng công ty đã trừ tiền em để đóng bảo hiểm xã hội vậy công ty có vi phạm gì ko? Nay em đã làm đơn xin nghỉ việc mà công ty không giải quyết lương cho em, em phải làm sao để đòi lại quyền lợi của mình. Em cảm ơn!"
+    },
+    {
+      "id": "LV0043",
+      "kind": "out_of_scope",
+      "gold_verdict": "Quarantined/Out-of-Scope",
+      "predicted_verdict": "Quarantined/Out-of-Scope",
+      "correct": true,
+      "extracted_predicates": [],
+      "routed_anchor": null,
+      "reference_anchor": null,
+      "scap_traces": {},
+      "failure_bucket": null,
+      "config": "Config_A_Keyword",
+      "llm_meta": null,
+      "question_raw": "Xin hỏi LuatVietnam: Tôi có ký hợp đồng giao khoán xây dựng. Theo lịch thông thường tôi sẽ làm 24h/ngày, cứ làm 1 ngày thì sẽ nghỉ 2 ngày kế tiếp. Xin hỏi nếu Tết nguyên đán sắp tới tôi có lịch làm việc vào ngày mùng 2 Tết thì tôi có được nhân 300% lương không? Xin cảm ơn!"
+    },
+    {
+      "id": "LV0044",
+      "kind": "out_of_scope",
+      "gold_verdict": "Quarantined/Out-of-Scope",
+      "predicted_verdict": "Refuted",
+      "correct": false,
+      "extracted_predicates": [
+        "nguoi_su_dung_lao_dong",
+        "om_dau_dang_dieu_tri"
+      ],
+      "routed_anchor": "LLD2019.D37",
+      "reference_anchor": null,
+      "scap_traces": {
+        "refuted": false,
+        "insufficient": false,
+        "blocked": false,
+        "holds": true
+      },
+      "failure_bucket": "E3",
+      "config": "Config_A_Keyword",
+      "llm_meta": null,
+      "question_raw": "Thưa luật sư, hiện nay tôi đang có một vướng mắc pháp lý muốn hỏi Luật sư như sau: Anh trai tôi bị tai nạn lao động bị gãy chân, công ty đã làm các chế độ tai nạn lao động cho anh tôi. Nhưng gia đình tôi vẫn không thấy cơ quan bảo hiểm thanh toán tiền bảo hiểm cho anh tôi trong thời gian điều trị tại bệnh viện. Vì anh tôi điều trị trái tuyến nên không được hưởng bảo hiểm trực tiếp tại bệnh viện mà gia đình phải chi trả toàn bộ. Chúng tôi đã liên hệ với cơ quan bảo hiểm thì họ bảo là công ty nơi anh tôi làm việc có nghĩa vụ trả nhưng công ty thì nói là bên bảo hiểm trả. Vậy theo quy định của luật thì ai có trách nhiệm trả tiền điều trị do tai nạn lao động cho anh tôi. Tôi xin cảm ơn!"
+    },
+    {
+      "id": "LV0045",
+      "kind": "out_of_scope",
+      "gold_verdict": "Quarantined/Out-of-Scope",
+      "predicted_verdict": "Quarantined/Out-of-Scope",
+      "correct": true,
+      "extracted_predicates": [],
+      "routed_anchor": null,
+      "reference_anchor": null,
+      "scap_traces": {},
+      "failure_bucket": null,
+      "config": "Config_A_Keyword",
+      "llm_meta": null,
+      "question_raw": "Xin hỏi LuatVietnam: Chồng tôi là nhân viên văn phòng. Hôm qua, trong lúc làm việc chồng tôi bị một người đánh với mức tổn thương cơ thể là 32%. Chồng tôi không có bất kì mâu thuẫn nào với người này. Khi bị đánh, chồng tôi cũng không phản kháng lại. Xin hỏi trong trường hợp này, chồng tôi có được hưởng chế độ tai nạn lao động không? Xin cảm ơn!"
+    },
+    {
+      "id": "LV0046",
+      "kind": "out_of_scope",
+      "gold_verdict": "Quarantined/Out-of-Scope",
+      "predicted_verdict": "Quarantined/Out-of-Scope",
+      "correct": true,
+      "extracted_predicates": [
+        "dang_nghi_phep"
+      ],
+      "routed_anchor": null,
+      "reference_anchor": null,
+      "scap_traces": {},
+      "failure_bucket": null,
+      "config": "Config_A_Keyword",
+      "llm_meta": null,
+      "question_raw": "Sau 2 tháng thử việc tại doanh nghiệp, tôi được ký hợp đồng lao động chính thức từ ngày 01/01/2020 đến 31/12/2020. Trong dịp Tết Dương lịch 2019, ngoài thời gian nghỉ Tết do doanh nghiệp quy định, tôi xin nghỉ thêm 3 ngày, doanh nghiệp đã đồng ý và thông báo sẽ trừ lương 3 ngày. Tôi đề nghị doanh nghiệp không trừ lương mà trừ vào ngày phép năm của tôi nhưng không được doanh nghiệp chấp nhận vì cho rằng tôi phải làm đủ 12 tháng thì mới được nghỉ phép năm. Xin hỏi, doanh nghiệp trả lời thế có đúng không? Xin cảm ơn Luật sư."
+    },
+    {
+      "id": "LV0047",
+      "kind": "out_of_scope",
+      "gold_verdict": "Quarantined/Out-of-Scope",
+      "predicted_verdict": "Quarantined/Out-of-Scope",
+      "correct": true,
+      "extracted_predicates": [
+        "dang_nghi_phep",
+        "du_tuoi_nghi_huu"
+      ],
+      "routed_anchor": null,
+      "reference_anchor": null,
+      "scap_traces": {},
+      "failure_bucket": null,
+      "config": "Config_A_Keyword",
+      "llm_meta": null,
+      "question_raw": "Xin hỏi LuatVietnam: Hết tháng 6 năm nay là tôi đến tuổi nghỉ hưu. Tôi còn vài ngày nghỉ phép năm chưa nghỉ tuy nhiên tôi không có nhu cầu để nghỉ nữa. Vậy, cho tôi hỏi trường hợp tôi nghỉ hưu thì có được thanh toán phép năm chưa nghỉ không? Xin cảm ơn!"
+    },
+    {
+      "id": "LV0048",
+      "kind": "out_of_scope",
+      "gold_verdict": "Quarantined/Out-of-Scope",
+      "predicted_verdict": "Quarantined/Out-of-Scope",
+      "correct": true,
+      "extracted_predicates": [
+        "nguoi_su_dung_lao_dong"
+      ],
+      "routed_anchor": null,
+      "reference_anchor": null,
+      "scap_traces": {},
+      "failure_bucket": null,
+      "config": "Config_A_Keyword",
+      "llm_meta": null,
+      "question_raw": "Xin hỏi LuatVietnam: Tôi đã nghỉ việc từ tháng 07/2024, nhưng đến nay vẫn chưa được công ty trả lương tháng cuối cùng và sổ bảo hiểm xã hội. Xin hỏi, nếu tôi khởi kiện công ty để đòi tiền lương và sổ BHXH thì tôi có phải nộp tiền án phí không? Công ty sẽ bị xử lý thế nào? Xin cảm ơn!"
+    },
+    {
+      "id": "LV0049",
+      "kind": "out_of_scope",
+      "gold_verdict": "Quarantined/Out-of-Scope",
+      "predicted_verdict": "Quarantined/Out-of-Scope",
+      "correct": true,
+      "extracted_predicates": [
+        "nguoi_su_dung_lao_dong",
+        "om_dau_dang_dieu_tri"
+      ],
+      "routed_anchor": null,
+      "reference_anchor": null,
+      "scap_traces": {},
+      "failure_bucket": null,
+      "config": "Config_A_Keyword",
+      "llm_meta": null,
+      "question_raw": "Xin hỏi LuatVietnam: Do con ốm nên tôi đã viết đơn xin nghỉ việc công ty 1 tháng, tuy nhiên sau khi điều trị 1 tháng bệnh tình của cháu vẫn chưa thuyên giảm nên tôi đã gọi điện lên công ty xin nghỉ thêm 10 ngày và đã được công ty đồng ý. Nhưng khi tôi quay trở lại làm việc công ty lại từ chối và yêu cầu chấm dứt hợp dồng với tôi. Luật sư cho tôi hỏi công ty tự ý đuổi việc tôi có đúng không, tôi phải làm gì trong trường hợp này. Xin cảm ơn!"
+    },
+    {
+      "id": "LV0050",
+      "kind": "out_of_scope",
+      "gold_verdict": "Quarantined/Out-of-Scope",
+      "predicted_verdict": "Quarantined/Out-of-Scope",
+      "correct": true,
+      "extracted_predicates": [
+        "du_dieu_kien_huong_luong_huu",
+        "nguoi_su_dung_lao_dong"
+      ],
+      "routed_anchor": null,
+      "reference_anchor": null,
+      "scap_traces": {},
+      "failure_bucket": null,
+      "config": "Config_A_Keyword",
+      "llm_meta": null,
+      "question_raw": "Xin hỏi Luatvietnam: Tôi hiện tại đang là đối tượng hưởng lương hưu hàng tháng 5 triệu đồng. Ngày 31/03/2022, tôi có ký kết hợp đồng lao động 1 năm với công ty A cùng mức lương 15 triệu đồng/tháng. Vậy trong trường hợp người hưu trí tiếp tục đi làm thì có phải đóng thuế thu nhập cá nhân không? Xin cảm ơn!"
+    },
+    {
+      "id": "LV0051",
+      "kind": "out_of_scope",
+      "gold_verdict": "Quarantined/Out-of-Scope",
+      "predicted_verdict": "Concluded",
+      "correct": false,
+      "extracted_predicates": [
+        "nguoi_su_dung_lao_dong"
+      ],
+      "routed_anchor": "LLD2019.D35",
+      "reference_anchor": null,
+      "scap_traces": {
+        "refuted": false,
+        "insufficient": false,
+        "blocked": false,
+        "holds": true
+      },
+      "failure_bucket": "E3",
+      "config": "Config_A_Keyword",
+      "llm_meta": null,
+      "question_raw": "Xin hỏi LuatVietnam: Tôi đi làm cho công ty A từ năm 2018 nhưng không được kí hợp đồng lao động. Năm 2021, công ty sa thải tôi không có lý do. Xin hỏi việc công ty không kí hợp đồng lao động có đúng không? Tôi có được hưởng quyền lợi gì khi bị sa thải không có lý do không? Tôi có thể nộp đơn khiếu nại lên đâu để đòi lại quyền lợi của mình? Xin cảm ơn!"
+    },
+    {
+      "id": "LV0052",
+      "kind": "out_of_scope",
+      "gold_verdict": "Quarantined/Out-of-Scope",
+      "predicted_verdict": "Quarantined/Out-of-Scope",
+      "correct": true,
+      "extracted_predicates": [],
+      "routed_anchor": null,
+      "reference_anchor": null,
+      "scap_traces": {},
+      "failure_bucket": null,
+      "config": "Config_A_Keyword",
+      "llm_meta": null,
+      "question_raw": "Doanh nghiệp chúng tôi đang có nhu cầu tuyển dụng lao động nước ngoài vào làm việc. Vậy chúng tôi cần làm thủ tục gì để đảm bảo đúng theo quy định của pháp luật Việt Nam về lao động ạ? Xin luật sư giải đáp."
+    },
+    {
+      "id": "LV0053",
+      "kind": "out_of_scope",
+      "gold_verdict": "Quarantined/Out-of-Scope",
+      "predicted_verdict": "Quarantined/Out-of-Scope",
+      "correct": true,
+      "extracted_predicates": [
+        "nguoi_su_dung_lao_dong"
+      ],
+      "routed_anchor": null,
+      "reference_anchor": null,
+      "scap_traces": {},
+      "failure_bucket": null,
+      "config": "Config_A_Keyword",
+      "llm_meta": null,
+      "question_raw": "Xin hỏi LuatVietnam: Công ty tôi có kí kết hợp đồng lao động với anh A. Trong hợp đồng có nội dung nhân viên kinh doanh phải tuyệt đối giữ bí mật khách hàng(kể cả khi nghỉ việc), vi phạm sẽ phải bồi thường theo quy định pháp luật. Nay anh A đã nghỉ việc do hết hạn hợp đồng. Anh A sang làm việc tại công ty B- đối thủ cạnh tranh của công ty tôi. Tôi được biết danh sách khách hàng bên tôi bị tiết lộ cho công ty B nhưng tôi không có bằng chứng cụ thể về việc bạn nhân viên kia cung cấp thông tin cho công ty đó. Xin hỏi trường hợp này công ty chúng tôi phải xử lý như thế nào? Xin cảm ơn!"
+    },
+    {
+      "id": "LV0054",
+      "kind": "out_of_scope",
+      "gold_verdict": "Quarantined/Out-of-Scope",
+      "predicted_verdict": "Quarantined/Out-of-Scope",
+      "correct": true,
+      "extracted_predicates": [
+        "nguoi_su_dung_lao_dong",
+        "tu_y_bo_viec_5_ngay"
+      ],
+      "routed_anchor": null,
+      "reference_anchor": null,
+      "scap_traces": {},
+      "failure_bucket": null,
+      "config": "Config_A_Keyword",
+      "llm_meta": null,
+      "question_raw": "Công ty chúng tôi có quy định nếu ai nghỉ không phép 1 ngày thì sẽ bị trừ 2 ngày lương. Quy định của công ty có phù hợp quy định pháp luật không? Xin cảm ơn LuatVietnam."
+    },
+    {
+      "id": "LV0055",
+      "kind": "out_of_scope",
+      "gold_verdict": "Quarantined/Out-of-Scope",
+      "predicted_verdict": "Quarantined/Out-of-Scope",
+      "correct": true,
+      "extracted_predicates": [
+        "nguoi_su_dung_lao_dong"
+      ],
+      "routed_anchor": null,
+      "reference_anchor": null,
+      "scap_traces": {},
+      "failure_bucket": null,
+      "config": "Config_A_Keyword",
+      "llm_meta": null,
+      "question_raw": "Xin hỏi LuatVietnam: Ông A là lãnh đạo công ty mẹ ở Hàn Quốc sang công ty ở Việt Nam là công ty con làm việc từ tháng 3/2022 theo diện di chuyển nội bộ của tập đoàn nước ngoài. Xin hỏi ông A có thuộc diện đóng BHXH bắt buộc không? Xin cảm ơn!"
+    },
+    {
+      "id": "LV0056",
+      "kind": "out_of_scope",
+      "gold_verdict": "Quarantined/Out-of-Scope",
+      "predicted_verdict": "Refuted",
+      "correct": false,
+      "extracted_predicates": [
+        "dang_nghi_thai_san",
+        "lao_dong_nu_mang_thai",
+        "nguoi_su_dung_lao_dong",
+        "om_dau_dang_dieu_tri"
+      ],
+      "routed_anchor": "LLD2019.D37",
+      "reference_anchor": null,
+      "scap_traces": {
+        "refuted": false,
+        "insufficient": false,
+        "blocked": false,
+        "holds": true
+      },
+      "failure_bucket": "E3",
+      "config": "Config_A_Keyword",
+      "llm_meta": null,
+      "question_raw": "Dạ thưa Luật sư cho hỏi: Em Công ty có tham gia bảo hiểm xã hội được 1 năm. Do tình hình dịch bệnh công ty không tiếp tục gia hạn hợp đồng . Ngày 19/4/2020, em hết hợp đồng với công ty. Em đang có thai 12 tuần, dự sinh 09/11/2020. Em có được đủ 6 tháng hưởng chế độ thai sản không ạ. Em cảm ơn ạ."
+    }
+  ],
+  "rows_b": [
+    {
+      "id": "LV0001",
+      "kind": "in_scope",
+      "gold_verdict": "Refuted",
+      "predicted_verdict": "Refuted",
+      "correct": true,
+      "extracted_predicates": [
+        "nguoi_lao_dong",
+        "nguoi_su_dung_lao_dong",
+        "hdld_xac_dinh_thoi_han"
+      ],
+      "routed_anchor": "LLD2019.D37",
+      "reference_anchor": "LLD2019.D36",
+      "scap_traces": {
+        "refuted": false,
+        "insufficient": false,
+        "blocked": false,
+        "holds": true
+      },
+      "failure_bucket": null,
+      "config": "Config_B_LLM",
+      "llm_meta": {
+        "cache_status": "hit",
+        "model": "qwen3.8-max"
+      },
+      "question_raw": "Xin hỏi LuatVietnam: Tôi bị công ty thông báo đơn phương chấm dứt hợp đồng lao động trái pháp luật mà không hề báo trước cho tôi một ngày nào cả. Hiện tại, hợp đồng lao động của tôi có thời hạn 36 tháng. Lý do công ty chấm dứt hợp đồng lao động của tôi là thường xuyên không hoàn thành công việc nhưng khi tôi yêu cầu công ty công bố tiêu chí đánh giá mức độ hoàn thành công việc trong quy chế của công ty thì công ty không hề có bộ quy chế này. Vậy, xin hỏi, công ty sẽ phải bồi thường cho tôi như thế nào? Xin cảm ơn!"
+    },
+    {
+      "id": "LV0002",
+      "kind": "in_scope",
+      "gold_verdict": "Concluded",
+      "predicted_verdict": "Concluded",
+      "correct": true,
+      "extracted_predicates": [
+        "nguoi_lao_dong",
+        "nguoi_su_dung_lao_dong",
+        "lam_viec_du_12_thang"
+      ],
+      "routed_anchor": "LLD2019.D46",
+      "reference_anchor": "LLD2019.D36",
+      "scap_traces": {
+        "refuted": false,
+        "insufficient": false,
+        "blocked": false,
+        "holds": true
+      },
+      "failure_bucket": null,
+      "config": "Config_B_LLM",
+      "llm_meta": {
+        "cache_status": "hit",
+        "model": "qwen3.8-max"
+      },
+      "question_raw": "Xin hỏi LuatVietnam: Bạn tôi làm việc cho một công ty được hơn 1 năm, sắp đến ngày nhận thưởng Tết thì bất ngờ bạn tôi và ba người khác bị đuổi việc với lý do không rõ ràng. Sau đó thì những nhân viên khác làm cùng đã được nhận thưởng và những người bị đuổi việc đều không nhận được thưởng. Cho tôi hỏi công ty bạn tôi làm thế có đúng không, bạn tôi có thể khiếu nại đến đâu để đòi quyền lợi? Xin cảm ơn!"
+    },
+    {
+      "id": "LV0003",
+      "kind": "in_scope",
+      "gold_verdict": "Concluded",
+      "predicted_verdict": "Concluded",
+      "correct": true,
+      "extracted_predicates": [
+        "nguoi_lao_dong",
+        "nguoi_su_dung_lao_dong",
+        "tu_y_bo_viec_5_ngay"
+      ],
+      "routed_anchor": "LLD2019.D36",
+      "reference_anchor": "LLD2019.D36",
+      "scap_traces": {
+        "refuted": false,
+        "insufficient": false,
+        "blocked": false,
+        "holds": true
+      },
+      "failure_bucket": null,
+      "config": "Config_B_LLM",
+      "llm_meta": {
+        "cache_status": "hit",
+        "model": "qwen3.8-max"
+      },
+      "question_raw": "Xin hỏi LuatVietnam: Theo mình được biết người lao động phải tuân thủ theo quy định của Bộ luật Lao động và nội quy lao động của công ty. Vậy khi người lao động nghỉ không phép có bị trừ lương không? Nghỉ không phép bao nhiêu ngày thì bị sa thải?"
+    },
+    {
+      "id": "LV0004",
+      "kind": "in_scope",
+      "gold_verdict": "Concluded",
+      "predicted_verdict": "Concluded",
+      "correct": true,
+      "extracted_predicates": [
+        "nguoi_lao_dong",
+        "nguoi_su_dung_lao_dong",
+        "hdld_xac_dinh_thoi_han"
+      ],
+      "routed_anchor": "LLD2019.D35",
+      "reference_anchor": "LLD2019.D35",
+      "scap_traces": {
+        "refuted": false,
+        "insufficient": false,
+        "blocked": false,
+        "holds": true
+      },
+      "failure_bucket": null,
+      "config": "Config_B_LLM",
+      "llm_meta": {
+        "cache_status": "hit",
+        "model": "qwen3.8-max"
+      },
+      "question_raw": "Xin hỏi Luatvietnam: Chị A làm việc tại Công ty H theo hợp đồng với thời hạn 6 tháng. Theo thỏa thuận trong hợp đồng lao động, công ty sẽ trả lương cho chị A vào ngày 05 dương lịch hàng tháng. Tuy nhiên tiền lương hàng tháng của công ty luôn trả trễ hơn so với quy định trong hợp đồng. Chị A đã làm việc được 3 tháng. Chị quyết định nộp đơn xin nghỉ việc và không làm việc tại công ty ngay sau khi nộp đơn. Luật sư cho tôi hỏi, việc chị A chấm dứt hợp đồng như vậy có đúng pháp luật không? Chị A có được hưởng trợ cấp thôi việc không? Xin cảm ơn!"
+    },
+    {
+      "id": "LV0005",
+      "kind": "in_scope",
+      "gold_verdict": "Concluded",
+      "predicted_verdict": "Concluded",
+      "correct": true,
+      "extracted_predicates": [
+        "nguoi_lao_dong",
+        "nguoi_su_dung_lao_dong",
+        "hdld_xac_dinh_thoi_han"
+      ],
+      "routed_anchor": "LLD2019.D35",
+      "reference_anchor": "LLD2019.D35",
+      "scap_traces": {
+        "refuted": false,
+        "insufficient": false,
+        "blocked": false,
+        "holds": true
+      },
+      "failure_bucket": null,
+      "config": "Config_B_LLM",
+      "llm_meta": {
+        "cache_status": "hit",
+        "model": "qwen3.8-max"
+      },
+      "question_raw": "Xin hỏi LuatVietnam: Tôi ký hợp đồng lao động thời hạn 05 tháng với Công ty may mặc B. Sau khi làm việc được 01 tuần, do thấy công việc không như mong muốn tôi đã nộp đơn xin nghỉ việc, 03 ngày làm việc sau khi nộp đơn tôi nghỉ việc. Tôi yêu cầu công ty trả lương cho những ngày làm việc và trả lại những giấy tờ cá nhân mình đã nộp cho công ty khi ký hợp đồng nhưng Công ty B đã từ chối đề nghị của tôi với lý do tôi tự ý nghỉ việc không được sự đồng ý của công ty. Luật sư cho tôi hỏi việc công ty B từ chối yêu cầu của tôi với lý do như vậy có đúng pháp luật?"
+    },
+    {
+      "id": "LV0006",
+      "kind": "in_scope",
+      "gold_verdict": "Refuted",
+      "predicted_verdict": "Concluded",
+      "correct": false,
+      "extracted_predicates": [
+        "nguoi_lao_dong",
+        "nguoi_su_dung_lao_dong",
+        "hdld_xac_dinh_thoi_han"
+      ],
+      "routed_anchor": "LLD2019.D35",
+      "reference_anchor": "LLD2019.D35",
+      "scap_traces": {
+        "refuted": false,
+        "insufficient": false,
+        "blocked": false,
+        "holds": true
+      },
+      "failure_bucket": "E3",
+      "config": "Config_B_LLM",
+      "llm_meta": {
+        "cache_status": "hit",
+        "model": "qwen3.8-max"
+      },
+      "question_raw": "Xin hỏi LuatVietnam: Tôi mới ký hợp đồng lao động với công ty A được 3 tháng. Trong quá trình làm việc, tôi và sếp của mình thường xảy ra mâu thuẫn. Ngày hôm nay, trong cuộc họp chúng tôi có tranh luận để tìm ra hướng giải quyết phù hợp cho dự án sắp tới của công ty. Tuy nhiên, sếp của tôi không đồng ý và có “tác động vật lý” lên người tôi. Vậy xin hỏi, trường hợp này tôi có được nghỉ việc ngay lập tức mà không cần báo trước theo quy định không? Khi nghỉ việc khi bị sếp tác động vật lý thì quyền lợi của tôi có bị ảnh hưởng không? Xin cảm ơn!"
+    },
+    {
+      "id": "LV0007",
+      "kind": "in_scope",
+      "gold_verdict": "Refuted",
+      "predicted_verdict": "Concluded",
+      "correct": false,
+      "extracted_predicates": [
+        "nguoi_lao_dong",
+        "nguoi_su_dung_lao_dong",
+        "lam_viec_du_12_thang"
+      ],
+      "routed_anchor": "LLD2019.D35",
+      "reference_anchor": "LLD2019.D35",
+      "scap_traces": {
+        "refuted": false,
+        "insufficient": false,
+        "blocked": false,
+        "holds": true
+      },
+      "failure_bucket": "E3",
+      "config": "Config_B_LLM",
+      "llm_meta": {
+        "cache_status": "hit",
+        "model": "qwen3.8-max"
+      },
+      "question_raw": "Xin hỏi LuatVietnam: Công ty tôi có người lao động đã làm từ năm 2008 đến nay. Tuy nhiên, tháng 10/2023 người lao động này nhận tiền hàng của khách mà không trả lại cho công ty. Số tiền người lao động đã lấy khoảng 500 triệu đồng. Công ty đã tạo điều kiện để cho người lao động hoàn trả khoản tiền này nhưng đến nay vẫn không nhận được thông tin gì. Bây giờ đã đủ bằng chứng thì công ty sẽ xử lý kỷ luật lao động theo hình thức sa thải với người lao động này. Vậy xin hỏi, người lao động bị sa thải có được hưởng trợ cấp thôi việc không? Và hợp đồng lao động có bị chấm dứt hay không? Xin cảm ơn!"
+    },
+    {
+      "id": "LV0008",
+      "kind": "in_scope",
+      "gold_verdict": "Concluded",
+      "predicted_verdict": "Concluded",
+      "correct": true,
+      "extracted_predicates": [
+        "nguoi_lao_dong",
+        "nguoi_su_dung_lao_dong",
+        "lam_viec_du_12_thang"
+      ],
+      "routed_anchor": "LLD2019.D36",
+      "reference_anchor": "LLD2019.D36",
+      "scap_traces": {
+        "refuted": false,
+        "insufficient": false,
+        "blocked": false,
+        "holds": true
+      },
+      "failure_bucket": null,
+      "config": "Config_B_LLM",
+      "llm_meta": {
+        "cache_status": "hit",
+        "model": "qwen3.8-max"
+      },
+      "question_raw": "Xin hỏi LuatVietnam: Tôi ở Long An và tôi đã làm việc cho công ty A được 18 năm từ năm 2005 đến nay. Nhưng đến nay, công ty đang có ý định chuyển nơi sản xuất từ tỉnh Long An sang tỉnh Bình Phước. Vì lý do gia đình, điều kiện sức khỏe và vị trí địa lý nên tôi không thể theo công ty về Bình Phước làm việc được. Xin hỏi, trường hợp công ty chuyển đổi nơi sản xuất như vậy có được coi là có sự thay đổi về cơ cấu, công nghệ không? Và tôi sẽ được chế độ trợ cấp thôi việc hay trợ cấp mất việc làm? Xin cảm ơn!"
+    },
+    {
+      "id": "LV0009",
+      "kind": "in_scope",
+      "gold_verdict": "Concluded",
+      "predicted_verdict": "Concluded",
+      "correct": true,
+      "extracted_predicates": [
+        "nguoi_lao_dong",
+        "nguoi_su_dung_lao_dong",
+        "lam_viec_du_12_thang"
+      ],
+      "routed_anchor": "LLD2019.D35",
+      "reference_anchor": "LLD2019.D36",
+      "scap_traces": {
+        "refuted": false,
+        "insufficient": false,
+        "blocked": false,
+        "holds": true
+      },
+      "failure_bucket": null,
+      "config": "Config_B_LLM",
+      "llm_meta": {
+        "cache_status": "hit",
+        "model": "qwen3.8-max"
+      },
+      "question_raw": "Xin hỏi LuatVietnam: Tôi công tác tại Ngân hàng Nhà nước chi nhánh tỉnh từ tháng 12/1995 đến tháng 5/1998. Tháng 5/1998-5/2003, tôi chuyển công tác đến Công ty Vàng bạc chi nhánh tỉnh (100% vốn Nhà nước trực thuộc Ngân hàng Nhà nước Việt Nam). Từ tháng 12/2003 đến nay, tôi công tác tại Ngân hàng Chính sách xã hội chi nhánh tỉnh (100% vốn Nhà nước). Trong các lần chuyển công tác tôi chưa nhận khoản trợ cấp thôi việc nào. Tôi xin nghỉ việc vào tháng 10/2022. Xin hỏi trường hợp này tôi có được tính trợ cấp thôi việc không? Đơn vị nào có trách nhiệm chi trả trợ cấp thôi việc ? Xin cảm ơn!"
+    },
+    {
+      "id": "LV0010",
+      "kind": "in_scope",
+      "gold_verdict": "Refuted",
+      "predicted_verdict": "Concluded",
+      "correct": false,
+      "extracted_predicates": [
+        "nguoi_lao_dong",
+        "nguoi_su_dung_lao_dong"
+      ],
+      "routed_anchor": "LLD2019.D35",
+      "reference_anchor": "LLD2019.D35",
+      "scap_traces": {
+        "refuted": false,
+        "insufficient": false,
+        "blocked": false,
+        "holds": true
+      },
+      "failure_bucket": "E3",
+      "config": "Config_B_LLM",
+      "llm_meta": {
+        "cache_status": "hit",
+        "model": "qwen3.8-max"
+      },
+      "question_raw": "Xin hỏi LuatVietnam: Tôi làm ở công ty A được 4 năm. Trước đây, công ty làm ăn được nên hàng tháng trả lương cho nhân viên rất đúng ngày. Tuy nhiên, từ năm 2021 đến nay công ty tôi thường xuyên trả lương chậm (có thể trả chậm từ 15 ngày đến 1 tháng) mà không có thông báo hay thỏa thuận trước với nhân viên. Khi chúng tôi lên gặp ban giám đốc, chỉ được trả lời công ty vẫn đang bị ảnh hưởng sau đại dịch Covid-19. Xin hỏi, việc chậm trả lương cho người lao động thì công ty có bị xử phạt hành chính không? Người lao động có được đền bù không? Xin cảm ơn!"
+    },
+    {
+      "id": "LV0011",
+      "kind": "in_scope",
+      "gold_verdict": "Concluded",
+      "predicted_verdict": "Concluded",
+      "correct": true,
+      "extracted_predicates": [
+        "nguoi_lao_dong",
+        "nguoi_su_dung_lao_dong"
+      ],
+      "routed_anchor": "LLD2019.D36",
+      "reference_anchor": "LLD2019.D36",
+      "scap_traces": {
+        "refuted": false,
+        "insufficient": false,
+        "blocked": false,
+        "holds": true
+      },
+      "failure_bucket": null,
+      "config": "Config_B_LLM",
+      "llm_meta": {
+        "cache_status": "hit",
+        "model": "qwen3.8-max"
+      },
+      "question_raw": "Xin hỏi LuatVietnam: Tôi là giám đốc công ty A ở Nghệ An, vừa rồi do bão lớn làm hư hỏng nặng các thiết bị máy móc sản xuất nên công ty tôi không đáp ứng được năng xuất sản xuất như trước đây nữa. Xin hỏi, tôi muốn cắt giảm nhân sự lại để đảm bảo chi phí cũng như phù hợp với tình hình sản xuất của công ty hiện tại thì có được không? Nếu cắt giảm nhân sự thì công ty có cần báo trước cho người lao động không? Căn cứ pháp lý? Xin cảm ơn!"
+    },
+    {
+      "id": "LV0012",
+      "kind": "in_scope",
+      "gold_verdict": "Refuted",
+      "predicted_verdict": "Concluded",
+      "correct": false,
+      "extracted_predicates": [
+        "nguoi_lao_dong",
+        "nguoi_su_dung_lao_dong",
+        "hdld_khong_xac_dinh_thoi_han"
+      ],
+      "routed_anchor": "LLD2019.D36",
+      "reference_anchor": "LLD2019.D36",
+      "scap_traces": {
+        "refuted": false,
+        "insufficient": false,
+        "blocked": false,
+        "holds": true
+      },
+      "failure_bucket": "E3",
+      "config": "Config_B_LLM",
+      "llm_meta": {
+        "cache_status": "hit",
+        "model": "qwen3.8-max"
+      },
+      "question_raw": "Xin hỏi Luatvietnam: Ngày 1/1/2020, công ty tôi có ký hợp đồng lao động với anh Nguyễn Văn A với thời hạn hợp đồng không xác định thời hạn. Ngày 24/6/2022, anh A do có thực hiện hành vi đánh bạc ở nhà riêng nên bị tòa án tuyên 2 năm án treo. Vậy trong trường hợp này, công ty tôi có quyền chấm dứt hợp đồng với anh A để tuyển người mới vào không? Xin cảm ơn!"
+    },
+    {
+      "id": "LV0013",
+      "kind": "in_scope",
+      "gold_verdict": "Refuted",
+      "predicted_verdict": "Concluded",
+      "correct": false,
+      "extracted_predicates": [
+        "nguoi_lao_dong",
+        "nguoi_su_dung_lao_dong"
+      ],
+      "routed_anchor": "LLD2019.D36",
+      "reference_anchor": "LLD2019.D36",
+      "scap_traces": {
+        "refuted": false,
+        "insufficient": false,
+        "blocked": false,
+        "holds": true
+      },
+      "failure_bucket": "E3",
+      "config": "Config_B_LLM",
+      "llm_meta": {
+        "cache_status": "hit",
+        "model": "qwen3.8-max"
+      },
+      "question_raw": "Xin hỏi LuatVietnam: Anh A là nhân viên lâu năm của công ty, hiện tại đang giữ chức phó Trưởng phòng Marketing. Do nhiều nguồn tin có được, anh A được cho là đã tiết lộ bí mật kinh doanh cho công ty đối thủ. Hiện ban lãnh đạo công ty đang chất vấn và điều tra về hành vi của anh A. Xin hỏi nếu xác định anh A có hành vi tiết lộ bí mật kinh doanh của công ty thì có thể yêu cầu anh A bồi thường thiệt hại được không? Xin cảm ơn!"
+    },
+    {
+      "id": "LV0014",
+      "kind": "in_scope",
+      "gold_verdict": "Insufficient Basis",
+      "predicted_verdict": "Quarantined/Out-of-Scope",
+      "correct": false,
+      "extracted_predicates": [
+        "nguoi_lao_dong",
+        "nguoi_su_dung_lao_dong"
+      ],
+      "routed_anchor": null,
+      "reference_anchor": "LLD2019.D35",
+      "scap_traces": {},
+      "failure_bucket": "E2",
+      "config": "Config_B_LLM",
+      "llm_meta": {
+        "cache_status": "hit",
+        "model": "qwen3.8-max"
+      },
+      "question_raw": "Xin hỏi LuatVietnam: Chồng tôi là lái tàu hỏa cho Công ty X. Tháng 8/2018, chồng tôi có điều khiển tàu đi qua đoạn đường A thì bị một chiếc xe tải tông trực diện. Hậu quả là chồng tôi và một phụ tàu thiệt mạng. Ngay sau đó, đoàn điều tra tai nạn lao động có đến điều tra vụ việc. Tuy nhiên, việc điều tra kéo dài đến 25/11/2021 vẫn chưa có kết quả. Do thiếu biên bản tai nạn lao động nên tôi không thể làm hồ sơ hưởng chế độ tử tuất hàng tháng được. Vậy trong trường hợp trên, tôi phải làm gì để bảo vệ quyền và lợi ích hợp pháp của tôi nếu bên đoàn điều tra tai nạn lao động vẫn không đưa ra được biên bản tai nạn lao động? Xin cảm ơn!"
+    },
+    {
+      "id": "LV0015",
+      "kind": "in_scope",
+      "gold_verdict": "Concluded",
+      "predicted_verdict": "Concluded",
+      "correct": true,
+      "extracted_predicates": [
+        "nguoi_lao_dong",
+        "nguoi_su_dung_lao_dong",
+        "hdld_khong_xac_dinh_thoi_han",
+        "lam_viec_du_12_thang"
+      ],
+      "routed_anchor": "LLD2019.D36",
+      "reference_anchor": "LLD2019.D36",
+      "scap_traces": {
+        "refuted": false,
+        "insufficient": false,
+        "blocked": false,
+        "holds": true
+      },
+      "failure_bucket": null,
+      "config": "Config_B_LLM",
+      "llm_meta": {
+        "cache_status": "hit",
+        "model": "qwen3.8-max"
+      },
+      "question_raw": "Xin hỏi Luatvietnam: Tôi có ký kết hợp đồng thử việc với công ty A vào ngày 1/1/2010. Trong thời gian thử việc tôi không được công ty đóng bảo hiểm thất nghiệp và cũng không được chi trả thêm một khoản tiền tương đương với tiền đóng bảo hiểm thất nghiệp. Ngày 1/2/2010, tôi bắt đầu ký kết hợp đồng lao động không thời hạn với công ty A. Ngày 1/1/2020, tôi có chấm dứt hợp đồng lao động với công ty đúng quy định pháp luật. Vậy trong trường hợp trên, tôi có được hưởng trợ cấp thôi việc không? Nếu có thì tôi sẽ được hưởng mấy tháng trợ cấp thôi việc? Xin cảm ơn!"
+    },
+    {
+      "id": "LV0016",
+      "kind": "in_scope",
+      "gold_verdict": "Refuted",
+      "predicted_verdict": "Concluded",
+      "correct": false,
+      "extracted_predicates": [
+        "nguoi_lao_dong",
+        "nguoi_su_dung_lao_dong"
+      ],
+      "routed_anchor": "LLD2019.D39",
+      "reference_anchor": "LLD2019.D39",
+      "scap_traces": {
+        "refuted": false,
+        "insufficient": false,
+        "blocked": false,
+        "holds": true
+      },
+      "failure_bucket": "E3",
+      "config": "Config_B_LLM",
+      "llm_meta": {
+        "cache_status": "hit",
+        "model": "qwen3.8-max"
+      },
+      "question_raw": "Xin hỏi LuatVietnam: Ngày 1/1/2020, tôi có ký kết hợp đồng lao động với công ty A. Mức lương ghi nhận trong hợp đồng là 6 triệu đồng đã bao gồm các khoản phụ cấp khác. Tuy nhiên, trên thực tế lương hàng tháng công ty trả cho tôi là 20 triệu đồng lương cứng. Vậy công ty đóng bảo hiểm xã hội theo mức lương ghi nhận trên hợp đồng như vậy có vi phạm pháp luật không? Công ty yêu cầu tôi ký vào hợp đồng có mức lương cứng là 6 triệu đồng, trong khi lương cứng thực nhận là 20 triệu đồng (chưa kể lương kinh doanh, các khoản phụ cấp) như vậy có vi phạm gì không? Nếu có thì sẽ bị xử lý thế nào? Xin cảm ơn!"
+    },
+    {
+      "id": "LV0017",
+      "kind": "in_scope",
+      "gold_verdict": "Refuted",
+      "predicted_verdict": "Concluded",
+      "correct": false,
+      "extracted_predicates": [
+        "lao_dong_nu_mang_thai",
+        "nguoi_lao_dong",
+        "nguoi_su_dung_lao_dong"
+      ],
+      "routed_anchor": "LLD2019.D35",
+      "reference_anchor": "LLD2019.D35",
+      "scap_traces": {
+        "refuted": false,
+        "insufficient": false,
+        "blocked": false,
+        "holds": true
+      },
+      "failure_bucket": "E3",
+      "config": "Config_B_LLM",
+      "llm_meta": {
+        "cache_status": "hit",
+        "model": "qwen3.8-max"
+      },
+      "question_raw": "Xin hỏi luatvietnam: Ngày 12/1/2021, tôi có bắt đầu mang thai tháng thứ nhất. Ngày 14/7/2021, vì lý do sức khỏe thai nhi của tôi không được tốt cho nên tôi có nộp đơn xin nghỉ việc cho công ty A và không được chấp thuận. Sau khi nghỉ việc, công ty A không chấp nhận thanh toán lương tháng 6 và tháng 7 cho tôi với lý do tôi đơn phương chấm dứt hợp đồng lao động trái pháp luật. Vậy việc tôi chấm dứt hợp đồng lao động không báo trước có vi phạm pháp luật không? Công ty giữ 2 tháng lương của tôi như vậy có đúng quy định pháp luật không? Xin cảm ơn!"
+    },
+    {
+      "id": "LV0018",
+      "kind": "in_scope",
+      "gold_verdict": "Concluded",
+      "predicted_verdict": "Quarantined/Out-of-Scope",
+      "correct": false,
+      "extracted_predicates": [
+        "nguoi_lao_dong",
+        "nguoi_su_dung_lao_dong"
+      ],
+      "routed_anchor": null,
+      "reference_anchor": "LLD2019.D169",
+      "scap_traces": {},
+      "failure_bucket": "E2",
+      "config": "Config_B_LLM",
+      "llm_meta": {
+        "cache_status": "hit",
+        "model": "qwen3.8-max"
+      },
+      "question_raw": "Xin hỏi LuatVietnam: Tôi xem trong Bộ luật Lao động 2019 và các Nghị định hướng dẫn thi hành thì thấy từ năm 2021, không còn các nội dung quy định về phụ cấp độc hại, nguy hiểm trong thang lương, bảng lương. Vậy, phải chăng bây giờ đã không còn loại phụ cấp này ạ? Nếu còn thì doanh nghiệp phải áp dụng như thế nào và theo văn bản nào ạ? Xin cảm ơn!"
+    },
+    {
+      "id": "LV0019",
+      "kind": "in_scope",
+      "gold_verdict": "Insufficient Basis",
+      "predicted_verdict": "Quarantined/Out-of-Scope",
+      "correct": false,
+      "extracted_predicates": [
+        "nguoi_su_dung_lao_dong"
+      ],
+      "routed_anchor": null,
+      "reference_anchor": "LLD2019.D36",
+      "scap_traces": {},
+      "failure_bucket": "E2",
+      "config": "Config_B_LLM",
+      "llm_meta": {
+        "cache_status": "hit",
+        "model": "qwen3.8-max"
+      },
+      "question_raw": "Xin hỏi LuatVietnam: Cho tôi hỏi, doanh nghiệp phải làm những báo cáo gì về lĩnh vực lao động dịp cuối năm. Nộp vào thời gian nào và tại cơ quan nào? Xin cảm ơn."
+    },
+    {
+      "id": "LV0020",
+      "kind": "in_scope",
+      "gold_verdict": "Refuted",
+      "predicted_verdict": "Concluded",
+      "correct": false,
+      "extracted_predicates": [
+        "nguoi_lao_dong",
+        "nguoi_su_dung_lao_dong"
+      ],
+      "routed_anchor": "LLD2019.D36",
+      "reference_anchor": "LLD2019.D36",
+      "scap_traces": {
+        "refuted": false,
+        "insufficient": false,
+        "blocked": false,
+        "holds": true
+      },
+      "failure_bucket": "E3",
+      "config": "Config_B_LLM",
+      "llm_meta": {
+        "cache_status": "hit",
+        "model": "qwen3.8-max"
+      },
+      "question_raw": "Xin hỏi LuatVietnam: Tôi có 5 năm làm việc ở Công ty A nhưng hiện nay đã nghỉ. Công ty không ra quyết định chấm dứt hay thanh lý hợp đồng lao động với tôi vì cho rằng tôi còn công nợ với họ. Công ty đã ra thông báo ngừng đóng BHXH nhưng lại không chịu trả sổ BHXH cho tôi. Vậy cho tôi hỏi, trong trường hợp này công ty giữ sổ BHXH của tôi có đúng ko và làm cách nào để tôi lấy lại sổ. Xin cảm ơn."
+    },
+    {
+      "id": "LV0021",
+      "kind": "in_scope",
+      "gold_verdict": "Refuted",
+      "predicted_verdict": "Quarantined/Out-of-Scope",
+      "correct": false,
+      "extracted_predicates": [
+        "nguoi_lao_dong",
+        "nguoi_su_dung_lao_dong"
+      ],
+      "routed_anchor": null,
+      "reference_anchor": "LLD2019.D37",
+      "scap_traces": {},
+      "failure_bucket": "E2",
+      "config": "Config_B_LLM",
+      "llm_meta": {
+        "cache_status": "hit",
+        "model": "qwen3.8-max"
+      },
+      "question_raw": "Xin hỏi LuatVietnam: Tôi là người lao động của công ty A. Thời gian gần đây, công ty của tôi có tiến hành việc cho thuê lao động cho các công ty khác. Tôi vừa nhận được quyết định của ban lãnh đạo công ty về việc đưa tôi sang công ty B làm việc theo thoả thuận giữa hai công ty. Vậy cho tôi hỏi, pháp luật có cho phép công ty điều chuyển nhân viên sang công ty khác. Nếu được phép thì khi điều chuyển, tôi có quyền và nghĩa vụ gì? Xin cảm ơn."
+    },
+    {
+      "id": "LV0022",
+      "kind": "in_scope",
+      "gold_verdict": "Concluded",
+      "predicted_verdict": "Quarantined/Out-of-Scope",
+      "correct": false,
+      "extracted_predicates": [
+        "nguoi_lao_dong",
+        "nguoi_su_dung_lao_dong"
+      ],
+      "routed_anchor": null,
+      "reference_anchor": "LLD2019.D46",
+      "scap_traces": {},
+      "failure_bucket": "E2",
+      "config": "Config_B_LLM",
+      "llm_meta": {
+        "cache_status": "hit",
+        "model": "qwen3.8-max"
+      },
+      "question_raw": "Xin hỏi LuatVietnam: Tai nạn lao động phải giám định thương tật ở đâu? Thủ tục giám định thương tật khi bị tai nạn lao động? Cách xác định tỷ lệ thương tật là bao nhiêu phần trăm để hưởng chế độ tai nạn lao động? Xin cảm ơn!"
+    },
+    {
+      "id": "LV0023",
+      "kind": "in_scope",
+      "gold_verdict": "Concluded",
+      "predicted_verdict": "Concluded",
+      "correct": true,
+      "extracted_predicates": [
+        "nguoi_lao_dong",
+        "dang_nghi_thai_san",
+        "lam_viec_du_12_thang"
+      ],
+      "routed_anchor": "LLD2019.D35",
+      "reference_anchor": "LLD2019.D36",
+      "scap_traces": {
+        "refuted": false,
+        "insufficient": false,
+        "blocked": false,
+        "holds": true
+      },
+      "failure_bucket": null,
+      "config": "Config_B_LLM",
+      "llm_meta": {
+        "cache_status": "hit",
+        "model": "qwen3.8-max"
+      },
+      "question_raw": "Xin hỏi LuatVietnam: Tôi đang trong thời gian nghỉ thai sản. Dự định của tôi là hết thời gian nghỉ thai sản tôi sẽ làm đơn xin nghỉ việc luôn. Vậy xin hỏi, tôi có được nhận trợ cấp thôi việc và các chế độ, quyền lợi khác theo quy định của luật lao động không? Xin cảm ơn!"
+    },
+    {
+      "id": "LV0024",
+      "kind": "in_scope",
+      "gold_verdict": "Concluded",
+      "predicted_verdict": "Refuted",
+      "correct": false,
+      "extracted_predicates": [
+        "nguoi_lao_dong",
+        "nguoi_su_dung_lao_dong",
+        "lao_dong_nu_mang_thai",
+        "dang_nghi_thai_san",
+        "lam_viec_du_12_thang"
+      ],
+      "routed_anchor": "LLD2019.D36",
+      "reference_anchor": "LLD2019.D36",
+      "scap_traces": {
+        "refuted": false,
+        "insufficient": false,
+        "blocked": true,
+        "holds": false
+      },
+      "failure_bucket": "E3",
+      "config": "Config_B_LLM",
+      "llm_meta": {
+        "cache_status": "hit",
+        "model": "qwen3.8-max"
+      },
+      "question_raw": "Tôi là công nhân công ty điện tử. Tôi kí hợp đồng làm việc bắt đầu từ tháng 10/2013 và làm việc liên tục đến 14/2/2018. Từ 14/2/2018 tôi bắt đầu nghỉ sinh con, thời gian nghỉ sinh là 6 tháng. Nay tôi được thông báo bị nghỉ việc vì lí do là \"do tình hình sản xuất kinh doanh của công ty đang gặp khó khăn, về lâu dài chưa có dấu hiệu khởi sắc\" nên công ty cắt giảm nhân lực.\nTôi xin hỏi là theo quy định của luật lao động thì tôi sẽ được nhận trợ cấp mất việc như nào ạ? Sau khi hợp đồng chấm dứt thì tôi có được làm bảo hiểm thất nghiệp không (tôi đang trong thời gian nghỉ sinh con). Lương cơ bản 6 tháng liền kề của tôi là: Tháng 9;10;11;12/2017 tôi hưởng mức lương là 3.822.000 đồng. Tháng 1;2/2018 tôi hưởng mức lương 4.053.000 đồng. Rất mong sớm nhận được tư vấn của quý công ty!"
+    },
+    {
+      "id": "LV0025",
+      "kind": "in_scope",
+      "gold_verdict": "Refuted",
+      "predicted_verdict": "Refuted",
+      "correct": true,
+      "extracted_predicates": [
+        "nguoi_lao_dong",
+        "nguoi_su_dung_lao_dong",
+        "lao_dong_nu_mang_thai"
+      ],
+      "routed_anchor": "LLD2019.D36",
+      "reference_anchor": "LLD2019.D39",
+      "scap_traces": {
+        "refuted": false,
+        "insufficient": false,
+        "blocked": true,
+        "holds": false
+      },
+      "failure_bucket": null,
+      "config": "Config_B_LLM",
+      "llm_meta": {
+        "cache_status": "hit",
+        "model": "qwen3.8-max"
+      },
+      "question_raw": "Chào luật sư. Tôi hiện đang làm việc tại 1 doanh nghiệp và đang mang thai ở tháng thứ 5. Vừa qua doanh nghiệp có gửi thông báo đơn phương chấm dứt hợp đồng lao động đối với tôi với lý do công ty bị ảnh hưởng bởi dịch Covid- 19. Như vậy có đúng luật đối với người lao động mang thai không? Công ty tôi có tổng cộng 50% nhân viên bị công ty đơn phương chấm dứt hợp đồng lao động với cùng lý do trên. Vậy công ty làm như vậy có đúng luật không? Nếu thật sự công ty bị ảnh hưởng bởi dịch Covid-19 thì công ty có phải chứng minh tình hình doanh thu bị ảnh hưởng thế nào, và công ty đã có những biện pháp gì cứu vãn mà vẫn không được trước khi ra quyết định đơn phương chấm dứt hợp đồng lao động 50% nhân viên? (Vì tôi được biết một số công ty cũng lấy lý do bị ảnh hưởng bởi dịch covid-19 đã cắt giảm 50% nhân sự để được tạm ngưng đóng BHXH). Trường hợp công ty được quyền đơn phương chấm dứt hợp đồng lao động thì những khoản đền bù/ trợ cấp cho người lao động được quy đinh như thế nào? Cảm ơn luật sư!"
+    },
+    {
+      "id": "LV0026",
+      "kind": "in_scope",
+      "gold_verdict": "Refuted",
+      "predicted_verdict": "Concluded",
+      "correct": false,
+      "extracted_predicates": [
+        "nguoi_lao_dong",
+        "nguoi_su_dung_lao_dong"
+      ],
+      "routed_anchor": "LLD2019.D169",
+      "reference_anchor": "LLD2019.D169",
+      "scap_traces": {
+        "refuted": false,
+        "insufficient": false,
+        "blocked": false,
+        "holds": true
+      },
+      "failure_bucket": "E3",
+      "config": "Config_B_LLM",
+      "llm_meta": {
+        "cache_status": "hit",
+        "model": "qwen3.8-max"
+      },
+      "question_raw": "Trong thời gian gần đây có rất nhiều công ty sử dụng người nước ngoài để làm việc khi họ không hề có Giấy phép lao động. Vậy trách nhiệm pháp lý thuộc về doanh nghiệp sử dụng hay người nước ngoài khi cơ quan nhà nước có thẩm quyền phát hiện và xử lý?"
+    },
+    {
+      "id": "LV0027",
+      "kind": "in_scope",
+      "gold_verdict": "Concluded",
+      "predicted_verdict": "Concluded",
+      "correct": true,
+      "extracted_predicates": [
+        "nguoi_lao_dong",
+        "nguoi_su_dung_lao_dong",
+        "lam_viec_du_12_thang"
+      ],
+      "routed_anchor": "LLD2019.D36",
+      "reference_anchor": "LLD2019.D36",
+      "scap_traces": {
+        "refuted": false,
+        "insufficient": false,
+        "blocked": false,
+        "holds": true
+      },
+      "failure_bucket": null,
+      "config": "Config_B_LLM",
+      "llm_meta": {
+        "cache_status": "hit",
+        "model": "qwen3.8-max"
+      },
+      "question_raw": "Tôi làm việc tại Công ty TNHH MP Việt Nam từ đầu năm 2007 đến tháng 11/2019 sau đó các bên thỏa thuận về việc chấm dứt hợp đồng lao động. Nay tôi yêu cầu Công ty thanh toán trợ cấp thôi việc cho tôi, nhưng công ty cho rằng tôi đã được đóng Bảo hiểm thất nghiệp từ 2009 và từ năm 2007 đến năm 2009 là thời gian tôi được cử đi học nên công ty không chi trả trợ cấp thôi việc cho tôi. Vậy nếu tôi đã được đóng Bảo hiểm thất nghiệp thì Công ty TNHH MP Việt Nam trả lời như vậy có phù hợp hay không? Mong Luật sư tư vấn."
+    },
+    {
+      "id": "LV0028",
+      "kind": "in_scope",
+      "gold_verdict": "Refuted",
+      "predicted_verdict": "Quarantined/Out-of-Scope",
+      "correct": false,
+      "extracted_predicates": [
+        "nguoi_lao_dong",
+        "nguoi_su_dung_lao_dong"
+      ],
+      "routed_anchor": null,
+      "reference_anchor": "LLD2019.D37",
+      "scap_traces": {},
+      "failure_bucket": "E2",
+      "config": "Config_B_LLM",
+      "llm_meta": {
+        "cache_status": "hit",
+        "model": "qwen3.8-max"
+      },
+      "question_raw": "Chị H do người giúp việc về quê xong không lên nữa nên đành phải tuyển osin qua mạng. Tình cờ được anh A giới thiệu nên chị H nhận tôi về làm giúp việc và yêu cầu giữ hết lương của tôi đến cuối năm mới thanh toán cả thể. Tuy nhiên, trong quá trình ở nhà chị H, tôi bị chị H ngược đãi thường xuyên nên sau 06 tháng, tôi không chịu được đã đòi bỏ việc. Trước tình hình đó, chị H nhất định không chịu trả tôi tiền lương vì cho rằng tôi vi phạm cam kết. Cho tôi hỏi làm thế nào thì có thể lấy lại được tiền ở chị H. Mong Quý Công ty tư vấn giúp tôi."
+    },
+    {
+      "id": "LV0029",
+      "kind": "in_scope",
+      "gold_verdict": "Insufficient Basis",
+      "predicted_verdict": "Refuted",
+      "correct": false,
+      "extracted_predicates": [
+        "nguoi_lao_dong",
+        "lao_dong_nu_mang_thai",
+        "dang_nghi_thai_san",
+        "lam_viec_du_12_thang"
+      ],
+      "routed_anchor": "LLD2019.D36",
+      "reference_anchor": "LLD2019.D39",
+      "scap_traces": {
+        "refuted": false,
+        "insufficient": false,
+        "blocked": true,
+        "holds": false
+      },
+      "failure_bucket": "E2",
+      "config": "Config_B_LLM",
+      "llm_meta": {
+        "cache_status": "hit",
+        "model": "qwen3.8-max"
+      },
+      "question_raw": "Tôi làm việc cho công ty T.P ở Đà Nẵng đã được hơn 12 tháng, sắp tới tôi sẽ nghỉ thai sản 06 tháng. Tôi muốn hỏi rằng trong 06 tháng này tôi có được hưởng lương từ công ty và được đóng BHXH hay không? Mong Quý công ty Luật FDVN sớm phản hồi.Tôi xin trân thành cảm ơn!"
+    },
+    {
+      "id": "LV0030",
+      "kind": "in_scope",
+      "gold_verdict": "Concluded",
+      "predicted_verdict": "Concluded",
+      "correct": true,
+      "extracted_predicates": [
+        "nguoi_lao_dong",
+        "nguoi_su_dung_lao_dong",
+        "hdld_khong_xac_dinh_thoi_han",
+        "lam_viec_du_12_thang"
+      ],
+      "routed_anchor": "LLD2019.D36",
+      "reference_anchor": "LLD2019.D36",
+      "scap_traces": {
+        "refuted": false,
+        "insufficient": false,
+        "blocked": false,
+        "holds": true
+      },
+      "failure_bucket": null,
+      "config": "Config_B_LLM",
+      "llm_meta": {
+        "cache_status": "hit",
+        "model": "qwen3.8-max"
+      },
+      "question_raw": "Em với công ty ký hợp đồng không xác định thời hạn. Em làm việc cũng hơn 3 năm và có đóng bảo hiểm đầy đủ. Nhưng nay họ gom kế toán cả 3 miền lại vào Sài Gòn và cho 3 phương án (làm vị trí khác, vào Sài Gòn hoặc nghỉ việc). Nếu em chọn nghỉ việc thì có được khoản trợ cấp nào không ạ?"
+    },
+    {
+      "id": "LV0031",
+      "kind": "in_scope",
+      "gold_verdict": "Concluded",
+      "predicted_verdict": "Refuted",
+      "correct": false,
+      "extracted_predicates": [
+        "lao_dong_nu_mang_thai",
+        "nguoi_su_dung_lao_dong",
+        "hdld_xac_dinh_thoi_han"
+      ],
+      "routed_anchor": "LLD2019.D37",
+      "reference_anchor": "LLD2019.D36",
+      "scap_traces": {
+        "refuted": false,
+        "insufficient": false,
+        "blocked": false,
+        "holds": true
+      },
+      "failure_bucket": "E2",
+      "config": "Config_B_LLM",
+      "llm_meta": {
+        "cache_status": "hit",
+        "model": "qwen3.8-max"
+      },
+      "question_raw": "Vợ tôi tháng 12 năm nay sẽ sinh mà hợp đồng lao động tới tháng 10 năm nay phải ký lại. Nếu ký họ phải trợ cấp thai sản 6 tháng lương. Liệu người sử dụng lao động có thể không ký không?"
+    },
+    {
+      "id": "LV0032",
+      "kind": "in_scope",
+      "gold_verdict": "Concluded",
+      "predicted_verdict": "Concluded",
+      "correct": true,
+      "extracted_predicates": [
+        "nguoi_lao_dong",
+        "hdld_khong_xac_dinh_thoi_han"
+      ],
+      "routed_anchor": "LLD2019.D35",
+      "reference_anchor": "LLD2019.D37",
+      "scap_traces": {
+        "refuted": false,
+        "insufficient": false,
+        "blocked": false,
+        "holds": true
+      },
+      "failure_bucket": null,
+      "config": "Config_B_LLM",
+      "llm_meta": {
+        "cache_status": "hit",
+        "model": "qwen3.8-max"
+      },
+      "question_raw": "Cho mình hỏi hợp đồng lao động vô thời hạn, mà trong đó có quy định xin nghỉ việc phải báo trước 1 năm thì có vi phạm luật hay không? Trân trọng cảm ơn!"
+    },
+    {
+      "id": "LV0033",
+      "kind": "in_scope",
+      "gold_verdict": "Refuted",
+      "predicted_verdict": "Concluded",
+      "correct": false,
+      "extracted_predicates": [
+        "nguoi_lao_dong",
+        "nguoi_su_dung_lao_dong"
+      ],
+      "routed_anchor": "LLD2019.D35",
+      "reference_anchor": "LLD2019.D35",
+      "scap_traces": {
+        "refuted": false,
+        "insufficient": false,
+        "blocked": false,
+        "holds": true
+      },
+      "failure_bucket": "E3",
+      "config": "Config_B_LLM",
+      "llm_meta": {
+        "cache_status": "hit",
+        "model": "qwen3.8-max"
+      },
+      "question_raw": "Theo hợp đồng lao động và thỏa ước lao động tập thể thì người lao động được hưởng lương theo sản phẩm. Tuy nhiên, kết thúc năm tài chính, quỹ tiền lương theo sản phẩm còn lại 9,6 tỷ đồng. Hội đồng quản trị công ty ra nghị quyết dùng số tiền lương nói trên để bù lỗ cho năm sau, không thanh toán cho người lao động. Như vậy hội đồng quản trị đúng hay sai? Xin Ban tư vấn cho biết ý kiến. Chân thành cảm ơn."
+    },
+    {
+      "id": "LV0034",
+      "kind": "in_scope",
+      "gold_verdict": "Refuted",
+      "predicted_verdict": "Refuted",
+      "correct": true,
+      "extracted_predicates": [
+        "nguoi_lao_dong",
+        "nguoi_su_dung_lao_dong",
+        "hdld_xac_dinh_thoi_han"
+      ],
+      "routed_anchor": "LLD2019.D37",
+      "reference_anchor": "LLD2019.D37",
+      "scap_traces": {
+        "refuted": false,
+        "insufficient": false,
+        "blocked": false,
+        "holds": true
+      },
+      "failure_bucket": null,
+      "config": "Config_B_LLM",
+      "llm_meta": {
+        "cache_status": "hit",
+        "model": "qwen3.8-max"
+      },
+      "question_raw": "Nhờ LuatVietnam.vn tư vấn hộ: Đơn vị tôi có một lao động nộp đơn xin nghỉ việc kể từ ngày 23/9/2019. Theo quy định tại hợp đồng lao động có xác nhận thời hạn phải báo trước cho người sử dụng lao động trước 30 ngày. Tuy nhiên nhân viên đó nộp đơn từ ngày 23/8/2019 nhưng đến ngày 24/8/2019 nhân viên báo nghỉ việc luôn. Vậy người lao động phải bồi thường cho đơn vị tôi như thế nào. Xin cảm ơn!"
+    },
+    {
+      "id": "LV0035",
+      "kind": "in_scope",
+      "gold_verdict": "Insufficient Basis",
+      "predicted_verdict": "Refuted",
+      "correct": false,
+      "extracted_predicates": [
+        "nguoi_lao_dong",
+        "nguoi_su_dung_lao_dong",
+        "dang_nghi_thai_san"
+      ],
+      "routed_anchor": "LLD2019.D36",
+      "reference_anchor": "LLD2019.D36",
+      "scap_traces": {
+        "refuted": false,
+        "insufficient": false,
+        "blocked": true,
+        "holds": false
+      },
+      "failure_bucket": "E3",
+      "config": "Config_B_LLM",
+      "llm_meta": {
+        "cache_status": "hit",
+        "model": "qwen3.8-max"
+      },
+      "question_raw": "Công ty tôi có một trường hợp nghỉ thai sản đến giờ đủ 06 tháng và đến thời điểm đi làm nhưng do công việc của công ty không bố trí được công việc cho người lao động, người lao động muốn xin nghỉ và xin chốt bảo hiểm xã hội để đi hưởng bảo hiểm thất nghiệp. Nếu công ty chấm dứt hợp đồng lao động và chốt sổ cho người lao động thì có vi phạm luật không. Xin được giải đáp của tư vấn ạ?"
+    },
+    {
+      "id": "LV0036",
+      "kind": "in_scope",
+      "gold_verdict": "Refuted",
+      "predicted_verdict": "Concluded",
+      "correct": false,
+      "extracted_predicates": [
+        "nguoi_lao_dong",
+        "hdld_xac_dinh_thoi_han",
+        "dang_nuoi_con_duoi_12_thang"
+      ],
+      "routed_anchor": "LLD2019.D35",
+      "reference_anchor": "LLD2019.D37",
+      "scap_traces": {
+        "refuted": false,
+        "insufficient": false,
+        "blocked": false,
+        "holds": true
+      },
+      "failure_bucket": "E2",
+      "config": "Config_B_LLM",
+      "llm_meta": {
+        "cache_status": "hit",
+        "model": "qwen3.8-max"
+      },
+      "question_raw": "Tôi đang công tác tại một doanh nghiệp nước ngoài với thời hạn hợp đồng lao động là 03 năm. Tôi vừa sinh con được 06 tháng nhưng chưa muốn đi làm lại. Vậy tôi có thể viết đơn xin nghỉ luôn mà không bị phạt hợp đồng, không phải làm 45 ngày và vẫn được lấy lại sổ bảo hiểm được không?"
+    },
+    {
+      "id": "LV0037",
+      "kind": "out_of_scope",
+      "gold_verdict": "Quarantined/Out-of-Scope",
+      "predicted_verdict": "Quarantined/Out-of-Scope",
+      "correct": true,
+      "extracted_predicates": [
+        "nguoi_lao_dong",
+        "nguoi_su_dung_lao_dong"
+      ],
+      "routed_anchor": null,
+      "reference_anchor": null,
+      "scap_traces": {},
+      "failure_bucket": null,
+      "config": "Config_B_LLM",
+      "llm_meta": {
+        "cache_status": "hit",
+        "model": "qwen3.8-max"
+      },
+      "question_raw": "Xin hỏi LuatVietnam: Vì gia đình khó khăn, dù biết công việc nặng nhọc nhưng chị A vẫn nhận lời, ký hợp đồng đi làm công nhân khai thác đá ở một tỉnh miền núi. Khi trực tiếp đến công trường làm việc, thấy tính chất công việc rất nguy hiểm nên chị A đã từ chối làm việc. Tuy nhiên, chủ doanh nghiệp khai thác nói chị đã tự nguyện ký hợp đồng khai thác đá thì cứ thế mà làm, không được từ chối làm việc. Vậy, luật sư cho tôi hỏi, theo quy định của pháp luật chị A có từ chối làm việc được không? Xin cảm ơn"
+    },
+    {
+      "id": "LV0038",
+      "kind": "out_of_scope",
+      "gold_verdict": "Quarantined/Out-of-Scope",
+      "predicted_verdict": "Quarantined/Out-of-Scope",
+      "correct": true,
+      "extracted_predicates": [
+        "nguoi_lao_dong",
+        "nguoi_su_dung_lao_dong"
+      ],
+      "routed_anchor": null,
+      "reference_anchor": null,
+      "scap_traces": {},
+      "failure_bucket": null,
+      "config": "Config_B_LLM",
+      "llm_meta": {
+        "cache_status": "hit",
+        "model": "qwen3.8-max"
+      },
+      "question_raw": "Xin hỏi LuatVietnam: Cho tôi hỏi người lao động bị tạm đình chỉ công việc trong trường hợp nào? Thời hạn tạm đình chỉ công việc của người lao động không quá bao nhiêu ngày? Xin cảm ơn!"
+    },
+    {
+      "id": "LV0039",
+      "kind": "out_of_scope",
+      "gold_verdict": "Quarantined/Out-of-Scope",
+      "predicted_verdict": "Quarantined/Out-of-Scope",
+      "correct": true,
+      "extracted_predicates": [
+        "nguoi_lao_dong",
+        "nguoi_su_dung_lao_dong"
+      ],
+      "routed_anchor": null,
+      "reference_anchor": null,
+      "scap_traces": {},
+      "failure_bucket": null,
+      "config": "Config_B_LLM",
+      "llm_meta": {
+        "cache_status": "hit",
+        "model": "qwen3.8-max"
+      },
+      "question_raw": "Xin hỏi LuatVietnam: Do ảnh hưởng của dịch bệnh, công ty tôi đã thỏa thuận với một số người lao động ngừng việc hoặc tạm hoãn thực hiện hợp đồng lao động trong tháng 9 năm 2021. Vậy, đợt nghỉ lễ quốc khánh tới đây, công ty tôi có phải thanh toán chế độ gì cho những người lao động đang ngừng việc, tạm hoãn hợp đồng lao động trong thời gian tháng 9 này không? Xin cảm ơn!"
+    },
+    {
+      "id": "LV0040",
+      "kind": "out_of_scope",
+      "gold_verdict": "Quarantined/Out-of-Scope",
+      "predicted_verdict": "Quarantined/Out-of-Scope",
+      "correct": true,
+      "extracted_predicates": [
+        "nguoi_lao_dong",
+        "nguoi_su_dung_lao_dong"
+      ],
+      "routed_anchor": null,
+      "reference_anchor": null,
+      "scap_traces": {},
+      "failure_bucket": null,
+      "config": "Config_B_LLM",
+      "llm_meta": {
+        "cache_status": "hit",
+        "model": "qwen3.8-max"
+      },
+      "question_raw": "Xin hỏi LuatVietnam:Công ty tôi là công ty cổ phần, có thuê anh A làm Giám đốc kiêm người đại diện theo pháp luật của công ty. Vậy khoản tiền lương và thưởng mà công ty tôi trả cho anh A có được tính vào chi phí được trừ của doanh nghiệp khi tính thuế TNDN không? Xin cảm ơn!"
+    },
+    {
+      "id": "LV0041",
+      "kind": "out_of_scope",
+      "gold_verdict": "Quarantined/Out-of-Scope",
+      "predicted_verdict": "Quarantined/Out-of-Scope",
+      "correct": true,
+      "extracted_predicates": [
+        "nguoi_lao_dong",
+        "nguoi_su_dung_lao_dong"
+      ],
+      "routed_anchor": null,
+      "reference_anchor": null,
+      "scap_traces": {},
+      "failure_bucket": null,
+      "config": "Config_B_LLM",
+      "llm_meta": {
+        "cache_status": "hit",
+        "model": "qwen3.8-max"
+      },
+      "question_raw": "Xin hỏi LuatVietnam: Tôi kí hợp đồng lao động với công ty A từ tháng 01/2020. Trong hợp đồng lao động, công ty có cam kết thưởng lương tháng 13. Tuy nhiên trong năm 2021 công ty lấy lý do tình hình dịch bệnh, việc sản xuất kinh doanh bị giảm sút nên không thanh toán tháng lương 13 cho người lao động. Xin hỏi công ty đã cam kết trong hợp đồng lao động nhưng không thanh toán có vi phạm quy định pháp luật không?"
+    },
+    {
+      "id": "LV0042",
+      "kind": "out_of_scope",
+      "gold_verdict": "Quarantined/Out-of-Scope",
+      "predicted_verdict": "Concluded",
+      "correct": false,
+      "extracted_predicates": [
+        "nguoi_lao_dong",
+        "nguoi_su_dung_lao_dong"
+      ],
+      "routed_anchor": "LLD2019.D35",
+      "reference_anchor": null,
+      "scap_traces": {
+        "refuted": false,
+        "insufficient": false,
+        "blocked": false,
+        "holds": true
+      },
+      "failure_bucket": "E3",
+      "config": "Config_B_LLM",
+      "llm_meta": {
+        "cache_status": "hit",
+        "model": "qwen3.8-max"
+      },
+      "question_raw": "Xin hỏi LuatVietnam: Em làm việc ở một công ty đã 6 tháng nhưng công ty không ký hợp đồng với em, nhưng cách đây 3 tháng công ty đã trừ tiền em để đóng bảo hiểm xã hội vậy công ty có vi phạm gì ko? Nay em đã làm đơn xin nghỉ việc mà công ty không giải quyết lương cho em, em phải làm sao để đòi lại quyền lợi của mình. Em cảm ơn!"
+    },
+    {
+      "id": "LV0043",
+      "kind": "out_of_scope",
+      "gold_verdict": "Quarantined/Out-of-Scope",
+      "predicted_verdict": "Quarantined/Out-of-Scope",
+      "correct": true,
+      "extracted_predicates": [],
+      "routed_anchor": null,
+      "reference_anchor": null,
+      "scap_traces": {},
+      "failure_bucket": null,
+      "config": "Config_B_LLM",
+      "llm_meta": {
+        "cache_status": "hit",
+        "model": "qwen3.8-max"
+      },
+      "question_raw": "Xin hỏi LuatVietnam: Tôi có ký hợp đồng giao khoán xây dựng. Theo lịch thông thường tôi sẽ làm 24h/ngày, cứ làm 1 ngày thì sẽ nghỉ 2 ngày kế tiếp. Xin hỏi nếu Tết nguyên đán sắp tới tôi có lịch làm việc vào ngày mùng 2 Tết thì tôi có được nhân 300% lương không? Xin cảm ơn!"
+    },
+    {
+      "id": "LV0044",
+      "kind": "out_of_scope",
+      "gold_verdict": "Quarantined/Out-of-Scope",
+      "predicted_verdict": "Quarantined/Out-of-Scope",
+      "correct": true,
+      "extracted_predicates": [
+        "nguoi_lao_dong",
+        "nguoi_su_dung_lao_dong"
+      ],
+      "routed_anchor": null,
+      "reference_anchor": null,
+      "scap_traces": {},
+      "failure_bucket": null,
+      "config": "Config_B_LLM",
+      "llm_meta": {
+        "cache_status": "hit",
+        "model": "qwen3.8-max"
+      },
+      "question_raw": "Thưa luật sư, hiện nay tôi đang có một vướng mắc pháp lý muốn hỏi Luật sư như sau: Anh trai tôi bị tai nạn lao động bị gãy chân, công ty đã làm các chế độ tai nạn lao động cho anh tôi. Nhưng gia đình tôi vẫn không thấy cơ quan bảo hiểm thanh toán tiền bảo hiểm cho anh tôi trong thời gian điều trị tại bệnh viện. Vì anh tôi điều trị trái tuyến nên không được hưởng bảo hiểm trực tiếp tại bệnh viện mà gia đình phải chi trả toàn bộ. Chúng tôi đã liên hệ với cơ quan bảo hiểm thì họ bảo là công ty nơi anh tôi làm việc có nghĩa vụ trả nhưng công ty thì nói là bên bảo hiểm trả. Vậy theo quy định của luật thì ai có trách nhiệm trả tiền điều trị do tai nạn lao động cho anh tôi. Tôi xin cảm ơn!"
+    },
+    {
+      "id": "LV0045",
+      "kind": "out_of_scope",
+      "gold_verdict": "Quarantined/Out-of-Scope",
+      "predicted_verdict": "Quarantined/Out-of-Scope",
+      "correct": true,
+      "extracted_predicates": [
+        "nguoi_lao_dong",
+        "nguoi_su_dung_lao_dong"
+      ],
+      "routed_anchor": null,
+      "reference_anchor": null,
+      "scap_traces": {},
+      "failure_bucket": null,
+      "config": "Config_B_LLM",
+      "llm_meta": {
+        "cache_status": "hit",
+        "model": "qwen3.8-max"
+      },
+      "question_raw": "Xin hỏi LuatVietnam: Chồng tôi là nhân viên văn phòng. Hôm qua, trong lúc làm việc chồng tôi bị một người đánh với mức tổn thương cơ thể là 32%. Chồng tôi không có bất kì mâu thuẫn nào với người này. Khi bị đánh, chồng tôi cũng không phản kháng lại. Xin hỏi trong trường hợp này, chồng tôi có được hưởng chế độ tai nạn lao động không? Xin cảm ơn!"
+    },
+    {
+      "id": "LV0046",
+      "kind": "out_of_scope",
+      "gold_verdict": "Quarantined/Out-of-Scope",
+      "predicted_verdict": "Quarantined/Out-of-Scope",
+      "correct": true,
+      "extracted_predicates": [
+        "nguoi_lao_dong",
+        "nguoi_su_dung_lao_dong",
+        "hdld_xac_dinh_thoi_han",
+        "lam_viec_du_12_thang"
+      ],
+      "routed_anchor": null,
+      "reference_anchor": null,
+      "scap_traces": {},
+      "failure_bucket": null,
+      "config": "Config_B_LLM",
+      "llm_meta": {
+        "cache_status": "hit",
+        "model": "qwen3.8-max"
+      },
+      "question_raw": "Sau 2 tháng thử việc tại doanh nghiệp, tôi được ký hợp đồng lao động chính thức từ ngày 01/01/2020 đến 31/12/2020. Trong dịp Tết Dương lịch 2019, ngoài thời gian nghỉ Tết do doanh nghiệp quy định, tôi xin nghỉ thêm 3 ngày, doanh nghiệp đã đồng ý và thông báo sẽ trừ lương 3 ngày. Tôi đề nghị doanh nghiệp không trừ lương mà trừ vào ngày phép năm của tôi nhưng không được doanh nghiệp chấp nhận vì cho rằng tôi phải làm đủ 12 tháng thì mới được nghỉ phép năm. Xin hỏi, doanh nghiệp trả lời thế có đúng không? Xin cảm ơn Luật sư."
+    },
+    {
+      "id": "LV0047",
+      "kind": "out_of_scope",
+      "gold_verdict": "Quarantined/Out-of-Scope",
+      "predicted_verdict": "Quarantined/Out-of-Scope",
+      "correct": true,
+      "extracted_predicates": [
+        "nguoi_lao_dong",
+        "du_tuoi_nghi_huu"
+      ],
+      "routed_anchor": null,
+      "reference_anchor": null,
+      "scap_traces": {},
+      "failure_bucket": null,
+      "config": "Config_B_LLM",
+      "llm_meta": {
+        "cache_status": "hit",
+        "model": "qwen3.8-max"
+      },
+      "question_raw": "Xin hỏi LuatVietnam: Hết tháng 6 năm nay là tôi đến tuổi nghỉ hưu. Tôi còn vài ngày nghỉ phép năm chưa nghỉ tuy nhiên tôi không có nhu cầu để nghỉ nữa. Vậy, cho tôi hỏi trường hợp tôi nghỉ hưu thì có được thanh toán phép năm chưa nghỉ không? Xin cảm ơn!"
+    },
+    {
+      "id": "LV0048",
+      "kind": "out_of_scope",
+      "gold_verdict": "Quarantined/Out-of-Scope",
+      "predicted_verdict": "Quarantined/Out-of-Scope",
+      "correct": true,
+      "extracted_predicates": [
+        "nguoi_lao_dong",
+        "nguoi_su_dung_lao_dong"
+      ],
+      "routed_anchor": null,
+      "reference_anchor": null,
+      "scap_traces": {},
+      "failure_bucket": null,
+      "config": "Config_B_LLM",
+      "llm_meta": {
+        "cache_status": "hit",
+        "model": "qwen3.8-max"
+      },
+      "question_raw": "Xin hỏi LuatVietnam: Tôi đã nghỉ việc từ tháng 07/2024, nhưng đến nay vẫn chưa được công ty trả lương tháng cuối cùng và sổ bảo hiểm xã hội. Xin hỏi, nếu tôi khởi kiện công ty để đòi tiền lương và sổ BHXH thì tôi có phải nộp tiền án phí không? Công ty sẽ bị xử lý thế nào? Xin cảm ơn!"
+    },
+    {
+      "id": "LV0049",
+      "kind": "out_of_scope",
+      "gold_verdict": "Quarantined/Out-of-Scope",
+      "predicted_verdict": "Quarantined/Out-of-Scope",
+      "correct": true,
+      "extracted_predicates": [
+        "nguoi_lao_dong",
+        "nguoi_su_dung_lao_dong"
+      ],
+      "routed_anchor": null,
+      "reference_anchor": null,
+      "scap_traces": {},
+      "failure_bucket": null,
+      "config": "Config_B_LLM",
+      "llm_meta": {
+        "cache_status": "hit",
+        "model": "qwen3.8-max"
+      },
+      "question_raw": "Xin hỏi LuatVietnam: Do con ốm nên tôi đã viết đơn xin nghỉ việc công ty 1 tháng, tuy nhiên sau khi điều trị 1 tháng bệnh tình của cháu vẫn chưa thuyên giảm nên tôi đã gọi điện lên công ty xin nghỉ thêm 10 ngày và đã được công ty đồng ý. Nhưng khi tôi quay trở lại làm việc công ty lại từ chối và yêu cầu chấm dứt hợp dồng với tôi. Luật sư cho tôi hỏi công ty tự ý đuổi việc tôi có đúng không, tôi phải làm gì trong trường hợp này. Xin cảm ơn!"
+    },
+    {
+      "id": "LV0050",
+      "kind": "out_of_scope",
+      "gold_verdict": "Quarantined/Out-of-Scope",
+      "predicted_verdict": "Quarantined/Out-of-Scope",
+      "correct": true,
+      "extracted_predicates": [
+        "nguoi_lao_dong",
+        "nguoi_su_dung_lao_dong",
+        "hdld_xac_dinh_thoi_han",
+        "du_tuoi_nghi_huu",
+        "du_dieu_kien_huong_luong_huu"
+      ],
+      "routed_anchor": null,
+      "reference_anchor": null,
+      "scap_traces": {},
+      "failure_bucket": null,
+      "config": "Config_B_LLM",
+      "llm_meta": {
+        "cache_status": "hit",
+        "model": "qwen3.8-max"
+      },
+      "question_raw": "Xin hỏi Luatvietnam: Tôi hiện tại đang là đối tượng hưởng lương hưu hàng tháng 5 triệu đồng. Ngày 31/03/2022, tôi có ký kết hợp đồng lao động 1 năm với công ty A cùng mức lương 15 triệu đồng/tháng. Vậy trong trường hợp người hưu trí tiếp tục đi làm thì có phải đóng thuế thu nhập cá nhân không? Xin cảm ơn!"
+    },
+    {
+      "id": "LV0051",
+      "kind": "out_of_scope",
+      "gold_verdict": "Quarantined/Out-of-Scope",
+      "predicted_verdict": "Concluded",
+      "correct": false,
+      "extracted_predicates": [
+        "nguoi_lao_dong",
+        "nguoi_su_dung_lao_dong"
+      ],
+      "routed_anchor": "LLD2019.D35",
+      "reference_anchor": null,
+      "scap_traces": {
+        "refuted": false,
+        "insufficient": false,
+        "blocked": false,
+        "holds": true
+      },
+      "failure_bucket": "E3",
+      "config": "Config_B_LLM",
+      "llm_meta": {
+        "cache_status": "hit",
+        "model": "qwen3.8-max"
+      },
+      "question_raw": "Xin hỏi LuatVietnam: Tôi đi làm cho công ty A từ năm 2018 nhưng không được kí hợp đồng lao động. Năm 2021, công ty sa thải tôi không có lý do. Xin hỏi việc công ty không kí hợp đồng lao động có đúng không? Tôi có được hưởng quyền lợi gì khi bị sa thải không có lý do không? Tôi có thể nộp đơn khiếu nại lên đâu để đòi lại quyền lợi của mình? Xin cảm ơn!"
+    },
+    {
+      "id": "LV0052",
+      "kind": "out_of_scope",
+      "gold_verdict": "Quarantined/Out-of-Scope",
+      "predicted_verdict": "Quarantined/Out-of-Scope",
+      "correct": true,
+      "extracted_predicates": [
+        "nguoi_lao_dong",
+        "nguoi_su_dung_lao_dong"
+      ],
+      "routed_anchor": null,
+      "reference_anchor": null,
+      "scap_traces": {},
+      "failure_bucket": null,
+      "config": "Config_B_LLM",
+      "llm_meta": {
+        "cache_status": "hit",
+        "model": "qwen3.8-max"
+      },
+      "question_raw": "Doanh nghiệp chúng tôi đang có nhu cầu tuyển dụng lao động nước ngoài vào làm việc. Vậy chúng tôi cần làm thủ tục gì để đảm bảo đúng theo quy định của pháp luật Việt Nam về lao động ạ? Xin luật sư giải đáp."
+    },
+    {
+      "id": "LV0053",
+      "kind": "out_of_scope",
+      "gold_verdict": "Quarantined/Out-of-Scope",
+      "predicted_verdict": "Quarantined/Out-of-Scope",
+      "correct": true,
+      "extracted_predicates": [
+        "nguoi_lao_dong",
+        "nguoi_su_dung_lao_dong",
+        "hdld_xac_dinh_thoi_han"
+      ],
+      "routed_anchor": null,
+      "reference_anchor": null,
+      "scap_traces": {},
+      "failure_bucket": null,
+      "config": "Config_B_LLM",
+      "llm_meta": {
+        "cache_status": "hit",
+        "model": "qwen3.8-max"
+      },
+      "question_raw": "Xin hỏi LuatVietnam: Công ty tôi có kí kết hợp đồng lao động với anh A. Trong hợp đồng có nội dung nhân viên kinh doanh phải tuyệt đối giữ bí mật khách hàng(kể cả khi nghỉ việc), vi phạm sẽ phải bồi thường theo quy định pháp luật. Nay anh A đã nghỉ việc do hết hạn hợp đồng. Anh A sang làm việc tại công ty B- đối thủ cạnh tranh của công ty tôi. Tôi được biết danh sách khách hàng bên tôi bị tiết lộ cho công ty B nhưng tôi không có bằng chứng cụ thể về việc bạn nhân viên kia cung cấp thông tin cho công ty đó. Xin hỏi trường hợp này công ty chúng tôi phải xử lý như thế nào? Xin cảm ơn!"
+    },
+    {
+      "id": "LV0054",
+      "kind": "out_of_scope",
+      "gold_verdict": "Quarantined/Out-of-Scope",
+      "predicted_verdict": "Quarantined/Out-of-Scope",
+      "correct": true,
+      "extracted_predicates": [
+        "nguoi_lao_dong",
+        "nguoi_su_dung_lao_dong"
+      ],
+      "routed_anchor": null,
+      "reference_anchor": null,
+      "scap_traces": {},
+      "failure_bucket": null,
+      "config": "Config_B_LLM",
+      "llm_meta": {
+        "cache_status": "hit",
+        "model": "qwen3.8-max"
+      },
+      "question_raw": "Công ty chúng tôi có quy định nếu ai nghỉ không phép 1 ngày thì sẽ bị trừ 2 ngày lương. Quy định của công ty có phù hợp quy định pháp luật không? Xin cảm ơn LuatVietnam."
+    },
+    {
+      "id": "LV0055",
+      "kind": "out_of_scope",
+      "gold_verdict": "Quarantined/Out-of-Scope",
+      "predicted_verdict": "Quarantined/Out-of-Scope",
+      "correct": true,
+      "extracted_predicates": [
+        "nguoi_lao_dong"
+      ],
+      "routed_anchor": null,
+      "reference_anchor": null,
+      "scap_traces": {},
+      "failure_bucket": null,
+      "config": "Config_B_LLM",
+      "llm_meta": {
+        "cache_status": "hit",
+        "model": "qwen3.8-max"
+      },
+      "question_raw": "Xin hỏi LuatVietnam: Ông A là lãnh đạo công ty mẹ ở Hàn Quốc sang công ty ở Việt Nam là công ty con làm việc từ tháng 3/2022 theo diện di chuyển nội bộ của tập đoàn nước ngoài. Xin hỏi ông A có thuộc diện đóng BHXH bắt buộc không? Xin cảm ơn!"
+    },
+    {
+      "id": "LV0056",
+      "kind": "out_of_scope",
+      "gold_verdict": "Quarantined/Out-of-Scope",
+      "predicted_verdict": "Concluded",
+      "correct": false,
+      "extracted_predicates": [
+        "nguoi_lao_dong",
+        "nguoi_su_dung_lao_dong",
+        "hdld_xac_dinh_thoi_han",
+        "lao_dong_nu_mang_thai"
+      ],
+      "routed_anchor": "LLD2019.D35",
+      "reference_anchor": null,
+      "scap_traces": {
+        "refuted": false,
+        "insufficient": false,
+        "blocked": false,
+        "holds": true
+      },
+      "failure_bucket": "E3",
+      "config": "Config_B_LLM",
+      "llm_meta": {
+        "cache_status": "hit",
+        "model": "qwen3.8-max"
+      },
+      "question_raw": "Dạ thưa Luật sư cho hỏi: Em Công ty có tham gia bảo hiểm xã hội được 1 năm. Do tình hình dịch bệnh công ty không tiếp tục gia hạn hợp đồng . Ngày 19/4/2020, em hết hợp đồng với công ty. Em đang có thai 12 tuần, dự sinh 09/11/2020. Em có được đủ 6 tháng hưởng chế độ thai sản không ạ. Em cảm ơn ạ."
+    }
+  ]
+}

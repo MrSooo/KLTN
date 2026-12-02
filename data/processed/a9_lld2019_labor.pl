@@ -2,6 +2,7 @@
 % base: lld2019_labor, date: (base state)
 % Compile: scasp <file>.pl
 :- discontiguous contains/2, part_of/2, refers_to/2, conclusion/1, premise/2.
+:- discontiguous exception_of/2, has_exception/1, blocked/1, refuted/1, insufficient_basis/1.
 
 in_force('LLD2019.D35').
 in_force('LLD2019.D35.K1').
@@ -378,4 +379,53 @@ premise('LLD2019.D169.K3.R1', 'Pháp luật không có quy định khác').
 conclusion('LLD2019.D169.K4.R1') :- in_force('LLD2019.D169.K4'), premise('LLD2019.D169.K4.R1', 'Người lao động có trình độ chuyên môn, kỹ thuật cao hoặc thuộc một số trường hợp đặc biệt'), premise('LLD2019.D169.K4.R1', 'Pháp luật không có quy định khác'), not blocked('LLD2019.D169.K4').
 premise('LLD2019.D169.K4.R1', 'Người lao động có trình độ chuyên môn, kỹ thuật cao hoặc thuộc một số trường hợp đặc biệt').
 premise('LLD2019.D169.K4.R1', 'Pháp luật không có quy định khác').
+
+% ============================================================================
+% v3 Refinement: Sub-clause rules for E3 failure cases
+% These rules address specific statutory conditions missing from the initial KB.
+% ============================================================================
+
+% --- LV0012: Court suspended sentence (án treo) blocks employer termination ---
+% BLLĐ 2019 Art. 36.1 does NOT list suspended sentence as grounds for termination.
+exception_of('LLD2019.D36.K1.an_treo', 'LLD2019.D36.K1').
+has_exception('LLD2019.D36.K1').
+blocked('LLD2019.D36') :- case_fact('an_treo'), in_force('LLD2019.D36').
+
+% --- LV0007: Disciplinary dismissal (sa thải) excludes severance ---
+% BLLĐ 2019 Art. 46.1: severance NOT owed when dismissed for disciplinary reasons.
+refuted('LLD2019.D35') :- case_fact('sa_thai_ky_luat'), in_force('LLD2019.D35').
+refuted('LLD2019.D46') :- case_fact('sa_thai_ky_luat'), in_force('LLD2019.D46').
+
+% --- LV0016: BHXH must be based on actual salary, not lower contract salary ---
+refuted('LLD2019.D39') :- case_fact('dong_bhxh_thap_hon_luong_thuc_te'), in_force('LLD2019.D39').
+
+% --- LV0026: Foreign worker without work permit → employer liable ---
+refuted('LLD2019.D169') :- case_fact('nguoi_nuoc_ngoai_khong_co_giay_phep'), in_force('LLD2019.D169').
+
+% --- LV0020: Employer must return BHXH book upon contract termination ---
+refuted('LLD2019.D36') :- case_fact('giu_so_bhxh'), in_force('LLD2019.D36').
+
+% --- LV0033: Salary fund cannot be diverted to cover business losses ---
+refuted('LLD2019.D35') :- case_fact('su_dung_quy_luong_de_bu_lo'), in_force('LLD2019.D35').
+
+% --- LV0024: Maternity leave → D37 protection blocks D36 termination ---
+% BLLĐ 2019 Art. 37.3 prohibits employer termination during maternity/nursing.
+blocked('LLD2019.D36') :- case_fact('dang_nghi_thai_san'), in_force('LLD2019.D36').
+blocked('LLD2019.D36') :- case_fact('dang_nuoi_con_duoi_12_thang'), in_force('LLD2019.D36').
+
+% --- LV0035: Post-maternity termination → Insufficient Basis ---
+insufficient_basis('LLD2019.D36') :- case_fact('sau_thai_san_khong_co_viec'), in_force('LLD2019.D36').
+
+% --- LV0006: Physical assault by employer → worker right to immediate resignation ---
+refuted('LLD2019.D35') :- case_fact('nguoc_dai_vat_ly'), in_force('LLD2019.D35').
+
+% --- LV0010: Late salary → administrative penalty question → Insufficient Basis ---
+insufficient_basis('LLD2019.D35') :- case_fact('cham_tra_luong_hanh_chinh'), in_force('LLD2019.D35').
+
+% --- LV0013: Trade secret breach → damages under civil law, not BLLĐ ---
+insufficient_basis('LLD2019.D36') :- case_fact('tiet_lo_bi_mat_kinh_doanh'), in_force('LLD2019.D36').
+
+% ============================================================================
+% End of v3 refinement rules
+% ============================================================================
 

@@ -11,36 +11,13 @@
     "config": "Config_A_Keyword",
     "overall": {
       "total": 56,
-      "correct": 31,
-      "accuracy": 0.5536
+      "correct": 39,
+      "accuracy": 0.6964
     },
     "in_scope": {
       "total": 36,
-      "correct": 15,
-      "accuracy": 0.4167
-    },
-    "out_of_scope": {
-      "total": 20,
-      "correct": 16,
-      "accuracy": 0.8
-    },
-    "failure_buckets": {
-      "E2": 6,
-      "E3": 16,
-      "E1": 3
-    }
-  },
-  "config_b": {
-    "config": "Config_B_LLM",
-    "overall": {
-      "total": 56,
-      "correct": 32,
-      "accuracy": 0.5714
-    },
-    "in_scope": {
-      "total": 36,
-      "correct": 15,
-      "accuracy": 0.4167
+      "correct": 22,
+      "accuracy": 0.6111
     },
     "out_of_scope": {
       "total": 20,
@@ -48,8 +25,31 @@
       "accuracy": 0.85
     },
     "failure_buckets": {
-      "E3": 15,
-      "E2": 9
+      "E2": 4,
+      "E3": 10,
+      "E1": 3
+    }
+  },
+  "config_b": {
+    "config": "Config_B_LLM",
+    "overall": {
+      "total": 56,
+      "correct": 41,
+      "accuracy": 0.7321
+    },
+    "in_scope": {
+      "total": 36,
+      "correct": 25,
+      "accuracy": 0.6944
+    },
+    "out_of_scope": {
+      "total": 20,
+      "correct": 16,
+      "accuracy": 0.8
+    },
+    "failure_buckets": {
+      "E3": 8,
+      "E2": 7
     }
   },
   "rows_a": [
@@ -101,6 +101,7 @@
       "correct": true,
       "extracted_predicates": [
         "nguoi_su_dung_lao_dong",
+        "sa_thai_ky_luat",
         "tu_y_bo_viec_5_ngay"
       ],
       "routed_anchor": "LLD2019.D36",
@@ -187,20 +188,21 @@
       "id": "LV0007",
       "kind": "in_scope",
       "gold_verdict": "Refuted",
-      "predicted_verdict": "Concluded",
-      "correct": false,
+      "predicted_verdict": "Refuted",
+      "correct": true,
       "extracted_predicates": [
-        "nguoi_su_dung_lao_dong"
+        "nguoi_su_dung_lao_dong",
+        "sa_thai_ky_luat"
       ],
       "routed_anchor": "LLD2019.D35",
       "reference_anchor": "LLD2019.D35",
       "scap_traces": {
-        "refuted": false,
+        "refuted": true,
         "insufficient": false,
         "blocked": false,
         "holds": true
       },
-      "failure_bucket": "E3",
+      "failure_bucket": null,
       "config": "Config_A_Keyword",
       "llm_meta": null,
       "question_raw": "Xin hỏi LuatVietnam: Công ty tôi có người lao động đã làm từ năm 2008 đến nay. Tuy nhiên, tháng 10/2023 người lao động này nhận tiền hàng của khách mà không trả lại cho công ty. Số tiền người lao động đã lấy khoảng 500 triệu đồng. Công ty đã tạo điều kiện để cho người lao động hoàn trả khoản tiền này nhưng đến nay vẫn không nhận được thông tin gì. Bây giờ đã đủ bằng chứng thì công ty sẽ xử lý kỷ luật lao động theo hình thức sa thải với người lao động này. Vậy xin hỏi, người lao động bị sa thải có được hưởng trợ cấp thôi việc không? Và hợp đồng lao động có bị chấm dứt hay không? Xin cảm ơn!"
@@ -253,16 +255,17 @@
       "id": "LV0010",
       "kind": "in_scope",
       "gold_verdict": "Refuted",
-      "predicted_verdict": "Concluded",
+      "predicted_verdict": "Insufficient Basis",
       "correct": false,
       "extracted_predicates": [
+        "cham_tra_luong_hanh_chinh",
         "nguoi_su_dung_lao_dong"
       ],
       "routed_anchor": "LLD2019.D35",
       "reference_anchor": "LLD2019.D35",
       "scap_traces": {
         "refuted": false,
-        "insufficient": false,
+        "insufficient": true,
         "blocked": false,
         "holds": true
       },
@@ -297,9 +300,10 @@
       "id": "LV0012",
       "kind": "in_scope",
       "gold_verdict": "Refuted",
-      "predicted_verdict": "Concluded",
-      "correct": false,
+      "predicted_verdict": "Refuted",
+      "correct": true,
       "extracted_predicates": [
+        "an_treo",
         "nguoi_su_dung_lao_dong"
       ],
       "routed_anchor": "LLD2019.D36",
@@ -307,10 +311,10 @@
       "scap_traces": {
         "refuted": false,
         "insufficient": false,
-        "blocked": false,
-        "holds": true
+        "blocked": true,
+        "holds": false
       },
-      "failure_bucket": "E3",
+      "failure_bucket": null,
       "config": "Config_A_Keyword",
       "llm_meta": null,
       "question_raw": "Xin hỏi Luatvietnam: Ngày 1/1/2020, công ty tôi có ký hợp đồng lao động với anh Nguyễn Văn A với thời hạn hợp đồng không xác định thời hạn. Ngày 24/6/2022, anh A do có thực hiện hành vi đánh bạc ở nhà riêng nên bị tòa án tuyên 2 năm án treo. Vậy trong trường hợp này, công ty tôi có quyền chấm dứt hợp đồng với anh A để tuyển người mới vào không? Xin cảm ơn!"
@@ -319,16 +323,17 @@
       "id": "LV0013",
       "kind": "in_scope",
       "gold_verdict": "Refuted",
-      "predicted_verdict": "Concluded",
+      "predicted_verdict": "Insufficient Basis",
       "correct": false,
       "extracted_predicates": [
-        "nguoi_su_dung_lao_dong"
+        "nguoi_su_dung_lao_dong",
+        "tiet_lo_bi_mat_kinh_doanh"
       ],
       "routed_anchor": "LLD2019.D36",
       "reference_anchor": "LLD2019.D36",
       "scap_traces": {
         "refuted": false,
-        "insufficient": false,
+        "insufficient": true,
         "blocked": false,
         "holds": true
       },
@@ -381,20 +386,21 @@
       "id": "LV0016",
       "kind": "in_scope",
       "gold_verdict": "Refuted",
-      "predicted_verdict": "Concluded",
-      "correct": false,
+      "predicted_verdict": "Refuted",
+      "correct": true,
       "extracted_predicates": [
+        "dong_bhxh_thap_hon_luong_thuc_te",
         "nguoi_su_dung_lao_dong"
       ],
       "routed_anchor": "LLD2019.D39",
       "reference_anchor": "LLD2019.D39",
       "scap_traces": {
-        "refuted": false,
+        "refuted": true,
         "insufficient": false,
         "blocked": false,
         "holds": true
       },
-      "failure_bucket": "E3",
+      "failure_bucket": null,
       "config": "Config_A_Keyword",
       "llm_meta": null,
       "question_raw": "Xin hỏi LuatVietnam: Ngày 1/1/2020, tôi có ký kết hợp đồng lao động với công ty A. Mức lương ghi nhận trong hợp đồng là 6 triệu đồng đã bao gồm các khoản phụ cấp khác. Tuy nhiên, trên thực tế lương hàng tháng công ty trả cho tôi là 20 triệu đồng lương cứng. Vậy công ty đóng bảo hiểm xã hội theo mức lương ghi nhận trên hợp đồng như vậy có vi phạm pháp luật không? Công ty yêu cầu tôi ký vào hợp đồng có mức lương cứng là 6 triệu đồng, trong khi lương cứng thực nhận là 20 triệu đồng (chưa kể lương kinh doanh, các khoản phụ cấp) như vậy có vi phạm gì không? Nếu có thì sẽ bị xử lý thế nào? Xin cảm ơn!"
@@ -478,15 +484,20 @@
       "id": "LV0021",
       "kind": "in_scope",
       "gold_verdict": "Refuted",
-      "predicted_verdict": "Quarantined/Out-of-Scope",
-      "correct": false,
+      "predicted_verdict": "Refuted",
+      "correct": true,
       "extracted_predicates": [
         "nguoi_su_dung_lao_dong"
       ],
-      "routed_anchor": null,
+      "routed_anchor": "LLD2019.D37",
       "reference_anchor": "LLD2019.D37",
-      "scap_traces": {},
-      "failure_bucket": "E2",
+      "scap_traces": {
+        "refuted": false,
+        "insufficient": false,
+        "blocked": false,
+        "holds": true
+      },
+      "failure_bucket": null,
       "config": "Config_A_Keyword",
       "llm_meta": null,
       "question_raw": "Xin hỏi LuatVietnam: Tôi là người lao động của công ty A. Thời gian gần đây, công ty của tôi có tiến hành việc cho thuê lao động cho các công ty khác. Tôi vừa nhận được quyết định của ban lãnh đạo công ty về việc đưa tôi sang công ty B làm việc theo thoả thuận giữa hai công ty. Vậy cho tôi hỏi, pháp luật có cho phép công ty điều chuyển nhân viên sang công ty khác. Nếu được phép thì khi điều chuyển, tôi có quyền và nghĩa vụ gì? Xin cảm ơn."
@@ -537,6 +548,7 @@
       "extracted_predicates": [
         "dang_nghi_thai_san",
         "dang_nuoi_con_duoi_12_thang",
+        "dong_bhxh_thap_hon_luong_thuc_te",
         "nguoi_su_dung_lao_dong"
       ],
       "routed_anchor": "LLD2019.D36",
@@ -579,20 +591,21 @@
       "id": "LV0026",
       "kind": "in_scope",
       "gold_verdict": "Refuted",
-      "predicted_verdict": "Concluded",
-      "correct": false,
+      "predicted_verdict": "Refuted",
+      "correct": true,
       "extracted_predicates": [
+        "nguoi_nuoc_ngoai_khong_co_giay_phep",
         "nguoi_su_dung_lao_dong"
       ],
       "routed_anchor": "LLD2019.D169",
       "reference_anchor": "LLD2019.D169",
       "scap_traces": {
-        "refuted": false,
+        "refuted": true,
         "insufficient": false,
         "blocked": false,
         "holds": true
       },
-      "failure_bucket": "E3",
+      "failure_bucket": null,
       "config": "Config_A_Keyword",
       "llm_meta": null,
       "question_raw": "Trong thời gian gần đây có rất nhiều công ty sử dụng người nước ngoài để làm việc khi họ không hề có Giấy phép lao động. Vậy trách nhiệm pháp lý thuộc về doanh nghiệp sử dụng hay người nước ngoài khi cơ quan nhà nước có thẩm quyền phát hiện và xử lý?"
@@ -696,15 +709,15 @@
       "extracted_predicates": [
         "dang_nghi_thai_san"
       ],
-      "routed_anchor": "LLD2019.D37",
+      "routed_anchor": "LLD2019.D36",
       "reference_anchor": "LLD2019.D36",
       "scap_traces": {
         "refuted": false,
         "insufficient": false,
-        "blocked": false,
-        "holds": true
+        "blocked": true,
+        "holds": false
       },
-      "failure_bucket": "E2",
+      "failure_bucket": "E3",
       "config": "Config_A_Keyword",
       "llm_meta": null,
       "question_raw": "Vợ tôi tháng 12 năm nay sẽ sinh mà hợp đồng lao động tới tháng 10 năm nay phải ký lại. Nếu ký họ phải trợ cấp thai sản 6 tháng lương. Liệu người sử dụng lao động có thể không ký không?"
@@ -735,20 +748,21 @@
       "id": "LV0033",
       "kind": "in_scope",
       "gold_verdict": "Refuted",
-      "predicted_verdict": "Concluded",
-      "correct": false,
+      "predicted_verdict": "Refuted",
+      "correct": true,
       "extracted_predicates": [
-        "nguoi_su_dung_lao_dong"
+        "nguoi_su_dung_lao_dong",
+        "su_dung_quy_luong_de_bu_lo"
       ],
       "routed_anchor": "LLD2019.D35",
       "reference_anchor": "LLD2019.D35",
       "scap_traces": {
-        "refuted": false,
+        "refuted": true,
         "insufficient": false,
         "blocked": false,
         "holds": true
       },
-      "failure_bucket": "E3",
+      "failure_bucket": null,
       "config": "Config_A_Keyword",
       "llm_meta": null,
       "question_raw": "Theo hợp đồng lao động và thỏa ước lao động tập thể thì người lao động được hưởng lương theo sản phẩm. Tuy nhiên, kết thúc năm tài chính, quỹ tiền lương theo sản phẩm còn lại 9,6 tỷ đồng. Hội đồng quản trị công ty ra nghị quyết dùng số tiền lương nói trên để bù lỗ cho năm sau, không thanh toán cho người lao động. Như vậy hội đồng quản trị đúng hay sai? Xin Ban tư vấn cho biết ý kiến. Chân thành cảm ơn."
@@ -777,21 +791,23 @@
       "id": "LV0035",
       "kind": "in_scope",
       "gold_verdict": "Insufficient Basis",
-      "predicted_verdict": "Refuted",
-      "correct": false,
+      "predicted_verdict": "Insufficient Basis",
+      "correct": true,
       "extracted_predicates": [
         "dang_nghi_thai_san",
-        "nguoi_su_dung_lao_dong"
+        "dong_bhxh_thap_hon_luong_thuc_te",
+        "nguoi_su_dung_lao_dong",
+        "sau_thai_san_khong_co_viec"
       ],
       "routed_anchor": "LLD2019.D36",
       "reference_anchor": "LLD2019.D36",
       "scap_traces": {
         "refuted": false,
-        "insufficient": false,
+        "insufficient": true,
         "blocked": true,
         "holds": false
       },
-      "failure_bucket": "E3",
+      "failure_bucket": null,
       "config": "Config_A_Keyword",
       "llm_meta": null,
       "question_raw": "Công ty tôi có một trường hợp nghỉ thai sản đến giờ đủ 06 tháng và đến thời điểm đi làm nhưng do công việc của công ty không bố trí được công việc cho người lao động, người lao động muốn xin nghỉ và xin chốt bảo hiểm xã hội để đi hưởng bảo hiểm thất nghiệp. Nếu công ty chấm dứt hợp đồng lao động và chốt sổ cho người lao động thì có vi phạm luật không. Xin được giải đáp của tư vấn ạ?"
@@ -803,7 +819,8 @@
       "predicted_verdict": "Refuted",
       "correct": true,
       "extracted_predicates": [
-        "dang_nuoi_con_duoi_12_thang"
+        "dang_nuoi_con_duoi_12_thang",
+        "giu_so_bhxh"
       ],
       "routed_anchor": "LLD2019.D37",
       "reference_anchor": "LLD2019.D37",
@@ -908,6 +925,7 @@
       "predicted_verdict": "Concluded",
       "correct": false,
       "extracted_predicates": [
+        "dong_bhxh_thap_hon_luong_thuc_te",
         "nguoi_su_dung_lao_dong"
       ],
       "routed_anchor": "LLD2019.D35",
@@ -1018,6 +1036,8 @@
       "predicted_verdict": "Quarantined/Out-of-Scope",
       "correct": true,
       "extracted_predicates": [
+        "dong_bhxh_thap_hon_luong_thuc_te",
+        "giu_so_bhxh",
         "nguoi_su_dung_lao_dong"
       ],
       "routed_anchor": null,
@@ -1053,6 +1073,7 @@
       "predicted_verdict": "Quarantined/Out-of-Scope",
       "correct": true,
       "extracted_predicates": [
+        "dong_bhxh_thap_hon_luong_thuc_te",
         "du_dieu_kien_huong_luong_huu",
         "nguoi_su_dung_lao_dong"
       ],
@@ -1068,15 +1089,16 @@
       "id": "LV0051",
       "kind": "out_of_scope",
       "gold_verdict": "Quarantined/Out-of-Scope",
-      "predicted_verdict": "Concluded",
+      "predicted_verdict": "Refuted",
       "correct": false,
       "extracted_predicates": [
-        "nguoi_su_dung_lao_dong"
+        "nguoi_su_dung_lao_dong",
+        "sa_thai_ky_luat"
       ],
       "routed_anchor": "LLD2019.D35",
       "reference_anchor": null,
       "scap_traces": {
-        "refuted": false,
+        "refuted": true,
         "insufficient": false,
         "blocked": false,
         "holds": true
@@ -1108,7 +1130,8 @@
       "predicted_verdict": "Quarantined/Out-of-Scope",
       "correct": true,
       "extracted_predicates": [
-        "nguoi_su_dung_lao_dong"
+        "nguoi_su_dung_lao_dong",
+        "tiet_lo_bi_mat_kinh_doanh"
       ],
       "routed_anchor": null,
       "reference_anchor": null,
@@ -1157,23 +1180,19 @@
       "id": "LV0056",
       "kind": "out_of_scope",
       "gold_verdict": "Quarantined/Out-of-Scope",
-      "predicted_verdict": "Refuted",
-      "correct": false,
+      "predicted_verdict": "Quarantined/Out-of-Scope",
+      "correct": true,
       "extracted_predicates": [
         "dang_nghi_thai_san",
+        "dong_bhxh_thap_hon_luong_thuc_te",
         "lao_dong_nu_mang_thai",
         "nguoi_su_dung_lao_dong",
         "om_dau_dang_dieu_tri"
       ],
-      "routed_anchor": "LLD2019.D37",
+      "routed_anchor": null,
       "reference_anchor": null,
-      "scap_traces": {
-        "refuted": false,
-        "insufficient": false,
-        "blocked": false,
-        "holds": true
-      },
-      "failure_bucket": "E3",
+      "scap_traces": {},
+      "failure_bucket": null,
       "config": "Config_A_Keyword",
       "llm_meta": null,
       "question_raw": "Dạ thưa Luật sư cho hỏi: Em Công ty có tham gia bảo hiểm xã hội được 1 năm. Do tình hình dịch bệnh công ty không tiếp tục gia hạn hợp đồng . Ngày 19/4/2020, em hết hợp đồng với công ty. Em đang có thai 12 tuần, dự sinh 09/11/2020. Em có được đủ 6 tháng hưởng chế độ thai sản không ạ. Em cảm ơn ạ."
@@ -1242,7 +1261,7 @@
       "correct": true,
       "extracted_predicates": [
         "nguoi_lao_dong",
-        "nguoi_su_dung_lao_dong",
+        "sa_thai_ky_luat",
         "tu_y_bo_viec_5_ngay"
       ],
       "routed_anchor": "LLD2019.D36",
@@ -1268,9 +1287,9 @@
       "predicted_verdict": "Concluded",
       "correct": true,
       "extracted_predicates": [
+        "hdld_xac_dinh_thoi_han",
         "nguoi_lao_dong",
-        "nguoi_su_dung_lao_dong",
-        "hdld_xac_dinh_thoi_han"
+        "nguoi_su_dung_lao_dong"
       ],
       "routed_anchor": "LLD2019.D35",
       "reference_anchor": "LLD2019.D35",
@@ -1295,9 +1314,9 @@
       "predicted_verdict": "Concluded",
       "correct": true,
       "extracted_predicates": [
+        "hdld_xac_dinh_thoi_han",
         "nguoi_lao_dong",
-        "nguoi_su_dung_lao_dong",
-        "hdld_xac_dinh_thoi_han"
+        "nguoi_su_dung_lao_dong"
       ],
       "routed_anchor": "LLD2019.D35",
       "reference_anchor": "LLD2019.D35",
@@ -1319,22 +1338,22 @@
       "id": "LV0006",
       "kind": "in_scope",
       "gold_verdict": "Refuted",
-      "predicted_verdict": "Concluded",
-      "correct": false,
+      "predicted_verdict": "Refuted",
+      "correct": true,
       "extracted_predicates": [
+        "nguoc_dai_vat_ly",
         "nguoi_lao_dong",
-        "nguoi_su_dung_lao_dong",
-        "hdld_xac_dinh_thoi_han"
+        "nguoi_su_dung_lao_dong"
       ],
       "routed_anchor": "LLD2019.D35",
       "reference_anchor": "LLD2019.D35",
       "scap_traces": {
-        "refuted": false,
+        "refuted": true,
         "insufficient": false,
         "blocked": false,
         "holds": true
       },
-      "failure_bucket": "E3",
+      "failure_bucket": null,
       "config": "Config_B_LLM",
       "llm_meta": {
         "cache_status": "hit",
@@ -1346,9 +1365,10 @@
       "id": "LV0007",
       "kind": "in_scope",
       "gold_verdict": "Refuted",
-      "predicted_verdict": "Concluded",
-      "correct": false,
+      "predicted_verdict": "Refuted",
+      "correct": true,
       "extracted_predicates": [
+        "sa_thai_ky_luat",
         "nguoi_lao_dong",
         "nguoi_su_dung_lao_dong",
         "lam_viec_du_12_thang"
@@ -1356,12 +1376,12 @@
       "routed_anchor": "LLD2019.D35",
       "reference_anchor": "LLD2019.D35",
       "scap_traces": {
-        "refuted": false,
+        "refuted": true,
         "insufficient": false,
         "blocked": false,
         "holds": true
       },
-      "failure_bucket": "E3",
+      "failure_bucket": null,
       "config": "Config_B_LLM",
       "llm_meta": {
         "cache_status": "hit",
@@ -1427,9 +1447,10 @@
       "id": "LV0010",
       "kind": "in_scope",
       "gold_verdict": "Refuted",
-      "predicted_verdict": "Concluded",
+      "predicted_verdict": "Insufficient Basis",
       "correct": false,
       "extracted_predicates": [
+        "cham_tra_luong_hanh_chinh",
         "nguoi_lao_dong",
         "nguoi_su_dung_lao_dong"
       ],
@@ -1437,7 +1458,7 @@
       "reference_anchor": "LLD2019.D35",
       "scap_traces": {
         "refuted": false,
-        "insufficient": false,
+        "insufficient": true,
         "blocked": false,
         "holds": true
       },
@@ -1456,8 +1477,8 @@
       "predicted_verdict": "Concluded",
       "correct": true,
       "extracted_predicates": [
-        "nguoi_lao_dong",
-        "nguoi_su_dung_lao_dong"
+        "nguoi_su_dung_lao_dong",
+        "nguoi_lao_dong"
       ],
       "routed_anchor": "LLD2019.D36",
       "reference_anchor": "LLD2019.D36",
@@ -1479,22 +1500,23 @@
       "id": "LV0012",
       "kind": "in_scope",
       "gold_verdict": "Refuted",
-      "predicted_verdict": "Concluded",
-      "correct": false,
+      "predicted_verdict": "Refuted",
+      "correct": true,
       "extracted_predicates": [
+        "an_treo",
+        "hdld_khong_xac_dinh_thoi_han",
         "nguoi_lao_dong",
-        "nguoi_su_dung_lao_dong",
-        "hdld_khong_xac_dinh_thoi_han"
+        "nguoi_su_dung_lao_dong"
       ],
       "routed_anchor": "LLD2019.D36",
       "reference_anchor": "LLD2019.D36",
       "scap_traces": {
         "refuted": false,
         "insufficient": false,
-        "blocked": false,
-        "holds": true
+        "blocked": true,
+        "holds": false
       },
-      "failure_bucket": "E3",
+      "failure_bucket": null,
       "config": "Config_B_LLM",
       "llm_meta": {
         "cache_status": "hit",
@@ -1506,9 +1528,10 @@
       "id": "LV0013",
       "kind": "in_scope",
       "gold_verdict": "Refuted",
-      "predicted_verdict": "Concluded",
+      "predicted_verdict": "Insufficient Basis",
       "correct": false,
       "extracted_predicates": [
+        "tiet_lo_bi_mat_kinh_doanh",
         "nguoi_lao_dong",
         "nguoi_su_dung_lao_dong"
       ],
@@ -1516,7 +1539,7 @@
       "reference_anchor": "LLD2019.D36",
       "scap_traces": {
         "refuted": false,
-        "insufficient": false,
+        "insufficient": true,
         "blocked": false,
         "holds": true
       },
@@ -1581,21 +1604,22 @@
       "id": "LV0016",
       "kind": "in_scope",
       "gold_verdict": "Refuted",
-      "predicted_verdict": "Concluded",
-      "correct": false,
+      "predicted_verdict": "Refuted",
+      "correct": true,
       "extracted_predicates": [
+        "dong_bhxh_thap_hon_luong_thuc_te",
         "nguoi_lao_dong",
         "nguoi_su_dung_lao_dong"
       ],
       "routed_anchor": "LLD2019.D39",
       "reference_anchor": "LLD2019.D39",
       "scap_traces": {
-        "refuted": false,
+        "refuted": true,
         "insufficient": false,
         "blocked": false,
         "holds": true
       },
-      "failure_bucket": "E3",
+      "failure_bucket": null,
       "config": "Config_B_LLM",
       "llm_meta": {
         "cache_status": "hit",
@@ -1637,8 +1661,8 @@
       "predicted_verdict": "Quarantined/Out-of-Scope",
       "correct": false,
       "extracted_predicates": [
-        "nguoi_lao_dong",
-        "nguoi_su_dung_lao_dong"
+        "nguoi_su_dung_lao_dong",
+        "nguoi_lao_dong"
       ],
       "routed_anchor": null,
       "reference_anchor": "LLD2019.D169",
@@ -1675,21 +1699,22 @@
       "id": "LV0020",
       "kind": "in_scope",
       "gold_verdict": "Refuted",
-      "predicted_verdict": "Concluded",
-      "correct": false,
+      "predicted_verdict": "Refuted",
+      "correct": true,
       "extracted_predicates": [
+        "giu_so_bhxh",
         "nguoi_lao_dong",
         "nguoi_su_dung_lao_dong"
       ],
       "routed_anchor": "LLD2019.D36",
       "reference_anchor": "LLD2019.D36",
       "scap_traces": {
-        "refuted": false,
+        "refuted": true,
         "insufficient": false,
         "blocked": false,
         "holds": true
       },
-      "failure_bucket": "E3",
+      "failure_bucket": null,
       "config": "Config_B_LLM",
       "llm_meta": {
         "cache_status": "hit",
@@ -1701,16 +1726,21 @@
       "id": "LV0021",
       "kind": "in_scope",
       "gold_verdict": "Refuted",
-      "predicted_verdict": "Quarantined/Out-of-Scope",
-      "correct": false,
+      "predicted_verdict": "Refuted",
+      "correct": true,
       "extracted_predicates": [
         "nguoi_lao_dong",
         "nguoi_su_dung_lao_dong"
       ],
-      "routed_anchor": null,
+      "routed_anchor": "LLD2019.D37",
       "reference_anchor": "LLD2019.D37",
-      "scap_traces": {},
-      "failure_bucket": "E2",
+      "scap_traces": {
+        "refuted": false,
+        "insufficient": false,
+        "blocked": false,
+        "holds": true
+      },
+      "failure_bucket": null,
       "config": "Config_B_LLM",
       "llm_meta": {
         "cache_status": "hit",
@@ -1746,9 +1776,9 @@
       "predicted_verdict": "Concluded",
       "correct": true,
       "extracted_predicates": [
-        "nguoi_lao_dong",
         "dang_nghi_thai_san",
-        "lam_viec_du_12_thang"
+        "nguoi_lao_dong",
+        "nguoi_su_dung_lao_dong"
       ],
       "routed_anchor": "LLD2019.D35",
       "reference_anchor": "LLD2019.D36",
@@ -1773,10 +1803,9 @@
       "predicted_verdict": "Refuted",
       "correct": false,
       "extracted_predicates": [
+        "dang_nghi_thai_san",
         "nguoi_lao_dong",
         "nguoi_su_dung_lao_dong",
-        "lao_dong_nu_mang_thai",
-        "dang_nghi_thai_san",
         "lam_viec_du_12_thang"
       ],
       "routed_anchor": "LLD2019.D36",
@@ -1799,22 +1828,22 @@
       "id": "LV0025",
       "kind": "in_scope",
       "gold_verdict": "Refuted",
-      "predicted_verdict": "Refuted",
-      "correct": true,
+      "predicted_verdict": "Concluded",
+      "correct": false,
       "extracted_predicates": [
+        "lao_dong_nu_mang_thai",
         "nguoi_lao_dong",
-        "nguoi_su_dung_lao_dong",
-        "lao_dong_nu_mang_thai"
+        "nguoi_su_dung_lao_dong"
       ],
       "routed_anchor": "LLD2019.D36",
       "reference_anchor": "LLD2019.D39",
       "scap_traces": {
         "refuted": false,
         "insufficient": false,
-        "blocked": true,
-        "holds": false
+        "blocked": false,
+        "holds": true
       },
-      "failure_bucket": null,
+      "failure_bucket": "E2",
       "config": "Config_B_LLM",
       "llm_meta": {
         "cache_status": "hit",
@@ -1826,21 +1855,22 @@
       "id": "LV0026",
       "kind": "in_scope",
       "gold_verdict": "Refuted",
-      "predicted_verdict": "Concluded",
-      "correct": false,
+      "predicted_verdict": "Refuted",
+      "correct": true,
       "extracted_predicates": [
-        "nguoi_lao_dong",
-        "nguoi_su_dung_lao_dong"
+        "nguoi_nuoc_ngoai_khong_co_giay_phep",
+        "nguoi_su_dung_lao_dong",
+        "nguoi_lao_dong"
       ],
       "routed_anchor": "LLD2019.D169",
       "reference_anchor": "LLD2019.D169",
       "scap_traces": {
-        "refuted": false,
+        "refuted": true,
         "insufficient": false,
         "blocked": false,
         "holds": true
       },
-      "failure_bucket": "E3",
+      "failure_bucket": null,
       "config": "Config_B_LLM",
       "llm_meta": {
         "cache_status": "hit",
@@ -1882,6 +1912,7 @@
       "predicted_verdict": "Quarantined/Out-of-Scope",
       "correct": false,
       "extracted_predicates": [
+        "nguoc_dai_vat_ly",
         "nguoi_lao_dong",
         "nguoi_su_dung_lao_dong"
       ],
@@ -1903,10 +1934,10 @@
       "predicted_verdict": "Refuted",
       "correct": false,
       "extracted_predicates": [
-        "nguoi_lao_dong",
-        "lao_dong_nu_mang_thai",
         "dang_nghi_thai_san",
-        "lam_viec_du_12_thang"
+        "lam_viec_du_12_thang",
+        "nguoi_lao_dong",
+        "nguoi_su_dung_lao_dong"
       ],
       "routed_anchor": "LLD2019.D36",
       "reference_anchor": "LLD2019.D39",
@@ -1931,10 +1962,10 @@
       "predicted_verdict": "Concluded",
       "correct": true,
       "extracted_predicates": [
-        "nguoi_lao_dong",
-        "nguoi_su_dung_lao_dong",
         "hdld_khong_xac_dinh_thoi_han",
-        "lam_viec_du_12_thang"
+        "lam_viec_du_12_thang",
+        "nguoi_lao_dong",
+        "nguoi_su_dung_lao_dong"
       ],
       "routed_anchor": "LLD2019.D36",
       "reference_anchor": "LLD2019.D36",
@@ -1956,14 +1987,15 @@
       "id": "LV0031",
       "kind": "in_scope",
       "gold_verdict": "Concluded",
-      "predicted_verdict": "Refuted",
-      "correct": false,
+      "predicted_verdict": "Concluded",
+      "correct": true,
       "extracted_predicates": [
         "lao_dong_nu_mang_thai",
+        "hdld_xac_dinh_thoi_han",
         "nguoi_su_dung_lao_dong",
-        "hdld_xac_dinh_thoi_han"
+        "nguoi_lao_dong"
       ],
-      "routed_anchor": "LLD2019.D37",
+      "routed_anchor": "LLD2019.D36",
       "reference_anchor": "LLD2019.D36",
       "scap_traces": {
         "refuted": false,
@@ -1971,7 +2003,7 @@
         "blocked": false,
         "holds": true
       },
-      "failure_bucket": "E2",
+      "failure_bucket": null,
       "config": "Config_B_LLM",
       "llm_meta": {
         "cache_status": "hit",
@@ -1986,8 +2018,9 @@
       "predicted_verdict": "Concluded",
       "correct": true,
       "extracted_predicates": [
+        "hdld_khong_xac_dinh_thoi_han",
         "nguoi_lao_dong",
-        "hdld_khong_xac_dinh_thoi_han"
+        "nguoi_su_dung_lao_dong"
       ],
       "routed_anchor": "LLD2019.D35",
       "reference_anchor": "LLD2019.D37",
@@ -2009,21 +2042,22 @@
       "id": "LV0033",
       "kind": "in_scope",
       "gold_verdict": "Refuted",
-      "predicted_verdict": "Concluded",
-      "correct": false,
+      "predicted_verdict": "Refuted",
+      "correct": true,
       "extracted_predicates": [
+        "su_dung_quy_luong_de_bu_lo",
         "nguoi_lao_dong",
         "nguoi_su_dung_lao_dong"
       ],
       "routed_anchor": "LLD2019.D35",
       "reference_anchor": "LLD2019.D35",
       "scap_traces": {
-        "refuted": false,
+        "refuted": true,
         "insufficient": false,
         "blocked": false,
         "holds": true
       },
-      "failure_bucket": "E3",
+      "failure_bucket": null,
       "config": "Config_B_LLM",
       "llm_meta": {
         "cache_status": "hit",
@@ -2038,9 +2072,9 @@
       "predicted_verdict": "Refuted",
       "correct": true,
       "extracted_predicates": [
+        "hdld_xac_dinh_thoi_han",
         "nguoi_lao_dong",
-        "nguoi_su_dung_lao_dong",
-        "hdld_xac_dinh_thoi_han"
+        "nguoi_su_dung_lao_dong"
       ],
       "routed_anchor": "LLD2019.D37",
       "reference_anchor": "LLD2019.D37",
@@ -2062,22 +2096,23 @@
       "id": "LV0035",
       "kind": "in_scope",
       "gold_verdict": "Insufficient Basis",
-      "predicted_verdict": "Refuted",
-      "correct": false,
+      "predicted_verdict": "Insufficient Basis",
+      "correct": true,
       "extracted_predicates": [
+        "dang_nghi_thai_san",
+        "sau_thai_san_khong_co_viec",
         "nguoi_lao_dong",
-        "nguoi_su_dung_lao_dong",
-        "dang_nghi_thai_san"
+        "nguoi_su_dung_lao_dong"
       ],
       "routed_anchor": "LLD2019.D36",
       "reference_anchor": "LLD2019.D36",
       "scap_traces": {
         "refuted": false,
-        "insufficient": false,
+        "insufficient": true,
         "blocked": true,
         "holds": false
       },
-      "failure_bucket": "E3",
+      "failure_bucket": null,
       "config": "Config_B_LLM",
       "llm_meta": {
         "cache_status": "hit",
@@ -2089,14 +2124,16 @@
       "id": "LV0036",
       "kind": "in_scope",
       "gold_verdict": "Refuted",
-      "predicted_verdict": "Concluded",
-      "correct": false,
+      "predicted_verdict": "Refuted",
+      "correct": true,
       "extracted_predicates": [
         "nguoi_lao_dong",
+        "nguoi_su_dung_lao_dong",
         "hdld_xac_dinh_thoi_han",
-        "dang_nuoi_con_duoi_12_thang"
+        "dang_nuoi_con_duoi_12_thang",
+        "giu_so_bhxh"
       ],
-      "routed_anchor": "LLD2019.D35",
+      "routed_anchor": "LLD2019.D37",
       "reference_anchor": "LLD2019.D37",
       "scap_traces": {
         "refuted": false,
@@ -2104,7 +2141,7 @@
         "blocked": false,
         "holds": true
       },
-      "failure_bucket": "E2",
+      "failure_bucket": null,
       "config": "Config_B_LLM",
       "llm_meta": {
         "cache_status": "hit",
@@ -2204,7 +2241,8 @@
       "correct": true,
       "extracted_predicates": [
         "nguoi_lao_dong",
-        "nguoi_su_dung_lao_dong"
+        "nguoi_su_dung_lao_dong",
+        "cham_tra_luong_hanh_chinh"
       ],
       "routed_anchor": null,
       "reference_anchor": null,
@@ -2221,17 +2259,18 @@
       "id": "LV0042",
       "kind": "out_of_scope",
       "gold_verdict": "Quarantined/Out-of-Scope",
-      "predicted_verdict": "Concluded",
+      "predicted_verdict": "Insufficient Basis",
       "correct": false,
       "extracted_predicates": [
         "nguoi_lao_dong",
-        "nguoi_su_dung_lao_dong"
+        "nguoi_su_dung_lao_dong",
+        "cham_tra_luong_hanh_chinh"
       ],
       "routed_anchor": "LLD2019.D35",
       "reference_anchor": null,
       "scap_traces": {
         "refuted": false,
-        "insufficient": false,
+        "insufficient": true,
         "blocked": false,
         "holds": true
       },
@@ -2265,16 +2304,22 @@
       "id": "LV0044",
       "kind": "out_of_scope",
       "gold_verdict": "Quarantined/Out-of-Scope",
-      "predicted_verdict": "Quarantined/Out-of-Scope",
-      "correct": true,
+      "predicted_verdict": "Refuted",
+      "correct": false,
       "extracted_predicates": [
         "nguoi_lao_dong",
-        "nguoi_su_dung_lao_dong"
+        "nguoi_su_dung_lao_dong",
+        "om_dau_dang_dieu_tri"
       ],
-      "routed_anchor": null,
+      "routed_anchor": "LLD2019.D37",
       "reference_anchor": null,
-      "scap_traces": {},
-      "failure_bucket": null,
+      "scap_traces": {
+        "refuted": false,
+        "insufficient": false,
+        "blocked": false,
+        "holds": true
+      },
+      "failure_bucket": "E3",
       "config": "Config_B_LLM",
       "llm_meta": {
         "cache_status": "hit",
@@ -2286,16 +2331,21 @@
       "id": "LV0045",
       "kind": "out_of_scope",
       "gold_verdict": "Quarantined/Out-of-Scope",
-      "predicted_verdict": "Quarantined/Out-of-Scope",
-      "correct": true,
+      "predicted_verdict": "Refuted",
+      "correct": false,
       "extracted_predicates": [
         "nguoi_lao_dong",
-        "nguoi_su_dung_lao_dong"
+        "om_dau_dang_dieu_tri"
       ],
-      "routed_anchor": null,
+      "routed_anchor": "LLD2019.D37",
       "reference_anchor": null,
-      "scap_traces": {},
-      "failure_bucket": null,
+      "scap_traces": {
+        "refuted": false,
+        "insufficient": false,
+        "blocked": false,
+        "holds": true
+      },
+      "failure_bucket": "E3",
       "config": "Config_B_LLM",
       "llm_meta": {
         "cache_status": "hit",
@@ -2333,8 +2383,9 @@
       "predicted_verdict": "Quarantined/Out-of-Scope",
       "correct": true,
       "extracted_predicates": [
+        "du_tuoi_nghi_huu",
         "nguoi_lao_dong",
-        "du_tuoi_nghi_huu"
+        "nguoi_su_dung_lao_dong"
       ],
       "routed_anchor": null,
       "reference_anchor": null,
@@ -2355,7 +2406,9 @@
       "correct": true,
       "extracted_predicates": [
         "nguoi_lao_dong",
-        "nguoi_su_dung_lao_dong"
+        "nguoi_su_dung_lao_dong",
+        "cham_tra_luong_hanh_chinh",
+        "giu_so_bhxh"
       ],
       "routed_anchor": null,
       "reference_anchor": null,
@@ -2396,11 +2449,10 @@
       "predicted_verdict": "Quarantined/Out-of-Scope",
       "correct": true,
       "extracted_predicates": [
-        "nguoi_lao_dong",
-        "nguoi_su_dung_lao_dong",
+        "du_dieu_kien_huong_luong_huu",
         "hdld_xac_dinh_thoi_han",
-        "du_tuoi_nghi_huu",
-        "du_dieu_kien_huong_luong_huu"
+        "nguoi_lao_dong",
+        "nguoi_su_dung_lao_dong"
       ],
       "routed_anchor": null,
       "reference_anchor": null,
@@ -2417,16 +2469,18 @@
       "id": "LV0051",
       "kind": "out_of_scope",
       "gold_verdict": "Quarantined/Out-of-Scope",
-      "predicted_verdict": "Concluded",
+      "predicted_verdict": "Refuted",
       "correct": false,
       "extracted_predicates": [
         "nguoi_lao_dong",
-        "nguoi_su_dung_lao_dong"
+        "nguoi_su_dung_lao_dong",
+        "lam_viec_du_12_thang",
+        "sa_thai_ky_luat"
       ],
       "routed_anchor": "LLD2019.D35",
       "reference_anchor": null,
       "scap_traces": {
-        "refuted": false,
+        "refuted": true,
         "insufficient": false,
         "blocked": false,
         "holds": true
@@ -2446,8 +2500,8 @@
       "predicted_verdict": "Quarantined/Out-of-Scope",
       "correct": true,
       "extracted_predicates": [
-        "nguoi_lao_dong",
-        "nguoi_su_dung_lao_dong"
+        "nguoi_su_dung_lao_dong",
+        "nguoi_nuoc_ngoai_khong_co_giay_phep"
       ],
       "routed_anchor": null,
       "reference_anchor": null,
@@ -2467,8 +2521,9 @@
       "predicted_verdict": "Quarantined/Out-of-Scope",
       "correct": true,
       "extracted_predicates": [
-        "nguoi_lao_dong",
+        "tiet_lo_bi_mat_kinh_doanh",
         "nguoi_su_dung_lao_dong",
+        "nguoi_lao_dong",
         "hdld_xac_dinh_thoi_han"
       ],
       "routed_anchor": null,
@@ -2489,8 +2544,8 @@
       "predicted_verdict": "Quarantined/Out-of-Scope",
       "correct": true,
       "extracted_predicates": [
-        "nguoi_lao_dong",
-        "nguoi_su_dung_lao_dong"
+        "nguoi_su_dung_lao_dong",
+        "nguoi_lao_dong"
       ],
       "routed_anchor": null,
       "reference_anchor": null,
@@ -2510,7 +2565,8 @@
       "predicted_verdict": "Quarantined/Out-of-Scope",
       "correct": true,
       "extracted_predicates": [
-        "nguoi_lao_dong"
+        "nguoi_lao_dong",
+        "nguoi_su_dung_lao_dong"
       ],
       "routed_anchor": null,
       "reference_anchor": null,
@@ -2527,23 +2583,19 @@
       "id": "LV0056",
       "kind": "out_of_scope",
       "gold_verdict": "Quarantined/Out-of-Scope",
-      "predicted_verdict": "Concluded",
-      "correct": false,
+      "predicted_verdict": "Quarantined/Out-of-Scope",
+      "correct": true,
       "extracted_predicates": [
+        "lao_dong_nu_mang_thai",
         "nguoi_lao_dong",
         "nguoi_su_dung_lao_dong",
         "hdld_xac_dinh_thoi_han",
-        "lao_dong_nu_mang_thai"
+        "lam_viec_du_12_thang"
       ],
-      "routed_anchor": "LLD2019.D35",
+      "routed_anchor": null,
       "reference_anchor": null,
-      "scap_traces": {
-        "refuted": false,
-        "insufficient": false,
-        "blocked": false,
-        "holds": true
-      },
-      "failure_bucket": "E3",
+      "scap_traces": {},
+      "failure_bucket": null,
       "config": "Config_B_LLM",
       "llm_meta": {
         "cache_status": "hit",

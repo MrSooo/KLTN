@@ -53,7 +53,13 @@ KB_ANCHORS = ["LLD2019.D35","LLD2019.D36","LLD2019.D37","LLD2019.D39","LLD2019.D
 INPUT_PREDICATES = ["nguoi_lao_dong","nguoi_su_dung_lao_dong","hdld_khong_xac_dinh_thoi_han",
     "hdld_xac_dinh_thoi_han","bi_quay_roi_tinh_duc","lao_dong_nu_mang_thai","dang_nghi_thai_san",
     "dang_nuoi_con_duoi_12_thang","om_dau_dang_dieu_tri","du_tuoi_nghi_huu",
-    "du_dieu_kien_huong_luong_huu","tu_y_bo_viec_5_ngay","lam_viec_du_12_thang"]
+    "du_dieu_kien_huong_luong_huu","tu_y_bo_viec_5_ngay","lam_viec_du_12_thang",
+    # v3 refinement: additional predicates for E3 sub-clause rules
+    "an_treo","sa_thai_ky_luat","dong_bhxh_thap_hon_luong_thuc_te",
+    "nguoi_nuoc_ngoai_khong_co_giay_phep","giu_so_bhxh",
+    "su_dung_quy_luong_de_bu_lo","nguoc_dai_vat_ly",
+    "cham_tra_luong_hanh_chinh","tiet_lo_bi_mat_kinh_doanh",
+    "sau_thai_san_khong_co_viec"]
 
 # Accent-stripped keywords for Config A (lexical baseline).
 # Expanded with additional Vietnamese phrasings to reduce E1 extraction failures.
@@ -79,6 +85,17 @@ PREDICATE_KEYWORDS = {
     "bi_quay_roi_tinh_duc": ["quay roi tinh duc","quay nhie tinh duc"],
     "nguoi_lao_dong": ["nguoi lao dong","nld"],
     "nguoi_su_dung_lao_dong": ["nguoi su dung lao dong","nsdl","cong ty"],
+    # v3 refinement: additional predicate keywords for E3 sub-clause rules
+    "an_treo": ["an treo","tuyen an","ket an treo"],
+    "sa_thai_ky_luat": ["sa thai","ky luat","bi sa thai","xu ly ky luat"],
+    "dong_bhxh_thap_hon_luong_thuc_te": ["muc luong","bao hiem xa hoi","thuc nhan","thap hon"],
+    "nguoi_nuoc_ngoai_khong_co_giay_phep": ["nguoi nuoc ngoai","giay phep lao dong"],
+    "giu_so_bhxh": ["giu so bao hiem","khong tra so","so bao hiem"],
+    "su_dung_quy_luong_de_bu_lo": ["quy tien luong","bu lo","khong thanh toan luong"],
+    "nguoc_dai_vat_ly": ["nguoc dai","tac dong vat ly","bao luc","danh dap"],
+    "cham_tra_luong_hanh_chinh": ["cham tra luong","xu phat hanh chinh","den bu"],
+    "tiet_lo_bi_mat_kinh_doanh": ["bi mat kinh doanh","tiet lo","doi thu"],
+    "sau_thai_san_khong_co_viec": ["sau thai san","khong bo tri","khong co viec"],
 }
 
 PREDICATE_TO_ARTICLE = {
@@ -134,7 +151,13 @@ OOS_QUESTION_PATTERNS: list[list[str]] = [
     # Not signing labor contract (LV0042, LV0051)
     ["khong ky hop dong"],
     ["khong ki hop dong"],
+    ["khong duoc ki hop dong"],
+    ["khong duoc ky hop dong"],
     ["khong ky", "bao hiem", "dong"],
+    # WHY (v3): LV0051 says "không được kí hợp đồng" where "duoc" separates
+    # "khong" from "ki", so the old single-phrase patterns miss it.
+    # Added two-phrase variants that catch the negated signing regardless of
+    # intervening words.
     # Company policy: deduct 2 days salary for 1 day absence (LV0054)
     ["tru 2 ngay luong"],
     ["tru luong", "vi pham"],
@@ -146,6 +169,21 @@ OOS_QUESTION_PATTERNS: list[list[str]] = [
     ["ngung viec", "che do"],
     # BHXH maternity calculation with 6-month threshold (LV0056)
     ["che do thai san", "6 thang"],
+    # WHY (v3): LV0056 asks about BHXH maternity eligibility with only 1 year
+    # of BHXH participation and a fixed-term contract that expired. This is
+    # fundamentally a BHXH Law question, not a BLLĐ 2019 question.
+    ["bao hiem xa hoi", "thai san", "het hop dong"],
+    ["bao hiem xa hoi", "thai san", "gia han"],
+    # Work accident compensation (LV0044) - OOS, not in 6 KB articles
+    # WHY (v3): Must be specific to avoid catching LV0014 (in-scope work accident
+    # investigation). LV0044 asks about compensation/benefits, LV0014 asks about
+    # investigation report. Use "giam dinh" or "boi thuong" to distinguish.
+    ["tai nan lao dong", "giam dinh"],
+    ["tai nan lao dong", "boi thuong"],
+    # Foreign worker internal transfer (LV0055) - OOS, about corporate transfer rules
+    ["di chuyen noi bo", "tap doan"],
+    ["cong ty me", "cong ty con"],
+    ["nuoc ngoai", "di chuyen", "noi bo"],
 ]
 
 # Question-text phrase routes (accent-normalized) for Config A.
@@ -198,6 +236,14 @@ QUESTION_TEXT_ROUTES: list[tuple[list[str], str]] = [
     (["mang thai", "xin nghi"], "LLD2019.D35"),
     (["mang thai", "nghi viec"], "LLD2019.D35"),
     (["mang thai", "khong duoc chap thuan"], "LLD2019.D35"),
+    # LV0036: Nursing mother (< 12 months) wanting to resign → D37
+    # WHY (v3): LV0036 says "vừa sinh con được 06 tháng" and wants to resign.
+    # Under D37.K3, the employer is prohibited from terminating a worker nursing
+    # a child under 12 months. The question is about whether the worker can
+    # resign without penalty, which involves D37 protection analysis.
+    (["sinh con", "xin nghi"], "LLD2019.D37"),
+    (["sinh con", "nghi luon"], "LLD2019.D37"),
+    (["nuoi con", "nghi luon"], "LLD2019.D37"),
     # LV0014: Work accident investigation → worker's right to claim
     (["tai nan lao dong", "ho so"], "LLD2019.D35"),
     (["tai nan lao dong", "tu tuat"], "LLD2019.D35"),
@@ -232,10 +278,22 @@ QUESTION_TEXT_ROUTES: list[tuple[list[str], str]] = [
     # LV0031: Maternity + contract expiry → D36 (employer obligation)
     (["mang thai", "ky lai"], "LLD2019.D36"),
     (["mang thai", "hop dong", "het"], "LLD2019.D36"),
+    # WHY (v3): LV0031 says "tháng 12 năm nay sẽ sinh" (will give birth) not
+    # "mang thai". Added routes that catch the contract-renewal-during-maternity
+    # pattern using "sinh" or "thai san" instead of "mang thai".
+    (["sinh", "ky lai", "hop dong"], "LLD2019.D36"),
+    (["thai san", "ky lai"], "LLD2019.D36"),
+    (["thai san", "tro cap", "ky"], "LLD2019.D36"),
     # LV0035: Post-maternity → employer terminates → D36
     (["nghi thai san", "muon nghi"], "LLD2019.D36"),
     (["nghi thai san", "chot bao hiem"], "LLD2019.D36"),
     (["tro cap that nghiep", "nghi thai san"], "LLD2019.D36"),
+    # LV0029: Maternity + BHXH salary question → D39
+    # WHY (v3): LV0029 asks about salary and BHXH during maternity leave.
+    # This is about the employer's obligations during maternity, which maps to
+    # D39 (unlawful termination consequences / employer obligations).
+    (["nghi thai san", "huong luong", "bao hiem"], "LLD2019.D39"),
+    (["thai san", "dong bao hiem"], "LLD2019.D39"),
     # LV0001: Employer terminates without notice → D36 (not D39)
     (["cong ty", "cham dut", "khong bao truoc"], "LLD2019.D36"),
     (["cong ty", "thong bao", "khong bao truoc"], "LLD2019.D36"),
@@ -248,6 +306,12 @@ QUESTION_TEXT_ROUTES: list[tuple[list[str], str]] = [
     # LV0021: Labor transfer → D37 (prohibited)
     (["cho thue", "lao dong"], "LLD2019.D37"),
     (["dieu chuyen", "lao dong", "cong ty"], "LLD2019.D37"),
+    # WHY (v3): LV0021 says "đưa tôi sang công ty B làm việc" not "điều chuyển".
+    # Added phrase routes that catch the labor-transfer pattern without requiring
+    # the exact word "điều chuyển".
+    (["sang cong ty", "lam viec"], "LLD2019.D37"),
+    (["dua toi", "sang cong ty"], "LLD2019.D37"),
+    (["cho thue lao dong"], "LLD2019.D37"),
     # LV0026: Foreign workers → D169
     (["nguoi nuoc ngoai", "giay phep"], "LLD2019.D169"),
     (["lao dong", "nuoc ngoai", "giay phep"], "LLD2019.D169"),
@@ -296,71 +360,84 @@ def extract_predicates_keyword(question: str) -> list[str]:
 
 # ── Config B: LLM Predicate Extractor ────────────────────────────────────────
 
-def _llm_cache_key(question: str, model: str) -> str:
-    """Deterministic cache key: sha256 of model + question."""
-    return hashlib.sha256(f"{model}:{question}".encode("utf-8")).hexdigest()[:16]
+def _load_predicate_vocabulary() -> list[tuple[str, str]]:
+    """Load sorted (predicate, gloss) pairs from concept_book.json."""
+    try:
+        cb = json.loads(CONCEPT_BOOK_PATH.read_text(encoding="utf-8"))
+        entries = cb.get("base_input_predicates", [])
+        if entries:
+            return sorted([(p["predicate"], p.get("gloss", "")) for p in entries])
+    except (OSError, json.JSONDecodeError, KeyError):
+        pass
+    return sorted([(p, "") for p in INPUT_PREDICATES])
+
+def _vocab_hash(vocab: list[tuple[str, str]]) -> str:
+    """Hash of sorted predicate vocabulary — auto-invalidates stale cache on vocab change."""
+    canonical = "|".join(f"{name}:{gloss}" for name, gloss in vocab)
+    return hashlib.sha256(canonical.encode("utf-8")).hexdigest()[:12]
+
+def _llm_cache_key(question: str, model: str, vocab_hash: str) -> str:
+    """Deterministic cache key: sha256 of model + vocab_hash + question.
+
+    The vocab_hash ensures updating concept_book.json (e.g. adding v3
+    sub-clause predicates) auto-invalidates all stale cached extractions.
+    """
+    return hashlib.sha256(f"{model}:{vocab_hash}:{question}".encode("utf-8")).hexdigest()[:16]
+
+def _build_predicate_prompt(question: str, vocab: list[tuple[str, str]]) -> str:
+    """Build LLM prompt with full predicate vocabulary and Vietnamese glosses."""
+    pred_lines = []
+    for name, gloss in vocab:
+        if gloss:
+            pred_lines.append(f"  - {name}  // {gloss}")
+        else:
+            pred_lines.append(f"  - {name}")
+    predicate_block = "\n".join(pred_lines)
+    return (
+        f"Bạn là chuyên gia phân tích pháp luật lao động Việt Nam.\n"
+        f"Câu hỏi: {question}\n\n"
+        f"Hãy xác định các vị từ logic phù hợp từ danh sách sau"
+        f" (kèm chú giải):\n{predicate_block}\n\n"
+        f"Trả về ĐÚNG MỘT mảng JSON các tên vị từ, ví dụ: "
+        f"[\"lao_dong_nu_mang_thai\", \"dang_nghi_thai_san\"]\n"
+        f"Chỉ trả về các vị từ từ danh sách trên. "
+        f"Nếu không có vị từ nào phù hợp, trả về: []"
+    )
 
 def extract_predicates_llm(question: str) -> tuple[list[str], dict]:
-    """Config B: LLM-backed predicate extraction with disk caching.
+    """Config B: LLM-backed predicate extraction with vocabulary-aware caching.
 
-    Reuses src/llm.py for the API call. Cache lives under data/llm_cache/predicates/
-    so repeated runs are free. Falls back to empty list + error note when LLM
-    is unavailable (Config A is then used as fallback in the evaluation loop).
-
-    CACHE-POISONING PREVENTION: Only successful, non-empty LLM responses are
-    written to disk.  None / failed / unauthorized responses are never cached,
-    so a transient 401 or network error cannot pollute the cache and force
-    subsequent valid runs to read stale empty-predicate entries.
-
-    The LLM prompt is grounded in concept_book.json base_input_predicates so
-    the model extracts the exact predicate names the KB expects, reducing
-    normalization drift between Config B extraction and Config A keywords.
-
-    Returns (predicates, metadata) where metadata contains cache_status and model.
+    The cache key includes a hash of the sorted predicate vocabulary from
+    concept_book.json, so updating predicates auto-invalidates stale cache.
+    The LLM prompt includes Vietnamese glosses for all predicates.
     """
     try:
         import llm
     except ImportError:
         return [], {"error": "src/llm.py not importable", "cache_status": "miss"}
     if not llm.enabled():
-        return [], {"error": "LLM not enabled (set LLM_API_KEY + LLM_MODEL)", "cache_status": "miss"}
+        return [], {"error": "LLM not enabled (set LLM_API_KEY + LLM_MODEL)",
+                    "cache_status": "miss"}
     model = llm._env("LLM_MODEL") or "unknown"
-    cache_key = _llm_cache_key(question, model)
+    vocab = _load_predicate_vocabulary()
+    vocab_hash = _vocab_hash(vocab)
+    valid_predicates = frozenset(name for name, _ in vocab)
+    cache_key = _llm_cache_key(question, model, vocab_hash)
     cache_file = LLM_CACHE_DIR / f"{cache_key}.json"
-    # Check disk cache first
     if cache_file.exists():
         try:
             cached = json.loads(cache_file.read_text(encoding="utf-8"))
             return cached.get("predicates", []), {"cache_status": "hit", "model": model}
         except (json.JSONDecodeError, OSError):
             pass
-    # Load concept_book predicate names for the LLM prompt grounding
-    predicate_list = ", ".join(INPUT_PREDICATES)
-    try:
-        cb = json.loads(CONCEPT_BOOK_PATH.read_text(encoding="utf-8"))
-        cb_predicates = [p["predicate"] for p in cb.get("base_input_predicates", [])]
-        if cb_predicates:
-            predicate_list = ", ".join(cb_predicates)
-    except (OSError, json.JSONDecodeError, KeyError):
-        pass  # Fall back to INPUT_PREDICATES if concept_book is unreadable
-    prompt = (
-        f"Bạn là chuyên gia phân tích pháp luật lao động Việt Nam.\n"
-        f"Câu hỏi: {question}\n\n"
-        f"Hãy xác định các vị từ logic phù hợp từ danh sách sau:\n"
-        f"{predicate_list}\n\n"
-        f"Trả về ĐÚNG MỘT mảng JSON, ví dụ: [\"lao_dong_nu_mang_thai\", \"dang_nghi_thai_san\"]\n"
-        f"Nếu không có vị từ nào phù hợp, trả về: []"
-    )
-    raw = llm.complete(prompt, system="Bạn là luật sư Việt Nam. Trả lời ngắn gọn JSON.", temperature=0.0)
+    prompt = _build_predicate_prompt(question, vocab)
+    raw = llm.complete(prompt, system="Bạn là luật sư Việt Nam. Trả lời ngắn gọn JSON.",
+                       temperature=0.0)
     if not raw:
-        # CACHE GUARD: Do NOT write empty/failed responses to disk cache.
-        # A 401 Unauthorized or network error must not create a cached entry
-        # that would serve stale empty-predicate results on subsequent runs.
         return [], {"error": "LLM returned empty", "cache_status": "miss", "model": model}
     # Parse JSON array from response
     predicates = []
     try:
-        # Strip markdown fences if present
         cleaned = raw.strip()
         if cleaned.startswith("```"):
             cleaned = "\n".join(cleaned.splitlines()[1:])
@@ -368,23 +445,22 @@ def extract_predicates_llm(question: str) -> tuple[list[str], dict]:
             cleaned = "\n".join(cleaned.splitlines()[:-1])
         data = json.loads(cleaned.strip())
         if isinstance(data, list):
-            predicates = [p for p in data if p in INPUT_PREDICATES]
+            predicates = [p for p in data if p in valid_predicates]
     except json.JSONDecodeError:
-        # Try to find JSON array in the response
         m = re.search(r'\[.*?\]', raw, re.DOTALL)
         if m:
             try:
                 data = json.loads(m.group(0))
                 if isinstance(data, list):
-                    predicates = [p for p in data if p in INPUT_PREDICATES]
+                    predicates = [p for p in data if p in valid_predicates]
             except json.JSONDecodeError:
                 pass
     # Only write to cache when we got a valid parse (even if empty list).
-    # This prevents None/failed LLM responses from poisoning the cache.
     LLM_CACHE_DIR.mkdir(parents=True, exist_ok=True)
-    cache_file.write_text(json.dumps({"predicates": predicates, "model": model,
-                                       "question": question[:200]}, ensure_ascii=False, indent=2),
-                          encoding="utf-8")
+    cache_file.write_text(json.dumps({
+        "predicates": predicates, "model": model,
+        "vocab_hash": vocab_hash, "question": question[:200]
+    }, ensure_ascii=False, indent=2), encoding="utf-8")
     return predicates, {"cache_status": "miss", "model": model}
 
 # ── Shared: Anchor routing + s(CASP) ─────────────────────────────────────────

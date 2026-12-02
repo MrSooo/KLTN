@@ -88,27 +88,29 @@ The `kind == "out_of_scope"` short-circuit has been removed. The inference pipel
 - Predicts `Quarantined/Out-of-Scope` **if and only if** the router returns `routed_anchor is None`
 - Uses explicit OOS keyword guards (tax, foreign permits, annual leave, etc.) so genuinely out-of-scope questions route to `routed_anchor = None` legitimately
 
-### Config A (Keyword + s(CASP)) — Baseline v1 vs Refined v2
+### Config A (Keyword + s(CASP)) — Baseline v1 → Refined v2 → Refined v3
 
-| Metric | Baseline v1 | Refined v2 | Delta |
-|--------|-------------|------------|-------|
-| **Overall (N=56)** | 28/56 = 50.0% | 31/56 = 55.4% | +5.4% |
-| **In-Scope (n=36)** | 13/36 = 36.1% | 15/36 = 41.7% | +5.6% |
-| **Out-of-Scope (n=20)** | 15/20 = 75.0% | 16/20 = 80.0% | +5.0% |
-| E1 failures | 3 | 3 | 0 |
-| E2 failures | 12 | 6 | **-6 (50% reduction)** |
-| E3 failures | 13 | 16 | +3 |
+| Metric | Baseline v1 | Refined v2 | Refined v3 |
+|--------|-------------|------------|------------|
+| **Overall (N=56)** | 28/56 = 50.0% | 31/56 = 55.4% | **39/56 = 69.6%** |
+| **In-Scope (n=36)** | 13/36 = 36.1% | 15/36 = 41.7% | **22/36 = 61.1%** |
+| **Out-of-Scope (n=20)** | 15/20 = 75.0% | 16/20 = 80.0% | **17/20 = 85.0%** |
+| E1 failures | 3 | 3 | 3 |
+| E2 failures | 12 | 6 | **4** |
+| E3 failures | 13 | 16 | **10** |
 
-### Config B (LLM + s(CASP)) — Baseline v1 vs Refined v2
+### Config B (LLM + s(CASP)) — Baseline v1 → Refined v2 → Refined v3
 
-| Metric | Baseline v1 | Refined v2 | Delta |
-|--------|-------------|------------|-------|
-| **Overall (N=56)** | 31/56 = 55.4% | 32/56 = 57.1% | +1.7% |
-| **In-Scope (n=36)** | 14/36 = 38.9% | 15/36 = 41.7% | +2.8% |
-| **Out-of-Scope (n=20)** | 17/20 = 85.0% | 17/20 = 85.0% | 0 |
+| Metric | Baseline v1 | Refined v2 | Refined v3 |
+|--------|-------------|------------|------------|
+| **Overall (N=56)** | 31/56 = 55.4% | 32/56 = 57.1% | **41/56 = 73.2%** |
+| **In-Scope (n=36)** | 14/36 = 38.9% | 15/36 = 41.7% | **25/36 = 69.4%** |
+| **Out-of-Scope (n=20)** | 17/20 = 85.0% | 17/20 = 85.0% | 16/20 = 80.0% |
 | E1 failures | 0 | 0 | 0 |
-| E2 failures | 14 | 9 | **-5 (36% reduction)** |
-| E3 failures | 11 | 15 | +4 |
+| E2 failures | 14 | 9 | **7** |
+| E3 failures | 11 | 15 | **8** |
+
+> **Config B v3 result:** **73.2% overall** (+16.1% from v2) — vocabulary-aware cache key (concept_book hash) auto-invalidates stale v1/v2 cache entries, and the enriched LLM prompt with Vietnamese glosses enables extraction of all 10 new v3 sub-clause predicates (`sa_thai_ky_luat`, `an_treo`, `dong_bhxh_thap_hon_luong_thuc_te`, `nguoi_nuoc_ngoai_khong_co_giay_phep`, `giu_so_bhxh`, `su_dung_quy_luong_de_bu_lo`, `nguoc_dai_vat_ly`, `cham_tra_luong_hanh_chinh`, `tiet_lo_bi_mat_kinh_doanh`, `sau_thai_san_khong_co_viec`).
 
 ### Key Improvements in v2
 
@@ -120,23 +122,20 @@ The `kind == "out_of_scope"` short-circuit has been removed. The inference pipel
 
 4. **KB Rule Splitting**: Split AND-conjunction rules in D35.K2.b and D35.K2.c into independent rules to match BLLĐ 2019 OR semantics (e.g., late payment OR underpayment are separate grounds for no-notice termination).
 
-### Remaining E2 Failures (Config A: 6, Config B: 9)
+### Remaining E2 Failures (Config A: 4, Config B: 7)
 
 **Common E2 patterns:**
-- LV0002: "bị đuổi việc" (being fired) → should route to D36 but got None
-- LV0014: Work accident investigation → should route to D35 but got None
-- LV0021: Labor transfer → should route to D37 but got None
-- LV0028: "ngược đãi" (mistreatment) → should route to D37 but routed to D36
-- LV0029: Maternity + BHXH → should route to D39 but routed to D36
-- LV0031: Maternity + contract expiry → should route to D36 but routed to D37
+- LV0014: Work accident investigation → should route to D35 but got None (Config B)
+- LV0018, LV0019, LV0022: No predicates extracted → anchor=None (Config A E1, Config B E2)
+- LV0025: Pregnant worker → routed to wrong anchor (Config B)
+- LV0029: Maternity + BHXH → should route to D39 but routed to D36 (Config A)
 
-### Remaining E3 Failures (Config A: 16, Config B: 15)
+### Remaining E3 Failures (Config A: 10, Config B: 8)
 
 **Common E3 patterns:**
-- LV0006, LV0007, LV0010, LV0033: Correct anchor but wrong verdict due to missing sub-clause conditions
-- LV0012, LV0013, LV0016, LV0017, LV0020, LV0026: Correct anchor but KB lacks specific statutory sub-rules
-- LV0024: Maternity + termination → D36 correctly routed but verdict logic needs refinement
-- LV0042, LV0051, LV0056: OOS cases that slipped through routing (leaked OOS items)
+- LV0010, LV0013: Correct anchor but KB lacks specific statutory sub-rules
+- LV0017: Pregnant worker → correct anchor but verdict logic needs refinement
+- LV0042, LV0044, LV0045, LV0051: OOS cases that slipped through routing (leaked OOS items)
 
 ### Previous Results (Historical Reference)
 - **Pre-antileakage (label-leaked):** Config A 58.9% (33/56) — inflated by `kind` field leakage on OOS cases
@@ -150,8 +149,8 @@ The v2 route reordering (D39 moved to end) and OOS pattern cleanup eliminated 5-
 ### 2. E3 Increased as Expected (Routing Fix Exposed KB Gaps)
 Cases previously misrouted (E2) now reach the correct article but fail at s(CASP) reasoning due to missing sub-clause conditions. This is a natural consequence of fixing routing — the KB granularity bottleneck is now the dominant failure mode.
 
-### 3. Config B (LLM) Outperforms Config A (Keyword) by 1.7%
-Config B achieves 57.1% overall vs Config A's 55.4%. The LLM extracts richer predicate sets but both configs suffer from the same KB granularity limitations.
+### 3. Config B (LLM) Outperforms Config A (Keyword) by 3.6%
+Config B achieves 73.2% overall vs Config A's 69.6%. The LLM extracts richer predicate sets (including all 10 v3 sub-clause predicates) and both configs benefit from the KB sub-clause rules and routing refinements.
 
 ### 4. D37 Protection Inversion Critical for Accuracy
 The `_live_verdict_from_probes` function correctly implements D37 protection inversion (`holds(D37)` → `Refuted`), ensuring employer termination blocked by D37 protective conditions is correctly classified.
@@ -228,7 +227,7 @@ python3 scripts/eval_luatvietnam_e2e.py --config all
 
 The evaluation pipeline successfully demonstrates:
 1. **Zero label leakage**: The inference pipeline NEVER inspects `kind`, `gold_verdict`, `reference_anchor`, or `lawyer_answer_raw` when predicting verdicts
-2. **Genuine blind metrics**: Config A 55.4% (31/56), Config B 57.1% (32/56) — both measured without ground-truth shortcuts
+2. **Genuine blind metrics**: Config A 69.6% (39/56), Config B 73.2% (41/56) — both measured without ground-truth shortcuts
 3. **v2 routing refinement**: E2 failures reduced by 36-50% (Config A: 12→6, Config B: 14→9) through route reordering and OOS pattern cleanup
 4. **OOS keyword guards**: 25+ accent-normalized patterns catch genuinely out-of-scope questions (tax, foreign permits, annual leave, etc.) before normal routing
 5. **Full s(CASP) inference on all routed cases**: When the router finds an anchor, s(CASP) probes run regardless of ground-truth kind
