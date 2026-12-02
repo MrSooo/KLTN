@@ -26,6 +26,7 @@ nhắc (phải nâng PROMPT_VERSION). Model ghi vào nhật ký là `api.model` 
 import argparse
 import concurrent.futures
 import json
+import os
 import re
 import subprocess
 import sys
@@ -44,6 +45,47 @@ THU_LAI_CHINH, NGHI_THU_LAI = 10, 60  # [27/11, user: "500 thì 1p sau thử l�
 QUAY_LAI = 600  # [27/11, user: "thử lại dungcs coi"] giây ở tuyến dự phòng rồi mới thử lại tuyến chính; [THÊM] số 600 do agent chọn
 THU_LAI_JSON = 2  # [30/11, chủ đề tài] số lần hỏi lại khi đầu ra không phải JSON (SO_LOI L-021: hỏi lại cứu được 12/19 ở BLLĐ)
 GIAN_CACH = 5  # [27/11, user: giãn cách] giây nghỉ trước mỗi lượt gọi; [THÊM] số 5 do agent chọn, như clause_roles.GIAN_CACH
+
+
+REPO_ROOT = Path(__file__).resolve().parent.parent
+HELDOUT_ENV = "KLTN_HELDOUT_DIR"
+
+
+def _inside(p, root):
+    return p == root or root in p.parents
+
+
+def heldout_dir(work_dir=None):
+    """Thư mục ngoài repo cho bộ giấu (đọc từ biến KLTN_HELDOUT_DIR) -> Path đã resolve. Ném HeldoutRefused (tiếng Việt) nếu biến chưa đặt,
+    không phải đường dẫn tuyệt đối tồn tại, nằm trong gốc repo, hoặc nếu work_dir (khi truyền) nằm trong repo. Dùng lại cho mã hỏi đáp trên bộ giấu."""
+    raw = os.environ.get(HELDOUT_ENV)
+    if not raw:
+        raise HeldoutRefused(f"bộ giấu: chưa đặt biến môi trường {HELDOUT_ENV}")
+    if not os.path.isabs(raw) or not Path(raw).is_dir():
+        raise HeldoutRefused(f"bộ giấu: {HELDOUT_ENV} phải là đường dẫn tuyệt đối của một thư mục đã tồn tại")
+    out = Path(raw).resolve()
+    if _inside(out, REPO_ROOT.resolve()):
+        raise HeldoutRefused(f"bộ giấu: {HELDOUT_ENV} nằm trong repo; phải ở ngoài repo")
+    if work_dir is not None and _inside(Path(work_dir).resolve(), REPO_ROOT.resolve()):
+        raise HeldoutRefused("bộ giấu: thư mục làm việc nằm trong repo; phải ở ngoài repo")
+    return out
+
+
+class HeldoutRefused(Exception):
+    pass
+
+
+def build_client(d, mode="live", **kw):
+    """Client cho thư mục làm việc d. cau_hinh.json có "heldout": true thì cache và _usage.json (kể cả _rejected/) nằm dưới
+    <KLTN_HELDOUT_DIR>/llm_cache, ngoài repo; không thì Client mặc định như trước (cùng khoá, cùng đường dẫn)."""
+    f = Path(d) / "cau_hinh.json"
+    if f.exists() and json.loads(f.read_text(encoding="utf-8")).get("heldout") is True:
+        try:
+            cache = heldout_dir(d) / "llm_cache"
+        except HeldoutRefused as e:
+            raise SystemExit(str(e))
+        return llm_client.Client(mode, cache_dir=cache, usage_path=cache / "_usage.json", **kw)
+    return llm_client.Client(mode, **kw)
 
 
 def is_object(output):
@@ -281,7 +323,7 @@ def main(argv=None):
     d = Path(args.thu_muc)
     if not (d / "system.txt").exists():
         raise SystemExit(f"{d} không phải thư mục làm việc (thiếu system.txt)")
-    runner = Runner(d, llm_client.Client("live", log=llm_client.stderr_log), lan=args.lan)
+    runner = Runner(d, build_client(d, "live", log=llm_client.stderr_log), lan=args.lan)
     if args.lam_lai:
         if (d / "tiep.py").exists():
             raise SystemExit("--lam-lai chỉ cho hộp cát lô độc lập; hộp cát tuần tự làm lại qua tiep.py (SAI HÌNH)")

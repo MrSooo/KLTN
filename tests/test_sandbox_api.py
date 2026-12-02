@@ -508,5 +508,97 @@ def test_runner_reads_temperature_from_cau_hinh_and_forget_finds_its_record():
         assert "temperature" not in sent2[0][2]
 
 
+# ---- bộ giấu: mọi đường ghi ra ngoài repo ----
+
+class env_heldout:
+    """Đặt (hoặc gỡ, value=None) KLTN_HELDOUT_DIR trong lúc test, trả lại giá trị cũ."""
+    def __init__(self, value):
+        self.value = value
+
+    def __enter__(self):
+        self.old = os.environ.get(sandbox_api.HELDOUT_ENV)
+        if self.value is None:
+            os.environ.pop(sandbox_api.HELDOUT_ENV, None)
+        else:
+            os.environ[sandbox_api.HELDOUT_ENV] = str(self.value)
+
+    def __exit__(self, *exc):
+        if self.old is None:
+            os.environ.pop(sandbox_api.HELDOUT_ENV, None)
+        else:
+            os.environ[sandbox_api.HELDOUT_ENV] = self.old
+
+
+def held_dir(t, heldout=True):
+    d = lot_dir(t, n=1)
+    (d / "cau_hinh.json").write_text(json.dumps({"model": "m-api", "effort": "khong_co", **({"heldout": True} if heldout else {})}), encoding="utf-8")
+    return d
+
+
+def repo_cache_files():
+    return sorted(p for p in (sandbox_api.REPO_ROOT / "data" / "llm_cache").rglob("*") if p.is_file())
+
+
+def refused(fn):
+    try:
+        fn()
+    except (SystemExit, sandbox_api.HeldoutRefused):
+        return True
+    return False
+
+
+def test_heldout_refuses_when_env_missing_or_bad_and_writes_nothing():
+    before = repo_cache_files()
+    with tempfile.TemporaryDirectory() as t:
+        d = held_dir(t)
+        with env_heldout(None):
+            assert refused(lambda: sandbox_api.build_client(d, "live"))
+        with env_heldout("tuong/doi"):  # không tuyệt đối
+            assert refused(lambda: sandbox_api.build_client(d, "live"))
+        with env_heldout(Path(t) / "khong_ton_tai"):
+            assert refused(lambda: sandbox_api.build_client(d, "live"))
+    assert repo_cache_files() == before
+
+
+def test_heldout_refuses_env_inside_repo_and_workdir_inside_repo():
+    repo = sandbox_api.REPO_ROOT
+    with tempfile.TemporaryDirectory() as t:
+        d = held_dir(t)
+        for inside in (repo, repo / "data", repo / "data" / "llm_cache"):
+            with env_heldout(inside):
+                assert refused(lambda: sandbox_api.build_client(d, "live"))
+        with env_heldout(t):  # hợp lệ với thư mục làm việc ngoài repo...
+            assert sandbox_api.heldout_dir(d) == Path(t).resolve()
+            assert refused(lambda: sandbox_api.heldout_dir(repo / "src"))  # ...nhưng thư mục làm việc trong repo thì không
+            assert refused(lambda: sandbox_api.heldout_dir(repo))
+
+
+def test_heldout_valid_writes_cache_and_usage_only_outside_repo():
+    before = repo_cache_files()
+    with tempfile.TemporaryDirectory() as t, tempfile.TemporaryDirectory() as h, env_key(), env_heldout(h):
+        d = held_dir(t)
+        sent = []
+        c = sandbox_api.build_client(d, "live", config=CFG, today="2026-11-19", sleep=lambda s: None, urlopen=server([reply('{"a": 1}'), reply("khong phai json")], sent))
+        assert c.cache_dir == Path(h).resolve() / "llm_cache" and c.usage_path == Path(h).resolve() / "llm_cache" / "_usage.json"
+        r = sandbox_api.Runner(d, c)
+        assert r.ask(1)["output"] == {"a": 1}
+        assert list((Path(h) / "llm_cache" / sandbox_api.TASK).glob("*.json")) and (Path(h) / "llm_cache" / "_usage.json").exists()
+        try:  # phản hồi hỏng: dấu vết vào _rejected/ cũng ở ngoài repo
+            c.ask(sandbox_api.TASK, "v", "s", "u2", None, role="api", validate=sandbox_api.is_object)
+        except llm.LLMError:
+            pass
+        assert list((Path(h) / "llm_cache" / sandbox_api.TASK / "_rejected").glob("*.json"))
+    assert repo_cache_files() == before
+
+
+def test_without_heldout_flag_client_uses_default_paths():
+    with tempfile.TemporaryDirectory() as t, env_heldout(None):
+        c = sandbox_api.build_client(held_dir(t, heldout=False), "live", config=CFG)
+        assert c.cache_dir == llm.CACHE_DIR and c.usage_path == llm.USAGE_PATH
+        d2 = lot_dir(Path(t) / "x", n=1)  # cau_hinh.json không có khoá heldout
+        c2 = sandbox_api.build_client(d2, "live", config=CFG)
+        assert c2.cache_dir == llm.CACHE_DIR and c2.usage_path == llm.USAGE_PATH
+
+
 if __name__ == "__main__":
     _harness.run(globals())

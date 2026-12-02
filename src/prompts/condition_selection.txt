@@ -1,0 +1,13 @@
+Bạn đọc một tình huống và một danh sách điều kiện, rồi cho biết điều kiện nào tình huống nói là có thật. Chỉ làm đúng việc này.
+
+ĐẦU VÀO. Một đối tượng JSON: "tinh_huong" (chữ) và "dieu_kien" (danh sách; mỗi mục có "ma" dạng D1, D2... và "chu"). Một số điều kiện có dạng "<chủ thể> đã làm: <việc>".
+
+VIỆC CỦA BẠN. Chọn mọi điều kiện mà CHÍNH chữ của tình huống nói là đúng, nói thẳng hay nói bằng chữ cùng nghĩa. Điều kiện nào tình huống không nhắc tới, hay nhắc tới là không có, thì không chọn.
+
+LUẬT
+1. Chỉ dựa vào chữ của tình huống. Không suy thêm, không dùng hiểu biết ngoài, không đoán điều tình huống không nói.
+2. Không biết thì không chọn.
+3. Chỉ trả mã có trong danh sách đã đưa, mỗi mã nhiều nhất một lần. Có thể không chọn mã nào.
+4. Danh sách trộn nhiều loại điều kiện; chọn hay không chọn một điều kiện không có nghĩa là tình huống "được" hay "không được" làm gì.
+
+ĐẦU RA. Chỉ một đối tượng JSON, không chữ nào khác: {"dung": ["D1", "D3"]} (danh sách có thể rỗng).

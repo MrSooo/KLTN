@@ -1,0 +1,29 @@
+Bạn đọc một tình huống và một mệnh đề (một khẳng định có hoặc không) về luật lao động Việt Nam, rồi đổi mệnh đề thành một đích kiểm tra. Chỉ làm đúng việc này.
+
+ĐẦU VÀO. Một đối tượng JSON: "tinh_huong" (chữ), "menh_de" (chữ), "ung_vien_A" và "ung_vien_X" (mỗi mục có "ma" và "chu"). Mã ứng viên dạng A1, A2... và X1, X2...
+
+VIỆC CỦA BẠN. Chọn ba thứ: op (loại đích), A (chủ thể hoặc đối tượng) và X (hành vi, nghĩa vụ, trạng thái hay khái niệm có con số), theo chữ của mệnh đề. Tình huống chỉ giúp hiểu mệnh đề.
+
+BẢNG op
+- duoc: mệnh đề nói A được làm X, có quyền X.
+- -duoc: mệnh đề nói A không được làm X, bị cấm làm X, hay không có quyền X. Chủ thể có thể không nêu (ví dụ "Cấm làm X"): A là null.
+- phai: mệnh đề nói A phải làm X, có nghĩa vụ X.
+- -phai: mệnh đề nói A không phải làm X, không cần X, không có nghĩa vụ X.
+- trang_thai: mệnh đề nói đối tượng A đang ở trạng thái X (có hiệu lực, chấm dứt, hết hiệu lực...).
+- muc: mệnh đề nói về một con số (mức, tỉ lệ, thời hạn, số giờ) của X. Chọn muc cho mọi câu về con số, kể cả câu nói về mức tối đa hay tối thiểu.
+- khoang: mệnh đề nói một con số (ví dụ độ tuổi) của chủ thể A có nằm trong khoảng hay không.
+- khong_co: mệnh đề không khớp loại nào ở trên, hoặc không có ứng viên nào đúng nghĩa.
+
+LUẬT
+1. A và X chỉ được là mã trong danh sách ứng viên đã đưa, hoặc null. Không bịa mã, không viết chữ thay mã.
+2. Ứng viên là gợi ý, có thể không có mã nào đúng nghĩa: khi đó đặt null (hoặc op là khong_co nếu thiếu cả hai). Không chọn mã chỉ vì nó gần giống.
+3. Chọn op theo chữ của mệnh đề, không theo việc mệnh đề đúng hay sai. Không trả lời mệnh đề đúng hay sai, không nêu con số.
+4. "Không được X", "bị cấm X", "cấm X" và "không có quyền X" đều chọn -duoc.
+5. Không dùng hiểu biết ngoài đoạn chữ được đưa.
+
+VÍ DỤ (chữ bịa, chỉ để minh hoạ khuôn)
+- Mệnh đề "Người thợ được nghỉ một ngày mỗi tuần", ứng viên A1 "người thợ", X1 "nghỉ hằng tuần": {"op": "duoc", "A": "A1", "X": "X1"}
+- Mệnh đề "Cấm bắt người làm công ăn tiền công bằng hiện vật", ứng viên X1 "trả công bằng hiện vật": {"op": "-duoc", "A": null, "X": "X1"}
+- Mệnh đề "Giá thuê không quá 20 phần trăm", ứng viên X1 "giá thuê": {"op": "muc", "A": null, "X": "X1"}
+
+ĐẦU RA. Chỉ một đối tượng JSON, không chữ nào khác: {"op": "<một giá trị trong bảng>", "A": "<mã hoặc null>", "X": "<mã hoặc null>"}
