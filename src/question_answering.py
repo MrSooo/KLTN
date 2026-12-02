@@ -31,10 +31,11 @@ import scasp_compile as sc  # noqa: E402
 ROOT = Path(__file__).resolve().parent.parent
 _COUNTER = itertools.count(1)  # tên tệp truy vấn duy nhất mỗi lần gọi (nhiều luồng cùng đích và dữ kiện không được ghi chung một tệp)
 DOC = "BLLD_45-2019"
-PL_SHA16 = "8ed5fbf69c4f1c1d"  # băm chương trình 1.9 sau dựng lại vòng 1 (A99; trước đó 6a80dc744c711663, A83)
+PL_SHA16 = "d6a20ca3853940c3"  # băm chương trình 1.9 sau dựng lại vòng 1 có phương án (c) (A99; trước đó 6a80dc744c711663, A83)
 KB_DIR = ROOT / "data/processed/scasp_compile"
 OPS = ["duoc", "-duoc", "phai", "-phai", "trang_thai", "muc", "khoang", "khong_co"]  # không có cam: cam không có phần bù nên không bao giờ ra bi_bac; "không được/bị cấm X" là -duoc (qua tiên đề)
 K_A, K_X, K_COND = 10, 15, 20  # [thẻ] đặt trước, không chỉnh theo kết quả
+K_XM = 5  # [THÊM, A99 vòng 1] số chỗ thêm cho đại lượng của mệnh đề `muc` khi câu hỏi có con số: kho X trộn hành vi (duoc/phai) và đại lượng (muc), 15 chỗ đầu hầu như toàn hành vi
 N_A_PHO_BIEN = 2  # [THÊM] số chỗ trong K_A dành cho chủ thể hay gặp nhất của bảng mệnh đề (người sử dụng lao động 125, người lao động 90): tình huống nói "anh B" thì TF-IDF và embedding không đưa được "người lao động" lên
 MAX_GOALS = 8  # [THÊM] số đích tối đa mỗi câu (mỗi đích hai truy vấn swipl)
 HIEU_LUC_TU = datetime.date(2021, 1, 1)  # BLLĐ 2019 có hiệu lực
@@ -115,6 +116,10 @@ class KB:
                 A.add(a[0])
         A.discard("moi_chu_the")
         return sorted(A), sorted(X)
+
+    def pool_muc(self):
+        """Đại lượng (X) của các mệnh đề `muc`: kho riêng để câu hỏi có con số luôn thấy vài đại lượng (K_XM)."""
+        return sorted({c["args"][0] for c in self.clauses if c["pred"] == "muc"})
 
     # --- Chứng minh bằng Python (dùng cho can_cu và đối chiếu với s(CASP); KB một bước)
     def holds(self, pred, args, facts, depth=0):
@@ -247,13 +252,15 @@ def retrieve(kb, pool, query, k, emb=None):
 # B1a / B1b: dựng lô, cổng hình dạng
 # ---------------------------------------------------------------------------------------------------------------------
 
-def build_b1a_user(row, kb, poolA, poolX, emb=None):
+def build_b1a_user(row, kb, poolA, poolX, emb=None, poolM=None):
     q = row["tinh_huong"] + " " + row["menh_de"]
     freq = collections.Counter(c["args"][0] for c in kb.clauses if c["pred"] in ("duoc", "phai", "-phai", "cam", "trang_thai") and c["args"][0] != "moi_chu_the")
     common = [a for a, _ in sorted(freq.items(), key=lambda kv: (-kv[1], kv[0])) if a in poolA][:N_A_PHO_BIEN]
     ca = retrieve(kb, poolA, q, K_A - N_A_PHO_BIEN, emb)
     ca += [a for a in common if a not in ca]
     cx = retrieve(kb, poolX, q, K_X, emb)
+    if poolM and has_number(row["menh_de"]):  # câu về số: thêm đại lượng gần nhất của `muc` (cùng danh sách ung_vien_X, chữ lời nhắc không đổi)
+        cx += [a for a in retrieve(kb, poolM, q, K_XM, emb) if a not in cx]
     amap = {f"A{i + 1}": a for i, a in enumerate(ca)}
     xmap = {f"X{i + 1}": a for i, a in enumerate(cx)}
     user = {"tinh_huong": row["tinh_huong"], "menh_de": row["menh_de"],
@@ -548,7 +555,7 @@ def cmd_xuat_a(args, kb=None, emb="auto", allow_unapproved=False):
             emb.ensure(sorted({kb.text(a) for a in poolA + poolX} | {r["tinh_huong"] + " " + r["menh_de"] for r in rows}))
     lots, mapping = [], {}
     for n, row in enumerate(rows, 1):
-        user, maps = build_b1a_user(row, kb, poolA, poolX, emb)
+        user, maps = build_b1a_user(row, kb, poolA, poolX, emb, kb.pool_muc())
         lots.append(user)
         mapping[f"{n:03d}"] = {"mid": row["mid"], **maps}
     write_box(W / "a", "a", lots, mapping, args.giau, allow_unapproved, lan=args.lan, extra={"bo_ngay_hoi": bo_ngay})

@@ -1,7 +1,7 @@
 Bước 1.9 biên dịch s(CASP), BLLD_45-2019 (lệnh: python -X utf8 -I src/scasp_compile.py chay); thẻ docs/design/scasp_compile.md, A83
 Luật vào: 591; Q8 không ra mệnh đề: 41; cần biên dịch: 550; bỏ vì lỗi thật: 0 = 0.0% {}
 Mệnh đề luật theo đầu: {'-phai': 12, 'cam': 76, 'duoc': 159, 'khoang': 3, 'muc': 46, 'phai': 215, 'trang_thai': 39}; mệnh đề ap_dung: 937 (trong đó qua ap_gia_dinh vì thân gốc trống hoặc đích không có luật: 267)
-Atom khái niệm: 897; bị cắt: 478; va chạm (thêm băm): 0
+Atom khái niệm: 905; bị cắt: 483; va chạm (thêm băm): 0
 Ngoại lệ Q6: 66 cạnh 1.5 (nối thẳng 23, nối qua refers_to 15, không nối 28); cặp (w, o) khác nhau: 23 (cặp mới nhờ refers_to ngoài các cạnh nối thẳng: 0; cạnh không nối mà đơn vị o đã có cạnh nối thẳng: 0); đích có luật 15 / đích chỉ ap_gia_dinh 6; luật nhận not ap_dung: 30 lượt; loại vì tự chặn: 0 lượt luật, 0 cặp
 Cấm thắng được (A64 (a)): luật duoc có chung atom hành vi X với một luật cam: 4 trên 159 luật duoc
 KB một bước (không luật nào kết luận dk/2; đầu trang_thai, muc, khoang không dùng trong thân): chuỗi suy diễn bắc cầu = 0 theo cấu tạo
@@ -34,4 +34,4 @@ G5 thử khói (s(CASP) thật):
 
 LỖI: không
 
-Băm đầu ra: pl 8ed5fbf69c4f1c1d, atoms 6f2fba35b8fce726, clauses 63dfb7facc58d9db
+Băm đầu ra: pl d6a20ca3853940c3, atoms bcb2b1af92d0162f, clauses 3bca6403274405ec

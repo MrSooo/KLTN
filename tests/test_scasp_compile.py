@@ -96,6 +96,24 @@ def test_ap_dung_prefixes_and_gia_dinh():
     assert res["stats"]["dich_chi_ap_gia_dinh"] == 1
 
 
+def test_nhom_ngoai_le_and_condition_exception_not_dk():
+    """A99 (c): cạnh ngoại lệ không nối nhóm điều kiện thực chất/danh từ -> not dk ở mọi mệnh đề của đơn vị đích và con cháu; nhóm thỏa thuận thì không."""
+    assert sc.nhom_ngoai_le("general_except_noun", "lĩnh vực nghệ thuật") == "danh_tu"
+    assert sc.nhom_ngoai_le("x", "các bên có thỏa thuận khác") == "thoa_thuan_hoac_luat_khac"
+    assert sc.nhom_ngoai_le("x", "được người lao động đồng ý") == "dieu_kien_thuc_chat"
+    assert sc.nhom_ngoai_le("x", "quy định tại mục 1 chương xi") == "tham_chieu_chuong_muc"
+    rules = [rule("D6.K1#0", "cam", {"X": ["sử dụng lao động nữ"], "A": ["người sử dụng lao động"]}), rule("D6.K1.a#0", "duoc", {"A": ["a"], "X": ["x"]}),
+             rule("D7.K1#0", "duoc", {"A": ["a"], "X": ["y"]})]
+    res = sc.compile_all(rules, set(), None, {f"{DOC}.D6.K1": ["được người lao động đồng ý"]})
+    text = {c["ma_luat"][0]: sc.render(c) for c in res["clauses"] if c["pred"] != "ap_dung"}
+    assert "not dk(S,duoc_nguoi_lao_dong_dong_y)" in text[f"{DOC}.D6.K1#0"] and "not dk(S,duoc_nguoi_lao_dong_dong_y)" in text[f"{DOC}.D6.K1.a#0"]
+    assert "duoc_nguoi_lao_dong_dong_y" not in text[f"{DOC}.D7.K1#0"]  # đơn vị khác không bị đụng
+    assert res["stats"]["ngoai_le_dieu_kien_menh_de"] == 2 and res["stats"]["ngoai_le_dieu_kien_don_vi_co_luat"] == 1
+    base = sc.compile_all(rules, set())  # không cond_exc: chương trình y hệt cũ
+    assert "dong_y" not in sc.program_text(base["clauses"])
+    assert not sc.gate_g3(res["clauses"]) and not sc.gate_g2(res["clauses"])
+
+
 def test_gates_g2_g3():
     rules = [rule("D5#0", "duoc", {"A": ["a"], "X": ["x"], "Z": ["z"]}), rule("D5#1", "cam", {"A": ["a"], "X": ["x"]})]
     res = sc.compile_all(rules, set())

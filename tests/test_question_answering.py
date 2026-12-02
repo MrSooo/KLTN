@@ -246,6 +246,21 @@ def test_common_subjects_always_offered_as_a_candidates():
     assert len(maps["A"]) <= qa.K_A
 
 
+def test_numeric_question_always_offers_muc_quantities():
+    """A99 (mục 10): câu có con số thêm tới K_XM đại lượng của mệnh đề muc vào ung_vien_X; câu không số thì y hệt cũ."""
+    kb = make_kb(tempfile.mkdtemp())
+    poolA, poolX = kb.pools()
+    row = {"tinh_huong": "Công ty trả tôi lương", "menh_de": "Công ty khấu trừ 40% lương"}
+    base, mb = qa.build_b1a_user(row, kb, poolA, poolX, poolM=kb.pool_muc())
+    assert sorted(kb.pool_muc()) == ["gio_lam", "muc_khau_tru", "thu_viec"]
+    assert "muc_khau_tru" in set(mb["X"].values()), mb["X"]  # đại lượng khớp chữ ("lương") có mặt; retrieve chỉ trả ứng viên có điểm
+    nonum = {"tinh_huong": "Công ty trả tôi lương", "menh_de": "Công ty khấu trừ lương của tôi"}
+    old, mo = qa.build_b1a_user(nonum, kb, poolA, poolX)
+    new_, mn = qa.build_b1a_user(nonum, kb, poolA, poolX, poolM=kb.pool_muc())
+    assert old == new_ and mo == mn  # không có số: không thêm
+    assert len(mb["X"]) <= qa.K_X + qa.K_XM
+
+
 def test_conditions_cover_both_sides_and_exception():
     kb = make_kb(tempfile.mkdtemp())
     keys = [k for k, _ in kb.conditions("duoc", "nguoi_lao_dong", "nghi")]
@@ -412,8 +427,8 @@ def test_python_holds_matches_scasp_on_all_g5_cases():
         return
     kb = qa.KB()
     rules = scasp_compile.load_rules(qa.DOC)
-    pairs, _ = scasp_compile.load_exception_pairs(qa.DOC)
-    cases = scasp_compile.g5_cases(scasp_compile.compile_all(rules, pairs, scasp_compile.load_intervals(qa.DOC))["clauses"])
+    pairs, _, cond_exc = scasp_compile.load_exception_pairs(qa.DOC)
+    cases = scasp_compile.g5_cases(scasp_compile.compile_all(rules, pairs, scasp_compile.load_intervals(qa.DOC), cond_exc)["clauses"])
     work = Path(tempfile.mkdtemp())
 
     def facts_of(case):

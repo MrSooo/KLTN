@@ -180,6 +180,23 @@ def render(c):
 # Ngoại lệ Q6 từ 1.5
 # ---------------------------------------------------------------------------------------------------------------------
 
+TU_KHOA_THOA_THUAN = ("thỏa thuận", "quy định khác", "điều ước quốc tế")
+NHOM_DIEU_KIEN = ("dieu_kien_thuc_chat", "danh_tu")  # nhóm cạnh ngoại lệ không nối được mà A99 biên dịch thành `not dk` (phương án (c), A93)
+
+
+def nhom_ngoai_le(rule, text):
+    """Nhóm hình chữ của một cạnh ngoại lệ 1.5 không nối (chỉ để đếm và chọn nhóm biên dịch, không phán nghĩa). `text` đã hạ chữ thường."""
+    if rule.endswith("_noun"):
+        return "danh_tu"
+    if any(k in text for k in TU_KHOA_THOA_THUAN):
+        return "thoa_thuan_hoac_luat_khac"
+    if "chương" in text or " mục " in f" {text} ":
+        return "tham_chieu_chuong_muc"
+    if text.startswith("sau đây"):
+        return "nghi_loi_ranh_gioi"
+    return "dieu_kien_thuc_chat"
+
+
 def load_exception_pairs(doc):
     """-> (pairs {(w, o)}, stats). Cạnh *_ref: s là đơn vị w. Cạnh nút điều kiện: w là các đơn vị refers_to của o có chữ dẫn chiếu nằm trong chữ điều kiện."""
     base = ROOT / "data/processed"
@@ -194,6 +211,7 @@ def load_exception_pairs(doc):
         if e["p"] == "refers_to" and e["s"].startswith(doc + "."):
             refs[e["s"]].append(e)
     pairs, st = set(), collections.Counter()
+    cond_exc = collections.defaultdict(list)  # đơn vị đích o -> [chữ điều kiện] của cạnh không nối thuộc NHOM_DIEU_KIEN (A99)
     direct = {(e["s"], e["o"]) for e in edges if e["rule"].endswith("_ref")}
     direct_o = {o for _, o in direct}
     for e in edges:
@@ -212,16 +230,19 @@ def load_exception_pairs(doc):
         else:
             st["canh_khong_noi"] += 1
             st["canh_khong_noi_ma_o_co_canh_ref"] += o in direct_o
+            if text and nhom_ngoai_le(e["rule"], text) in NHOM_DIEU_KIEN and text not in cond_exc[o]:
+                cond_exc[o].append(text)
+                st["ngoai_le_dieu_kien_canh"] += 1
     st["cap_khac_nhau"] = len(pairs)
     st["cap_moi_qua_refers_to"] = len(pairs - direct)
-    return pairs, st
+    return pairs, st, dict(cond_exc)
 
 
 # ---------------------------------------------------------------------------------------------------------------------
 # Lắp chương trình
 # ---------------------------------------------------------------------------------------------------------------------
 
-def compile_all(rules, pairs, interval_of=None):
+def compile_all(rules, pairs, interval_of=None, cond_exc=None):
     atoms = Atoms()
     st = collections.Counter()
     clauses, dropped = [], collections.Counter()
@@ -254,6 +275,18 @@ def compile_all(rules, pairs, interval_of=None):
                     c["neg"].append(lit)
                     st["luat_nhan_ngoai_le"] += 1
     st["cap_loai_vi_tu_chan"] = len(skipped_pairs)
+    # phương án (c) (A93, A99): điều kiện thật của cạnh ngoại lệ không nối -> not dk(S, atom) ở mọi mệnh đề của đơn vị đích và con cháu
+    for o, texts in sorted((cond_exc or {}).items()):
+        hit = False
+        for c in clauses:
+            if is_ancestor_or_self(o, c["don_vi"]):
+                for tx in texts:
+                    lit = f"not dk(S,{atoms.get(tx)})"
+                    if lit not in c["neg"]:
+                        c["neg"].append(lit)
+                        st["ngoai_le_dieu_kien_menh_de"] += 1
+                        hit = True
+        st["ngoai_le_dieu_kien_don_vi_co_luat" if hit else "ngoai_le_dieu_kien_don_vi_khong_luat"] += 1
     # ap_dung theo mọi tiền tố mã đơn vị; thân gốc trống -> ap_gia_dinh
     ap = collections.OrderedDict()
     for c in clauses:
@@ -473,8 +506,8 @@ def sha(path):
 
 def run(doc):
     rules = load_rules(doc)
-    pairs, est = load_exception_pairs(doc)
-    res = compile_all(rules, pairs, load_intervals(doc))
+    pairs, est, cond_exc = load_exception_pairs(doc)
+    res = compile_all(rules, pairs, load_intervals(doc), cond_exc)
     clauses, atoms, st = res["clauses"], res["atoms"], res["stats"]
     program = program_text(clauses)
     need = len(rules) - st["q8"]

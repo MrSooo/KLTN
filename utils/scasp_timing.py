@@ -6,7 +6,7 @@ from concurrent.futures import ThreadPoolExecutor
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
 import scasp_compile as sc
 doc="BLLD_45-2019"
-rules=sc.load_rules(doc); pairs,est=sc.load_exception_pairs(doc); res=sc.compile_all(rules,pairs,sc.load_intervals(doc)); clauses=res["clauses"]; program=sc.program_text(clauses)
+rules=sc.load_rules(doc); pairs,est,cond_exc=sc.load_exception_pairs(doc); res=sc.compile_all(rules,pairs,sc.load_intervals(doc),cond_exc); clauses=res["clauses"]; program=sc.program_text(clauses)
 cases=sc.g5_cases(clauses); w=Path(tempfile.mkdtemp())
 def run(name, facts, q, timeout=150):
     f=w/(re.sub(r'\W','_',name)[:60]+".pl")

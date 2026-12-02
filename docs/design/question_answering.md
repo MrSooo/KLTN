@@ -6,7 +6,7 @@
 
 **Đầu vào.**
 - `eval_input.jsonl`, mỗi dòng `{"mid","tinh_huong","menh_de","ngay_hoi"}` (PIPELINE_REVIEW 7). `ngay_hoi = null` nghĩa là ngày mặc định. Ngày mặc định = ngày hiện tại lúc chạy, ghi vào trace (chủ đề tài 02/12, A86); hiện không đổi kết quả vì B2 không lọc theo ngày, chỉ dùng cho luật "trước 2021-01-01" của B3.
-- Chương trình `data/processed/scasp_compile/scasp_BLLD_45-2019.pl` (băm pl `8ed5fbf69c4f1c1d` sau dựng lại vòng 1, A99; trước đó `6a80dc744c711663`) và hai bảng `scasp_atoms_*.jsonl`, `scasp_clauses_*.jsonl`. Máy kiểm băm trước khi chạy; lệch thì dừng. Không tự dựng lại tên atom.
+- Chương trình `data/processed/scasp_compile/scasp_BLLD_45-2019.pl` (băm pl `d6a20ca3853940c3` sau dựng lại vòng 1, A99; trước đó `6a80dc744c711663`) và hai bảng `scasp_atoms_*.jsonl`, `scasp_clauses_*.jsonl`. Máy kiểm băm trước khi chạy; lệch thì dừng. Không tự dựng lại tên atom.
 
 **Đầu ra.** `eval_pred.jsonl`, mỗi dòng `{"mid","nhan","can_cu","trace"}` (PIPELINE_REVIEW 7) cộng trường `ly_do` ghi lý do của nhãn `khong_tra_loi`/`loi`. Mỗi `mid` một trace `traces/<mid>.json`. Mọi trường được bộ chấm dùng (mục "Bộ chấm").
 

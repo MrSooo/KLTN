@@ -66,3 +66,15 @@ Số luật vào / mệnh đề ra theo loại (Q8 tách riêng); số luật b�
 - Gate G5 chỉ thử cơ chế biên dịch, không thử nghĩa. Chưa có thước đo nghĩa cho 1.9 cho tới khi B1 đến B3 chạy trên gold.
 - **s(CASP) chậm trên chương trình đầy đủ:** 35 đến 50 giây mỗi truy vấn (nạp swipl 0,5 giây) với 531 luật và 906 mệnh đề `ap_dung`; một số truy vấn hết hạn 150 giây trong lần chạy 1 khi một tệp chứa 18 tình huống và một tình huống xung đột; lần chạy 2 tách cả hai nên chưa biết nguyên nhân. B2 không thể hỏi chương trình nguyên khối: phải cắt lát theo đơn vị liên quan (đầu vào cho thẻ B).
 - Điều kiện Z là một chuỗi chữ dài làm atom dài; atom bị cắt và băm khó đọc.
+
+## Thẻ bản sửa 1.9, vòng 1: điều kiện ngoại lệ không có đích (A93 câu 2 phương án (c), A99; advisor soát 03/12)
+
+Nguồn: SO_LOI L-028 (4); `utils/scasp_compile_exceptions.py` (28 cạnh ngoại lệ 1.5 không nối: 15 "thỏa thuận hay pháp luật quy định khác" (giới hạn của KB, phương án (a), không làm), 8 điều kiện thực chất, 3 danh từ, 1 tham chiếu chương/mục (D3.K1, SO_LOI: lỗi thượng nguồn), 1 sai ranh giới (D48.K1, thượng nguồn)).
+
+**Làm:** với cạnh ngoại lệ không nối thuộc nhóm `dieu_kien_thuc_chat` (8) hay `danh_tu` (3), thêm literal `not dk(S, <atom của chữ điều kiện>)` vào thân MỌI mệnh đề của đơn vị đích `o` và con cháu của `o` (đúng chỗ Q6 đặt `not ap_dung`). Atom lấy từ chữ điều kiện của nút 1.5 (cùng bảng `Atoms`, nên B1b thấy nó qua `conditions()` như mọi `dk` khác). Nhóm hóa bằng hàm `nhom_ngoai_le` chuyển từ `utils/scasp_compile_exceptions.py` vào `src/scasp_compile.py` (công cụ import lại, một nơi duy nhất).
+**Ví dụ:** D137.K1.b "không được sử dụng NLĐ ... trừ trường hợp được người lao động đồng ý": luật cấm ở D137.K1.b nhận thêm `not dk(S, duoc_nguoi_lao_dong_dong_y)`: tình huống nêu NLĐ đồng ý thì lệnh cấm không còn bắn.
+**[THÊM]:** (a) áp cho mọi mệnh đề của đơn vị đích, kể cả `duoc`/`muc`, như Q6 (không phân biệt); cái giá: ngoại lệ gắn cho cả mệnh đề không liên quan nếu 1.5 đặt cạnh ở đơn vị cha. (b) 3 cạnh danh từ ("trừ lĩnh vực nghệ thuật...") được hiểu là điều kiện của tình huống; cái giá: một "danh từ" không phải điều kiện thật nếu câu hỏi không nêu nó như dữ kiện (khi đó `not dk` mặc định đúng, không đổi so với hiện tại).
+**An toàn:** thêm `not dk` chỉ làm mệnh đề khó bắn hơn khi dữ kiện đó được nêu; không có dữ kiện thì chương trình y hệt cũ (kiểm bằng test: cùng tập dữ kiện không chứa atom mới cho cùng đáp án). Không đổi cổng G1..G5; G3 (cạnh phủ định trong vòng) kiểm lại.
+**Không làm:** 15 cạnh "thỏa thuận/pháp luật quy định khác" (phương án (a)), D3.K1, D48.K1; không đổi 1.5, 1.8.
+**Luật nhận (ghi trước):** (a) test tổng hợp: cạnh `dieu_kien_thuc_chat` thêm đúng một `not dk` vào mọi mệnh đề ở `o` và con cháu, không vào đơn vị khác; cạnh `thoa_thuan_*` không thêm; (b) dựng lại: đúng 11 cạnh được xử lý (`st["ngoai_le_dieu_kien"]` báo số cạnh và số mệnh đề đổi); G1 qua, G3 không cạnh âm trong vòng, G5 19/19 ca kỳ vọng đúng; (c) số luật không đổi; chỉ cột `than` của các mệnh đề ở 11 đơn vị đích đổi.
+

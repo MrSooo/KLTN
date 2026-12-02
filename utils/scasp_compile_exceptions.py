@@ -20,19 +20,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_DOC = "BLLD_45-2019"
-TU_KHOA_THOA_THUAN = ("thỏa thuận", "quy định khác", "điều ước quốc tế")
-
-
-def nhom(rule, text):
-    if rule.endswith("_noun"):
-        return "danh_tu"
-    if any(k in text for k in TU_KHOA_THOA_THUAN):
-        return "thoa_thuan_hoac_luat_khac"
-    if "chương" in text or " mục " in f" {text} ":
-        return "tham_chieu_chuong_muc"
-    if text.startswith("sau đây"):
-        return "nghi_loi_ranh_gioi"
-    return "dieu_kien_thuc_chat"
+sys.path.insert(0, str(ROOT / "src"))
+from scasp_compile import nhom_ngoai_le as nhom  # noqa: E402  (một nơi duy nhất cho luật nhóm; 1.9 dùng chính hàm này, A99)
 
 
 def main(argv=None):
