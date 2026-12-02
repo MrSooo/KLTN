@@ -86,6 +86,15 @@ def any_match(gold_units, units):
     return any(unit_match(g, u) for g in gold_units for u in units)
 
 
+def rel_match(g, u):
+    """Khớp hai chiều: đơn vị hệ thống nằm dưới căn cứ gold, hoặc căn cứ gold nằm dưới đơn vị hệ thống (KB có mệnh đề ở đơn vị tổ tiên, A96)."""
+    return unit_match(g, u) or unit_match(u, g)
+
+
+def grounded_any(gold_units, can_cu):
+    return any(rel_match(g, u) for g in gold_units for u in (can_cu or []))
+
+
 def gold_atoms(kb, gold_units):
     """Atom xuất hiện ở đầu hay thân của mệnh đề có don_vi khớp một đơn vị gold."""
     out = set()
@@ -135,9 +144,17 @@ def score_run(pred_path, gold, kb):
     preds = {}
     for r in read_jsonl(pred_path):
         preds.setdefault(r.get("mid"), r)
-    res = {"n": len(gold), "sys": {}, "ly_do": collections.Counter(), "tang": collections.Counter()}
+    res = {"n": len(gold), "sys": {}, "gr": {}, "stage": collections.Counter(), "ly_do": collections.Counter(), "tang": collections.Counter()}
+    kb_units = {c["don_vi"] for c in kb.clauses} if kb is not None else None
     for mid, g in gold.items():
+        if not g["_cc"]:
+            res["stage"]["S0_can_cu_rong"] += 1
+        elif kb_units is not None and not any(rel_match(gu, ku) for gu in g["_cc"] for ku in kb_units):
+            res["stage"]["S1a_kb_khong_co_menh_de"] += 1
+        else:
+            res["stage"]["con_lai"] += 1
         p = preds.get(mid)
+        res["gr"][mid] = bool(p) and grounded_any(g["_cc"], p.get("can_cu"))
         if p is None:
             lab, ly = "khong_tra_loi", "thieu_pred"
         else:
@@ -203,6 +220,12 @@ def report_run(res, gold, head):
     print(f"(4) quy lỗi về tầng cho {wrong} câu đã trả lời sai nhãn:")
     for t in TANG:
         print(f"    {t}: {res['tang'].get(t, 0)}")
+    gok = sum(res["sys"][m] == gold[m]["_nhan"] and res["gr"][m] for m in gold)
+    ans_gr = sum(res["sys"][m] is not None and res["gr"][m] for m in gold)
+    s = res["stage"]
+    print(f"(6) SỐ CHÍNH (A96): độ đúng CÓ CĂN CỨ (nhãn trùng gold và can_cu khớp căn cứ gold hai chiều): {pct(gok, n)}")
+    print(f"    đã trả lời: có căn cứ trên đơn vị gold {ans_gr}, không có căn cứ trên đơn vị gold {len(ans) - ans_gr}")
+    print(f"    giai đoạn đo bằng máy (không đọc nghĩa): S0 căn cứ rỗng {s['S0_can_cu_rong']}; S1a căn cứ có nhưng KB không có mệnh đề ở đơn vị đó (hay tổ tiên/con) {s['S1a_kb_khong_co_menh_de']}; còn lại {s['con_lai']}")
 
 
 def report_runs(runs, gold):
@@ -214,7 +237,8 @@ def report_runs(runs, gold):
     for i, r in enumerate(runs, 1):
         k = sum(r["sys"][m] == gold[m]["_nhan"] for m in gold)
         accs.append(100.0 * k / len(gold) if gold else 0.0)
-        print(f"    lần {i}: độ đúng nghiêm {pct(k, len(gold))}")
+        kg = sum(r["sys"][m] == gold[m]["_nhan"] and r["gr"][m] for m in gold)
+        print(f"    lần {i}: độ đúng nghiêm {pct(k, len(gold))}; độ đúng có căn cứ {pct(kg, len(gold))}")
     print(f"    trung bình: {sum(accs) / len(accs):.1f}%; độ lệch (cao nhất trừ thấp nhất): {max(accs) - min(accs):.1f} điểm phần trăm")
     changed = sum(len({r["sys"][m] for r in runs}) > 1 for m in gold)
     print(f"    số câu đổi nhãn giữa các lần: {changed}/{len(gold)}")

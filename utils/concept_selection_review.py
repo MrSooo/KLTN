@@ -3,6 +3,7 @@ Dùng (python 3.10 trở lên):
   python -X utf8 -I utils/concept_selection_review.py do   [doc]   in số đo và ghi docs/run_reports/concept_selection/concept_selection_review_<doc>.txt
   python -X utf8 -I utils/concept_selection_review.py mau  [doc]   dựng bảng đánh nhãn docs/run_reports/concept_selection/concept_selection_review_sample_<doc>.md
   python -X utf8 -I utils/concept_selection_review.py cham <file.md đã đánh nhãn>   tính tỉ lệ gộp đúng từng nhóm và ước lượng từng chính sách
+  python -X utf8 -I utils/concept_selection_review.py dem-so [doc]   in (không ghi file) số khoảng gộp LLM được giữ mà chuỗi chữ số của khoảng khác chuỗi chữ số của khái niệm (SO_LOI L-027 (iii)); chỉ đếm chữ số, không đếm số viết bằng chữ
 Cần: data/processed/concept_selection/links_<doc>.jsonl và data/processed/pattern_selection/pattern_selection_<doc>.jsonl (cả hai bị gitignore;
 dựng lại bằng runbook 1.6 rồi `concept_selection.py chay --llm replay`, xem docs/status.md). Riêng `cham` chỉ cần file .md.
 
@@ -281,10 +282,24 @@ def cmd_cham(path):
               + (f"; lệch: {', '.join(lech)}" if lech else ""))
 
 
+def cmd_dem_so(doc):
+    """Đếm khoảng gắn bằng LLM (cach = llm) mà chuỗi chữ số của chữ khoảng khác chuỗi chữ số của khái niệm; chỉ đọc, chỉ in.
+    Chỉ cách `llm` có thể lệch số: `exact` và `moi` lấy khái niệm từ chính chữ chuẩn hoá của khoảng, `loc` quay về chữ của khoảng."""
+    links, spans = load(doc)
+    num = lambda s: re.findall(r"\d+", s)  # noqa: E731
+    llm = [(vt, spans[vt], links[vt]["khai_niem"]) for vt in links if links[vt]["cach"] == "llm"]
+    lech = [(vt, s, k) for vt, s, k in llm if num(s.norm) != num(k)]
+    print(f"{doc}: khoảng cach=llm: {len(llm)}; chuỗi chữ số khác nhau: {len(lech)}; theo loại ô: {dict(collections.Counter(s.loai for _, s, _ in lech))}")
+    for vt, s, k in lech:
+        print(f"  {vt} [{s.loai}] số khoảng {num(s.norm)} / số khái niệm {num(k)} | {s.norm[:70]} => {k[:90]}")
+
+
 def main(argv=None):
     a = list(sys.argv[1:] if argv is None else argv)
-    if not a or a[0] not in ("do", "mau", "cham"):
+    if not a or a[0] not in ("do", "mau", "cham", "dem-so"):
         raise SystemExit(__doc__)
+    if a[0] == "dem-so":
+        return cmd_dem_so(a[1] if len(a) > 1 else DEFAULT_DOC)
     if a[0] == "cham":
         if len(a) < 2:
             raise SystemExit("cham cần đường dẫn file .md đã đánh nhãn")

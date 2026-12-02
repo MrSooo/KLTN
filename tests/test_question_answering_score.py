@@ -73,11 +73,12 @@ def write_world(tmp, runs, gold=None):
     preds = []
     for i, run in enumerate(runs, 1):
         f = tmp / f"eval_pred_lan{i}.jsonl"
-        f.write_text("\n".join(json.dumps({"mid": m, "nhan": n, "can_cu": [], "ly_do": ly, "lan": i, "trace": f"traces/{m}.json"}) for m, (n, ly) in run.items()) + "\n", encoding="utf-8")
+        f.write_text("\n".join(json.dumps({"mid": m, "nhan": n, "can_cu": CAN_CU.get(m, []), "ly_do": ly, "lan": i, "trace": f"traces/{m}.json"}) for m, (n, ly) in run.items()) + "\n", encoding="utf-8")
         preds.append(f)
     return dap, make_kb(tmp / "kb") if (tmp / "kb").mkdir() is None else None, preds
 
 
+CAN_CU = {M[0]: ["BLLD_45-2019.D10.K1"], M[6]: ["BLLD_45-2019"]}  # M0: dưới căn cứ gold D10; M6: ở TỔ TIÊN của căn cứ gold D10 (khớp hai chiều); còn lại không có can_cu
 RUN1 = {M[0]: ("ket_luan_duoc", ""), M[1]: ("chua_du_can_cu", ""), M[2]: ("bi_bac", ""), M[3]: ("khong_tra_loi", "xung_dot"),
         M[4]: ("loi", f"cong_b1b:{SECRET}"), M[6]: ("bi_bac", "")}  # M[5] thiếu hàng
 RUN2 = {**RUN1, M[3]: ("ket_luan_duoc", "")}
@@ -114,6 +115,19 @@ def test_totals_hand_computed_and_no_leak():
     assert line[1:] == ["0", "0", "1", "1"], line
     assert "xung_dot=1" in out and "thieu_pred" in out and "cong_b1b: 1" in out, out
     assert "một lần chạy: chưa có khoảng nhiễu" in out
+
+
+def test_grounded_metric_two_way_and_stages():
+    """A96: độ đúng CÓ CĂN CỨ. RUN1: chỉ M0 đúng nhãn và có can_cu dưới căn cứ gold; M6 sai nhãn nhưng can_cu ở tổ tiên (vẫn tính là có căn cứ trên đơn vị gold)."""
+    assert sc.rel_match("BLLD_45-2019.D10", "BLLD_45-2019.D10.K1.a") and sc.rel_match("BLLD_45-2019.D10.K1", "BLLD_45-2019.D10")
+    assert not sc.rel_match("BLLD_45-2019.D1", "BLLD_45-2019.D10") and not sc.grounded_any(["BLLD_45-2019.D10"], [])
+    tmp = tempfile.mkdtemp()
+    dap, kb, preds = write_world(tmp, [RUN1])
+    rc, out, err = cli("--pred", preds[0], "--dap-an", dap, "--kb-dir", kb)
+    assert rc == 0, err
+    assert "độ đúng CÓ CĂN CỨ (nhãn trùng gold và can_cu khớp căn cứ gold hai chiều): 1/7" in out, out
+    assert "đã trả lời: có căn cứ trên đơn vị gold 2, không có căn cứ trên đơn vị gold 2" in out, out  # M0, M6 có; M1, M2 không
+    assert "S0 căn cứ rỗng 0; S1a" in out and SECRET not in out, out
 
 
 def test_tier_attribution():
