@@ -518,8 +518,11 @@ def test_pattern_selection_q12_range_gates():
     r = ps.run_gates(b, {"muc": [q]})
     assert r["trang_thai"] == "ok" and r["chu_o"][0]["kieu"] == "[)" and r["chu_o"][0]["N"] == "1.000.000" and r["chu_o"][0]["M"] == "3.000.000"
     assert r["chu_o"][0]["o"]["cum_so_sanh"] == ["từ", "đến dưới"]  # hai khoảng, mỗi khoảng một cụm chữ
-    for bad, why in (({"cum_so_sanh": [[4, 4]]}, "ngoài từ điển khoảng"), ({"cum_so_sanh": [[4, 4], [8, 8]]}, "ngoài từ điển khoảng"),
-                     ({"M": [[10, 10]]}, "không có chữ số")):
+    # [vòng 1, A99] cụm lệch một chữ ("dưới" thay vì "đến dưới") nay được sửa ranh giới có kiểm chứng thay vì bị từ chối
+    r = ps.run_gates(b, {"muc": [{"mau": "Q12", "o": {**q["o"], "cum_so_sanh": [[4, 4], [8, 8]]}}]})
+    assert r["trang_thai"] == "ok" and r["da_sua"] == [{"muc": 0, "o": "cum_so_sanh", "truoc": [[4, 4], [8, 8]], "sau": [[4, 4], [7, 8]]}]
+    assert r["chu_o"][0]["kieu"] == "[)"
+    for bad, why in (({"cum_so_sanh": [[4, 4]]}, "ngoài từ điển khoảng"), ({"M": [[10, 10]]}, "không có chữ số")):
         r = ps.run_gates(b, {"muc": [{"mau": "Q12", "o": {**q["o"], **bad}}]})
         assert r["trang_thai"] == "tu_choi" and r["cong_truot"] == 3 and why in r["ly_do"], (bad, r["ly_do"])
     # thiếu ô M (bắt buộc) là lỗi cổng 1; đóng hai đầu khi không có "dưới"
@@ -565,6 +568,72 @@ def test_pattern_selection_q10_pointer_event_rejected():
     assert r["trang_thai"] == "tu_choi" and r["cong_truot"] == 3 and "con trỏ" in r["ly_do"]
     r = ps.run_gates(b, {"muc": [{"mau": "Q10", "o": {"D": [[2, 3]], "S": [[4, 5]], "E": [[6, 10]]}}]})
     assert r["trang_thai"] == "ok"  # E là cả cụm "trong trường hợp sau đây" thì không phải riêng con trỏ (chỉ bắt đúng "sau đây"/"như sau")
+
+
+# ---- vòng 1 (A96/A99): sửa ranh giới cụm so sánh và cô lập L-020
+OT_UNIT = ("Hợp đồng", [], "Người lao động làm thêm giờ tối đa không quá 300 giờ trong một năm.")
+# 1 Hợp 2 đồng | 3 Người 4 lao 5 động 6 làm 7 thêm 8 giờ 9 tối 10 đa 11 không 12 quá 13 300 14 giờ 15 trong 16 một 17 năm.
+
+
+def _q11(cmp_, x=((3, 8),), n=((13, 13),), dv=((14, 14),)):
+    return {"muc": [{"mau": "Q11", "o": {"X": [list(s) for s in x], "cum_so_sanh": [list(s) for s in cmp_], "N": [list(s) for s in n], "don_vi": [list(s) for s in dv]}}]}
+
+
+def test_pattern_selection_repair_comparator_boundary_unique_shortest():
+    b = _built(*OT_UNIT)
+    r = ps.run_gates(b, _q11([(10, 12)]))  # "đa không quá" lệch một chữ bên trái
+    assert r["trang_thai"] == "ok" and r["da_sua"] == [{"muc": 0, "o": "cum_so_sanh", "truoc": [[10, 12]], "sau": [[9, 12]]}], r["ly_do"]
+    assert r["chu_o"][0]["op"] == "<=" and r["chu_o"][0]["o"]["cum_so_sanh"] == ["tối đa không quá"]
+    assert r["parse"]["muc"][0]["o"]["cum_so_sanh"] == [[10, 12]]  # đầu ra thô không bị đụng
+    ok = ps.run_gates(b, _q11([(9, 12)]))  # cụm đúng sẵn: không sửa gì, không có khoá da_sua có nội dung
+    assert ok["trang_thai"] == "ok" and ok["da_sua"] == [] and ok["muc_loi"] == []
+
+
+def test_pattern_selection_repair_refused_when_no_candidate_or_overlap():
+    b = _built(*OT_UNIT)
+    r = ps.run_gates(b, _q11([(13, 13)], n=((13, 13),)))  # lấy chính con số làm cụm: không mở rộng nào ra chữ trong từ điển
+    assert r["trang_thai"] == "tu_choi" and r["cong_truot"] == 3 and r["da_sua"] == []
+    r = ps.run_gates(b, _q11([(10, 12)], x=((3, 9),)))  # mở rộng trái đè lên khoảng của ô X (token 9) -> không sửa
+    assert r["trang_thai"] == "tu_choi" and r["cong_truot"] == 3 and r["da_sua"] == []
+    r = ps.run_gates(b, _q11([(5, 6)]))  # cụm ở chỗ khác hẳn: mở rộng tối đa 2 token không tới được
+    assert r["trang_thai"] == "tu_choi" and r["da_sua"] == []
+
+
+Q4_UNIT = ("Hợp đồng", [], "Người lao động làm thêm giờ tối đa không quá 300 giờ, trừ trường hợp quy định tại Điều 29 của Bộ luật này.")
+# ... 13 300 14 giờ, 15 trừ 16 trường 17 hợp 18 quy 19 định 20 tại 21 Điều 22 29 23 của 24 Bộ 25 luật 26 này.
+Q4_PHRASE = [("Q6", "trừ trường hợp quy định tại Điều 29 của Bộ luật này.")]
+
+
+def _q4(z):
+    return {"mau": "Q4", "o": {"A": [[3, 5]], "Y": [[6, 8]], "Z": z}}
+
+
+def test_pattern_selection_isolate_q4_exhausted_by_cut_keeps_siblings_and_remaps_ops():
+    b = _built(*Q4_UNIT)
+    q11 = {"mau": "Q11", "o": {"X": [[3, 8]], "cum_so_sanh": [[9, 12]], "N": [[13, 13]], "don_vi": [[14, 14]]}}
+    raw = {"muc": [_q4([[15, 26]]), q11]}
+    r = ps.run_gates(b, raw, Q4_PHRASE)
+    assert r["trang_thai"] == "ok", (r["cong_truot"], r["ly_do"])
+    assert r["muc_loi"] == [{"muc": 0, "cong": 5, "ly_do": r["muc_loi"][0]["ly_do"]}] and "Z hết chữ" in r["muc_loi"][0]["ly_do"]
+    assert [m["mau"] for m in r["chu_o"]] == ["Q11"] and r["chu_o"][0]["op"] == "<="  # ops ánh xạ lại từ chỉ số 1 sang 0
+    assert r["da_cat"] == [] and [c["cong"] for c in r["cong"]] == [1, 2, 3, 4, 5, 6]
+    # không có cụm Q6 thì Z còn chữ: không cô lập
+    r2 = ps.run_gates(b, raw)
+    assert r2["trang_thai"] == "ok" and r2["muc_loi"] == [] and [m["mau"] for m in r2["chu_o"]] == ["Q4", "Q11"]
+
+
+def test_pattern_selection_isolate_q4_not_when_alone_or_digits_uncovered_or_other_gate_fails():
+    b = _built(*Q4_UNIT)
+    r = ps.run_gates(b, {"muc": [_q4([[15, 26]])]}, Q4_PHRASE)  # mục giữ lại (không còn) không phủ số 300 -> cổng 3 từ chối từ trước, không tới cô lập
+    assert r["trang_thai"] == "tu_choi" and r["cong_truot"] == 3 and r["muc_loi"] == []
+    c = _built(*Q6_UNIT)  # chữ không có số ngoài dẫn chiếu: Q4 đơn lẻ hết Z -> bỏ hết mục -> giữ hành vi cũ (co_lap)
+    q4 = {"mau": "Q4", "o": {"A": [[3, 5]], "Y": [[7, 8]], "Z": [[9, 20]]}}
+    r = ps.run_gates(c, {"muc": [q4]}, Q6_PHRASE)
+    assert r["trang_thai"] == "co_lap" and r["cong_truot"] == 5 and r["muc_loi"] == []
+    # lỗi cổng khác trong mục anh em (Q1 hết ô bắt buộc X sau khi cắt) vẫn từ chối cả đơn vị
+    q1 = {"mau": "Q1", "o": {"A": [[3, 5]], "X": [[9, 20]]}}
+    r = ps.run_gates(c, {"muc": [q4, q1]}, Q6_PHRASE)
+    assert r["trang_thai"] == "co_lap" and r["cong_truot"] == 5 and "X" in r["ly_do"]
 
 
 if __name__ == "__main__":

@@ -11,6 +11,7 @@ Chạy:
   python -I src/pattern_selection.py do-gion <doc> [--chuong CIII]     (đo gióng cụm Q6/Q7, không cần LLM)
 """
 import argparse
+import copy
 import functools
 import hashlib
 import json
@@ -479,6 +480,75 @@ def gate_cut(obj, covered):
     return out, cut_log
 
 
+# ---- sửa ranh giới cụm so sánh (A96/A99, thẻ vòng 1 mục 1) và cô lập L-020 (mục 2)
+MAX_MO_RONG = 2  # số token tối đa mở rộng một khoảng của ô cum_so_sanh sang mỗi bên
+
+
+def _cmp_dict(mau):
+    return COMPARATORS if mau == "Q11" else RANGE_COMPARATORS
+
+
+def _slot_cmp_text(built, spans):
+    return strip_end(_slot_text(built, spans)).casefold()
+
+
+def repair_comparator_boundaries(built, obj, da_sua):
+    """Mục Q11/Q12 có cum_so_sanh ngoài từ điển: thử mở rộng MỘT khoảng của ô sang trái/phải tối đa MAX_MO_RONG token (cùng phần, không đè khoảng khác của mục).
+    Chấp nhận khi có đúng MỘT cách mở rộng NGẮN NHẤT cho ra chữ trong từ điển; hoà hay không có thì để nguyên (cổng 3 từ chối như cũ). Chạy sau cổng 2 (khoảng đã hợp lệ).
+    Không đổi từ điển, không đổi cổng. -> obj mới (mục sửa là bản sao sâu; đầu ra thô của LLM không bị đụng); ghi {muc, truoc, sau} vào da_sua."""
+    out = {"muc": []}
+    for i, m in enumerate(obj["muc"]):
+        if m["mau"] not in ("Q11", "Q12") or _slot_cmp_text(built, m["o"]["cum_so_sanh"]) in _cmp_dict(m["mau"]):
+            out["muc"].append(m)
+            continue
+        slot = m["o"]["cum_so_sanh"]
+        others = {n for k, v in m["o"].items() for j, (d, c) in enumerate(v) if k != "cum_so_sanh" for n in range(d, c + 1)}
+        cands = []
+        for j, (d, c) in enumerate(slot):
+            part = built.table[d - 1][1]
+            used_self = {n for jj, (dd, cc) in enumerate(slot) if jj != j for n in range(dd, cc + 1)}
+            for a in range(MAX_MO_RONG + 1):
+                for b in range(MAX_MO_RONG + 1):
+                    if a + b == 0:
+                        continue
+                    d2, c2 = d - a, c + b
+                    if d2 < 1 or c2 > built.total or built.table[d2 - 1][1] != part or built.table[c2 - 1][1] != part:
+                        continue
+                    if any(n in others or n in used_self for n in range(d2, c2 + 1)):  # khoảng MỚI không được chạm ô khác (kể cả phần LLM đã lấn sẵn: dấu hiệu lệch cả ô X)
+                        continue
+                    new = [list(s) for s in slot]
+                    new[j] = [d2, c2]
+                    if _slot_cmp_text(built, new) in _cmp_dict(m["mau"]):
+                        cands.append((a + b, j, new))
+        best = [x for x in cands if cands and x[0] == min(y[0] for y in cands)]
+        if len(best) != 1:
+            out["muc"].append(m)
+            continue
+        m2 = copy.deepcopy(m)
+        m2["o"]["cum_so_sanh"] = best[0][2]
+        da_sua.append({"muc": i, "o": "cum_so_sanh", "truoc": [list(s) for s in slot], "sau": best[0][2]})
+        out["muc"].append(m2)
+    return out
+
+
+def isolate_exhausted_q4(built, obj, muc, ops, da_cat, muc_loi):
+    """L-020: mục Q4 mà ô Z hết chữ SAU KHI máy cắt cụm Q6/Q7 (cụm 'trừ trường hợp quy định tại...' đã là cạnh ngoại lệ của 1.5) thì bỏ RIÊNG mục đó, giữ mục còn lại.
+    Chỉ khi (1) còn ít nhất một mục, (2) mọi token có chữ số của [chu] vẫn nằm trong khoảng thô của mục giữ lại hay vùng che (kiểm phủ chữ số chạy lại; thiếu thì không cô lập).
+    Mọi lỗi cổng khác vẫn từ chối cả đơn vị. -> (muc, ops, da_cat) đã ánh xạ lại chỉ số; ghi {muc, cong, ly_do} vào muc_loi."""
+    drop = {i for i, m in enumerate(muc) if m["mau"] == "Q4" and not m["o"].get("Z") and any(d["muc"] == i and d["o"] == "Z" for d in da_cat)}
+    if not drop or len(drop) == len(muc):
+        return muc, ops, da_cat
+    kept_raw = [m for i, m in enumerate(obj["muc"]) if i not in drop]
+    covered = {n for m in kept_raw for d, c in _all_spans(m) for n in range(d, c + 1)} | masked_tokens(built)
+    if any(any(ch.isdigit() for ch in t[2]) and t[0] not in covered for t in built.chu):
+        return muc, ops, da_cat
+    remap = {old: new for new, old in enumerate(i for i in range(len(muc)) if i not in drop)}
+    for i in sorted(drop):
+        muc_loi.append({"muc": i, "cong": 5, "ly_do": "Q4: ô Z hết chữ sau khi cắt cụm Q6/Q7; nội dung đã ở cạnh ngoại lệ của 1.5"})
+    return ([m for i, m in enumerate(muc) if i not in drop], {remap[k]: v for k, v in ops.items() if k in remap},
+            [dict(d, muc=remap[d["muc"]]) for d in da_cat if d["muc"] in remap])
+
+
 # ---- cổng 5: ô bắt buộc còn chữ
 def gate_required(built, muc):
     for i, m in enumerate(muc):
@@ -533,7 +603,7 @@ def run_gates(built, raw, phrases=None):
     """Chạy cổng theo thứ tự A74 cho một đầu ra của LLM (đối tượng hoặc chuỗi). Tất định.
     -> dict: trang_thai ok|tu_choi|co_lap, cong_truot, ly_do, cong (kết quả từng cổng), muc (đã cắt), chu_o, da_cat, canh_bao, khong_gion, parse."""
     res = {"ma_don_vi": built.unit, "trang_thai": "ok", "cong_truot": None, "ly_do": "", "cong": [], "muc": [], "chu_o": [], "da_cat": [],
-           "canh_bao": [], "khong_gion": [], "gion": [], "parse": None, "muc_bo": []}
+           "canh_bao": [], "khong_gion": [], "gion": [], "parse": None, "muc_bo": [], "da_sua": [], "muc_loi": []}
     covered, res["gion"], res["khong_gion"] = align_phrases(built, phrases or [])
 
     def gate(k, fn, *a):
@@ -554,6 +624,7 @@ def run_gates(built, raw, phrases=None):
         gate(1, gate_schema, obj)
         obj = normalize_ghi_chu(obj, res["canh_bao"])  # từ đây là bản sao; res["parse"] giữ đầu ra thô
         gate(2, gate_spans, built, obj)
+        obj = repair_comparator_boundaries(built, obj, res["da_sua"])
         ops = gate(3, gate_numbers, built, obj)
         obj, idx, res["muc_bo"] = gate_ownership(built, obj)
         if not obj["muc"]:
@@ -561,6 +632,7 @@ def run_gates(built, raw, phrases=None):
             return res
         ops = {new: ops[old] for new, old in enumerate(idx) if old in ops}
         muc, res["da_cat"] = gate(4, gate_cut, obj, covered)
+        muc, ops, res["da_cat"] = isolate_exhausted_q4(built, obj, muc, ops, res["da_cat"], res["muc_loi"])
         res["muc"] = muc
         gate(5, gate_required, built, muc)
         res["chu_o"] = gate(6, gate_text, built, muc, ops)
@@ -682,6 +754,7 @@ def cmd_nhap(a):
         trace = {"ma_don_vi": b.unit, "prompt_version": PROMPT_VERSION, "tokenizer_version": TOKENIZER_VERSION, "model": model,
                  "dau_vao": b.user, "dau_ra_tho": raw, "parse": r["parse"], "cong": r["cong"], "gion": r["gion"], "khong_gion": r["khong_gion"],
                  "da_cat": r["da_cat"], "muc_bo": r["muc_bo"], "canh_bao": r["canh_bao"], "trang_thai": r["trang_thai"]}
+        trace.update({k: r[k] for k in ("da_sua", "muc_loi") if r[k]})  # chỉ ghi khi không rỗng: hàng không đổi giữ nguyên byte (thẻ vòng 1, luật nhận b)
         _write_text(ra / "traces" / f"{b.unit}.json", json.dumps(trace, ensure_ascii=False, indent=1) + "\n")
     out_file = ra / f"pattern_selection_{doc}.jsonl"
     old = {}
@@ -691,6 +764,7 @@ def cmd_nhap(a):
     for r, _, _, _ in results:
         row = {k: r[k] for k in ("ma_don_vi", "trang_thai", "cong_truot", "ly_do", "muc", "chu_o", "da_cat", "canh_bao", "muc_bo", "khong_gion", "lo",
                                  "prompt_version", "tokenizer_version")}
+        row.update({k: r[k] for k in ("da_sua", "muc_loi") if r[k]})
         old[r["ma_don_vi"]] = json.dumps(row, ensure_ascii=False)
     _write_text(out_file, "".join(old[k] + "\n" for k in sorted(old)))
     cnt = {k: 0 for k in ("ok", "tu_choi", "co_lap", "bo_het")}
