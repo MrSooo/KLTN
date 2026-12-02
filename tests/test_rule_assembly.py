@@ -224,5 +224,16 @@ def test_back_translation_uses_original_words_and_marks_inherited_z():
     assert s == "[người sử dụng lao động] có quyền [quyền chấm dứt] khi [hòa giải không thành và bị ốm]"
 
 
+def test_don_vi_does_not_carry_the_number_n_itself():
+    """L-026 (2), A99 vòng 1 mục 7: ô don_vi "30%" cùng N = "30" -> "%"; "ngày" giữ; trùng hoàn toàn với N giữ nguyên; số khác chữ đầu không bị cắt nhầm."""
+    def so(n, dv, mau="Q11"):
+        c = {"op": "<=", "N": n} if mau == "Q11" else {"kieu": "[]", "N": n, "M": "9"}
+        return lap([row("D.U", [(mau, {"X": ["x"], "cum_so_sanh": ["tối đa"], "N": [n], "don_vi": [dv]}, None, c)])])["rules"][0]["so"]["don_vi"]
+    assert so("30", "30%") == "%" and so("85", "85 %") == "%" and so("150", "150%") == "%"
+    assert so("30", "ngày") == "ngày" and so("30", "30") == "30"  # không đổi
+    assert so("3", "30%") == "30%"  # 3 là tiền tố của 30: chữ số liền sau N thì không cắt
+    assert so("15", "15%", "Q12") == "%"  # Q12 dùng cùng hàm
+
+
 if __name__ == "__main__":
     _harness.run(globals())

@@ -289,5 +289,13 @@ def test_loc_gop_only_rewrites_rejected_llm_rows_and_is_idempotent():
     assert new2 == new and sum(dem2.values()) == 2  # chỉ còn hai dòng llm (một giữ, một cum_khac)
 
 
+def test_quyet_dinh_loc_rejects_merge_that_changes_number_sequence():
+    q = cs.quyet_dinh_loc
+    assert q("theo quy định tại điều 193", "dieu_kien", "theo quy định tại điều 189") == (False, "so_lech")  # D192.K2.a#0 X.1 (A99 vòng 1 mục 6)
+    assert q("theo quy định tại điều 193", "dieu_kien", "quy định tại điều 193") == (True, "A_func")  # cùng dãy chữ số: vẫn theo hình chữ
+    assert q("điều 5", "cum_khac", "điều 6") == (True, None)  # cum_khac vẫn không lọc
+    assert q("khi đình công", "hanh_vi", "đình công") == (True, "A_func")  # không có số ở cả hai: hành vi cũ giữ nguyên
+
+
 if __name__ == "__main__":
     _harness.run(globals())

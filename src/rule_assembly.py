@@ -336,6 +336,16 @@ def lap(rows, links, text, parent):
     return {"rules": rules, "rule_text": rule_text, "isolated": isolated, "stats": st, "rate_den": rate_den}
 
 
+def don_vi_text(c):
+    """Chữ đơn vị của mục Q11/Q12: ô don_vi của 1.6 đôi khi mang cả con số ("30%" cùng N = "30", L-026 (2)). Chữ bắt đầu đúng bằng N rồi tới chữ khác
+    thì cắt phần N và khoảng trắng liền sau ("30%" -> "%"); trùng hoàn toàn với N hay không bắt đầu bằng N thì giữ nguyên. Máy, tất định (A99 vòng 1 mục 7)."""
+    text = " ".join(c["o"].get("don_vi", []))
+    n = str(c["N"])
+    if text.startswith(n) and len(text) > len(n) and not text[len(n)].isdigit():
+        return text[len(n):].lstrip()
+    return text
+
+
 def lap_item(it, links, parent_z):
     """Một mục đã qua mọi lý do cô lập -> [(luật, chữ gốc)]; mỗi khoảng của ô A/X/Y/D nhiều khoảng một luật [THÊM 4a]."""
     m, c, u, i = it.m, it.c, it.u, it.i
@@ -354,9 +364,9 @@ def lap_item(it, links, parent_z):
             tx[slot] = [c["o"][slot][lst[n][0]] for n in sel]
         rule = {"ma_luat": f"{u}#{i}" + (f".{it.spans[tach][pick][0]}" if tach else ""), "don_vi": u, "mau": mau, "loai": LOAI[mau], "o": o}
         if mau == "Q11":
-            rule["so"] = {"op": c["op"], "N": c["N"], "don_vi": " ".join(c["o"].get("don_vi", []))}
+            rule["so"] = {"op": c["op"], "N": c["N"], "don_vi": don_vi_text(c)}
         elif mau == "Q12":
-            rule["so"] = {"kieu": c["kieu"], "N": c["N"], "M": c["M"], "don_vi": " ".join(c["o"].get("don_vi", []))}
+            rule["so"] = {"kieu": c["kieu"], "N": c["N"], "M": c["M"], "don_vi": don_vi_text(c)}
         if mau in ("Q11", "Q12") and c["o"].get("T"):
             rule["so"]["T"] = " ".join(c["o"]["T"])
         rule["vi_tri"] = vt

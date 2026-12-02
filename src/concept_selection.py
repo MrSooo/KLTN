@@ -452,9 +452,11 @@ def nhom_hinh_chu(norm, dich):
 
 
 def quyet_dinh_loc(norm, loai, dich):
-    """-> (giữ, nhóm). Giữ A_func và B; bác A_nd và C. `cum_khac` luôn giữ (nhóm None)."""
+    """-> (giữ, nhóm). Giữ A_func và B; bác A_nd, C và mọi lần gộp lệch dãy chữ số (nhóm so_lech). `cum_khac` luôn giữ (nhóm None)."""
     if loai == KHONG_LOC_LOAI:
         return True, None
+    if re.findall(r"\d+", norm) != re.findall(r"\d+", dich):  # [A99, vòng 1 mục 6] gộp đổi dãy chữ số (vd điều 193 -> điều 189) là đổi nghĩa dẫn chiếu: bác, bất kể hình chữ
+        return False, "so_lech"
     nhom = nhom_hinh_chu(norm, dich)
     return nhom in ("A_func", "B"), nhom
 
