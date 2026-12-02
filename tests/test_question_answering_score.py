@@ -128,6 +128,7 @@ def test_grounded_metric_two_way_and_stages():
     assert "độ đúng CÓ CĂN CỨ (nhãn trùng gold và can_cu khớp căn cứ gold hai chiều): 1/7" in out, out
     assert "đã trả lời: có căn cứ trên đơn vị gold 2, không có căn cứ trên đơn vị gold 2" in out, out  # M0, M6 có; M1, M2 không
     assert "S0 căn cứ rỗng 0; S1a" in out and SECRET not in out, out
+    assert "(7) PHỄU cơ giới cho câu có căn cứ gold nằm trong KB" in out and "F4_toi_don_vi_gold=" in out, out  # A99
 
 
 def test_tier_attribution():

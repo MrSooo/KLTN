@@ -139,12 +139,41 @@ def ly_do_key(s):
     return k if re.fullmatch(r"[A-Za-z0-9_]{1,40}", k) else "khac"
 
 
+def funnel(kb, gold_units, trace):
+    """Phễu cơ giới cho một câu có căn cứ gold nằm trong KB (A99, để chọn việc vòng 2; không đọc nghĩa):
+    F0 B1 không ra (A, X) | F1 ứng viên không chứa atom nào của mệnh đề ở đơn vị gold | F2 có trong ứng viên nhưng B1a không chọn |
+    F3 đã chọn nhưng mệnh đề khớp đầu không tới đơn vị gold (a: cả A và X chọn đều là của mệnh đề gold; b: chỉ X; c: chỉ A; d: chỉ atom ở thân) | F4 tới đơn vị gold."""
+    if trace is None or trace.get("op") in (None, "khong_co") or "ung_vien_A" not in trace:
+        return "F0_b1_khong_ra"
+    ga = gold_atoms(kb, gold_units)
+    cand = {v.get("atom") for key in ("ung_vien_A", "ung_vien_X") for v in (trace.get(key) or {}).values()}
+    if not (ga & cand):
+        return "F1_ung_vien_thieu"
+    if not (ga & {trace.get("A"), trace.get("X")}):
+        return "F2_b1a_khong_chon"
+    if not any_match(gold_units, trace.get("dau_khop") or []):
+        ga_, gx_ = set(), set()
+        for c in kb.clauses:
+            if any_match(gold_units, [c["don_vi"]]):
+                p, a = c["pred"], c["args"]
+                if p == "muc":
+                    gx_.add(a[0])
+                elif p == "khoang":
+                    ga_.add(a[0])
+                elif p in ("duoc", "phai", "-phai", "cam", "trang_thai"):
+                    ga_.add(a[0])
+                    gx_.add(a[1])
+        a_ok, x_ok = trace.get("A") in ga_, trace.get("X") in gx_
+        return "F3a_A_va_X_thuoc_gold_khac_dau" if a_ok and x_ok else "F3b_chi_X_thuoc_gold" if x_ok else "F3c_chi_A_thuoc_gold" if a_ok else "F3d_chi_atom_o_than_gold"
+    return "F4_toi_don_vi_gold"
+
+
 def score_run(pred_path, gold, kb):
     """Trả dict số tổng hợp cho một lần chạy; gold: {mid: dict}."""
     preds = {}
     for r in read_jsonl(pred_path):
         preds.setdefault(r.get("mid"), r)
-    res = {"n": len(gold), "sys": {}, "gr": {}, "stage": collections.Counter(), "ly_do": collections.Counter(), "tang": collections.Counter()}
+    res = {"n": len(gold), "sys": {}, "gr": {}, "stage": collections.Counter(), "ly_do": collections.Counter(), "tang": collections.Counter(), "phieu": collections.Counter(), "phieu4": collections.Counter()}
     kb_units = {c["don_vi"] for c in kb.clauses} if kb is not None else None
     for mid, g in gold.items():
         if not g["_cc"]:
@@ -154,6 +183,11 @@ def score_run(pred_path, gold, kb):
         else:
             res["stage"]["con_lai"] += 1
         p = preds.get(mid)
+        if g["_cc"] and kb_units is not None and any(rel_match(gu, ku) for gu in g["_cc"] for ku in kb_units):
+            f = funnel(kb, g["_cc"], load_trace(pred_path, (p or {}).get("trace")))
+            res["phieu"][f] += 1
+            res["fun_of"] = res.get("fun_of", {})
+            res["fun_of"][mid] = f
         res["gr"][mid] = bool(p) and grounded_any(g["_cc"], p.get("can_cu"))
         if p is None:
             lab, ly = "khong_tra_loi", "thieu_pred"
@@ -225,6 +259,11 @@ def report_run(res, gold, head):
     s = res["stage"]
     print(f"(6) SỐ CHÍNH (A96): độ đúng CÓ CĂN CỨ (nhãn trùng gold và can_cu khớp căn cứ gold hai chiều): {pct(gok, n)}")
     print(f"    đã trả lời: có căn cứ trên đơn vị gold {ans_gr}, không có căn cứ trên đơn vị gold {len(ans) - ans_gr}")
+    ph = res["phieu"]
+    print("(7) PHỄU cơ giới cho câu có căn cứ gold nằm trong KB (" + str(sum(ph.values())) + " câu): " + ", ".join(f"{k}={ph.get(k, 0)}" for k in
+          ("F0_b1_khong_ra", "F1_ung_vien_thieu", "F2_b1a_khong_chon", "F3a_A_va_X_thuoc_gold_khac_dau", "F3b_chi_X_thuoc_gold", "F3c_chi_A_thuoc_gold", "F3d_chi_atom_o_than_gold", "F4_toi_don_vi_gold")))
+    f4 = [m for m, f in res.get("fun_of", {}).items() if f == "F4_toi_don_vi_gold"]
+    print(f"    trong F4 ({len(f4)} câu): chưa trả lời {sum(res['sys'][m] is None for m in f4)}, trả lời đúng nhãn {sum(res['sys'][m] is not None and res['sys'][m] == gold[m]['_nhan'] for m in f4)}, trả lời sai nhãn {sum(res['sys'][m] is not None and res['sys'][m] != gold[m]['_nhan'] for m in f4)}")
     print(f"    giai đoạn đo bằng máy (không đọc nghĩa): S0 căn cứ rỗng {s['S0_can_cu_rong']}; S1a căn cứ có nhưng KB không có mệnh đề ở đơn vị đó (hay tổ tiên/con) {s['S1a_kb_khong_co_menh_de']}; còn lại {s['con_lai']}")
 
 
