@@ -23,6 +23,14 @@ from utils.baselines.llm_direct import (
 from utils.baselines.heldout_freeze import (
     validate_record, validate_scope, sha256_file, freeze,
 )
+from utils.baselines.score_baseline import (
+    score, format_report, score_file,
+)
+from utils.baselines.compare_systems import (
+    compare, format_markdown, format_latex,
+    _load_ns_predictions, _load_baseline_predictions,
+    _build_gold_map, _check_anti_leakage, LABELS,
+)
 
 
 class TestNormaliseVerdict(unittest.TestCase):
@@ -393,6 +401,121 @@ class TestEnvLlmCache(unittest.TestCase):
             llm.enabled, llm.complete = orig_enabled, orig_complete
 
 
+class TestScoreBaseline(unittest.TestCase):
+    """Grading parity, ID invariants, anti-leakage for score_baseline."""
+
+    def _qs(self, labels):
+        return [{"id": f"Q{i:02d}", "cau_hoi": f"Q{i}?", "dap_an": l,
+                 "ngay": "2025-01-01"} for i, l in enumerate(labels, 1)]
+
+    def _preds(self, verdicts, cache_hit=True):
+        return [{"id": f"Q{i:02d}", "verdict": v, "cache_hit": cache_hit}
+                for i, v in enumerate(verdicts, 1)]
+
+    def test_perfect_score(self):
+        m = score(self._preds(["ket_luan_duoc", "bi_bac", "chua_du_can_cu"]),
+                  self._qs(["ket_luan_duoc", "bi_bac", "chua_du_can_cu"]))
+        self.assertEqual(m["accuracy"], 1.0)
+        self.assertEqual(m["mismatched_ids"], [])
+
+    def test_all_wrong(self):
+        m = score(self._preds(["bi_bac", "ket_luan_duoc"]),
+                  self._qs(["ket_luan_duoc", "bi_bac"]))
+        self.assertEqual(m["accuracy"], 0.0)
+        self.assertEqual(len(m["mismatched_ids"]), 2)
+
+    def test_normalisation_parity(self):
+        """Alias 'concluded' normalises to ket_luan_duoc — must match gold."""
+        m = score(self._preds(["concluded"]), self._qs(["ket_luan_duoc"]))
+        self.assertEqual(m["correct"], 1)
+
+    def test_id_mismatch_missing(self):
+        with self.assertRaises(ValueError) as ctx:
+            score([{"id": "Q01", "verdict": "ket_luan_duoc"}],
+                  self._qs(["ket_luan_duoc", "bi_bac"]))
+        self.assertIn("missing", str(ctx.exception).lower())
+
+    def test_id_mismatch_extra(self):
+        with self.assertRaises(ValueError) as ctx:
+            score(self._preds(["ket_luan_duoc", "bi_bac"]),
+                  self._qs(["ket_luan_duoc"]))
+        self.assertIn("extra", str(ctx.exception).lower())
+
+    def test_duplicate_gold_id(self):
+        qs = [{"id": "Q01", "cau_hoi": "A?", "dap_an": "ket_luan_duoc"},
+              {"id": "Q01", "cau_hoi": "B?", "dap_an": "bi_bac"}]
+        with self.assertRaises(ValueError) as ctx:
+            score([{"id": "Q01", "verdict": "ket_luan_duoc"}], qs)
+        self.assertIn("duplicate", str(ctx.exception).lower())
+
+    def test_duplicate_pred_id(self):
+        preds = [{"id": "Q01", "verdict": "ket_luan_duoc"},
+                 {"id": "Q01", "verdict": "bi_bac"}]
+        with self.assertRaises(ValueError) as ctx:
+            score(preds, self._qs(["ket_luan_duoc", "bi_bac"]))
+        self.assertIn("duplicate", str(ctx.exception).lower())
+
+    def test_confusion_matrix_counts(self):
+        m = score(
+            self._preds(["ket_luan_duoc", "bi_bac", "bi_bac", "khong_tra_loi"]),
+            self._qs(["ket_luan_duoc", "ket_luan_duoc", "bi_bac", "chua_du_can_cu"]))
+        cm = m["confusion"]
+        self.assertEqual(cm["ket_luan_duoc"]["ket_luan_duoc"], 1)
+        self.assertEqual(cm["ket_luan_duoc"]["bi_bac"], 1)
+        self.assertEqual(cm["bi_bac"]["bi_bac"], 1)
+        self.assertEqual(cm["chua_du_can_cu"]["khong_tra_loi"], 1)
+        self.assertEqual(sum(cm[g][p] for g in cm for p in cm[g]), 4)
+
+    def test_per_label_prf1(self):
+        m = score(
+            self._preds(["ket_luan_duoc", "ket_luan_duoc", "bi_bac", "bi_bac"]),
+            self._qs(["ket_luan_duoc", "ket_luan_duoc", "ket_luan_duoc", "bi_bac"]))
+        pl = m["per_label"]
+        self.assertEqual(pl["ket_luan_duoc"]["tp"], 2)
+        self.assertEqual(pl["ket_luan_duoc"]["fn"], 1)
+        self.assertEqual(pl["ket_luan_duoc"]["precision"], 1.0)
+        self.assertAlmostEqual(pl["ket_luan_duoc"]["recall"], 2/3, places=3)
+        self.assertAlmostEqual(pl["bi_bac"]["precision"], 0.5, places=3)
+        self.assertEqual(pl["bi_bac"]["recall"], 1.0)
+
+    def test_cache_stats(self):
+        preds = [{"id": "Q01", "verdict": "ket_luan_duoc", "cache_hit": True},
+                 {"id": "Q02", "verdict": "bi_bac", "cache_hit": False}]
+        m = score(preds, self._qs(["ket_luan_duoc", "bi_bac"]))
+        self.assertEqual(m["cache_hits"], 1)
+        self.assertEqual(m["api_calls"], 1)
+
+    def test_anti_leakage_question_text(self):
+        qs = self._qs(["ket_luan_duoc", "bi_bac"])
+        qs[0]["cau_hoi"] = "SECRET_QUESTION_XYZ"
+        qs[0]["can_cu"] = ["SECRET_RATIONALE_ABC"]
+        m = score(self._preds(["ket_luan_duoc", "ket_luan_duoc"]), qs)
+        report = format_report(m)
+        self.assertNotIn("SECRET_QUESTION_XYZ", report)
+        self.assertNotIn("SECRET_RATIONALE_ABC", report)
+
+    def test_anti_leakage_explanation(self):
+        preds = [{"id": "Q01", "verdict": "bi_bac",
+                  "explanation": "LEAKED_EXPLANATION_TEXT"}]
+        m = score(preds, self._qs(["ket_luan_duoc"]))
+        self.assertNotIn("LEAKED_EXPLANATION_TEXT", format_report(m))
+
+    def test_score_file_roundtrip(self):
+        with tempfile.TemporaryDirectory() as td:
+            td = Path(td)
+            qs = self._qs(["ket_luan_duoc", "bi_bac"])
+            preds = self._preds(["ket_luan_duoc", "bi_bac"])
+            qp = td / "q.json"
+            pp = td / "p.json"
+            qp.write_text(json.dumps({"cau_hoi": qs}, ensure_ascii=False),
+                          encoding="utf-8")
+            pp.write_text(json.dumps({"summary": {}, "results": preds},
+                                     ensure_ascii=False), encoding="utf-8")
+            m = score_file(pp, qp)
+            self.assertEqual(m["accuracy"], 1.0)
+            self.assertEqual(m["total"], 2)
+
+
 class TestResolveProvider(unittest.TestCase):
     def test_explicit_llm_client(self):
         self.assertEqual(resolve_provider("llm_client"), "llm_client")
@@ -410,6 +533,143 @@ class TestResolveProvider(unittest.TestCase):
                 os.environ.pop("KLTN_LLM_RUN", None)
             else:
                 os.environ["KLTN_LLM_RUN"] = old
+
+
+class TestCompareContingency(unittest.TestCase):
+    """Paired contingency counts and ID invariants."""
+    def test_all_correct(self):
+        g = {"Q01": "ket_luan_duoc", "Q02": "bi_bac", "Q03": "chua_du_can_cu"}
+        r = compare(dict(g), dict(g), g, "dev")
+        ct = r["contingency"]
+        self.assertEqual(len(ct["both_correct"]), 3)
+        self.assertEqual(len(ct["ns_only_correct"]), 0)
+        self.assertEqual(len(ct["baseline_only_correct"]), 0)
+        self.assertEqual(len(ct["both_wrong"]), 0)
+        self.assertEqual(r["delta"], 0.0)
+
+    def test_mixed(self):
+        g = {"Q01": "ket_luan_duoc", "Q02": "bi_bac",
+             "Q03": "chua_du_can_cu", "Q04": "khong_tra_loi"}
+        ns = {"Q01": "ket_luan_duoc", "Q02": "ket_luan_duoc",
+              "Q03": "chua_du_can_cu", "Q04": "bi_bac"}
+        bl = {"Q01": "bi_bac", "Q02": "bi_bac",
+              "Q03": "ket_luan_duoc", "Q04": "bi_bac"}
+        r = compare(ns, bl, g, "dev")
+        ct = r["contingency"]
+        self.assertEqual(ct["both_correct"], [])
+        self.assertEqual(sorted(ct["ns_only_correct"]), ["Q01", "Q03"])
+        self.assertEqual(ct["baseline_only_correct"], ["Q02"])
+        self.assertEqual(ct["both_wrong"], ["Q04"])
+        self.assertAlmostEqual(r["delta"], 0.25, places=3)
+
+    def test_id_mismatch_missing(self):
+        g = {"Q01": "ket_luan_duoc", "Q02": "bi_bac"}
+        with self.assertRaises(ValueError) as ctx:
+            compare({"Q01": "ket_luan_duoc"}, dict(g), g, "dev")
+        self.assertIn("missing", str(ctx.exception).lower())
+
+    def test_id_mismatch_extra(self):
+        g = {"Q01": "ket_luan_duoc"}
+        bl = {"Q01": "ket_luan_duoc", "Q02": "bi_bac"}
+        with self.assertRaises(ValueError) as ctx:
+            compare(dict(g), bl, g, "heldout")
+        self.assertIn("extra", str(ctx.exception).lower())
+
+    def test_dup_ns_id(self):
+        f = tempfile.NamedTemporaryFile(mode="w", suffix=".jsonl",
+            delete=False, encoding="utf-8", newline="\n")
+        f.write('{"id":"Q01","ket_qua":"ket_luan_duoc"}\n')
+        f.write('{"id":"Q01","ket_qua":"bi_bac"}\n')
+        f.close(); p = Path(f.name)
+        try:
+            with self.assertRaises(ValueError):
+                _load_ns_predictions(p)
+        finally: p.unlink()
+
+    def test_prf1(self):
+        g = {"Q01": "ket_luan_duoc", "Q02": "ket_luan_duoc",
+             "Q03": "bi_bac", "Q04": "bi_bac"}
+        ns = {"Q01": "ket_luan_duoc", "Q02": "ket_luan_duoc",
+              "Q03": "ket_luan_duoc", "Q04": "bi_bac"}
+        bl = {"Q01": "ket_luan_duoc", "Q02": "bi_bac",
+              "Q03": "bi_bac", "Q04": "bi_bac"}
+        r = compare(ns, bl, g, "dev")
+        self.assertAlmostEqual(r["per_label_ns"]["ket_luan_duoc"]["precision"], 2/3, places=3)
+        self.assertEqual(r["per_label_ns"]["ket_luan_duoc"]["recall"], 1.0)
+        self.assertEqual(r["per_label_bl"]["ket_luan_duoc"]["recall"], 0.5)
+
+
+class TestCompareSplitLabel(unittest.TestCase):
+    """Split tag embedded in Markdown and LaTeX outputs."""
+    def _r(self, s):
+        g = {"Q01": "ket_luan_duoc"}
+        return compare(g, g, g, s)
+
+    def test_dev_md(self):
+        md = format_markdown(self._r("dev"))
+        self.assertIn("dev", md); self.assertIn("Dev-only", md)
+
+    def test_heldout_md(self):
+        md = format_markdown(self._r("heldout"))
+        self.assertIn("heldout", md); self.assertIn("Heldout split", md)
+
+    def test_dev_tex(self):
+        tex = format_latex(self._r("dev"))
+        self.assertIn("dev", tex); self.assertIn("tab:paired-dev", tex)
+
+    def test_heldout_tex(self):
+        tex = format_latex(self._r("heldout"))
+        self.assertIn("heldout", tex); self.assertIn("tab:paired-heldout", tex)
+
+class TestCompareAntiLeakage(unittest.TestCase):
+    """No cau_hoi, can_cu, raw completions, or Prolog traces in output."""
+    def test_md_clean(self):
+        g = {"Q01": "ket_luan_duoc"}
+        md = format_markdown(compare(g, g, g, "dev"))
+        for t in ('"cau_hoi"', '"can_cu"', '"explanation"', '"verdict_raw"'):
+            self.assertNotIn(t, md)
+
+    def test_tex_clean(self):
+        g = {"Q01": "ket_luan_duoc"}
+        tex = format_latex(compare(g, g, g, "dev"))
+        for t in ('"cau_hoi"', '"can_cu"', '"explanation"', '"verdict_raw"'):
+            self.assertNotIn(t, tex)
+
+    def test_check_raises(self):
+        with self.assertRaises(ValueError):
+            _check_anti_leakage('has "cau_hoi" in it')
+        with self.assertRaises(ValueError):
+            _check_anti_leakage('has "can_cu" in it')
+        _check_anti_leakage("safe Q01 only")
+
+
+class TestCompareLoaders(unittest.TestCase):
+    """NS JSONL and baseline JSON file loaders."""
+    def test_ns_jsonl(self):
+        f = tempfile.NamedTemporaryFile(mode="w", suffix=".jsonl",
+            delete=False, encoding="utf-8", newline="\n")
+        f.write('{"id":"Q01","ket_qua":"ket_luan_duoc"}\n')
+        f.write('{"id":"Q02","ket_qua":"bi_bac"}\n')
+        f.close(); p = Path(f.name)
+        try:
+            self.assertEqual(_load_ns_predictions(p),
+                {"Q01": "ket_luan_duoc", "Q02": "bi_bac"})
+        finally: p.unlink()
+
+    def test_bl_json(self):
+        data = {"summary": {}, "results": [
+            {"id": "Q01", "verdict": "concluded"},
+            {"id": "Q02", "verdict": "refuted"}]}
+        f = tempfile.NamedTemporaryFile(mode="w", suffix=".json",
+            delete=False, encoding="utf-8", newline="\n")
+        f.write(json.dumps(data)); f.close(); p = Path(f.name)
+        try:
+            preds = _load_baseline_predictions(p)
+            self.assertEqual(preds["Q01"], "ket_luan_duoc")
+            self.assertEqual(preds["Q02"], "bi_bac")
+        finally: p.unlink()
+
+
 
 
 if __name__ == "__main__":

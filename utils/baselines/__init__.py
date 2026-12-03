@@ -21,4 +21,6 @@ Anti-leakage note:
 Modules:
   llm_direct.py    — direct-LLM baseline runner (cache/replay by default)
   heldout_freeze.py — heldout schema/scope validator + SHA-256 freeze receipt
+  score_baseline.py — deterministic scorer with grading parity vs answering.py
+  compare_systems.py — paired NS vs baseline comparator (2x2 contingency)
 """
