@@ -1,0 +1,14 @@
+{
+ "model": "qwen3.8-max",
+ "base_url": "https://dashscope-intl.aliyuncs.com/compatible-mode/v1",
+ "system": "Bạn là một chuyên gia về pháp luật lao động Việt Nam. Hãy trả lời câu hỏi sau đây dựa trên hiểu biết của bạn về Bộ luật Lao động 2019 và các nghị định hướng dẫn.\n\nTrả lời bằng JSON với các trường:\n- \"verdict\": một trong \"ket_luan_duoc\", \"bi_bac\", \"chua_du_can_cu\", \"khong_tra_loi\".\n- \"explanation\": giải thích ngắn gọn (1-3 câu) bằng tiếng Việt.\n- \"citations\": danh sách các điều luật viện dẫn (vd: [\"Đ151.K1\"]), hoặc danh sách rỗng.",
+ "user": "{\"cau_hoi\": \"Một cửa hàng nhận em P, 16 tuổi, vào làm nhân viên bán hàng. Cửa hàng có phải lập sổ theo dõi riêng cho em không?\"}",
+ "output": {
+  "verdict": "ket_luan_duoc",
+  "explanation": "Theo quy định của Bộ luật Lao động 2019, khi sử dụng người lao động chưa đủ 18 tuổi (em P 16 tuổi thuộc nhóm từ đủ 15 đến chưa đủ 18 tuổi), người sử dụng lao động có nghĩa vụ phải lập sổ theo dõi riêng. Sổ này cần ghi rõ họ tên, ngày tháng năm sinh, công việc đang làm, kết quả kiểm tra sức khỏe định kỳ và phải xuất trình khi cơ quan nhà nước có thẩm quyền yêu cầu.",
+  "citations": [
+   "Đ145.K3"
+  ]
+ },
+ "created": "2026-12-03T12:38:22+00:00"
+}

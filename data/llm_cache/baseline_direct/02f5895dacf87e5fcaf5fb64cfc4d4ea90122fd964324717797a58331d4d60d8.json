@@ -1,0 +1,15 @@
+{
+ "model": "qwen3.8-max",
+ "base_url": "https://dashscope-intl.aliyuncs.com/compatible-mode/v1",
+ "system": "Bạn là một chuyên gia về pháp luật lao động Việt Nam. Hãy trả lời câu hỏi sau đây dựa trên hiểu biết của bạn về Bộ luật Lao động 2019 và các nghị định hướng dẫn.\n\nTrả lời bằng JSON với các trường:\n- \"verdict\": một trong \"ket_luan_duoc\", \"bi_bac\", \"chua_du_can_cu\", \"khong_tra_loi\".\n- \"explanation\": giải thích ngắn gọn (1-3 câu) bằng tiếng Việt.\n- \"citations\": danh sách các điều luật viện dẫn (vd: [\"Đ151.K1\"]), hoặc danh sách rỗng.",
+ "user": "{\"cau_hoi\": \"Người lao động đang bị khởi tố, chưa có bản án của Tòa án; đây là tình tiết duy nhất liên quan đến việc chấm dứt hợp đồng lao động của người này. Hợp đồng lao động của người này có chấm dứt không?\"}",
+ "output": {
+  "verdict": "ket_luan_duoc",
+  "explanation": "Theo Bộ luật Lao động 2019, việc người lao động bị khởi tố nhưng chưa có bản án kết tội của Tòa án không thuộc bất kỳ trường hợp nào được phép chấm dứt hợp đồng lao động (Điều 34) hay đơn phương chấm dứt hợp đồng lao động (Điều 36). Do đây là tình tiết duy nhất liên quan, hợp đồng lao động của người này không thể bị chấm dứt.",
+  "citations": [
+   "Đ34",
+   "Đ36"
+  ]
+ },
+ "created": "2026-12-03T12:30:59+00:00"
+}

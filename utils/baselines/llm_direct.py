@@ -32,6 +32,8 @@ from pathlib import Path
 _ROOT = Path(__file__).resolve().parent.parent.parent
 _SRC = _ROOT / "src"
 sys.path.insert(0, str(_SRC))
+# Project root needed for `from utils.baselines.score_baseline import ...` in --score path.
+sys.path.insert(0, str(_ROOT))
 
 import llm_client  # noqa: E402
 import llm  # noqa: E402
@@ -338,6 +340,8 @@ def main(argv=None):
                     help="auto: llm_client if KLTN_LLM_RUN=ckey, else env_llm if llm.enabled(), else llm_client")
     ap.add_argument("--dry-run", action="store_true",
                     help="Verify cache hits without writing report")
+    ap.add_argument("--score", action="store_true",
+                    help="After writing report, run score_baseline for detailed metrics")
     args = ap.parse_args(argv)
     qpath = Path(args.questions)
     if not qpath.exists():
@@ -349,6 +353,11 @@ def main(argv=None):
     print(json.dumps(summary, ensure_ascii=False, indent=2))
     if args.dry_run and summary["errors"] > 0:
         print(f"CẢNH BÁO: {summary['errors']} câu lỗi cache/API", file=sys.stderr)
+    # --score: detailed grading report via score_baseline (parity with answering.py)
+    if args.score and not args.dry_run and out.exists():
+        from utils.baselines.score_baseline import score_file, format_report
+        metrics = score_file(out, qpath)
+        print(format_report(metrics, title=f"Dev Baseline Score ({qpath.name})"))
     return 0
 
 

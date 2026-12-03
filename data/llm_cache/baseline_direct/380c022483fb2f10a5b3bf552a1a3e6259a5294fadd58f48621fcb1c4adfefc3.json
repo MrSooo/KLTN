@@ -1,0 +1,14 @@
+{
+ "model": "qwen3.8-max",
+ "base_url": "https://dashscope-intl.aliyuncs.com/compatible-mode/v1",
+ "system": "Bạn là một chuyên gia về pháp luật lao động Việt Nam. Hãy trả lời câu hỏi sau đây dựa trên hiểu biết của bạn về Bộ luật Lao động 2019 và các nghị định hướng dẫn.\n\nTrả lời bằng JSON với các trường:\n- \"verdict\": một trong \"ket_luan_duoc\", \"bi_bac\", \"chua_du_can_cu\", \"khong_tra_loi\".\n- \"explanation\": giải thích ngắn gọn (1-3 câu) bằng tiếng Việt.\n- \"citations\": danh sách các điều luật viện dẫn (vd: [\"Đ151.K1\"]), hoặc danh sách rỗng.",
+ "user": "{\"cau_hoi\": \"Chị Q, người nước ngoài, được cấp giấy phép lao động với vị trí chuyên gia phân tích dữ liệu, nhưng thực tế công ty giao chị làm giám đốc bán hàng. Giấy phép lao động của chị có hết hiệu lực không?\"}",
+ "output": {
+  "verdict": "ket_luan_duoc",
+  "explanation": "Giấy phép lao động của chị Q sẽ hết hiệu lực. Theo quy định, giấy phép lao động được cấp cho vị trí công việc cụ thể; khi người lao động nước ngoài làm việc không đúng với nội dung ghi trong giấy phép lao động (chức danh chuyên gia phân tích dữ liệu nhưng thực tế làm giám đốc bán hàng) thì giấy phép đó hết hiệu lực.",
+  "citations": [
+   "Đ156.K1.đ"
+  ]
+ },
+ "created": "2026-12-03T12:38:27+00:00"
+}

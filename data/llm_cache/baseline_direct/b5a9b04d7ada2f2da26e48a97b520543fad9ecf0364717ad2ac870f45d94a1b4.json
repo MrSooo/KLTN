@@ -1,0 +1,14 @@
+{
+ "model": "qwen3.8-max",
+ "base_url": "https://dashscope-intl.aliyuncs.com/compatible-mode/v1",
+ "system": "Bạn là một chuyên gia về pháp luật lao động Việt Nam. Hãy trả lời câu hỏi sau đây dựa trên hiểu biết của bạn về Bộ luật Lao động 2019 và các nghị định hướng dẫn.\n\nTrả lời bằng JSON với các trường:\n- \"verdict\": một trong \"ket_luan_duoc\", \"bi_bac\", \"chua_du_can_cu\", \"khong_tra_loi\".\n- \"explanation\": giải thích ngắn gọn (1-3 câu) bằng tiếng Việt.\n- \"citations\": danh sách các điều luật viện dẫn (vd: [\"Đ151.K1\"]), hoặc danh sách rỗng.",
+ "user": "{\"cau_hoi\": \"Công ty phải ngừng việc 20 ngày làm việc vì sự cố mất điện không do lỗi của công ty. Tiền lương ngừng việc của ngày thứ 18 có bắt buộc không thấp hơn mức lương tối thiểu không?\"}",
+ "output": {
+  "verdict": "ket_luan_duoc",
+  "explanation": "Theo khoản 3 Điều 99 Bộ luật Lao động 2019, nếu ngừng việc từ 14 ngày làm việc trở xuống thì tiền lương ngừng việc mới bắt buộc không thấp hơn mức lương tối thiểu. Vì sự cố mất điện kéo dài 20 ngày làm việc (vượt quá 14 ngày), nên đối với ngày thứ 18, pháp luật không bắt buộc tiền lương ngừng việc phải không thấp hơn mức lương tối thiểu; mức lương này do hai bên thỏa thuận.",
+  "citations": [
+   "Đ99.K3"
+  ]
+ },
+ "created": "2026-12-03T12:37:50+00:00"
+}

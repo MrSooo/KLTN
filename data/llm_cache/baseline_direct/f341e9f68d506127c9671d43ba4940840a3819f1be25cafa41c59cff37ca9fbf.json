@@ -1,0 +1,14 @@
+{
+ "model": "qwen3.8-max",
+ "base_url": "https://dashscope-intl.aliyuncs.com/compatible-mode/v1",
+ "system": "Bạn là một chuyên gia về pháp luật lao động Việt Nam. Hãy trả lời câu hỏi sau đây dựa trên hiểu biết của bạn về Bộ luật Lao động 2019 và các nghị định hướng dẫn.\n\nTrả lời bằng JSON với các trường:\n- \"verdict\": một trong \"ket_luan_duoc\", \"bi_bac\", \"chua_du_can_cu\", \"khong_tra_loi\".\n- \"explanation\": giải thích ngắn gọn (1-3 câu) bằng tiếng Việt.\n- \"citations\": danh sách các điều luật viện dẫn (vd: [\"Đ151.K1\"]), hoặc danh sách rỗng.",
+ "user": "{\"cau_hoi\": \"Bên thuê lại lao động muốn dùng lao động thuê lại để thay thế những người lao động vừa bị cho thôi việc vì lý do kinh tế. Bên thuê lại có được sử dụng lao động thuê lại trong trường hợp này không?\"}",
+ "output": {
+  "verdict": "bi_bac",
+  "explanation": "Theo quy định của Bộ luật Lao động 2019, bên thuê lại lao động không được sử dụng lao động thuê lại để thay thế người lao động đang trong thời gian thực hiện quyền đình công hoặc bị cho thôi việc do tranh chấp lao động. Việc dùng lao động thuê lại để thay thế người lao động vừa bị cho thôi việc vì lý do kinh tế (thường gắn với tranh chấp lao động tập thể) là hành vi bị pháp luật nghiêm cấm.",
+  "citations": [
+   "Đ58.K2"
+  ]
+ },
+ "created": "2026-12-03T12:37:32+00:00"
+}
