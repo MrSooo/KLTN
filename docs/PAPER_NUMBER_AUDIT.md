@@ -1,7 +1,7 @@
 # Paper-vs-Run-Reports Numerical Audit
 
 **Branch:** `feature/neuro-symbolic-legal-cot`
-**Date:** 2026-12-03
+**Date:** 2026-12-04 (updated)
 
 ---
 
