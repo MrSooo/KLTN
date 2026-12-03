@@ -50,3 +50,8 @@ results/archive_legacy_v2/
 *.commit*.txt
 .gitadd.txt
 .gitcommit*.txt
+
+# Heldout evaluation data -- NEVER commit before the Dec 7 freeze.
+# Contents are embargoed; only SHA-256 receipts may be shared (CONTRIBUTING.md §5).
+/data/heldout/
+*.heldout.jsonl
