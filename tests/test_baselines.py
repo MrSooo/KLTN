@@ -30,6 +30,7 @@ from utils.baselines.compare_systems import (
     compare, format_markdown, format_latex,
     _load_ns_predictions, _load_baseline_predictions,
     _build_gold_map, _check_anti_leakage, LABELS,
+    _NS_STATUS_TO_ABSTAIN,
 )
 
 
@@ -668,6 +669,85 @@ class TestCompareLoaders(unittest.TestCase):
             self.assertEqual(preds["Q01"], "ket_luan_duoc")
             self.assertEqual(preds["Q02"], "bi_bac")
         finally: p.unlink()
+
+
+class TestNSStatusNormalisation(unittest.TestCase):
+    """answering.py emits 'chua_hoi'/'loi' when no verdict is available.
+
+    These must map to abstention (khong_tra_loi) so the paired comparator
+    counts them as misses rather than crashing or matching by accident.
+    """
+
+    def _write_jsonl(self, rows):
+        f = tempfile.NamedTemporaryFile(mode="w", suffix=".jsonl",
+            delete=False, encoding="utf-8", newline="\n")
+        for r in rows:
+            f.write(json.dumps(r, ensure_ascii=False) + "\n")
+        f.close()
+        return Path(f.name)
+
+    def test_chua_hoi_maps_to_abstention(self):
+        p = self._write_jsonl([{"id": "Q01", "ket_qua": "chua_hoi"}])
+        try:
+            self.assertEqual(_load_ns_predictions(p)["Q01"], "khong_tra_loi")
+        finally:
+            p.unlink()
+
+    def test_loi_maps_to_abstention(self):
+        p = self._write_jsonl([{"id": "Q01", "ket_qua": "loi"}])
+        try:
+            self.assertEqual(_load_ns_predictions(p)["Q01"], "khong_tra_loi")
+        finally:
+            p.unlink()
+
+    def test_real_verdicts_pass_through(self):
+        rows = [{"id": f"Q{i:02d}", "ket_qua": v} for i, v in enumerate(
+            ["ket_luan_duoc", "bi_bac", "chua_du_can_cu", "khong_tra_loi"], 1)]
+        p = self._write_jsonl(rows)
+        try:
+            preds = _load_ns_predictions(p)
+            self.assertEqual(preds["Q01"], "ket_luan_duoc")
+            self.assertEqual(preds["Q02"], "bi_bac")
+            self.assertEqual(preds["Q03"], "chua_du_can_cu")
+            self.assertEqual(preds["Q04"], "khong_tra_loi")
+        finally:
+            p.unlink()
+
+    def test_mixed_status_and_verdicts(self):
+        """Realistic mix: some answered, some chua_hoi, some loi."""
+        rows = [
+            {"id": "Q01", "ket_qua": "ket_luan_duoc"},
+            {"id": "Q02", "ket_qua": "chua_hoi"},
+            {"id": "Q03", "ket_qua": "loi"},
+            {"id": "Q04", "ket_qua": "bi_bac"},
+        ]
+        p = self._write_jsonl(rows)
+        try:
+            preds = _load_ns_predictions(p)
+            self.assertEqual(preds["Q01"], "ket_luan_duoc")
+            self.assertEqual(preds["Q02"], "khong_tra_loi")
+            self.assertEqual(preds["Q03"], "khong_tra_loi")
+            self.assertEqual(preds["Q04"], "bi_bac")
+        finally:
+            p.unlink()
+
+    def test_status_tokens_in_set(self):
+        """Document the exact set of NS status tokens we normalise."""
+        self.assertEqual(_NS_STATUS_TO_ABSTAIN, {"chua_hoi", "loi"})
+
+    def test_paired_compare_with_status_tokens(self):
+        """End-to-end: NS has chua_hoi/loi, baseline has verdicts, gold exists."""
+        g = {"Q01": "ket_luan_duoc", "Q02": "bi_bac",
+             "Q03": "chua_du_can_cu", "Q04": "khong_tra_loi"}
+        ns = {"Q01": "ket_luan_duoc", "Q02": "khong_tra_loi",
+              "Q03": "khong_tra_loi", "Q04": "khong_tra_loi"}
+        bl = {"Q01": "ket_luan_duoc", "Q02": "bi_bac",
+              "Q03": "chua_du_can_cu", "Q04": "khong_tra_loi"}
+        r = compare(ns, bl, g, "dev")
+        # NS gets Q01 and Q04 right (abstention matches gold); BL gets all 4.
+        self.assertEqual(r["ns_correct"], 2)
+        self.assertEqual(r["bl_correct"], 4)
+        self.assertAlmostEqual(r["delta"], -0.5, places=3)
 
 
 

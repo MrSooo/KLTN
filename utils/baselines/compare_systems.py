@@ -19,15 +19,34 @@ import sys
 from collections import Counter
 from pathlib import Path
 
+# Ensure project root is on sys.path so `from utils.baselines...` works
+# when invoked directly (python -I utils/baselines/compare_systems.py ...).
+_ROOT = Path(__file__).resolve().parent.parent.parent
+if str(_ROOT) not in sys.path:
+    sys.path.insert(0, str(_ROOT))
+
 from utils.baselines.llm_direct import VERDICT_LABELS, normalise_verdict, load_questions
 
 LABELS = list(VERDICT_LABELS)
 _LEAKAGE_TOKENS = ('"cau_hoi"', '"can_cu"', '"explanation"', '"citations"',
                    '"mo_hinh"', '"ly_do"', '"phi"', '"su_kien"', '"verdict_raw"')
 
+# answering.py can emit non-verdict status tokens in ket_qua:
+#   "chua_hoi" = no LLM answer yet (vocab/prompt mismatch)
+#   "loi"      = gate check failed (bad phi or name)
+# Both mean the NS pipeline produced no usable verdict; map to abstention.
+_NS_STATUS_TO_ABSTAIN = {"chua_hoi", "loi"}
+
 
 def _load_ns_predictions(path: Path) -> dict[str, str]:
-    """JSONL (answering.py): id -> ket_qua.  Fail on duplicates."""
+    """JSONL (answering.py): id -> ket_qua.  Fail on duplicates.
+
+    answering.py may emit status tokens ('chua_hoi', 'loi') instead of a real
+    verdict when the LLM cache is stale or the gate rejects the response.
+    These are not comparable verdicts; normalise them to abstention so the
+    paired comparison counts them as misses rather than crashing or, worse,
+    silently matching a gold label by accident.
+    """
     preds: dict[str, str] = {}
     for lineno, raw in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
         stripped = raw.strip()
@@ -39,7 +58,11 @@ def _load_ns_predictions(path: Path) -> dict[str, str]:
             raise ValueError(f"{path} line {lineno}: missing 'id'")
         if rid in preds:
             raise ValueError(f"Duplicate NS prediction id: {rid}")
-        preds[rid] = row.get("ket_qua", "khong_tra_loi")
+        ket_qua = row.get("ket_qua", "khong_tra_loi")
+        # Normalise NS-specific status tokens to abstention.
+        if ket_qua in _NS_STATUS_TO_ABSTAIN:
+            ket_qua = "khong_tra_loi"
+        preds[rid] = ket_qua
     return preds
 
 
