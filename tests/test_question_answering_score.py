@@ -131,6 +131,21 @@ def test_grounded_metric_two_way_and_stages():
     assert "(7) PHỄU cơ giới cho câu có căn cứ gold nằm trong KB" in out and "F4_toi_don_vi_gold=" in out, out  # A99
 
 
+def test_one_way_column_added_beside_two_way():
+    """A100: S1a một chiều (mệnh đề ở tổ tiên không tính) và F1 tách F1a/F1b là cột THÊM; (6), (7) và S1a hai chiều không đổi.
+    M1 có căn cứ gold D10.K1.a mà KB chỉ có mệnh đề ở tổ tiên D10.K1: hai chiều có, một chiều không, và gold_atoms rỗng nên F1a."""
+    tmp = tempfile.mkdtemp()
+    gold = [GOLD[0], grow(M[1], "sai", ["BLLD_45-2019.D10.K1.a"], PV_A, "mot_buoc")]
+    dap, kb, preds = write_world(tmp, [{M[0]: ("ket_luan_duoc", ""), M[1]: ("chua_du_can_cu", "")}], gold=gold)
+    rc, out, err = cli("--pred", preds[0], "--dap-an", dap, "--kb-dir", kb)
+    assert rc == 0, err
+    assert SECRET not in out and SECRET not in err
+    assert "(9) CỘT MỘT CHIỀU" in out and "1/2 = 50.0% câu có căn cứ gold, so S1a hai chiều 0" in out, out
+    assert "F1a đơn vị gold (hay con) không có mệnh đề nào, nên không phải lỗi lấy ứng viên 1; F1b ứng viên thiếu thật 0" in out, out
+    assert "S0 căn cứ rỗng 0; S1a căn cứ có nhưng KB không có mệnh đề ở đơn vị đó (hay tổ tiên/con) 0; còn lại 2" in out, out
+    assert "F1_ung_vien_thieu=1" in out and "độ đúng CÓ CĂN CỨ (nhãn trùng gold và can_cu khớp căn cứ gold hai chiều)" in out, out
+
+
 def test_tier_attribution():
     tmp = tempfile.mkdtemp()
     dap, kb, preds = write_world(tmp, [RUN1])

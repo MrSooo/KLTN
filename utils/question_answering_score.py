@@ -173,7 +173,7 @@ def score_run(pred_path, gold, kb):
     preds = {}
     for r in read_jsonl(pred_path):
         preds.setdefault(r.get("mid"), r)
-    res = {"n": len(gold), "sys": {}, "gr": {}, "stage": collections.Counter(), "ly_do": collections.Counter(), "tang": collections.Counter(), "phieu": collections.Counter(), "phieu4": collections.Counter()}
+    res = {"n": len(gold), "sys": {}, "gr": {}, "stage": collections.Counter(), "ly_do": collections.Counter(), "tang": collections.Counter(), "phieu": collections.Counter(), "phieu1": collections.Counter(), "phieu4": collections.Counter()}
     kb_units = {c["don_vi"] for c in kb.clauses} if kb is not None else None
     for mid, g in gold.items():
         if not g["_cc"]:
@@ -183,9 +183,13 @@ def score_run(pred_path, gold, kb):
         else:
             res["stage"]["con_lai"] += 1
         p = preds.get(mid)
+        if g["_cc"] and kb_units is not None and not any(unit_match(gu, ku) for gu in g["_cc"] for ku in kb_units):
+            res["stage"]["S1a_mot_chieu"] += 1  # A100: cột một chiều, tổ tiên KHÔNG tính; chỉ thêm bên cạnh cột hai chiều
         if g["_cc"] and kb_units is not None and any(rel_match(gu, ku) for gu in g["_cc"] for ku in kb_units):
             f = funnel(kb, g["_cc"], load_trace(pred_path, (p or {}).get("trace")))
             res["phieu"][f] += 1
+            if f == "F1_ung_vien_thieu":  # A100: F1 lẫn hai loại; tách theo việc đơn vị gold (hay con) có mệnh đề hay không
+                res["phieu1"]["F1a_don_vi_gold_khong_co_menh_de" if not gold_atoms(kb, g["_cc"]) else "F1b_ung_vien_thieu_that"] += 1
             res["fun_of"] = res.get("fun_of", {})
             res["fun_of"][mid] = f
         res["gr"][mid] = bool(p) and grounded_any(g["_cc"], p.get("can_cu"))
@@ -271,6 +275,10 @@ def report_run(res, gold, head):
     ht = res.get("hoan_tat", [0, 0])
     print(f"(8) trả lời nhờ hoàn tất phủ định (P4): {ht[0]} câu, sai nhãn {ht[1]}")
     print(f"    giai đoạn đo bằng máy (không đọc nghĩa): S0 căn cứ rỗng {s['S0_can_cu_rong']}; S1a căn cứ có nhưng KB không có mệnh đề ở đơn vị đó (hay tổ tiên/con) {s['S1a_kb_khong_co_menh_de']}; còn lại {s['con_lai']}")
+    n_cc = n - s["S0_can_cu_rong"]
+    p1 = res["phieu1"]
+    print(f"(9) CỘT MỘT CHIỀU (A100; thêm bên cạnh, KHÔNG thay (6), (7), số chính vẫn hai chiều): S1a một chiều (căn cứ gold có, KB không có mệnh đề TẠI đơn vị gold hay DƯỚI nó; mệnh đề ở tổ tiên không tính) {pct(s['S1a_mot_chieu'], n_cc)} câu có căn cứ gold, so S1a hai chiều {s['S1a_kb_khong_co_menh_de']}")
+    print(f"    F1 tách (trong F1 {ph.get('F1_ung_vien_thieu', 0)} câu): F1a đơn vị gold (hay con) không có mệnh đề nào, nên không phải lỗi lấy ứng viên {p1.get('F1a_don_vi_gold_khong_co_menh_de', 0)}; F1b ứng viên thiếu thật {p1.get('F1b_ung_vien_thieu_that', 0)}")
 
 
 def report_runs(runs, gold):

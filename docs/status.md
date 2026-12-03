@@ -5,6 +5,8 @@ Cập nhật lần cuối: 03/12/2026 (hai vòng sửa trên dev, A99). Nhánh l
 ## 0000. TRẠNG THÁI 03/12 (hai vòng sửa trên dev, A99): báo cáo cuối đêm, đọc mục này trước
 Advisor: đã soát bản cuối; đổi vì soát: thêm nhiễu do chạy lại 1.7, sửa hai khẳng định quá mức (byte, hỏi lại), thêm số P4 của bản cuối và dòng dev/test, đưa báo cáo vào status.md để push.
 
+**ĐÍNH CHÍNH 03/12 sáng (chẩn đoán A100, đọc ngay sau mục này; ghi bằng số tổng):** các dòng "điểm nghẽn thật là B1" và "chỉ 6 câu dev có đơn vị gold không có mệnh đề" bên dưới KHÔNG còn đúng. S1a một chiều (mệnh đề ở tổ tiên không tính, cột (9) mới của bộ chấm) là 24/91 câu có căn cứ gold trên KB vòng 1 (nền 29/91), so với 6 khi đo hai chiều; F1 = 21 gồm F1a 16 (đơn vị gold không có mệnh đề, không phải lỗi lấy ứng viên) và F1b 5 (ứng viên thiếu thật). Ba người đọc độc lập (Opus; đồng ý 82,7%, kappa 0,78) đều thấy khoảng 65/110 câu thua vì KB không có hoặc không biểu diễn được điều câu hỏi cần (1.6 làm mất/sai khoảng 29, biểu diễn không chứa được hoặc nhiều bước khoảng 35), B1 chỉ 11-12, gold sai chứng minh được 1, ngoài phạm vi 20. Vòng 1 chỉ chạm 7/110 câu. Chạy lại trên Mac (không phải pred đêm 03/12): đúng có căn cứ 12/110 (P4 tắt 11), nghiêm 17. Đây là chẩn đoán trên nền, phán đoán của người đọc; đọc `docs/decisions.md` A100 trước khi chọn việc sửa. Không nhắm B1 trước khi đọc.
+
 **Kết quả trên dev (110 câu, một lần chạy mỗi mốc, nhiễu cỡ ±2 câu; TEST CHƯA CHẠY)**
 
 | Mốc | Đúng có căn cứ (số chính) | Đúng nhãn nghiêm | Trả lời | P4 tắt: có căn cứ / nghiêm |
