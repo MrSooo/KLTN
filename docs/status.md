@@ -2,6 +2,19 @@
 
 Cập nhật lần cuối: 03/12/2026 (hai vòng sửa trên dev, A99). Nhánh làm việc: `v4_final` (đã gộp bản sửa parse A68 và gỡ chuỗi cũ A69; trạng thái trước khi gỡ: tag `chuoi-cu-truoc-khi-go`).
 
+## 00000. BÀN GIAO 03/12 tối: Mac sang Windows (đọc đầu tiên, rồi tới mục 0000)
+**Việc đã xong ở Mac (đã push, nhánh `v4_final`):** chẩn đoán 110 câu dev trên pred vòng 2 chạy lại ở Mac (A100 ở `docs/decisions.md`: nguyên nhân theo nhóm, hai người đọc đồng ý 96/110, kappa 0,84); cột một chiều ở bộ chấm (`utils/question_answering_score.py`, test 14/14 bằng Python 3.12); phân loại 53 đơn vị 1.6 bị loại trên cả kho (bằng phát lại cổng trên cache, không gọi LLM); cận trên ≈ 50/110. Chưa sửa mã bước nào (1.6, 1.7, 1.8, B1, B2), chưa chạy tập test, chưa chạy `run_all --viewer --tests` đầy đủ sau thay đổi bộ chấm (chỉ chạy test của bộ chấm).
+
+**Kết luận cần nhớ:** sửa từng bug hầu như không nhấc điểm. Đuôi dài (khoảng 34 đơn vị 1.6, mỗi cái một lý do); ước mỗi nhóm đơn lẻ +0 đến +2 trên 12/110, trong nhiễu ±2. 30 câu gold "sai" cần suy ra "luật không nói X" mà KB chưa làm được (đổi thiết kế B2/QUY_UOC, không phải vá bug). Chi tiết và số liệu: `docs/decisions.md` (A100, các mục 03/12).
+
+**Việc mở, chờ chủ đề tài quyết (không bắt đầu khi chưa có lệnh):**
+1. Có làm suy luận "luật không nói X" (30 câu gold "sai") hay không.
+2. Cổng 3 của 1.6: chuyển mục Q11 lỗi thành `khac` (tối đa 16 đơn vị, 3 câu dev; đổi cách cổng hoạt động nên cần duyệt và ghi `decisions.md`). Thêm "ít nhất bằng" vào từ điển thì KHÔNG sửa được (ô X lấy chính cụm so sánh, mẫu Q11 chưa có chỗ cho phần trăm).
+3. Biểu diễn phần trăm trong QUY_UOC; cụm D34.K10 (luật mã thành quyền vô điều kiện).
+4. Chưa làm: B2 lý tưởng thật (cần B1 hoàn hảo viết tay cho 110 câu); chưa chạy nhiều lần để đo nhiễu.
+
+**Trên Windows:** `git pull` rồi chạy `python -I src/run_all.py --viewer --tests` với `--llm off`, sau đó `--llm replay` (lần cuối). Không `--llm live`. `data/processed/` bị `.gitignore` chặn: dựng lại từ cache đã commit (trên Mac mọi băm khớp: KB vòng 2 có băm `.pl` `d6a20ca3853940c3`, KB nền `6a80dc744c711663`). Bản sao KB và file chẩn đoán có chữ gold KHÔNG nằm trong repo; chuyển tay qua một gói zip riêng, không đưa lên repo (quy tắc: gold ở ngoài repo). Pred B1 vòng 2 chạy ở Mac nằm trong thư mục heldout mới của máy đó, không có trong repo; một lần chạy, nhiễu ±2, không phải pred đêm 02/12.
+
 ## 0000. TRẠNG THÁI 03/12 (hai vòng sửa trên dev, A99): báo cáo cuối đêm, đọc mục này trước
 Advisor: đã soát bản cuối; đổi vì soát: thêm nhiễu do chạy lại 1.7, sửa hai khẳng định quá mức (byte, hỏi lại), thêm số P4 của bản cuối và dòng dev/test, đưa báo cáo vào status.md để push.
 
