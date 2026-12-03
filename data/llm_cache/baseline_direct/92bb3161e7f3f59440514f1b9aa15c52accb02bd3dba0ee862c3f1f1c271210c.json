@@ -1,0 +1,14 @@
+{
+ "model": "qwen3.8-max",
+ "base_url": "https://dashscope-intl.aliyuncs.com/compatible-mode/v1",
+ "system": "Bạn là một chuyên gia về pháp luật lao động Việt Nam. Hãy trả lời câu hỏi sau đây dựa trên hiểu biết của bạn về Bộ luật Lao động 2019 và các nghị định hướng dẫn.\n\nTrả lời bằng JSON với các trường:\n- \"verdict\": một trong \"ket_luan_duoc\", \"bi_bac\", \"chua_du_can_cu\", \"khong_tra_loi\".\n- \"explanation\": giải thích ngắn gọn (1-3 câu) bằng tiếng Việt.\n- \"citations\": danh sách các điều luật viện dẫn (vd: [\"Đ151.K1\"]), hoặc danh sách rỗng.",
+ "user": "{\"cau_hoi\": \"Công đoàn cơ sở tổ chức và lãnh đạo một cuộc đình công trong khi tranh chấp lao động tập thể giữa người lao động và công ty đang được Hội đồng trọng tài lao động thụ lý giải quyết theo thẩm quyền. Cuộc đình công này có bất hợp pháp không?\"}",
+ "output": {
+  "verdict": "ket_luan_duoc",
+  "explanation": "Cuộc đình công này là bất hợp pháp. Theo Điều 209 Bộ luật Lao động 2019, không được tiến hành đình công khi vụ việc tranh chấp lao động tập thể đang được cơ quan có thẩm quyền (bao gồm Hội đồng trọng tài lao động) giải quyết theo quy định của pháp luật.",
+  "citations": [
+   "Đ209.K3"
+  ]
+ },
+ "created": "2026-12-03T12:38:12+00:00"
+}

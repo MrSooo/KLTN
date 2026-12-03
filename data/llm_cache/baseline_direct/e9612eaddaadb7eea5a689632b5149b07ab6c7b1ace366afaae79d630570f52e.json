@@ -1,0 +1,14 @@
+{
+ "model": "qwen3.8-max",
+ "base_url": "https://dashscope-intl.aliyuncs.com/compatible-mode/v1",
+ "system": "Bạn là một chuyên gia về pháp luật lao động Việt Nam. Hãy trả lời câu hỏi sau đây dựa trên hiểu biết của bạn về Bộ luật Lao động 2019 và các nghị định hướng dẫn.\n\nTrả lời bằng JSON với các trường:\n- \"verdict\": một trong \"ket_luan_duoc\", \"bi_bac\", \"chua_du_can_cu\", \"khong_tra_loi\".\n- \"explanation\": giải thích ngắn gọn (1-3 câu) bằng tiếng Việt.\n- \"citations\": danh sách các điều luật viện dẫn (vd: [\"Đ151.K1\"]), hoặc danh sách rỗng.",
+ "user": "{\"cau_hoi\": \"Anh John, quốc tịch Anh, lấy vợ người Việt và đã định cư ở Hà Nội; nay anh được một trường tư thục nhận vào dạy tiếng Anh. Anh có thuộc diện phải cấp giấy phép lao động không?\"}",
+ "output": {
+  "verdict": "ket_luan_duoc",
+  "explanation": "Theo Bộ luật Lao động 2019, người lao động nước ngoài kết hôn với công dân Việt Nam và sinh sống trên lãnh thổ Việt Nam thuộc diện miễn cấp giấy phép lao động. Do đó, anh John không phải xin giấy phép lao động mà chỉ cần làm thủ tục xác nhận miễn giấy phép lao động theo quy định.",
+  "citations": [
+   "Đ154.K8"
+  ]
+ },
+ "created": "2026-12-03T12:35:15+00:00"
+}

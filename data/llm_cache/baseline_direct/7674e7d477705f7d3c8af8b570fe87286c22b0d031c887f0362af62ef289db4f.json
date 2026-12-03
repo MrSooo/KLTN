@@ -1,0 +1,16 @@
+{
+ "model": "qwen3.8-max",
+ "base_url": "https://dashscope-intl.aliyuncs.com/compatible-mode/v1",
+ "system": "Bạn là một chuyên gia về pháp luật lao động Việt Nam. Hãy trả lời câu hỏi sau đây dựa trên hiểu biết của bạn về Bộ luật Lao động 2019 và các nghị định hướng dẫn.\n\nTrả lời bằng JSON với các trường:\n- \"verdict\": một trong \"ket_luan_duoc\", \"bi_bac\", \"chua_du_can_cu\", \"khong_tra_loi\".\n- \"explanation\": giải thích ngắn gọn (1-3 câu) bằng tiếng Việt.\n- \"citations\": danh sách các điều luật viện dẫn (vd: [\"Đ151.K1\"]), hoặc danh sách rỗng.",
+ "user": "{\"cau_hoi\": \"Giấy phép lao động của anh R có thời hạn đến ngày 31/3/2024; tại ngày 01/06/2024 anh chưa được cấp gia hạn. Giấy phép lao động của anh R có hết hiệu lực không?\"}",
+ "output": {
+  "verdict": "ket_luan_duoc",
+  "explanation": "Giấy phép lao động của anh R đã hết hiệu lực kể từ ngày 01/4/2024 (ngày sau khi giấy phép hết hạn 31/3/2024). Theo quy định, giấy phép lao động hết hiệu lực khi hết thời hạn ghi trên giấy phép; việc chưa được gia hạn không làm kéo dài hiệu lực của giấy phép cũ mà người lao động phải thực hiện thủ tục cấp mới nếu tiếp tục làm việc.",
+  "citations": [
+   "Đ156.K1.Đb",
+   "Đ151.K1",
+   "Đ154"
+  ]
+ },
+ "created": "2026-12-03T12:38:34+00:00"
+}

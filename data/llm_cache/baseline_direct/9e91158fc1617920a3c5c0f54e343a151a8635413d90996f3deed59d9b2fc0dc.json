@@ -1,0 +1,14 @@
+{
+ "model": "qwen3.8-max",
+ "base_url": "https://dashscope-intl.aliyuncs.com/compatible-mode/v1",
+ "system": "Bạn là một chuyên gia về pháp luật lao động Việt Nam. Hãy trả lời câu hỏi sau đây dựa trên hiểu biết của bạn về Bộ luật Lao động 2019 và các nghị định hướng dẫn.\n\nTrả lời bằng JSON với các trường:\n- \"verdict\": một trong \"ket_luan_duoc\", \"bi_bac\", \"chua_du_can_cu\", \"khong_tra_loi\".\n- \"explanation\": giải thích ngắn gọn (1-3 câu) bằng tiếng Việt.\n- \"citations\": danh sách các điều luật viện dẫn (vd: [\"Đ151.K1\"]), hoặc danh sách rỗng.",
+ "user": "{\"cau_hoi\": \"Cuộc đình công tại nhà máy đã kết thúc, công nhân đều trở lại làm việc. Sau đó, công ty muốn đóng cửa tạm thời nơi làm việc. Công ty có được làm vậy không?\"}",
+ "output": {
+  "verdict": "bi_bac",
+  "explanation": "Theo quy định của Bộ luật Lao động 2019, quyền đóng cửa tạm thời nơi làm việc chỉ được thực hiện trước hoặc trong khi đình công diễn ra. Khi cuộc đình công đã kết thúc và người lao động đã trở lại làm việc, người sử dụng lao động không còn căn cứ pháp lý để đóng cửa tạm thời nơi làm việc vì lý do liên quan đến cuộc đình công đó.",
+  "citations": [
+   "Đ208.K1"
+  ]
+ },
+ "created": "2026-12-03T12:38:16+00:00"
+}

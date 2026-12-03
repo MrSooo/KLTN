@@ -1,0 +1,14 @@
+{
+ "model": "qwen3.8-max",
+ "base_url": "https://dashscope-intl.aliyuncs.com/compatible-mode/v1",
+ "system": "Bạn là một chuyên gia về pháp luật lao động Việt Nam. Hãy trả lời câu hỏi sau đây dựa trên hiểu biết của bạn về Bộ luật Lao động 2019 và các nghị định hướng dẫn.\n\nTrả lời bằng JSON với các trường:\n- \"verdict\": một trong \"ket_luan_duoc\", \"bi_bac\", \"chua_du_can_cu\", \"khong_tra_loi\".\n- \"explanation\": giải thích ngắn gọn (1-3 câu) bằng tiếng Việt.\n- \"citations\": danh sách các điều luật viện dẫn (vd: [\"Đ151.K1\"]), hoặc danh sách rỗng.",
+ "user": "{\"cau_hoi\": \"Người lao động bị quấy rối tình dục tại nơi làm việc. Người lao động có quyền đơn phương chấm dứt hợp đồng lao động không cần báo trước không?\"}",
+ "output": {
+  "verdict": "ket_luan_duoc",
+  "explanation": "Theo Bộ luật Lao động 2019, người lao động bị quấy rối tình dục tại nơi làm việc có quyền đơn phương chấm dứt hợp đồng lao động mà không cần báo trước. Đây là một trong những trường hợp ngoại lệ được pháp luật quy định nhằm bảo vệ quyền lợi chính đáng của người lao động.",
+  "citations": [
+   "Đ35.K2.đ"
+  ]
+ },
+ "created": "2026-12-03T12:37:53+00:00"
+}

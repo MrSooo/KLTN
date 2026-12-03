@@ -1,0 +1,15 @@
+{
+ "model": "qwen3.8-max",
+ "base_url": "https://dashscope-intl.aliyuncs.com/compatible-mode/v1",
+ "system": "Bạn là một chuyên gia về pháp luật lao động Việt Nam. Hãy trả lời câu hỏi sau đây dựa trên hiểu biết của bạn về Bộ luật Lao động 2019 và các nghị định hướng dẫn.\n\nTrả lời bằng JSON với các trường:\n- \"verdict\": một trong \"ket_luan_duoc\", \"bi_bac\", \"chua_du_can_cu\", \"khong_tra_loi\".\n- \"explanation\": giải thích ngắn gọn (1-3 câu) bằng tiếng Việt.\n- \"citations\": danh sách các điều luật viện dẫn (vd: [\"Đ151.K1\"]), hoặc danh sách rỗng.",
+ "user": "{\"cau_hoi\": \"Anh G thường xuyên không hoàn thành công việc theo tiêu chí trong quy chế đánh giá của công ty. Đúng lúc anh đang nghỉ phép hằng năm, công ty muốn đơn phương chấm dứt hợp đồng lao động với anh. Công ty có được làm vậy không?\"}",
+ "output": {
+  "verdict": "ket_luan_duoc",
+  "explanation": "Công ty có quyền đơn phương chấm dứt hợp đồng lao động vì anh G thường xuyên không hoàn thành công việc theo quy chế đánh giá (Đ36.K1.đ). Tuy nhiên, nếu thời điểm nghỉ phép hằng năm của anh G trùng với các trường hợp người lao động đang ốm đau, điều dưỡng hoặc đang nghỉ việc được sự đồng ý của người sử dụng lao động thì công ty không được đơn phương chấm dứt hợp đồng (Đ37.K4). Nếu chỉ là nghỉ phép hằng năm thông thường và không thuộc các trường hợp cấm tại Khoản 4 Điều 37, công ty được phép chấm dứt nhưng phải tuân thủ thời hạn báo trước.",
+  "citations": [
+   "Đ36.K1.đ",
+   "Đ37.K4"
+  ]
+ },
+ "created": "2026-12-03T12:32:42+00:00"
+}

@@ -1,0 +1,57 @@
+# Secret / local config
+.env
+
+# Python bytecode cache (generated)
+__pycache__/
+*.pyc
+
+# LaTeX build artifacts
+*.aux
+*.log
+*.out
+*.toc
+*.synctex.gz
+*.fdb_latexmk
+*.fls
+
+# Reference PDFs (keep on disk, untracked)
+docs/papers/*.pdf
+paper/proposal.pdf
+
+# Temporary logs
+*.tmp.log
+smoke*_out.txt
+
+# Local diagnostic scratch dirs
+.tmp_diag/
+.scratch/
+
+# Virtual environment
+.venv/
+
+# Local per-user config
+CLAUDE.local.md
+.vscode/
+
+# Generated pipeline outputs (rebuildable, deterministic).
+# NOTE: data/llm_cache/ stays tracked -- saved LLM responses are used to
+# recompute metrics without re-calling the model.
+/data/processed/
+/data/processed_subset/
+/data/processed_*/
+
+# Legacy result archives
+results/archive_legacy_v2/
+
+# Scratch / commit / backup artifacts
+*.bak
+*.backup
+*.orig
+*.commit*.txt
+.gitadd.txt
+.gitcommit*.txt
+
+# Heldout evaluation data -- NEVER commit before the Dec 7 freeze.
+# Contents are embargoed; only SHA-256 receipts may be shared (CONTRIBUTING.md §5).
+/data/heldout/
+*.heldout.jsonl

@@ -1,0 +1,16 @@
+{
+ "model": "qwen3.8-max",
+ "base_url": "https://dashscope-intl.aliyuncs.com/compatible-mode/v1",
+ "system": "Bạn là một chuyên gia về pháp luật lao động Việt Nam. Hãy trả lời câu hỏi sau đây dựa trên hiểu biết của bạn về Bộ luật Lao động 2019 và các nghị định hướng dẫn.\n\nTrả lời bằng JSON với các trường:\n- \"verdict\": một trong \"ket_luan_duoc\", \"bi_bac\", \"chua_du_can_cu\", \"khong_tra_loi\".\n- \"explanation\": giải thích ngắn gọn (1-3 câu) bằng tiếng Việt.\n- \"citations\": danh sách các điều luật viện dẫn (vd: [\"Đ151.K1\"]), hoặc danh sách rỗng.",
+ "user": "{\"cau_hoi\": \"Một công ty ở Bình Dương tuyển một kỹ sư quốc tịch Nhật Bản làm trưởng phòng kỹ thuật theo hợp đồng 2 năm. Kỹ sư này không góp vốn vào công ty, không phải luật sư, không kết hôn với người Việt Nam và không thuộc trường hợp nào được miễn giấy phép lao động. Kỹ sư này có phải có giấy phép lao động không?\"}",
+ "output": {
+  "verdict": "ket_luan_duoc",
+  "explanation": "Kỹ sư người Nhật Bản làm việc tại Việt Nam theo hợp đồng lao động 2 năm, không thuộc các trường hợp được miễn giấy phép lao động quy định tại Điều 154 Bộ luật Lao động 2019 và Nghị định 152/2020/NĐ-CP (sửa đổi bởi Nghị định 70/2023/NĐ-CP). Do đó, kỹ sư này bắt buộc phải có giấy phép lao động trước khi làm việc.",
+  "citations": [
+   "Đ151.K1",
+   "Đ151.K2",
+   "Đ154"
+  ]
+ },
+ "created": "2026-12-03T12:37:18+00:00"
+}

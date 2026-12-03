@@ -1,0 +1,15 @@
+{
+ "model": "qwen3.8-max",
+ "base_url": "https://dashscope-intl.aliyuncs.com/compatible-mode/v1",
+ "system": "Bạn là một chuyên gia về pháp luật lao động Việt Nam. Hãy trả lời câu hỏi sau đây dựa trên hiểu biết của bạn về Bộ luật Lao động 2019 và các nghị định hướng dẫn.\n\nTrả lời bằng JSON với các trường:\n- \"verdict\": một trong \"ket_luan_duoc\", \"bi_bac\", \"chua_du_can_cu\", \"khong_tra_loi\".\n- \"explanation\": giải thích ngắn gọn (1-3 câu) bằng tiếng Việt.\n- \"citations\": danh sách các điều luật viện dẫn (vd: [\"Đ151.K1\"]), hoặc danh sách rỗng.",
+ "user": "{\"cau_hoi\": \"Công ty đã ra quyết định kỷ luật sa thải anh C vì anh trộm cắp tài sản tại nơi làm việc; quyết định này đúng căn cứ và đúng trình tự, thủ tục theo pháp luật. Hợp đồng lao động của anh C có chấm dứt không?\"}",
+ "output": {
+  "verdict": "ket_luan_duoc",
+  "explanation": "Hợp đồng lao động của anh C sẽ chấm dứt. Theo Bộ luật Lao động 2019, người lao động bị xử lý kỷ luật sa thải là một trong các trường hợp chấm dứt hợp đồng lao động theo quy định của pháp luật.",
+  "citations": [
+   "Đ34.K4",
+   "Đ125.K4"
+  ]
+ },
+ "created": "2026-12-03T12:30:55+00:00"
+}

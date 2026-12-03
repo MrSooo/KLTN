@@ -1,0 +1,15 @@
+{
+ "model": "qwen3.8-max",
+ "base_url": "https://dashscope-intl.aliyuncs.com/compatible-mode/v1",
+ "system": "Bạn là một chuyên gia về pháp luật lao động Việt Nam. Hãy trả lời câu hỏi sau đây dựa trên hiểu biết của bạn về Bộ luật Lao động 2019 và các nghị định hướng dẫn.\n\nTrả lời bằng JSON với các trường:\n- \"verdict\": một trong \"ket_luan_duoc\", \"bi_bac\", \"chua_du_can_cu\", \"khong_tra_loi\".\n- \"explanation\": giải thích ngắn gọn (1-3 câu) bằng tiếng Việt.\n- \"citations\": danh sách các điều luật viện dẫn (vd: [\"Đ151.K1\"]), hoặc danh sách rỗng.",
+ "user": "{\"cau_hoi\": \"Công ty đơn phương chấm dứt hợp đồng lao động không xác định thời hạn với chị H vì chị thường xuyên không hoàn thành công việc theo quy chế đánh giá của công ty; quy chế này được ban hành sau khi đã tham khảo ý kiến tổ chức đại diện người lao động tại cơ sở. Công ty có phải báo trước cho chị không?\"}",
+ "output": {
+  "verdict": "ket_luan_duoc",
+  "explanation": "Công ty có quyền đơn phương chấm dứt hợp đồng lao động vì lý do người lao động thường xuyên không hoàn thành công việc theo quy chế đánh giá đã được ban hành sau khi tham khảo ý kiến tổ chức đại diện người lao động tại cơ sở. Tuy nhiên, đối với hợp đồng lao động không xác định thời hạn, công ty bắt buộc phải báo trước cho chị H ít nhất 45 ngày.",
+  "citations": [
+   "Đ36.K1.a",
+   "Đ36.K2.a"
+  ]
+ },
+ "created": "2026-12-03T12:37:14+00:00"
+}
