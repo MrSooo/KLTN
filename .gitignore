@@ -55,3 +55,10 @@ results/archive_legacy_v2/
 # Contents are embargoed; only SHA-256 receipts may be shared (CONTRIBUTING.md §5).
 /data/heldout/
 *.heldout.jsonl
+
+# Raw heldout prediction files generated Dec 9-10 -- must never enter Git.
+results/*heldout*.json
+results/*heldout*.jsonl
+
+# Eval expansion HTTP cache (rebuildable, disk-only).
+data/eval_expanded/raw_cache/
