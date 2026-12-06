@@ -55,8 +55,8 @@ def main(argv=None):
     ap = argparse.ArgumentParser(
         description="Milestone evaluation orchestrator (dev or heldout)")
     ap.add_argument("--split", required=True, choices=("dev", "heldout"))
-    ap.add_argument("--ns-predictions", required=True,
-                    help="NS JSONL predictions (answering.py output)")
+    ap.add_argument("--ns-predictions", nargs="+", required=True,
+                    help="NS JSONL predictions (1+ paths; K>1 dispatches to aggregator)")
     ap.add_argument("--mode", choices=("replay", "cache_or_live"),
                     default="replay")
     ap.add_argument("--out-dir", default="docs")
@@ -72,7 +72,9 @@ def main(argv=None):
     def_q, def_bl = _defaults(split)
     questions_path = Path(args.questions) if args.questions else def_q
     baseline_out = Path(args.baseline_out) if args.baseline_out else def_bl
-    ns_predictions = Path(args.ns_predictions)
+    ns_predictions_list = [Path(p) for p in args.ns_predictions]
+    ns_predictions = ns_predictions_list[0]  # primary for single-run path
+    k = len(ns_predictions_list)
 
     md_out = out_dir / f"{split}_paired_comparison.md"
     json_out = out_dir / f"{split}_paired_metrics.json"
@@ -99,12 +101,26 @@ def main(argv=None):
         return 1
 
     # Step 2: compare_systems --json -> metrics JSON
-    rc, stdout, stderr = _run_capture([
-        py, "-I", "utils/baselines/compare_systems.py",
-        "--ns-predictions", str(ns_predictions),
-        "--bl-predictions", str(baseline_out),
-        "--questions", str(questions_path),
-        "--split", split, "--output-md", str(md_out), "--json"])
+    # When K > 1, dispatch to aggregate_ns_runs for multi-run aggregation
+    if k > 1:
+        ns_pred_args = []
+        for p in ns_predictions_list:
+            ns_pred_args.extend(["--ns-predictions", str(p)])
+        # aggregate_ns_runs takes --ns-predictions with nargs="+"
+        agg_cmd = [
+            py, "-I", "utils/baselines/aggregate_ns_runs.py",
+            "--ns-predictions"] + [str(p) for p in ns_predictions_list] + [
+            "--bl-predictions", str(baseline_out),
+            "--questions", str(questions_path),
+            "--split", split, "--output-md", str(md_out), "--json"]
+        rc, stdout, stderr = _run_capture(agg_cmd)
+    else:
+        rc, stdout, stderr = _run_capture([
+            py, "-I", "utils/baselines/compare_systems.py",
+            "--ns-predictions", str(ns_predictions),
+            "--bl-predictions", str(baseline_out),
+            "--questions", str(questions_path),
+            "--split", split, "--output-md", str(md_out), "--json"])
     if rc != 0:
         print(f"[MILESTONE] FAILED: compare_systems\n{stderr}")
         return 1

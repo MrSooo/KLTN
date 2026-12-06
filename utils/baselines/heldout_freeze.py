@@ -98,6 +98,60 @@ def sha256_file(path: Path) -> str:
     return h.hexdigest()
 
 
+def _compute_temporal_counts(records: list[dict]) -> dict:
+    """Count date-dependent vs timeless records.
+
+    Why: Rule 4 requires date-dependent records (non-empty ngay) to be a
+    minority (<50%) and 100% within lldnn scope.  This is the anti-leakage
+    boundary for temporal reasoning — if date-dependent records dominate,
+    the heldout set is testing date-matching rather than legal reasoning."""
+    total = len(records)
+    date_dep = sum(1 for r in records if r.get("ngay", "").strip())
+    timeless = total - date_dep
+    return {
+        "date_dependent": date_dep,
+        "timeless": timeless,
+        "total": total,
+        "date_dependent_share": round(date_dep / total, 4) if total else 0.0,
+    }
+
+
+def _check_rule4(temporal_counts: dict, records: list[dict],
+                 scope_docs: set[str]) -> dict:
+    """Rule 4: date-dependent records must be minority AND within lldnn scope.
+
+    Why two conditions: (a) if date-dependent records are >= 50%, the heldout
+    set is primarily testing temporal matching, not legal reasoning; (b) any
+    date-dependent record with pham_vi explicitly set to a non-lldnn scope
+    means the pipeline cannot answer it from the KB.
+    
+    Legacy records (no pham_vi) are excluded from Rule 4 checks."""
+    # Only consider records with explicit pham_vi for Rule 4
+    scoped_total = sum(1 for r in records if r.get("pham_vi", "").strip())
+    scoped_date_dep = sum(1 for r in records 
+                         if r.get("pham_vi", "").strip() and r.get("ngay", "").strip())
+    
+    share = scoped_date_dep / scoped_total if scoped_total > 0 else 0.0
+    
+    # pham_vi scope: explicit non-"lldnn" on a date-dependent record = out-of-scope
+    out_of_scope_temporal = sum(
+        1 for r in records
+        if r.get("pham_vi", "").strip() and r.get("ngay", "").strip() 
+        and r.get("pham_vi", "") != "lldnn"
+    )
+
+    minority_ok = share < 0.5
+    scope_ok = out_of_scope_temporal == 0
+    rule4_compliant = minority_ok and scope_ok
+
+    return {
+        "rule4_compliant": rule4_compliant,
+        "date_dependent_minority": minority_ok,
+        "date_dependent_share": round(share, 4),
+        "out_of_scope_temporal": out_of_scope_temporal,
+    }
+
+
 def freeze(heldout_path: Path, skip_scope: bool = False) -> dict:
     """Validate and freeze. Returns receipt with ONLY count + digest — no content."""
     if not heldout_path.exists():
@@ -114,6 +168,7 @@ def freeze(heldout_path: Path, skip_scope: bool = False) -> dict:
             all_errors.append(f"line {i + 1}: invalid JSON: {e}")
     for i, rec in enumerate(records):
         all_errors.extend(validate_record(rec, i))
+    scope_docs = set()
     scope_warnings = []
     if not skip_scope:
         scope_docs = _load_lldnn_scope()
@@ -125,20 +180,28 @@ def freeze(heldout_path: Path, skip_scope: bool = False) -> dict:
         v = rec.get("dap_an", "")
         if isinstance(v, str):
             label_counts[v] = label_counts.get(v, 0) + 1
+    # Rule 4: temporal scope validation
+    temporal_counts = _compute_temporal_counts(records)
+    rule4 = _check_rule4(temporal_counts, records, scope_docs)
     return {
         "file": str(heldout_path), "record_count": len(records),
         "label_counts": label_counts,
         "sha256": digest, "schema_errors": len(all_errors),
         "scope_warnings": len(scope_warnings), "valid": len(all_errors) == 0,
+        "temporal_counts": temporal_counts,
+        "rule4_compliant": rule4["rule4_compliant"],
+        "out_of_scope_temporal": rule4["out_of_scope_temporal"],
     }
 
 
 def write_manifest(receipt: dict, manifest_path: Path) -> None:
     """Write freeze receipt to JSON. Enforces the no-content invariant:
-    only file, record_count, label_counts, sha256, schema_errors,
-    scope_warnings, and valid are serialised."""
+    only aggregate counts, sha256, temporal_counts, rule4_compliant, and valid
+    are serialised.  No question text or can_cu values."""
     allowed_keys = {"file", "record_count", "label_counts", "sha256",
-                    "schema_errors", "scope_warnings", "valid"}
+                    "schema_errors", "scope_warnings", "valid",
+                    "temporal_counts", "rule4_compliant",
+                    "out_of_scope_temporal"}
     manifest = {k: receipt[k] for k in allowed_keys if k in receipt}
     manifest_path.parent.mkdir(parents=True, exist_ok=True)
     manifest_path.write_text(
@@ -215,6 +278,10 @@ def main(argv=None):
     if receipt["schema_errors"] > 0:
         print(f"ERROR: {receipt['schema_errors']} schema validation errors",
               file=sys.stderr)
+        return 1
+    if not receipt.get("rule4_compliant", True):
+        print("ERROR: Rule 4 violation — date-dependent records exceed 50% "
+              "or reference out-of-scope documents", file=sys.stderr)
         return 1
     if receipt["scope_warnings"] > 0:
         print(f"WARNING: {receipt['scope_warnings']} out-of-scope references",

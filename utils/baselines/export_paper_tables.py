@@ -201,12 +201,14 @@ def main(argv=None):
                     help="Path to score_baseline.py --json output")
     ap.add_argument("--paired-json", default=None,
                     help="Path to compare() full result JSON")
+    ap.add_argument("--aggregate-json", default=None,
+                    help="Path to aggregate_ns_runs result JSON (K>1 runs)")
     ap.add_argument("--output", "-o", default=None,
                     help="Output .tex file (default: stdout)")
     args = ap.parse_args(argv)
 
-    if not args.single_json and not args.paired_json:
-        ap.error("At least one of --single-json or --paired-json required")
+    if not args.single_json and not args.paired_json and not args.aggregate_json:
+        ap.error("At least one of --single-json, --paired-json, or --aggregate-json required")
 
     parts = []
     if args.single_json:
@@ -215,6 +217,9 @@ def main(argv=None):
     if args.paired_json:
         data = json.loads(Path(args.paired_json).read_text(encoding="utf-8"))
         parts.append(render_paired(data, args.split))
+    if args.aggregate_json:
+        data = json.loads(Path(args.aggregate_json).read_text(encoding="utf-8"))
+        parts.append(render_aggregate(data, args.split))
 
     text = "\n".join(parts)
     if args.output:
@@ -223,6 +228,69 @@ def main(argv=None):
         p.write_text(text, encoding="utf-8", newline="\n")
     else:
         sys.stdout.write(text)
+
+def render_aggregate(result, split=None):
+    """K-run NS aggregation table with mean+/-std and majority-vote consensus.
+
+    Why separate from render_paired: the aggregate table has a different structure
+    (mean+/-std row, consensus accuracy, agreement rate) that doesn't fit the
+    paired NS-vs-BL layout."""
+    leaks = _scan_for_leakage(result)
+    if leaks:
+        raise ValueError(f"Anti-leakage: forbidden keys in input: {leaks}")
+
+    sp = split or result.get("split", "dev")
+    if sp not in _SPLIT_CAPTION:
+        raise ValueError(f"Invalid split: {sp!r}; must be dev or heldout")
+
+    k = result.get("k_runs", 1)
+    n = result["total"]
+    mean_a = result["mean_accuracy"]
+    std_a = result["std_accuracy"]
+    consensus_acc = result["consensus_accuracy"]
+    bl_acc = result["bl_accuracy"]
+    delta = result["delta"]
+    cap = _split_label(sp, n)
+    label = f"tab:ns-aggregate-{sp}"
+
+    L = [
+        r"% NS aggregation table (" + str(k) + r" runs) -- split: " + sp,
+        r"\begin{table}[ht]", r"\centering",
+        r"\caption{" + str(k) + r"-run NS aggregation on \textbf{"
+        + sp.replace("_", r"\_") + r"} split.  "
+        + r"NS = neuro-symbolic (majority vote); BL = direct-LLM. "
+        + r"$N=" + str(n) + r"$, mean=$" + f"{mean_a:.4f}\\pm{std_a:.4f}"
+        + r"$, $\Delta=" + f"{delta:.4f}" + r"$.}",
+        r"\label{" + label + r"}",
+        r"\begin{tabular}{@{}lccc@{}}", r"\toprule",
+        r"& \multicolumn{3}{c}{\textbf{Consensus P/R/F1}} \\",
+        r"\textbf{Label} & P & R & F1 \\", r"\midrule",
+    ]
+    for lbl in VERDICT_LABELS:
+        m = result.get("per_label_consensus", {}).get(lbl, {})
+        display = _LABEL_DISPLAY.get(lbl, lbl.replace("_", r"\_"))
+        L.append(f"{display} & {_fmt(m.get('precision', 0))} "
+                 f"& {_fmt(m.get('recall', 0))} & {_fmt(m.get('f1', 0))} \\\\")
+    L += [r"\bottomrule", r"\end{tabular}", ""]
+    # Summary sub-table
+    L += [r"\begin{tabular}{@{}ll@{}}", r"\toprule"]
+    L.append(r"NS mean $\pm$ std & $" + f"{mean_a:.4f}\\pm{std_a:.4f}" + r"$ \\")
+    L.append(r"NS consensus & $" + f"{consensus_acc:.4f}" + r"$ \\")
+    L.append(r"BL accuracy & $" + f"{bl_acc:.4f}" + r"$ \\")
+    L.append(r"$\Delta$ & $" + f"{delta:.4f}" + r"$ \\")
+    agr = result.get("agreement", {})
+    L.append(r"Agreement (unanimous) & "
+             + str(agr.get("unanimous_count", 0)) + r"/" + str(n) + r" \\")
+    b = result.get("mcnemar_b", 0)
+    c = result.get("mcnemar_c", 0)
+    p = result.get("mcnemar_p", 1.0)
+    sig = "^{*}" if p < 0.05 else ""
+    L.append(r"McNemar $p$ & $" + f"{p:.4f}" + r"$" + sig + r" \\")
+    L += [r"\bottomrule", r"\end{tabular}", r"\end{table}", ""]
+
+    text = "\n".join(L) + "\n"
+    return _assert_clean_tex(text)
+
     return 0
 
 

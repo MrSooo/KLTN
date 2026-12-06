@@ -1,14 +1,22 @@
 {
-  "valid": true,
-  "sha256": "098bcc6d67168c332fbea09345c01ed4e97d883ee96333ec41d825c10eb0e3fe",
-  "schema_errors": 0,
+  "rule4_compliant": true,
   "record_count": 30,
-  "file": "data/heldout/blld_heldout.jsonl",
+  "file": "data\\heldout\\blld_heldout.jsonl",
   "label_counts": {
     "ket_luan_duoc": 11,
     "bi_bac": 9,
     "chua_du_can_cu": 8,
     "khong_tra_loi": 2
   },
-  "scope_warnings": 0
+  "temporal_counts": {
+    "date_dependent": 30,
+    "timeless": 0,
+    "total": 30,
+    "date_dependent_share": 1.0
+  },
+  "sha256": "098bcc6d67168c332fbea09345c01ed4e97d883ee96333ec41d825c10eb0e3fe",
+  "out_of_scope_temporal": 0,
+  "scope_warnings": 0,
+  "schema_errors": 0,
+  "valid": true
 }

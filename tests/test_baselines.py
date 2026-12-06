@@ -4,6 +4,7 @@ Uses synthetic temp fixtures only; never touches real heldout data."""
 import hashlib
 import json
 import os
+import statistics
 import sys
 import tempfile
 import unittest
@@ -38,6 +39,13 @@ from utils.baselines.run_eval_pipeline import (
 from utils.baselines.export_paper_tables import (
     render_single_system, render_paired,
     _scan_for_leakage, _assert_clean_tex, _split_label, _tex_label,
+)
+from utils.baselines.aggregate_ns_runs import (
+    aggregate as ns_aggregate, _mean_std, _majority_vote,
+    format_markdown as agg_format_md, format_latex as agg_format_tex,
+)
+from utils.baselines.heldout_freeze import (
+    _compute_temporal_counts, _check_rule4,
 )
 from scripts.verify_bib_sync import (
     parse_cite_keys, parse_bib_keys, parse_bibitem_keys, verify,
@@ -1336,7 +1344,9 @@ class TestWriteManifest(unittest.TestCase):
             write_manifest(receipt, manifest_path)
             manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
             allowed = {"file", "record_count", "label_counts", "sha256",
-                       "schema_errors", "scope_warnings", "valid"}
+                       "schema_errors", "scope_warnings", "valid",
+                       "temporal_counts", "rule4_compliant",
+                       "out_of_scope_temporal"}
             self.assertEqual(set(manifest.keys()), allowed)
         finally:
             path.unlink()
@@ -1771,3 +1781,284 @@ class TestBibSyncVerify(unittest.TestCase):
         errors, _ = verify(
             cite_sources=[], bib_sources=[bib], bibitem_sources=[])
         self.assertEqual(errors, [])
+
+
+# ---- aggregate_ns_runs tests -----------------------------------------------
+
+class TestMeanStd(unittest.TestCase):
+    """Sample mean and std (ddof=1) for multi-run variance."""
+
+    def test_single_run(self):
+        mean, std = _mean_std([0.8])
+        self.assertAlmostEqual(mean, 0.8)
+        self.assertAlmostEqual(std, 0.0)
+
+    def test_identical_runs(self):
+        mean, std = _mean_std([0.7, 0.7, 0.7])
+        self.assertAlmostEqual(mean, 0.7)
+        self.assertAlmostEqual(std, 0.0)
+
+    def test_three_runs_with_variance(self):
+        mean, std = _mean_std([0.6, 0.7, 0.8])
+        self.assertAlmostEqual(mean, 0.7, places=4)
+        expected_std = statistics.stdev([0.6, 0.7, 0.8])
+        self.assertAlmostEqual(std, expected_std, places=6)
+
+    def test_empty(self):
+        mean, std = _mean_std([])
+        self.assertEqual(mean, 0.0)
+        self.assertEqual(std, 0.0)
+
+
+class TestMajorityVote(unittest.TestCase):
+    """Majority vote with tie-breaking for even K."""
+
+    def test_unanimous_3_runs(self):
+        runs = [{"Q01": "ket_luan_duoc"}, {"Q01": "ket_luan_duoc"},
+                {"Q01": "ket_luan_duoc"}]
+        self.assertEqual(_majority_vote(runs, ["Q01"])["Q01"], "ket_luan_duoc")
+
+    def test_2_to_1_majority(self):
+        runs = [{"Q01": "ket_luan_duoc"}, {"Q01": "bi_bac"},
+                {"Q01": "ket_luan_duoc"}]
+        self.assertEqual(_majority_vote(runs, ["Q01"])["Q01"], "ket_luan_duoc")
+
+    def test_even_k_tie_lex_order(self):
+        runs = [{"Q01": "bi_bac"}, {"Q01": "ket_luan_duoc"}]
+        self.assertEqual(_majority_vote(runs, ["Q01"])["Q01"], "bi_bac")
+
+    def test_single_run(self):
+        runs = [{"Q01": "bi_bac"}]
+        self.assertEqual(_majority_vote(runs, ["Q01"])["Q01"], "bi_bac")
+
+class TestNSAggregate3Run(unittest.TestCase):
+    """3-run aggregation: mean+/-std, consensus, McNemar, agreement."""
+
+    def _setup(self):
+        gold = {"Q01": "ket_luan_duoc", "Q02": "bi_bac",
+                "Q03": "chua_du_can_cu", "Q04": "khong_tra_loi"}
+        r1 = {"Q01": "ket_luan_duoc", "Q02": "bi_bac",
+              "Q03": "chua_du_can_cu", "Q04": "ket_luan_duoc"}
+        r2 = {"Q01": "ket_luan_duoc", "Q02": "bi_bac",
+              "Q03": "chua_du_can_cu", "Q04": "khong_tra_loi"}
+        r3 = {"Q01": "ket_luan_duoc", "Q02": "bi_bac",
+              "Q03": "ket_luan_duoc", "Q04": "khong_tra_loi"}
+        bl = {"Q01": "ket_luan_duoc", "Q02": "ket_luan_duoc",
+              "Q03": "chua_du_can_cu", "Q04": "khong_tra_loi"}
+        return [r1, r2, r3], bl, gold
+
+    def test_per_run_accuracies(self):
+        runs, bl, gold = self._setup()
+        result = ns_aggregate(runs, bl, gold, "dev")
+        self.assertEqual(result["per_run_accuracies"], [0.75, 1.0, 0.75])
+
+    def test_mean_std_3_runs(self):
+        runs, bl, gold = self._setup()
+        result = ns_aggregate(runs, bl, gold, "dev")
+        self.assertAlmostEqual(result["mean_accuracy"], 0.8333, places=3)
+        self.assertGreater(result["std_accuracy"], 0.0)
+
+    def test_majority_vote_consensus(self):
+        runs, bl, gold = self._setup()
+        result = ns_aggregate(runs, bl, gold, "dev")
+        self.assertEqual(result["consensus_accuracy"], 1.0)
+        self.assertEqual(result["consensus_correct"], 4)
+
+    def test_agreement_tracking(self):
+        runs, bl, gold = self._setup()
+        result = ns_aggregate(runs, bl, gold, "dev")
+        self.assertEqual(result["agreement"]["unanimous_count"], 2)
+        self.assertEqual(result["agreement"]["split_count"], 2)
+
+    def test_mcnemar_vs_baseline(self):
+        runs, bl, gold = self._setup()
+        result = ns_aggregate(runs, bl, gold, "dev")
+        self.assertEqual(result["mcnemar_b"], 1)
+        self.assertEqual(result["mcnemar_c"], 0)
+
+    def test_per_label_prf(self):
+        runs, bl, gold = self._setup()
+        result = ns_aggregate(runs, bl, gold, "dev")
+        prf = result["per_label_consensus"]["ket_luan_duoc"]
+        self.assertEqual(prf["precision"], 1.0)
+        self.assertEqual(prf["recall"], 1.0)
+
+    def test_k_runs_field(self):
+        runs, bl, gold = self._setup()
+        result = ns_aggregate(runs, bl, gold, "dev")
+        self.assertEqual(result["k_runs"], 3)
+
+
+class TestNSAggregateAntiLeakage(unittest.TestCase):
+    """Anti-leakage: no cau_hoi, can_cu, raw completions in output."""
+
+    def test_md_clean(self):
+        gold = {"Q01": "ket_luan_duoc"}
+        runs = [{"Q01": "ket_luan_duoc"}]
+        bl = {"Q01": "ket_luan_duoc"}
+        result = ns_aggregate(runs, bl, gold, "dev")
+        md = agg_format_md(result)
+        for token in ('"cau_hoi"', '"can_cu"', '"explanation"', '"verdict_raw"'):
+            self.assertNotIn(token, md)
+
+    def test_tex_clean(self):
+        gold = {"Q01": "ket_luan_duoc"}
+        runs = [{"Q01": "ket_luan_duoc"}]
+        bl = {"Q01": "ket_luan_duoc"}
+        result = ns_aggregate(runs, bl, gold, "heldout")
+        tex = agg_format_tex(result)
+        for token in ("cau_hoi", "can_cu", "verdict_raw"):
+            self.assertNotIn(token, tex)
+
+    def test_split_tag_in_md(self):
+        gold = {"Q01": "ket_luan_duoc"}
+
+# ---- Rule-4 temporal validation tests --------------------------------------
+
+class TestTemporalCounts(unittest.TestCase):
+    """temporal_counts: date-dependent vs timeless record counting."""
+
+    def test_all_date_dependent(self):
+        recs = [{"id": "H01", "ngay": "2025-01-01"},
+                {"id": "H02", "ngay": "2025-02-01"}]
+        tc = _compute_temporal_counts(recs)
+        self.assertEqual(tc["date_dependent"], 2)
+        self.assertEqual(tc["timeless"], 0)
+        self.assertAlmostEqual(tc["date_dependent_share"], 1.0)
+
+    def test_all_timeless(self):
+        recs = [{"id": "H01", "ngay": ""}, {"id": "H02", "ngay": ""}]
+        tc = _compute_temporal_counts(recs)
+        self.assertEqual(tc["date_dependent"], 0)
+        self.assertEqual(tc["timeless"], 2)
+        self.assertAlmostEqual(tc["date_dependent_share"], 0.0)
+
+    def test_mixed(self):
+        recs = [{"id": "H01", "ngay": "2025-01-01"}, {"id": "H02", "ngay": ""},
+                {"id": "H03", "ngay": "2025-03-01"}, {"id": "H04", "ngay": ""}]
+        tc = _compute_temporal_counts(recs)
+        self.assertEqual(tc["date_dependent"], 2)
+        self.assertEqual(tc["timeless"], 2)
+        self.assertAlmostEqual(tc["date_dependent_share"], 0.5)
+
+
+class TestRule4Compliance(unittest.TestCase):
+    """Rule 4: date-dependent minority + 100% lldnn scope."""
+
+    def test_compliant_minority_in_scope(self):
+        recs = [{"id": "H01", "ngay": "2025-01-01",
+                 "can_cu": ["BLLD_45-2019.D151.K1"]},
+                {"id": "H02", "ngay": "", "can_cu": []},
+                {"id": "H03", "ngay": "", "can_cu": []}]
+        tc = _compute_temporal_counts(recs)
+        r4 = _check_rule4(tc, recs, {"BLLD_45-2019"})
+        self.assertTrue(r4["rule4_compliant"])
+        self.assertEqual(r4["out_of_scope_temporal"], 0)
+
+    def test_non_compliant_majority_date(self):
+        recs = [{"id": "H01", "ngay": "2025-01-01",
+                 "can_cu": ["BLLD_45-2019.D151.K1"], "pham_vi": "lldnn"},
+                {"id": "H02", "ngay": "2025-02-01",
+                 "can_cu": ["BLLD_45-2019.D152.K1"], "pham_vi": "lldnn"}]
+        tc = _compute_temporal_counts(recs)
+        r4 = _check_rule4(tc, recs, {"BLLD_45-2019"})
+        self.assertFalse(r4["rule4_compliant"])
+        self.assertFalse(r4["date_dependent_minority"])
+
+    def test_non_compliant_out_of_scope(self):
+        recs = [{"id": "H01", "ngay": "2025-01-01",
+                 "can_cu": ["OTHER_DOC.D1.K1"], "pham_vi": "other_scope"},
+                {"id": "H02", "ngay": "", "can_cu": []},
+                {"id": "H03", "ngay": "", "can_cu": []}]
+        tc = _compute_temporal_counts(recs)
+        r4 = _check_rule4(tc, recs, {"BLLD_45-2019"})
+        self.assertFalse(r4["rule4_compliant"])
+        self.assertEqual(r4["out_of_scope_temporal"], 1)
+
+    def test_timeless_records_skip_scope_check(self):
+        recs = [{"id": "H01", "ngay": "", "can_cu": ["OTHER_DOC.D1.K1"]},
+                {"id": "H02", "ngay": "", "can_cu": []}]
+        tc = _compute_temporal_counts(recs)
+        r4 = _check_rule4(tc, recs, {"BLLD_45-2019"})
+        self.assertTrue(r4["rule4_compliant"])
+        self.assertEqual(r4["out_of_scope_temporal"], 0)
+
+    def test_empty_scope_skips_check(self):
+        recs = [{"id": "H01", "ngay": "2025-01-01",
+                 "can_cu": ["ANY_DOC.D1.K1"]},
+                {"id": "H02", "ngay": "", "can_cu": []},
+                {"id": "H03", "ngay": "", "can_cu": []}]
+        tc = _compute_temporal_counts(recs)
+        r4 = _check_rule4(tc, recs, set())
+        self.assertTrue(r4["rule4_compliant"])
+
+
+class TestFreezeRule4Integration(unittest.TestCase):
+    """freeze() includes temporal_counts and rule4_compliant in receipt."""
+
+    def _write_jsonl(self, records):
+        f = tempfile.NamedTemporaryFile(mode="w", suffix=".jsonl",
+            delete=False, encoding="utf-8", newline="\n")
+        for rec in records:
+            f.write(json.dumps(rec, ensure_ascii=False) + "\n")
+        f.close()
+        return Path(f.name)
+
+    def test_freeze_includes_temporal_counts(self):
+        recs = [{"id": "H01", "cau_hoi": "Q1?", "ngay": "2025-01-01",
+                 "dap_an": "ket_luan_duoc"},
+                {"id": "H02", "cau_hoi": "Q2?", "ngay": "",
+                 "dap_an": "bi_bac"},
+                {"id": "H03", "cau_hoi": "Q3?", "ngay": "",
+                 "dap_an": "chua_du_can_cu"}]
+        path = self._write_jsonl(recs)
+        try:
+            receipt = freeze(path, skip_scope=True)
+            self.assertIn("temporal_counts", receipt)
+            self.assertIn("rule4_compliant", receipt)
+            self.assertEqual(receipt["temporal_counts"]["date_dependent"], 1)
+            self.assertTrue(receipt["rule4_compliant"])
+        finally:
+            path.unlink()
+
+    def test_freeze_rule4_failure(self):
+        recs = [{"id": "H01", "cau_hoi": "Q1?", "ngay": "2025-01-01",
+                 "dap_an": "ket_luan_duoc", "pham_vi": "lldnn"},
+                {"id": "H02", "cau_hoi": "Q2?", "ngay": "2025-02-01",
+                 "dap_an": "bi_bac", "pham_vi": "lldnn"}]
+        path = self._write_jsonl(recs)
+        try:
+            receipt = freeze(path, skip_scope=True)
+            self.assertFalse(receipt["rule4_compliant"])
+        finally:
+            path.unlink()
+
+    def test_manifest_includes_rule4(self):
+        from utils.baselines.heldout_freeze import write_manifest
+        recs = [{"id": "H01", "cau_hoi": "Q1?", "ngay": "2025-01-01",
+                 "dap_an": "ket_luan_duoc", "pham_vi": "lldnn"},
+                {"id": "H02", "cau_hoi": "Q2?", "ngay": "",
+                 "dap_an": "bi_bac", "pham_vi": "lldnn"},
+                {"id": "H03", "cau_hoi": "Q3?", "ngay": "",
+                 "dap_an": "chua_du_can_cu", "pham_vi": "lldnn"}]
+        path = self._write_jsonl(recs)
+        manifest_path = path.parent / "manifest.json"
+        try:
+            receipt = freeze(path, skip_scope=True)
+            write_manifest(receipt, manifest_path)
+            manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+            self.assertIn("temporal_counts", manifest)
+            self.assertIn("rule4_compliant", manifest)
+            self.assertTrue(manifest["rule4_compliant"])
+        finally:
+            path.unlink()
+            manifest_path.unlink()
+
+    def test_split_tag_in_tex(self):
+        gold = {"Q01": "ket_luan_duoc"}
+        runs = [{"Q01": "ket_luan_duoc"}]
+        bl = {"Q01": "ket_luan_duoc"}
+        result = ns_aggregate(runs, bl, gold, "dev")
+        tex = agg_format_tex(result)
+        self.assertIn("tab:ns-aggregate-dev", tex)
+
