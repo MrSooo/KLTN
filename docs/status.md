@@ -1,6 +1,21 @@
 # Trạng thái dự án
 
-Cập nhật lần cuối: 06/12/2026 (bàn giao Mac sang máy khác, A102). Nhánh làm việc: `quy_uoc_v3` (từ `v4_final` + A101 + công cụ chẩn đoán; chưa gộp vào `v4_final`) (đã gộp bản sửa parse A68 và gỡ chuỗi cũ A69; trạng thái trước khi gỡ: tag `chuoi-cu-truoc-khi-go`).
+Cập nhật lần cuối: 06/12/2026 tối (nghiên cứu sâu và hướng thiết kế lại, A103–A104; bàn giao Mac sang Windows). Nhánh làm việc: `quy_uoc_v3` (từ `v4_final` + A101 + công cụ chẩn đoán; chưa gộp vào `v4_final`) (đã gộp bản sửa parse A68 và gỡ chuỗi cũ A69; trạng thái trước khi gỡ: tag `chuoi-cu-truoc-khi-go`).
+
+## 0000000. BÀN GIAO 06/12 TỐI: Mac sang Windows (đọc đầu tiên; chi tiết ở `docs/decisions.md` A103–A104)
+**Việc đã làm (phiên bypass luật, chủ đề tài cho phép; KHÔNG sửa mã pipeline, KHÔNG chạm test/heldout):** nghiên cứu sâu (6 nhánh), thăm dò trên dev 110 câu, thiết kế lại. Hướng đề xuất, CHƯA phải Phần 0: **RAG có lọc theo ngày trên kho có phiên bản làm trục; trích quy phạm theo vai (khoảng chữ khớp byte) làm lớp cấu trúc; cổng tất định kiểm trích dẫn/hiệu lực/số; s(CASP) chỉ giữ có điều kiện cho số, ngày, điều kiện đóng và cây chứng minh, qua cổng G5–G7.** Không dựng lại 1.6–1.9 theo kiểu cũ để symbolic trả lời thay RAG.
+
+**Đọc đầu tiên: `docs/design/pipeline_redesign.html`** (mở bằng trình duyệt; sơ đồ hiện trạng, kiến trúc, hỏi đáp, cập nhật, pha và cổng; mục 9 là 11 câu cần chủ đề tài chốt, Q1, Q2, Q5, Q8 trước, Q5 và Q6 đi cùng nhau). Báo cáo: `docs/research/reports/KB luật lai RAG symbolic.md` (phần cập nhật ở đầu thắng thân báo cáo khi lệch). Ghi chú, số pilot và script: `docs/research/research_notes/KB luật lai RAG symbolic/`.
+
+**Số chính `[ĐÃ CHẠY]`, dev 110 câu, một bộ nhãn BLLĐ-2019, 1-2 lần chạy, nhiễu ±2, model rẻ `deepseek-v4.1-flash` qua ckey, dev đã bị nhìn:** chuỗi hiện tại đúng nhãn 12/110 (nhãn+Điều 8); LLM đọc 3 Điều BM25 94-95 (62-63); LLM đóng sách 96-97 (45); luôn đáp "sai" 59. Nhánh symbolic có cấu trúc: đúng 63-69% trên phần phủ, RAG cùng tập ≈91-92%; để nó trả lời rồi RAG lo phần còn lại: 76-78/110 so với 94. Trích quy phạm theo vai: 220/220 JSON, 817 quy phạm, 97,4% khoảng chữ khớp byte (chưa người đọc nghĩa). Sửa đổi giả định n=16 do agent viết: chưa đủ kết luận.
+
+**Đã đính chính (A104):** ngày hỏi dev trải 2019-2026 (không phải 2024-2026); mọi baseline theo MỘT bộ nhãn BLLĐ-2019 (ngoài kho 20, không phải 43); "trần 92% nếu cực hoàn hảo" đã rút (đếm vòng tròn). Chủ đề tài đã trả lời: gold do agent soạn và chủ đề tài duyệt; BLLĐ 2012 không nằm trong đề tài; s(CASP) là kỳ vọng của chủ đề tài, không ép nếu không hợp.
+
+**Chưa chắc chắn:** đúng nghĩa 817 quy phạm; trần thật của bước chọn cực; đóng sách có nhớ nguồn gold không; s(CASP) thêm gì ngoài lọc ngày; kết luận có đổi với model mạnh hơn không (P0 chạy lại); còn mốc đổi theo ngày nào sau khi bỏ BLLĐ 2012 (P0 đếm); Điều 58 Luật 64/2025/QH15 chưa đối chiếu; hai bài của nhóm (KSE 2024, SN CS 2025) chưa đọc.
+
+**Không có trong repo:** gold và đáp án (script pilot dùng đường dẫn giữ chỗ `<GOLD_DEV_DIR>`, phải sửa trên máy có gold); khoá ckey (biến môi trường). Hai file chưa theo dõi không do phiên này tạo (`deep-research-report.md`, các `.DS_Store`) không đưa vào commit.
+
+**Việc kế tiếp:** chủ đề tài trả lời mục 9 của file HTML (ít nhất Q1, Q2, Q5, Q6, Q8); sau đó P0: chấm lại baseline với bootstrap theo tình huống, đếm câu dev qua mốc sửa đổi, chạy lại đường cơ sở với model mạnh hơn, bắt đầu soạn gold mới.
 
 ## 000000. BÀN GIAO 06/12: Mac sang máy khác (đọc đầu tiên; chi tiết số ở `docs/decisions.md` A102)
 **Nhánh:** `quy_uoc_v3` (đã push). Có A101 (QUY_UOC v3, prompt `chon-mau-4`, cổng ô X), bộ chấm có cột chẩn đoán loại tri thức, hai công cụ gắn nhãn/xuất dev, hai script đo KB, các báo cáo nghiên cứu ở `docs/research/`. Test đã chạy trên Mac (Python 3.12, chạy từng file `tests/test_*.py`): pattern_selection 41, question_answering 24, bộ chấm 15, gắn nhãn 10, xuất dev 4, đều 0 lỗi. CHƯA chạy `run_all --viewer --tests` đầy đủ; TEST (bộ giấu) CHƯA chạy.
