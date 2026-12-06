@@ -44,7 +44,7 @@
 1. **Câu dẫn và đơn vị con.** Câu dẫn là đơn vị có chữ kết thúc bằng ":". Câu dẫn chỉ nhận một mẫu khi RIÊNG chữ của nó điền đủ mọi ô bắt buộc của mẫu (D35.K1: Q1+Q2); không thì `khong_quy_tac` và nội dung do các đơn vị con mang (D49.K1, D42.K1). Đơn vị không phải câu dẫn chỉ phát một mục khi ít nhất một ô BẮT BUỘC lấy từ chữ của chính nó; các ô khác được mượn từ tiêu đề Điều hay câu dẫn. Nguyên tắc 1 ("kể cả câu dẫn và tiêu đề Điều của nó") đọc theo đây: câu dẫn và tiêu đề là nguồn của ô, không là nơi nhân bản luật lệ.
 2. **Q5 và "chỉ được".** "chỉ được X khi Y": X là hành vi, Y vào ô `chi_khi`, dạng `cam(A, X) :- Z, not chi_khi`. Ô Z là điều kiện của lệnh cấm thông thường.
 3. **"được".** "được" chỉ quyền hưởng ("được trả lương") là Q1. "Không được" kèm động từ bị động mô tả tình huống ("không được bố trí đúng công việc") là điều kiện (ô Z của mẫu khác), không là Q5. "Không được quá N" là Q11.
-4. **Từ điển Q11 (đồng nghĩa của toán tử có sẵn):** `<=`: không quá, không được quá, không vượt quá, không được vượt quá, tối đa, tối đa là, tối đa không quá, nhiều nhất (là), trở xuống; `>=`: ít nhất, ít nhất là, tối thiểu, không thấp hơn, không được thấp hơn, không ít hơn, trở lên, "từ (đủ) … trở lên"; `=`: đúng. Khoảng "từ N đến M" là mẫu **Q12** (v2). "dưới/trên N", "%", mức tương đối, tần suất, hạn chót ("trong thời hạn", "chậm nhất"), công thức: vào `khac` cho tới đợt chỉnh cuối.
+4. **Từ điển Q11 (đồng nghĩa của toán tử có sẵn):** `<=`: không quá, không được quá, không vượt quá, không được vượt quá, tối đa, tối đa là, tối đa không quá, nhiều nhất (là), trở xuống; `>=`: ít nhất, ít nhất là, tối thiểu, không thấp hơn, không được thấp hơn, không ít hơn, trở lên, "từ (đủ) … trở lên"; `=`: đúng. Khoảng "từ N đến M" là mẫu **Q12** (v2). "dưới/trên N", mức tương đối không kèm con số cố định, tần suất, hạn chót ("trong thời hạn", "chậm nhất"), công thức: vào `khac`. [v3, 04/12: "N%" so với một mức quy định ("ít nhất bằng 200%") là Q11 với don_vi "%"; "ít nhất bằng" vào từ điển; xem 4d.]
 5. **`khac`** nhận `ghi_chu` tuỳ chọn (tối đa 20 từ), chỉ để người duyệt, không dùng để lắp luật.
 6. Đợt làm rõ này không tính vào "một đợt" thêm mẫu; đợt đó tính sau khi có KB (A78).
 
@@ -57,6 +57,14 @@ Ba người rà (Opus, chỉ đọc) đọc khoảng 1.400 đơn vị trên cả
 5. Che số ở cổng 3: thêm "Mẫu số …", ngày tháng không có năm, "năm NNNN", số hiệu không có năm, "kỳ họp thứ N". KHÔNG che "thứ N" nói chung (ví dụ "con thứ 3 trở đi" là ngưỡng thật).
 6. Phát hiện chưa sửa (đợt chỉnh cuối): xem `rasoat_30_11.md` mục "Để đợt cuối" và thẻ `docs/design/pattern_selection.md` mục "Còn mở".
 
+## 4d. Đợt chỉnh v3 (04/12, chủ đề tài: "làm hướng 2 đi, sửa QUY_UOC"; không thêm mẫu)
+Căn cứ: số đếm trên cả kho BLLĐ (954 đơn vị, `[ĐÃ CHẠY]` trên cache), không lấy từ câu dev. Trong 48 mục Q11 của các đơn vị đã "ok", 20 mục có ô X đè lên ô khác và 10 mục có chữ so sánh trong X (19 đơn vị), gồm D35.K1.a/b, D36.K2.a/b, D33.K1, D29.K2, D25.K1-4: mệnh đề sinh ra là rác (X = "Ít nhất"). Hợp đồng ô X đã có trong prompt nhưng không cổng nào ép.
+1. **Hợp đồng ô X của Q11/Q12 (cổng 3, tất định):** X là một cụm danh từ (đại lượng bị giới hạn), không đè lên khoảng của cum_so_sanh/N/M/don_vi, không chứa con số (nguyên tắc 3), không bắt đầu hay kết thúc bằng chữ so sánh ("không, ít, nhất, tối, đa, thiểu, quá, trở, lên, xuống, nhiều, đủ, từ, đến, dưới, chưa"), không chứa cụm so sánh trong từ điển. Vi phạm: cổng 3 từ chối cả đơn vị như mọi lỗi cổng 3 khác. Khi chữ chỉ có "Ít nhất N <đơn vị> nếu Z" thì X lấy từ câu dẫn hay tiêu đề (ví dụ 7 của prompt).
+2. **Từ điển Q11:** thêm "ít nhất bằng" (`>=`), biến thể mặt chữ của toán tử có sẵn.
+3. **"N%":** "ít nhất bằng 200%" là Q11 với N và don_vi cùng khoảng của chữ "200%" (máy lấy `%` làm đơn vị). Trước v3 cả cụm vào `khac`.
+4. **Vẫn vào `khac` (chưa làm):** "dưới / trên N" (B2 `compare` và biên dịch s(CASP) chỉ có `<=`, `>=`, `=`; cần đổi cả B2), hạn chót, công thức, tần suất.
+5. Prompt: `PROMPT_VERSION` chon-mau-4, băm mới; sửa dòng Q11 và thêm ví dụ 7.
+
 ## 5. Lịch sử phiên bản
 | Phiên bản | Ngày | Thay đổi | Người duyệt |
 |---|---|---|---|
@@ -65,3 +73,4 @@ Ba người rà (Opus, chỉ đọc) đọc khoảng 1.400 đơn vị trên cả
 | v1 (đặt mã) | 2026-11-30 | Đặt mã Q10 (sự kiện → trạng thái) và Q11 (mức số) cho hai mẫu mục 4; không đổi nội dung mẫu nào; chủ đề tài: "đặt tên mã mục cho đồng bộ", "Qxx cho đồng bộ" | chủ đề tài |
 | v1 (làm rõ) | 2026-11-30 | Mục 4b: lead-in và đơn vị con, Q5 `chi_khi`, "được", từ điển Q11, `khac` có `ghi_chu`, Q9 gộp vào `khong_quy_tac`; không thêm mẫu | chủ đề tài (A78, "vá A") |
 | v2 | 2026-11-30 | Thêm mẫu Q12 (khoảng số); mục 4c: luật sở hữu 3b(b) nhận ô điều kiện, từ điển Q11 thêm biến thể mặt chữ, hành vi vi phạm dưới câu dẫn phạt tiền vào `khac`, che số, Q10 ô E, các làm rõ mặt chữ; hạn chót và chặn chặt (dưới/trên, %) để lại `khac` | chủ đề tài (ủy quyền 30/11: "t giao cho bro rà", "thêm mẫu này luôn"; chưa đọc từng dòng, có thể phủ quyết trước lần chạy ở nhà) |
+| v3 | 2026-12-04 | Mục 4d: hợp đồng ô X của Q11/Q12 có cổng kiểm máy, "ít nhất bằng" vào từ điển, "N%" là Q11; prompt chon-mau-4 (ví dụ 7); không thêm mẫu | chủ đề tài ("làm hướng 2 đi, sửa QUY_UOC", 04/12); chưa đọc từng dòng |

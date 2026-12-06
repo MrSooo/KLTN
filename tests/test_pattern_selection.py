@@ -60,9 +60,31 @@ def _built(td, dan, chu):
     return ps.Built("X", [("tieu_de", td)] + [("cau_dan", d) for d in dan] + [("chu", chu)])
 
 
+
+def test_pattern_selection_q11_x_slot_contract_and_example7():
+    """QUY_UOC v3 (04/12): ô X của Q11/Q12 là cụm danh từ, không đè ô khác, không chứa chữ so sánh hay số; ví dụ 7 của prompt (X ở câu dẫn) qua cổng."""
+    text = ps.PROMPT_PATH.read_bytes().decode("utf-8")
+    m = re.search(r"Ví dụ 7 \([^\n]*\):\n((?:\[[^\n]*\n)+)Trả lời: ([^\n]*)", text)
+    assert m
+    td = "Báo trước khi nghỉ việc"
+    dan = ["Người lao động phải báo trước cho người sử dụng lao động như sau:"]
+    chu = "Ít nhất 30 ngày nếu làm việc theo hợp đồng xác định thời hạn."
+    b = _built(td, dan, chu)
+    assert b.user.encode("utf-8") == m[1].rstrip("\n").encode("utf-8")
+    r = ps.run_gates(b, json.loads(m[2]))
+    assert r["trang_thai"] == "ok", (r["cong_truot"], r["ly_do"])
+    assert r["chu_o"][0]["o"]["X"] == ["báo trước"] and r["chu_o"][0]["op"] == ">=" and r["chu_o"][0]["N"] == "30"
+    # X là chính cụm so sánh ("Ít nhất"), đè ô cum_so_sanh: cổng 3 từ chối
+    bad = {"muc": [{"mau": "Q11", "o": {"X": [[20, 21]], "cum_so_sanh": [[20, 21]], "N": [[22, 22]], "don_vi": [[23, 23]]}}]}
+    r = ps.run_gates(b, bad)
+    assert r["trang_thai"] == "tu_choi" and r["cong_truot"] == 3 and "đè lên" in r["ly_do"], (r["trang_thai"], r["ly_do"])
+    # "ít nhất bằng" nay trong từ điển: biến thể mặt chữ của ">="
+    assert ps.COMPARATORS["ít nhất bằng"] == ">="
+
+
 def test_pattern_selection_prompt_sha256():
-    assert ps.prompt_sha256() == "2cd855628f9d33a781fa6369e81eee27a8625183bbb21ad18142586e9360c8e0" == ps.PROMPT_SHA256
-    assert ps.PROMPT_VERSION == "chon-mau-3" and ps.TOKENIZER_VERSION
+    assert ps.prompt_sha256() == "458ac9008bb401fc71f68ab2297db31c8263c73f791a917e54b3c08a16e50a35" == ps.PROMPT_SHA256
+    assert ps.PROMPT_VERSION == "chon-mau-4" and ps.TOKENIZER_VERSION
     ps.check_prompt()
 
 
@@ -510,7 +532,7 @@ def test_pattern_selection_nhap_summary_and_no_cr():
             assert b"\r" not in p.read_bytes(), p
 
 
-# ---- 30/11 (chon-mau-3): Q12, từ điển Q11 mở rộng, che số, ô E của Q10
+# ---- 30/11 (chon-mau-4): Q12, từ điển Q11 mở rộng, che số, ô E của Q10
 def test_pattern_selection_q12_range_gates():
     b = _built("Phạt", [], "Phạt tiền từ 1.000.000 đồng đến dưới 3.000.000 đồng đối với hành vi.")
     # 1 Phạt | 2 Phạt 3 tiền 4 từ 5 1.000.000 6 đồng 7 đến 8 dưới 9 3.000.000 10 đồng 11 đối 12 với 13 hành 14 vi.

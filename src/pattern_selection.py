@@ -25,10 +25,10 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))  # -I không tự thêm thư mục script
 
 ROOT = Path(__file__).resolve().parent.parent
-PROMPT_VERSION = "chon-mau-3"
+PROMPT_VERSION = "chon-mau-4"
 TOKENIZER_VERSION = "tach-cach-trang-1"
 PROMPT_PATH = ROOT / "src/prompts/pattern_selection.txt"
-PROMPT_SHA256 = "2cd855628f9d33a781fa6369e81eee27a8625183bbb21ad18142586e9360c8e0"
+PROMPT_SHA256 = "458ac9008bb401fc71f68ab2297db31c8263c73f791a917e54b3c08a16e50a35"
 DEFAULT_DOC = "BLLD_45-2019"
 PARSE_DIR = ROOT / "data/processed/parse"
 EXC_DIR = ROOT / "data/processed/exceptions_general"
@@ -61,7 +61,9 @@ COMPARATORS = {"không quá": "<=", "không được quá": "<=", "không vượ
                "ít nhất": ">=", "tối thiểu": ">=", "không thấp hơn": ">=", "không ít hơn": ">=", "trở lên": ">=", "đúng": "=",
                # [30/11] chỉ thêm biến thể mặt chữ của toán tử đã có (rà toàn kho): "từ ... trở lên" ghép từ hai khoảng, token nối bằng một dấu cách
                "tối đa là": "<=", "nhiều nhất": "<=", "nhiều nhất là": "<=", "tối đa không quá": "<=", "không được vượt quá": "<=",
-               "ít nhất là": ">=", "không được thấp hơn": ">=", "từ trở lên": ">=", "từ đủ trở lên": ">="}
+               "ít nhất là": ">=", "không được thấp hơn": ">=", "từ trở lên": ">=", "từ đủ trở lên": ">=",
+               # [04/12, QUY_UOC v3] "ít nhất bằng 200%": biến thể mặt chữ của ">="
+               "ít nhất bằng": ">="}
 # Q12: cụm so sánh của khoảng (chữ đã nối bằng một dấu cách, casefold); kiểu "[]" đóng hai đầu, "[)" nửa mở (đến dưới / đến chưa đủ)
 RANGE_COMPARATORS = {"từ đến": "[]", "từ đủ đến": "[]", "từ đến dưới": "[)", "từ đủ đến dưới": "[)", "từ đến chưa đủ": "[)", "từ đủ đến chưa đủ": "[)"}
 Q10_POINTER_E = ("sau đây", "như sau", "sau")  # ô E của Q10 chỉ là con trỏ tới danh sách con, không phải sự kiện
@@ -413,6 +415,28 @@ def _slot_text(built, spans):
     return " ".join(built.text_of(d, c) for d, c in spans)
 
 
+# [04/12, QUY_UOC v3] hợp đồng ô X của Q11/Q12: đại lượng là một cụm danh từ, không gồm chữ so sánh, con số, và không đè ô khác (nguyên tắc 1.3: con số không nằm trong tên khái niệm)
+X_BOUNDARY_WORDS = {"không", "ít", "nhất", "tối", "đa", "thiểu", "quá", "trở", "lên", "xuống", "nhiều", "đủ", "từ", "đến", "dưới", "chưa"}
+X_FORBIDDEN_PHRASES = tuple(c.split() for c in list(COMPARATORS) + list(RANGE_COMPARATORS) if c != "đúng")
+
+
+def check_x_slot(built, m, i):
+    o = m["o"]
+    X = {n for d, c in o.get("X", []) for n in range(d, c + 1)}
+    others = {n for k in ("cum_so_sanh", "N", "M", "don_vi") for d, c in o.get(k, []) for n in range(d, c + 1)}
+    if X & others:
+        raise GateFail(3, f"mục {i}: ô X của {m['mau']} đè lên ô cum_so_sanh/N/M/don_vi")
+    xt = [norm_tok(t) for t in re.findall(r"\S+", _slot_text(built, o["X"]))]
+    if any(ch.isdigit() for t in xt for ch in t):
+        raise GateFail(3, f"mục {i}: ô X của {m['mau']} chứa con số ({_slot_text(built, o['X'])!r})")
+    if xt and (xt[0] in X_BOUNDARY_WORDS or xt[-1] in X_BOUNDARY_WORDS):
+        raise GateFail(3, f"mục {i}: ô X của {m['mau']} bắt đầu hay kết thúc bằng chữ so sánh ({_slot_text(built, o['X'])!r})")
+    for ph in X_FORBIDDEN_PHRASES:
+        if any(xt[k:k + len(ph)] == ph for k in range(len(xt) - len(ph) + 1)):
+            raise GateFail(3, f"mục {i}: ô X của {m['mau']} chứa cụm so sánh {' '.join(ph)!r}")
+
+
+
 def gate_numbers(built, obj):
     ops = {}
     for i, m in enumerate(obj["muc"]):
@@ -422,6 +446,7 @@ def gate_numbers(built, obj):
                 raise GateFail(3, f"mục {i}: cum_so_sanh {cmp_!r} ngoài từ điển")
             if not any(ch.isdigit() for ch in _slot_text(built, m["o"]["N"])):
                 raise GateFail(3, f"mục {i}: ô N không có chữ số")
+            check_x_slot(built, m, i)
             ops[i] = COMPARATORS[cmp_]
         elif m["mau"] == "Q12":
             cmp_ = strip_end(_slot_text(built, m["o"]["cum_so_sanh"])).casefold()
@@ -430,6 +455,7 @@ def gate_numbers(built, obj):
             for k in ("N", "M"):
                 if not any(ch.isdigit() for ch in _slot_text(built, m["o"][k])):
                     raise GateFail(3, f"mục {i}: ô {k} của Q12 không có chữ số")
+            check_x_slot(built, m, i)
             ops[i] = RANGE_COMPARATORS[cmp_]
         elif m["mau"] == "Q10" and strip_end(_slot_text(built, m["o"]["E"])).casefold() in Q10_POINTER_E:
             raise GateFail(3, f"mục {i}: ô E của Q10 chỉ là con trỏ {_slot_text(built, m['o']['E'])!r}, không phải sự kiện")
