@@ -122,12 +122,77 @@ def extract_all(rd, label, doc="BLLD_45-2019"):
     return s
 
 
-def render_markdown(stats_list, out_path):
-    """Render side-by-side reconciliation table."""
+# ── BLDS 2015 Part IV (Civil Code Inheritance) artifact parsers ──────────
+
+def _count_pl_predicate(pl_path, predicate):
+    """Count lines starting with ``predicate('`` in a .pl program file."""
+    t = _read(pl_path)
+    if not t:
+        return None
+    return len(re.findall(rf"^{re.escape(predicate)}\(", t, re.MULTILINE))
+
+
+def parse_civil_a8_report(archive_dir):
+    """Parse results/archive_legacy_v2/a8_report_blds2015_p4.txt."""
+    t = _read(archive_dir / "a8_report_blds2015_p4.txt")
+    if not t:
+        return {}
+    units = _pi(t, r"đơn vị đang hiệu lực có text:\s*(\d+)")
+    props = _pi(t, r"mệnh đề:\s*(\d+)")
+    preds = _pi(t, r"vị từ:\s*(\d+)")
+    impl_exc = _pi(t, r"cạnh exception_of ngầm:\s*(\d+)")
+    rules = _pi(t, r"quy tắc R:\s*(\d+)")
+    quarantine = _pi(t, r"tập cách ly Q:\s*(\d+)")
+    return {"civil_a8_units_with_text": units,
+            "civil_a8_propositions": props,
+            "civil_a8_predicates": preds,
+            "civil_a8_implicit_exception_edges": impl_exc,
+            "civil_a8_rules": rules,
+            "civil_a8_quarantine": quarantine}
+
+
+def parse_civil_a9_report(archive_dir):
+    """Parse results/archive_legacy_v2/a9_report_blds2015_p4.txt."""
+    t = _read(archive_dir / "a9_report_blds2015_p4.txt")
+    if not t:
+        return {}
+    in_force = _pi(t, r"in_force units:\s*(\d+)")
+    exc_of = _pi(t, r"exception_of:\s*(\d+)")
+    a8_rules = _pi(t, r"A8 rules in_force:\s*(\d+)")
+    return {"civil_a9_in_force_units": in_force,
+            "civil_a9_exception_of_total": exc_of,
+            "civil_a9_rules_in_force": a8_rules}
+
+
+def parse_civil_pl_program(processed_dir):
+    """Count facts directly from data/processed/a9_blds2015_p4.pl."""
+    pl = processed_dir / "a9_blds2015_p4.pl"
+    if not pl.exists():
+        return {}
+    return {"civil_pl_in_force": _count_pl_predicate(pl, "in_force"),
+            "civil_pl_refers_to": _count_pl_predicate(pl, "refers_to"),
+            "civil_pl_exception_of": _count_pl_predicate(pl, "exception_of"),
+            "civil_pl_rules": _count_pl_predicate(pl, "conclusion")}
+
+
+def extract_civil_kb():
+    """Aggregate Civil Code (BLDS 2015 Part IV) KB stats from all on-disk artifacts."""
+    processed = _ROOT / "data" / "processed"
+    archive = _ROOT / "results" / "archive_legacy_v2"
+    stats = {"label": "Civil Code (BLDS2015 P4)"}
+    stats.update(parse_civil_a8_report(archive))
+    stats.update(parse_civil_a9_report(archive))
+    stats.update(parse_civil_pl_program(processed))
+    return stats
+
+
+def render_markdown(stats_list, out_path, civil_stats=None):
+    """Render side-by-side reconciliation table with Civil Code section."""
     L = ["# KB Statistics Summary — Table 1 Reconciliation", "",
          f"**Generated:** {datetime.now().isoformat(timespec='seconds')}", "",
          "Sources: `docs/run_reports/` (Sonnet/default) and "
          "`docs/run_reports_ckey/` (DeepSeek/ckey)", "",
+         "## Labor Law (BLLD 45-2019)", "",
          "| Metric | Sonnet (run_reports) | ckey (run_reports_ckey) |",
          "|---|---|---|"]
     if len(stats_list) < 2:
@@ -152,12 +217,65 @@ def render_markdown(stats_list, out_path):
             ("Run timestamp", "run_timestamp"),
         ]:
             L.append(f"| {name} | {s.get(key, '—')} | {c.get(key, '—')} |")
+
+    # ── Civil Code (BLDS 2015 Part IV) section ──
+    L += ["", "## Civil Code (BLDS 2015 Part IV — Inheritance)", ""]
+    if civil_stats:
+        cs = civil_stats
+        L += ["| Metric | Value | Source |",
+              "|---|---|---|"]
+        rows = [
+            ("in_force units (A9 compiled)", cs.get("civil_a9_in_force_units"), "a9_report"),
+            ("in_force units (.pl counted)", cs.get("civil_pl_in_force"), "a9_blds2015_p4.pl"),
+            ("in_force units w/ text (A8)", cs.get("civil_a8_units_with_text"), "a8_report"),
+            ("refers_to edges (.pl counted)", cs.get("civil_pl_refers_to"), "a9_blds2015_p4.pl"),
+            ("exception_of total (.pl counted)", cs.get("civil_pl_exception_of"), "a9_blds2015_p4.pl"),
+            ("exception_of implicit (A8)", cs.get("civil_a8_implicit_exception_edges"), "a8_report"),
+            ("A8 rules", cs.get("civil_a8_rules"), "a8_report"),
+            ("A8 rules in_force (A9)", cs.get("civil_a9_rules_in_force"), "a9_report"),
+            ("A8 rules (.pl conclusion count)", cs.get("civil_pl_rules"), "a9_blds2015_p4.pl"),
+            ("A8 propositions", cs.get("civil_a8_propositions"), "a8_report"),
+            ("A8 predicates", cs.get("civil_a8_predicates"), "a8_report"),
+            ("A8 quarantine set", cs.get("civil_a8_quarantine"), "a8_report"),
+        ]
+        for name, val, src in rows:
+            L.append(f"| {name} | {val if val is not None else '—'} | `{src}` |")
+
+        # Paper reconciliation
+        L += ["", "### Paper Table 1 vs. On-Disk Artifacts", ""]
+        L += ["| Paper claim | Artifact value | Match? |",
+              "|---|---|---|"]
+        paper_units = 219
+        paper_refs = 25
+        paper_exc = 11
+        paper_rules = 202
+        a9_units = cs.get("civil_a9_in_force_units")
+        pl_refs = cs.get("civil_pl_refers_to")
+        a8_impl = cs.get("civil_a8_implicit_exception_edges")
+        a8_rules = cs.get("civil_a8_rules")
+        L.append(f"| Civil units = {paper_units} | A9 in_force = {a9_units} | "
+                 f"{'✓' if a9_units == paper_units else f'✗ (Δ={paper_units - (a9_units or 0)})'} |")
+        L.append(f"| Civil refers_to = {paper_refs} | .pl refers_to = {pl_refs} | "
+                 f"{'✓' if pl_refs == paper_refs else '✗'} |")
+        L.append(f"| Civil exception_of = {paper_exc} | A8 implicit = {a8_impl} | "
+                 f"{'✓' if a8_impl == paper_exc else '✗'} |")
+        L.append(f"| Civil A8 rules = {paper_rules} | A8 report = {a8_rules} | "
+                 f"{'✓' if a8_rules == paper_rules else '✗'} |")
+    else:
+        L.append("No BLDS 2015 Part IV artifacts found.")
+
     L += ["", "## Scope Notes", "",
           "- **Sonnet (run_reports/):** Default LLM run, full BLLD corpus.",
           "- **ckey (run_reports_ckey/):** DeepSeek-v4.1-flash, full BLLD "
           "corpus (881 units, 1142 rules).",
           "- Paper Table 1 uses eval-subset numbers (6 articles); "
-          "full-corpus numbers above are for reconciliation only.", ""]
+          "full-corpus numbers above are for reconciliation only.",
+          "- **Civil Code (BLDS 2015 P4):** Inheritance Part IV only "
+          "(Articles 609–662). Stats from `data/processed/a9_blds2015_p4.pl` "
+          "and `results/archive_legacy_v2/a8_report_blds2015_p4.txt`.",
+          "- Paper `exception_of` column for Civil Code uses A8 implicit "
+          "exception count (11), not the total compiled exception_of facts (24).",
+          ""]
     p = Path(out_path)
     p.parent.mkdir(parents=True, exist_ok=True)
     p.write_text("\n".join(L) + "\n", encoding="utf-8", newline="\n")
@@ -179,7 +297,8 @@ def main(argv=None):
         stats.append(extract_all(sonnet_dir, "Sonnet (default)", args.doc_id))
     if ckey_dir.exists():
         stats.append(extract_all(ckey_dir, "ckey (DeepSeek)", args.doc_id))
-    text = render_markdown(stats, args.out)
+    civil_stats = extract_civil_kb()
+    text = render_markdown(stats, args.out, civil_stats=civil_stats)
     print(text)
     print(f"\nWritten to {args.out}", file=sys.stderr)
     return 0

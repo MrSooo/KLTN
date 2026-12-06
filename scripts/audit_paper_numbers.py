@@ -167,15 +167,65 @@ def check_kb_numbers(tex_path: Path) -> list[str]:
     if civil_row is None:
         errors.append("Table 1: Civil Code row not found in iea_aie2027.tex")
     else:
-        civil_parse = _ROOT / "docs" / "run_reports" / "parse"
-        has_civil = False
-        if civil_parse.exists():
-            for f in civil_parse.iterdir():
-                if "BLDS" in f.name or "civil" in f.name.lower():
-                    has_civil = True
-        if not has_civil:
-            warnings.append(
-                "Civil Code KB: no parse report found — Table 1 Civil row UNVERIFIABLE")
+        # ── Verify Civil Code row against on-disk BLDS 2015 Part IV artifacts ──
+        civil_pl = _ROOT / "data" / "processed" / "a9_blds2015_p4.pl"
+        civil_a8_report = _ROOT / "results" / "archive_legacy_v2" / "a8_report_blds2015_p4.txt"
+        civil_a9_report = _ROOT / "results" / "archive_legacy_v2" / "a9_report_blds2015_p4.txt"
+        has_any_artifact = civil_pl.exists() or civil_a8_report.exists() or civil_a9_report.exists()
+
+        if not has_any_artifact:
+            # Fallback: check for legacy parse reports
+            civil_parse = _ROOT / "docs" / "run_reports" / "parse"
+            has_civil = False
+            if civil_parse.exists():
+                for f in civil_parse.iterdir():
+                    if "BLDS" in f.name or "civil" in f.name.lower():
+                        has_civil = True
+            if not has_civil:
+                warnings.append(
+                    "Civil Code KB: no parse report found — Table 1 Civil row UNVERIFIABLE")
+        else:
+            # Count directly from the .pl program
+            if civil_pl.exists():
+                pl_text = civil_pl.read_text(encoding="utf-8")
+                pl_in_force = len(re.findall(r"^in_force\(", pl_text, re.MULTILINE))
+                pl_refers_to = len(re.findall(r"^refers_to\(", pl_text, re.MULTILINE))
+                pl_exception_of = len(re.findall(r"^exception_of\(", pl_text, re.MULTILINE))
+                pl_rules = len(re.findall(r"^conclusion\(", pl_text, re.MULTILINE))
+
+                # refers_to: paper claims 25
+                if pl_refers_to != civil_row["refers_to"]:
+                    errors.append(
+                        f"Civil refers_to: tex={civil_row['refers_to']}, "
+                        f"pl={pl_refers_to}")
+
+                # A8 rules: paper claims 202
+                if pl_rules != civil_row["a8_rules"]:
+                    errors.append(
+                        f"Civil A8 rules: tex={civil_row['a8_rules']}, "
+                        f"pl_conclusion={pl_rules}")
+
+            # Check A8 implicit exception edges against paper's exception_of column
+            if civil_a8_report.exists():
+                a8_text = civil_a8_report.read_text(encoding="utf-8")
+                m = re.search(r"cạnh exception_of ngầm:\s*(\d+)", a8_text)
+                if m:
+                    a8_impl = int(m.group(1))
+                    if a8_impl != civil_row["exception_of"]:
+                        errors.append(
+                            f"Civil exception_of: tex={civil_row['exception_of']}, "
+                            f"a8_implicit={a8_impl}")
+
+            # Check in_force units: paper claims 219, A9 report may differ
+            if civil_a9_report.exists():
+                a9_text = civil_a9_report.read_text(encoding="utf-8")
+                m = re.search(r"in_force units:\s*(\d+)", a9_text)
+                if m:
+                    a9_units = int(m.group(1))
+                    if a9_units != civil_row["units"]:
+                        warnings.append(
+                            f"Civil units scope: tex={civil_row['units']}, "
+                            f"a9_report={a9_units} (Δ={civil_row['units'] - a9_units})")
 
     for placeholder in ("TODO", "TBD", "XX"):
         if placeholder in tex:
