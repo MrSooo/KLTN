@@ -65,6 +65,18 @@ def prepare_gold(rows, bo):
     pv, lo = label_groups({m: {"x": g["_pv_raw"]} for m, g in gold.items()}, "x"), label_groups({m: {"x": g["_loai_raw"]} for m, g in gold.items()}, "x")
     for m, g in gold.items():
         g["_pv"], g["_loai"] = pv[m], lo[m]
+    # Chẩn đoán loại tri thức (06/12): khoá TUỲ CHỌN `loai_tri_thuc` do chủ đề tài tự gắn; có khoá này trong file thì mới in khối (10).
+    # `_nc` tính cơ giới từ danh sách căn cứ gold (số Điều khác nhau), không cần gắn tay.
+    if any("loai_tri_thuc" in g for g in gold.values()):
+        lab = label_groups({m: {"x": g.get("loai_tri_thuc")} for m, g in gold.items()}, "x")
+        for m, g in gold.items():
+            g["_lt"] = lab[m]
+    else:
+        for g in gold.values():
+            g["_lt"] = None
+    for g in gold.values():
+        dieu = {".".join(u.split(".")[:2]) for u in g["_cc"]}
+        g["_nc"] = "khong_can_cu" if not dieu else "1_dieu" if len(dieu) == 1 else "nhieu_dieu"
     return gold
 
 
@@ -185,6 +197,8 @@ def score_run(pred_path, gold, kb):
         p = preds.get(mid)
         if g["_cc"] and kb_units is not None and not any(unit_match(gu, ku) for gu in g["_cc"] for ku in kb_units):
             res["stage"]["S1a_mot_chieu"] += 1  # A100: cột một chiều, tổ tiên KHÔNG tính; chỉ thêm bên cạnh cột hai chiều
+            res.setdefault("s1a_mc", set()).add(mid)  # cho khối (10): câu nào KB không có mệnh đề tại/dưới đơn vị gold
+        res["kb_co"] = kb_units is not None
         if g["_cc"] and kb_units is not None and any(rel_match(gu, ku) for gu in g["_cc"] for ku in kb_units):
             f = funnel(kb, g["_cc"], load_trace(pred_path, (p or {}).get("trace")))
             res["phieu"][f] += 1
@@ -205,14 +219,23 @@ def score_run(pred_path, gold, kb):
             res["hoan_tat"] = res.get("hoan_tat", [0, 0])
             res["hoan_tat"][0] += 1
             res["hoan_tat"][1] += mapped != g["_nhan"]
+        tg = None
         if mapped is None:
             res["ly_do"][ly] += 1
         elif mapped != g["_nhan"] and not g["_cc"]:
-            res["tang"]["ngoai_BLLD2019_khong_can_cu"] += 1  # không có đơn vị gold để so
+            tg = "ngoai_BLLD2019_khong_can_cu"  # không có đơn vị gold để so
         elif mapped != g["_nhan"] and kb is not None:
-            res["tang"][tier(kb, g["_cc"], load_trace(pred_path, p.get("trace")))] += 1
+            tg = tier(kb, g["_cc"], load_trace(pred_path, p.get("trace")))
         elif mapped != g["_nhan"]:
-            res["tang"]["khac"] += 1
+            tg = "khac"
+        if tg is not None:
+            res["tang"][tg] += 1
+        # theo từng câu, CHỈ cho công cụ xuất do chủ đề tài chạy (utils/xuat_dev_de_kiem.py); bộ chấm vẫn chỉ in số tổng hợp
+        st = "S0_can_cu_rong" if not g["_cc"] else "S1a_kb_khong_co_menh_de" if kb_units is not None and not any(rel_match(gu, ku) for gu in g["_cc"] for ku in kb_units) else "con_lai"
+        tv = load_trace(pred_path, (p or {}).get("trace")) or {}
+        res.setdefault("per", {})[mid] = {"nhan_he": mapped, "ly_do": ly, "tang": tg, "phieu": res.get("fun_of", {}).get(mid), "giai_doan": st,
+                                          "co_can_cu": res["gr"][mid], "can_cu_he": (p or {}).get("can_cu") or [],
+                                          "vet": {k: tv.get(k) for k in ("op", "A", "X", "dich_nguoc", "dau_khop")}}
     return res
 
 
@@ -279,6 +302,16 @@ def report_run(res, gold, head):
     p1 = res["phieu1"]
     print(f"(9) CỘT MỘT CHIỀU (A100; thêm bên cạnh, KHÔNG thay (6), (7), số chính vẫn hai chiều): S1a một chiều (căn cứ gold có, KB không có mệnh đề TẠI đơn vị gold hay DƯỚI nó; mệnh đề ở tổ tiên không tính) {pct(s['S1a_mot_chieu'], n_cc)} câu có căn cứ gold, so S1a hai chiều {s['S1a_kb_khong_co_menh_de']}")
     print(f"    F1 tách (trong F1 {ph.get('F1_ung_vien_thieu', 0)} câu): F1a đơn vị gold (hay con) không có mệnh đề nào, nên không phải lỗi lấy ứng viên {p1.get('F1a_don_vi_gold_khong_co_menh_de', 0)}; F1b ứng viên thiếu thật {p1.get('F1b_ung_vien_thieu_that', 0)}")
+    for key, ten in (("_lt", "loai_tri_thuc"), ("_nc", "nhieu_dieu")):
+        if all(g.get("_lt") is None for g in gold.values()):
+            continue
+        print(f"(10) CHẨN ĐOÁN LOẠI TRI THỨC theo {ten} (nhãn do chủ đề tài gắn trước khi xem kết quả; một lần chạy, nhiễu cỡ ±2 câu; chỉ để chọn hướng, KHÔNG để sửa prompt):")
+        for v in sorted({g[key] for g in gold.values()}):
+            ms = [m for m in gold if gold[m][key] == v]
+            cc = [m for m in ms if gold[m]["_cc"]]
+            kb0 = f"{pct(sum(m in res.get('s1a_mc', ()) for m in cc), len(cc))}" if res.get("kb_co") else "chưa có KB"
+            gk = sum(res["sys"][m] == gold[m]["_nhan"] and res["gr"][m] for m in ms)
+            print(f"    {ten}={v}: số câu {len(ms)}; KB không có mệnh đề tại/dưới đơn vị gold (trong {len(cc)} câu có căn cứ) {kb0}; đúng nhãn {pct(ok(ms), len(ms))}; đúng có căn cứ {pct(gk, len(ms))}")
 
 
 def report_runs(runs, gold):

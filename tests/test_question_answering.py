@@ -62,6 +62,21 @@ def ask(kb, op, a, x, text, dk=(), ngay=None, today=None, hoan_tat=False):
                      stub_prove(kb), today=today, hoan_tat=hoan_tat)
 
 
+def test_relaxed_head_match_is_opt_in():
+    """Thử nghiệm nới khớp đầu (06/12): mặc định tắt; bo_A bỏ A khi khớp chặt rỗng; bo_X8 bỏ X chỉ khi không quá MAX_GOALS mệnh đề; không đụng muc/khoang."""
+    kb = make_kb(tempfile.mkdtemp())
+    assert kb.noi_khop == "" and kb.matching("phai", "nguoi_lao_dong", "tra_luong") == []
+    kb.noi_khop = "bo_A"
+    assert {c["don_vi"] for c in kb.matching("phai", "nguoi_lao_dong", "tra_luong")} == {"T.D20", "T.D21"}  # bỏ A: cùng X, khác chủ thể
+    assert [c["don_vi"] for c in kb.matching("phai", "nguoi_su_dung", "tra_luong")][:1] == ["T.D20"]  # khớp chặt còn khớp thì không nới
+    kb.noi_khop = "bo_X8"
+    assert {c["don_vi"] for c in kb.matching("phai", "nguoi_su_dung", "nghi")} == {"T.D20", "T.D21"}  # bỏ X, giữ A (<= 8 mệnh đề)
+    kb.noi_khop = "bo_A"
+    assert kb.matching("muc", None, "khong_co_atom") == []  # muc/khoang không nới
+    kb.noi_khop = ""
+    assert kb.matching("phai", "nguoi_lao_dong", "tra_luong") == []
+
+
 def test_parse_lit_and_holds_with_cam_axiom():
     kb = make_kb(tempfile.mkdtemp())
     assert qa.parse_lit("not cam(S,a,b)") == (True, "cam", ["a", "b"])

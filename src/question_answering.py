@@ -16,6 +16,7 @@ import datetime
 import hashlib
 import itertools
 import json
+import os
 import re
 import sys
 import tempfile
@@ -34,7 +35,7 @@ DOC = "BLLD_45-2019"
 PL_SHA16 = "d6a20ca3853940c3"  # băm chương trình 1.9 sau dựng lại vòng 1 có phương án (c) (A99; trước đó 6a80dc744c711663, A83)
 KB_DIR = ROOT / "data/processed/scasp_compile"
 OPS = ["duoc", "-duoc", "phai", "-phai", "trang_thai", "muc", "khoang", "khong_co"]  # không có cam: cam không có phần bù nên không bao giờ ra bi_bac; "không được/bị cấm X" là -duoc (qua tiên đề)
-K_A, K_X, K_COND = 10, 15, 20  # [thẻ] đặt trước, không chỉnh theo kết quả
+K_A, K_X, K_COND = int(os.environ.get("KLTN_K_A", 10)), int(os.environ.get("KLTN_K_X", 15)), 20  # [thẻ] đặt trước, không chỉnh theo kết quả; KLTN_K_A/KLTN_K_X chỉ để THỬ (06/12), mặc định 10/15
 K_XM = 5  # [THÊM, A99 vòng 1] số chỗ thêm cho đại lượng của mệnh đề `muc` khi câu hỏi có con số: kho X trộn hành vi (duoc/phai) và đại lượng (muc), 15 chỗ đầu hầu như toàn hành vi
 N_A_PHO_BIEN = 2  # [THÊM] số chỗ trong K_A dành cho chủ thể hay gặp nhất của bảng mệnh đề (người sử dụng lao động 125, người lao động 90): tình huống nói "anh B" thì TF-IDF và embedding không đưa được "người lao động" lên
 MAX_GOALS = 8  # [THÊM] số đích tối đa mỗi câu (mỗi đích hai truy vấn swipl)
@@ -72,6 +73,7 @@ class KB:
         self.program = pl.read_text(encoding="utf-8")
         if check_hash and hashlib.sha256(pl.read_bytes()).hexdigest()[:16] != PL_SHA16:
             raise SystemExit(f"LỖI: băm chương trình {pl.name} lệch {PL_SHA16}; dừng (dựng lại 1.9 theo status.md)")
+        self.noi_khop = os.environ.get("KLTN_NOI_KHOP", "")  # thử nghiệm nới khớp đầu (xem matching); rỗng = tắt
         self.atoms = {}
         for line in (kb_dir / f"scasp_atoms_{DOC}.jsonl").open(encoding="utf-8"):
             d = json.loads(line)
@@ -148,7 +150,7 @@ class KB:
             cands = self.by_head.get((pred,) + tuple(args), [])
         return [c for c in cands if self.body_holds(c, facts)]
 
-    def matching(self, op, A, X):
+    def matching(self, op, A, X, _strict=False):
         """Mệnh đề có đầu khớp (op, A, X) (A, X rỗng = mọi giá trị); gồm cả mệnh đề phía bù (để biết "có đầu"); cam tính cả moi_chu_the."""
         own = {"duoc": ["duoc", "cam"], "-duoc": ["duoc", "cam"], "phai": ["phai", "-phai"], "-phai": ["phai", "-phai"], "cam": ["cam"],
                "trang_thai": ["trang_thai"], "muc": ["muc"], "khoang": ["khoang"]}.get(op, [])
@@ -165,6 +167,14 @@ class KB:
                 ok = (A is None or a[0] == A or (c["pred"] == "cam" and a[0] == "moi_chu_the")) and (X is None or a[1] == X)
             if ok:
                 out.append(c)
+        if not out and not _strict and self.noi_khop and A is not None and X is not None and op in ("duoc", "-duoc", "phai", "-phai", "cam", "trang_thai"):
+            # THỬ NGHIỆM (06/12, chủ đề tài cho thử; mặc định TẮT): khớp chặt (op, A, X) ra rỗng thì nới. bo_A: bỏ A, giữ op và X.
+            # bo_X8: bỏ X, giữ op và A, chỉ khi số mệnh đề khớp không quá MAX_GOALS (tránh tràn). Chưa phải quy tắc của dự án.
+            if "bo_A" in self.noi_khop:
+                out = self.matching(op, None, X, _strict=True)
+            if not out and "bo_X8" in self.noi_khop:
+                cand = self.matching(op, A, None, _strict=True)
+                out = cand if len(cand) <= MAX_GOALS else []
         return out
 
     def goals(self, op, A, X):

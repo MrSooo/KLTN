@@ -250,6 +250,24 @@ def test_label_groups_limits():
     assert rc == 0 and "pham_vi=khac" in out and "nhãn 3" not in out and SECRET not in out, (out, err)
 
 
+def test_knowledge_type_block_only_when_labelled_and_no_leak():
+    """Khối (10): chỉ in khi gold có khoá loai_tri_thuc (nhieu_dieu tính cơ giới từ căn cứ); mỗi giá trị một dòng số tổng hợp; không rò chuỗi nhạy cảm; số cũ không đổi."""
+    tmp = tempfile.mkdtemp()
+    dap, kb, preds = write_world(tmp, [RUN1])
+    rc, base, err = cli("--pred", preds[0], "--dap-an", dap, "--kb-dir", kb)
+    assert rc == 0 and "(10)" not in base, err
+    tmp2 = tempfile.mkdtemp()
+    lt = ["quy_tac", "dinh_nghia", "quy_tac", "so_tinh", "dinh_nghia", "quy_tac", "quy_tac"]
+    gold = [{**g, "loai_tri_thuc": lt[i]} for i, g in enumerate(GOLD)]
+    dap2, kb2, preds2 = write_world(tmp2, [RUN1], gold=gold)
+    rc, out, err = cli("--pred", preds2[0], "--dap-an", dap2, "--kb-dir", kb2)
+    assert rc == 0, err
+    assert SECRET not in out and SECRET not in err
+    assert "loai_tri_thuc=quy_tac: số câu 4" in out and "loai_tri_thuc=dinh_nghia: số câu 2" in out and "loai_tri_thuc=so_tinh: số câu 1" in out, out
+    assert "nhieu_dieu=1_dieu: số câu 7" in out and "nhieu_dieu=nhieu_dieu" not in out, out
+    assert [l for l in out.splitlines() if not l.startswith("    loai_tri_thuc=") and not l.startswith("    nhieu_dieu=") and "(10)" not in l] == base.splitlines(), "số cũ đổi"
+
+
 def test_secret_fields_never_leak():
     tmp = tempfile.mkdtemp()
     for bo in ("bld2019", "theo_ngay"):
