@@ -23,4 +23,6 @@ Modules:
   heldout_freeze.py — heldout schema/scope validator + SHA-256 freeze receipt
   score_baseline.py — deterministic scorer with grading parity vs answering.py
   compare_systems.py — paired NS vs baseline comparator (2x2 contingency)
+  run_eval_pipeline.py — single-command orchestrator (inference → score → compare → report)
+  export_paper_tables.py — LNCS LaTeX table exporter (split-isolated, anti-leakage)
 """

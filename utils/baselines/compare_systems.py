@@ -15,6 +15,7 @@ No cau_hoi, can_cu, raw completions, or Prolog traces.
 """
 import argparse
 import json
+import math
 import sys
 from collections import Counter
 from pathlib import Path
@@ -107,6 +108,27 @@ def _validate_id_sets(ns_preds, bl_preds, gold, split):
         raise ValueError("ID mismatch (" + split + "):\n  " + "\n  ".join(parts))
 
 
+def mcnemar_p(b: int, c: int) -> float:
+    """Exact two-sided McNemar p-value via binomial tail on discordant pairs.
+
+    Why exact: N=30/34 is too small for chi-sq approximation; the continuity-
+    corrected variant still has ~5% relative error at b+c<20.  Enumerating the
+    binomial PMF with math.comb is O(n) and numerically stable at these sizes.
+
+    H0: both systems have equal accuracy → b,c ~ Binomial(b+c, 0.5).
+    Two-sided: sum PMF for outcomes at least as extreme as observed in both tails.
+    Degenerate case b+c=0 → no discordant pairs → p=1.0 (cannot reject H0).
+    """
+    n = b + c
+    if n == 0:
+        return 1.0
+    # P(X <= min(b,c)) under Binomial(n, 0.5) — the smaller tail
+    lo = min(b, c)
+    p_one_tail = sum(math.comb(n, k) for k in range(lo + 1)) / (2 ** n)
+    # Two-sided: double the smaller tail, cap at 1.0
+    return min(2.0 * p_one_tail, 1.0)
+
+
 def compare(ns_preds, bl_preds, gold, split):
     """Paired comparison: accuracy, delta, per-label P/R/F1, 2x2 contingency."""
     _validate_id_sets(ns_preds, bl_preds, gold, split)
@@ -143,6 +165,8 @@ def compare(ns_preds, bl_preds, gold, split):
         f1 = 2 * p * r / (p + r) if (p + r) else 0.0
         return {"precision": round(p, 4), "recall": round(r, 4), "f1": round(f1, 4)}
 
+    # McNemar: exact binomial on discordant pairs — stable at N=30/34
+    b, c = len(ns_only), len(bl_only)
     return {
         "split": split, "total": total,
         "ns_accuracy": ns_acc, "ns_correct": ns_correct,
@@ -154,6 +178,8 @@ def compare(ns_preds, bl_preds, gold, split):
             "both_correct": both_correct, "ns_only_correct": ns_only,
             "baseline_only_correct": bl_only, "both_wrong": both_wrong,
         },
+        "mcnemar_b": b, "mcnemar_c": c,
+        "mcnemar_p": round(mcnemar_p(b, c), 6),
     }
 
 
@@ -193,6 +219,14 @@ def format_markdown(result):
                        ("both_wrong", "Both wrong")]:
         ids = ct[key]
         L.append(f"| {label} | {len(ids)} | {', '.join(ids) or chr(8212)} |")
+    # McNemar: discordant-pair significance
+    b = result.get("mcnemar_b", len(ct["ns_only_correct"]))
+    c = result.get("mcnemar_c", len(ct["baseline_only_correct"]))
+    p = result.get("mcnemar_p", mcnemar_p(b, c))
+    L += ["", "## McNemar Paired Significance", "",
+          f"- Discordant b (NS only): {b}",
+          f"- Discordant c (BL only): {c}",
+          f"- Exact two-sided p: {p}"]
     text = "\n".join(L) + "\n"
     _check_anti_leakage(text)
     return text
@@ -221,11 +255,15 @@ def format_latex(result):
                  f"& {bl['precision']:.4f} & {bl['recall']:.4f} & {bl['f1']:.4f} \\\\")
     L += [r"\bottomrule", r"\end{tabular}", r"\end{table}", ""]
     ct = result["contingency"]
+    b = result.get("mcnemar_b", len(ct["ns_only_correct"]))
+    c = result.get("mcnemar_c", len(ct["baseline_only_correct"]))
+    p = result.get("mcnemar_p", mcnemar_p(b, c))
     L.append(f"% Contingency (split={s}): "
              f"both_correct={len(ct['both_correct'])}, "
              f"ns_only={len(ct['ns_only_correct'])}, "
              f"bl_only={len(ct['baseline_only_correct'])}, "
              f"both_wrong={len(ct['both_wrong'])}")
+    L.append(f"% McNemar: b={b}, c={c}, p={p}")
     text = "\n".join(L) + "\n"
     _check_anti_leakage(text)
     return text
@@ -268,6 +306,9 @@ def main(argv=None):
         out = {k: v for k, v in result.items()
                if k not in ("per_label_ns", "per_label_bl")}
         out["contingency_counts"] = {k: len(v) for k, v in result["contingency"].items()}
+        # McNemar fields already in result; ensure they survive the filter
+        for key in ("mcnemar_b", "mcnemar_c", "mcnemar_p"):
+            out[key] = result[key]
         print(json.dumps(out, ensure_ascii=False, indent=2))
     else:
         print(md)

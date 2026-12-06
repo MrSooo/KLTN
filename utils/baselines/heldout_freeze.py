@@ -9,9 +9,16 @@ dap_an (one of four verdict labels). can_cu (list of str) is optional.
 
 Scope: can_cu unit references must point to documents in data/subsets/lldnn.json.
 
+Manifest contract: --write-manifest emits a JSON receipt containing ONLY aggregate
+counts (record_count, label_counts), sha256, schema_errors, scope_warnings, and valid.
+It must never contain cau_hoi text, can_cu values, or individual record payloads.
+--verify-manifest recomputes raw-byte SHA-256 and record count to detect post-freeze edits.
+
 CLI:
   python -I utils/baselines/heldout_freeze.py data/heldout/eval_set.jsonl
   python -I utils/baselines/heldout_freeze.py --skip-scope data/heldout/eval_set.jsonl
+  python -I utils/baselines/heldout_freeze.py data/heldout/eval_set.jsonl --write-manifest docs/HELDOUT_FREEZE_MANIFEST.json
+  python -I utils/baselines/heldout_freeze.py data/heldout/eval_set.jsonl --verify-manifest docs/HELDOUT_FREEZE_MANIFEST.json
 """
 import argparse
 import datetime
@@ -112,10 +119,51 @@ def freeze(heldout_path: Path, skip_scope: bool = False) -> dict:
         scope_docs = _load_lldnn_scope()
         scope_warnings = validate_scope(records, scope_docs)
     digest = sha256_file(heldout_path)
+    # Label counts: aggregate only — no individual record payloads
+    label_counts = {}
+    for rec in records:
+        v = rec.get("dap_an", "")
+        if isinstance(v, str):
+            label_counts[v] = label_counts.get(v, 0) + 1
     return {
         "file": str(heldout_path), "record_count": len(records),
+        "label_counts": label_counts,
         "sha256": digest, "schema_errors": len(all_errors),
         "scope_warnings": len(scope_warnings), "valid": len(all_errors) == 0,
+    }
+
+
+def write_manifest(receipt: dict, manifest_path: Path) -> None:
+    """Write freeze receipt to JSON. Enforces the no-content invariant:
+    only file, record_count, label_counts, sha256, schema_errors,
+    scope_warnings, and valid are serialised."""
+    allowed_keys = {"file", "record_count", "label_counts", "sha256",
+                    "schema_errors", "scope_warnings", "valid"}
+    manifest = {k: receipt[k] for k in allowed_keys if k in receipt}
+    manifest_path.parent.mkdir(parents=True, exist_ok=True)
+    manifest_path.write_text(
+        json.dumps(manifest, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8")
+
+
+def verify_manifest(heldout_path: Path, manifest_path: Path,
+                    skip_scope: bool = False) -> dict:
+    """Recompute SHA-256 and record count; compare against manifest.
+    Returns dict with 'ok' (bool), 'sha256_match', 'count_match', and details."""
+    if not manifest_path.exists():
+        raise FileNotFoundError(f"Manifest not found: {manifest_path}")
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    current = freeze(heldout_path, skip_scope=skip_scope)
+    sha_match = current["sha256"] == manifest["sha256"]
+    count_match = current["record_count"] == manifest["record_count"]
+    return {
+        "ok": sha_match and count_match,
+        "sha256_match": sha_match,
+        "count_match": count_match,
+        "manifest_sha256": manifest["sha256"],
+        "current_sha256": current["sha256"],
+        "manifest_count": manifest["record_count"],
+        "current_count": current["record_count"],
     }
 
 
@@ -124,12 +172,45 @@ def main(argv=None):
     ap.add_argument("heldout_path", help="Path to heldout JSONL file")
     ap.add_argument("--skip-scope", action="store_true",
                     help="Skip lldnn scope validation")
+    ap.add_argument("--write-manifest", metavar="PATH",
+                    help="Write freeze manifest JSON (aggregate counts + SHA-256 only)")
+    ap.add_argument("--verify-manifest", metavar="PATH",
+                    help="Verify heldout file against an existing manifest; "
+                         "exit 1 if SHA-256 or record count differs")
     args = ap.parse_args(argv)
+    heldout = Path(args.heldout_path)
+
+    # Verify mode: recompute and compare, exit non-zero on mismatch
+    if args.verify_manifest:
+        try:
+            result = verify_manifest(heldout, Path(args.verify_manifest),
+                                     skip_scope=args.skip_scope)
+        except FileNotFoundError as e:
+            print(str(e), file=sys.stderr)
+            return 1
+        print(json.dumps(result, ensure_ascii=False, indent=2))
+        if not result["ok"]:
+            reasons = []
+            if not result["sha256_match"]:
+                reasons.append("SHA-256 mismatch (file may have been edited post-freeze)")
+            if not result["count_match"]:
+                reasons.append("record count mismatch")
+            print(f"VERIFY FAILED: {'; '.join(reasons)}", file=sys.stderr)
+            return 1
+        print("VERIFY OK: manifest matches current file", file=sys.stderr)
+        return 0
+
+    # Normal freeze / write-manifest mode
     try:
-        receipt = freeze(Path(args.heldout_path), skip_scope=args.skip_scope)
+        receipt = freeze(heldout, skip_scope=args.skip_scope)
     except FileNotFoundError as e:
         print(str(e), file=sys.stderr)
         return 1
+
+    if args.write_manifest:
+        write_manifest(receipt, Path(args.write_manifest))
+        print(f"Manifest written to {args.write_manifest}", file=sys.stderr)
+
     print(json.dumps(receipt, ensure_ascii=False, indent=2))
     if receipt["schema_errors"] > 0:
         print(f"ERROR: {receipt['schema_errors']} schema validation errors",

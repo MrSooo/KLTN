@@ -30,7 +30,17 @@ from utils.baselines.compare_systems import (
     compare, format_markdown, format_latex,
     _load_ns_predictions, _load_baseline_predictions,
     _build_gold_map, _check_anti_leakage, LABELS,
-    _NS_STATUS_TO_ABSTAIN,
+    _NS_STATUS_TO_ABSTAIN, mcnemar_p,
+)
+from utils.baselines.run_eval_pipeline import (
+    run_pipeline, _format_md, _format_tex, _check_no_leakage,
+)
+from utils.baselines.export_paper_tables import (
+    render_single_system, render_paired,
+    _scan_for_leakage, _assert_clean_tex, _split_label, _tex_label,
+)
+from scripts.verify_bib_sync import (
+    parse_cite_keys, parse_bib_keys, parse_bibitem_keys, verify,
 )
 
 
@@ -186,15 +196,16 @@ class TestFreeze(unittest.TestCase):
             path.unlink()
 
     def test_no_content_in_receipt(self):
-        """Receipt must NEVER contain question text or gold answers."""
+        """Receipt must NEVER contain question text or can_cu values."""
         recs = [{"id": "H01", "cau_hoi": "SECRET QUESTION",
-                 "ngay": "2025-01-01", "dap_an": "ket_luan_duoc"}]
+                 "ngay": "2025-01-01", "dap_an": "ket_luan_duoc",
+                 "can_cu": ["SECRET_CAN_CU_VALUE"]}]
         path = self._write_jsonl(recs)
         try:
             receipt = freeze(path, skip_scope=True)
             receipt_str = json.dumps(receipt)
             self.assertNotIn("SECRET QUESTION", receipt_str)
-            self.assertNotIn("ket_luan_duoc", receipt_str)
+            self.assertNotIn("SECRET_CAN_CU_VALUE", receipt_str)
         finally:
             path.unlink()
 
@@ -744,13 +755,1019 @@ class TestNSStatusNormalisation(unittest.TestCase):
         bl = {"Q01": "ket_luan_duoc", "Q02": "bi_bac",
               "Q03": "chua_du_can_cu", "Q04": "khong_tra_loi"}
         r = compare(ns, bl, g, "dev")
-        # NS gets Q01 and Q04 right (abstention matches gold); BL gets all 4.
         self.assertEqual(r["ns_correct"], 2)
         self.assertEqual(r["bl_correct"], 4)
         self.assertAlmostEqual(r["delta"], -0.5, places=3)
 
 
+# ---- run_eval_pipeline tests -----------------------------------------------
+
+class TestEvalPipelineDevReplay(unittest.TestCase):
+    """Dev split: full pipeline with synthetic fixtures, replay mode."""
+
+    def setUp(self):
+        self._tmpdir = tempfile.mkdtemp(prefix="kltn_eval_dev_")
+        self._td = Path(self._tmpdir)
+        self._questions = [
+            {"id": "Q01", "cau_hoi": "Hoi 1?", "dap_an": "ket_luan_duoc",
+             "ngay": "2025-01-01"},
+            {"id": "Q02", "cau_hoi": "Hoi 2?", "dap_an": "bi_bac",
+             "ngay": "2025-02-01"},
+            {"id": "Q03", "cau_hoi": "Hoi 3?", "dap_an": "chua_du_can_cu",
+             "ngay": "2025-03-01"},
+        ]
+        self._q_path = self._td / "questions.json"
+        self._q_path.write_text(
+            json.dumps({"cau_hoi": self._questions}, ensure_ascii=False),
+            encoding="utf-8")
+        preds = {
+            "summary": {"total": 3, "correct": 2, "accuracy": 0.6667},
+            "results": [
+                {"id": "Q01", "verdict": "ket_luan_duoc", "correct": True,
+                 "cache_hit": True},
+                {"id": "Q02", "verdict": "bi_bac", "correct": True,
+                 "cache_hit": True},
+                {"id": "Q03", "verdict": "ket_luan_duoc", "correct": False,
+                 "cache_hit": True},
+            ],
+        }
+        self._bl_out = self._td / "baseline.json"
+        self._bl_out.write_text(
+            json.dumps(preds, ensure_ascii=False), encoding="utf-8")
+        self._report_out = self._td / "report.md"
+
+    def tearDown(self):
+        import shutil
+        shutil.rmtree(self._tmpdir, ignore_errors=True)
+
+    def test_dev_replay_end_to_end(self):
+        from unittest.mock import patch
+
+        def fake_run_batch(*a, **kw):
+            return {"total": 3, "correct": 2, "accuracy": 0.6667}
+
+        with patch("utils.baselines.run_eval_pipeline.run_batch",
+                    side_effect=fake_run_batch):
+            result = run_pipeline(
+                split="dev", questions_path=str(self._q_path),
+                baseline_out=str(self._bl_out), mode="replay",
+                report_out=str(self._report_out))
+
+        self.assertTrue(self._report_out.exists())
+        report = self._report_out.read_text(encoding="utf-8")
+        self.assertIn("dev", report)
+        self.assertIn("0.6667", report)
+        self.assertNotIn("SHA-256", report)
+        for token in ('"cau_hoi"', '"can_cu"', '"explanation"',
+                      '"verdict_raw"'):
+            self.assertNotIn(token, report)
+        self.assertNotIn("Hoi 1?", report)
+        self.assertIsNone(result["freeze"])
+        self.assertIsNone(result["comparison"])
+
+    def test_dev_replay_tex_report(self):
+        from unittest.mock import patch
+        tex_out = self._td / "report.tex"
+
+        def fake_run_batch(*a, **kw):
+            return {"total": 3, "correct": 2, "accuracy": 0.6667}
+
+        with patch("utils.baselines.run_eval_pipeline.run_batch",
+                    side_effect=fake_run_batch):
+            run_pipeline(
+                split="dev", questions_path=str(self._q_path),
+                baseline_out=str(self._bl_out), mode="replay",
+                report_out=str(tex_out))
+
+        self.assertTrue(tex_out.exists())
+        tex = tex_out.read_text(encoding="utf-8")
+        self.assertIn(r"\begin{table}", tex)
+        self.assertIn("tab:eval-dev", tex)
+
+    def test_dev_with_ns_comparison(self):
+        from unittest.mock import patch
+        ns_path = self._td / "ns.jsonl"
+        ns_rows = [
+            {"id": "Q01", "ket_qua": "ket_luan_duoc"},
+            {"id": "Q02", "ket_qua": "bi_bac"},
+            {"id": "Q03", "ket_qua": "chua_du_can_cu"},
+        ]
+        with open(ns_path, "w", encoding="utf-8", newline="\n") as f:
+            for row in ns_rows:
+                f.write(json.dumps(row, ensure_ascii=False) + "\n")
+
+        def fake_run_batch(*a, **kw):
+            return {"total": 3, "correct": 2, "accuracy": 0.6667}
+
+        with patch("utils.baselines.run_eval_pipeline.run_batch",
+                    side_effect=fake_run_batch):
+            result = run_pipeline(
+                split="dev", questions_path=str(self._q_path),
+                baseline_out=str(self._bl_out), mode="replay",
+                report_out=str(self._report_out),
+                ns_predictions_path=str(ns_path))
+
+        self.assertIsNotNone(result["comparison"])
+        report = self._report_out.read_text(encoding="utf-8")
+        self.assertIn("Paired Comparison", report)
+        self.assertIn("NS accuracy", report)
+
+
+class TestEvalPipelineHeldoutAntiLeakage(unittest.TestCase):
+    """Heldout split: SHA-256 in header, no raw data in report."""
+
+    def setUp(self):
+        self._tmpdir = tempfile.mkdtemp(prefix="kltn_eval_heldout_")
+        self._td = Path(self._tmpdir)
+        self._secret_q = "SECRET_HELDOUT_QUESTION_XYZ"
+        self._secret_cc = "SECRET_RATIONALE_ABC"
+        heldout = [
+            {"id": "H01", "cau_hoi": self._secret_q, "ngay": "2025-06-01",
+             "dap_an": "ket_luan_duoc", "can_cu": [self._secret_cc]},
+            {"id": "H02", "cau_hoi": "Another heldout Q", "ngay": "2025-07-01",
+             "dap_an": "bi_bac"},
+        ]
+        self._heldout_path = self._td / "heldout.jsonl"
+        with open(self._heldout_path, "w", encoding="utf-8", newline="\n") as f:
+            for rec in heldout:
+                f.write(json.dumps(rec, ensure_ascii=False) + "\n")
+        preds = {
+            "summary": {"total": 2, "correct": 1, "accuracy": 0.5},
+            "results": [
+                {"id": "H01", "verdict": "ket_luan_duoc", "correct": True,
+                 "cache_hit": True},
+                {"id": "H02", "verdict": "ket_luan_duoc", "correct": False,
+                 "cache_hit": True},
+            ],
+        }
+        self._bl_out = self._td / "baseline.json"
+        self._bl_out.write_text(
+            json.dumps(preds, ensure_ascii=False), encoding="utf-8")
+        self._report_out = self._td / "report.md"
+
+    def tearDown(self):
+        import shutil
+        shutil.rmtree(self._tmpdir, ignore_errors=True)
+
+    def test_heldout_sha256_in_report(self):
+        from unittest.mock import patch
+
+        def fake_run_batch(*a, **kw):
+            return {"total": 2, "correct": 1, "accuracy": 0.5}
+
+        with patch("utils.baselines.run_eval_pipeline.run_batch",
+                    side_effect=fake_run_batch):
+            result = run_pipeline(
+                split="heldout", questions_path=str(self._heldout_path),
+                baseline_out=str(self._bl_out), mode="replay",
+                report_out=str(self._report_out), skip_scope=True)
+
+        self.assertTrue(self._report_out.exists())
+        report = self._report_out.read_text(encoding="utf-8")
+        self.assertIn("SHA-256", report)
+        self.assertIn(result["freeze"]["sha256"], report)
+        self.assertEqual(result["freeze"]["record_count"], 2)
+
+    def test_heldout_no_leakage(self):
+        from unittest.mock import patch
+
+        def fake_run_batch(*a, **kw):
+            return {"total": 2, "correct": 1, "accuracy": 0.5}
+
+        with patch("utils.baselines.run_eval_pipeline.run_batch",
+                    side_effect=fake_run_batch):
+            run_pipeline(
+                split="heldout", questions_path=str(self._heldout_path),
+                baseline_out=str(self._bl_out), mode="replay",
+                report_out=str(self._report_out), skip_scope=True)
+
+        report = self._report_out.read_text(encoding="utf-8")
+        self.assertNotIn(self._secret_q, report)
+        self.assertNotIn(self._secret_cc, report)
+        for token in ('"cau_hoi"', '"can_cu"', '"explanation"',
+                      '"verdict_raw"'):
+            self.assertNotIn(token, report)
+
+    def test_heldout_invalid_schema_raises(self):
+        bad = self._td / "bad.jsonl"
+        bad.write_text(
+            '{"id":"H01","cau_hoi":"Q","ngay":"2025-01-01",'
+            '"dap_an":"wrong"}\n', encoding="utf-8")
+        with self.assertRaises(ValueError) as ctx:
+            run_pipeline(
+                split="heldout", questions_path=str(bad),
+                baseline_out=str(self._bl_out), mode="replay",
+                report_out=str(self._report_out), skip_scope=True)
+        self.assertIn("validation failed", str(ctx.exception).lower())
+
+
+
+
+class TestMcNemarExact(unittest.TestCase):
+    """Exact binomial McNemar p-value — stable at small N=30/34."""
+
+    def test_no_discordant_pairs(self):
+        """b+c=0 → p=1.0 (cannot reject H0 with no discordance)."""
+        self.assertEqual(mcnemar_p(0, 0), 1.0)
+
+    def test_symmetric_discordance(self):
+        """b=c → p=1.0 (perfectly balanced discordance, no evidence for H1)."""
+        self.assertEqual(mcnemar_p(5, 5), 1.0)
+        self.assertEqual(mcnemar_p(1, 1), 1.0)
+        self.assertEqual(mcnemar_p(10, 10), 1.0)
+
+    def test_asymmetric_discordance(self):
+        """b>>c → small p (strong evidence NS is better)."""
+        p = mcnemar_p(8, 0)
+        self.assertLess(p, 0.01)
+        # Exact: P(X<=0 | n=8, p=0.5) = 1/256; two-sided = 2/256
+        self.assertAlmostEqual(p, 2 / 256, places=6)
+
+    def test_moderate_asymmetry(self):
+        """b=7, c=1 → moderate evidence."""
+        p = mcnemar_p(7, 1)
+        # P(X<=1 | n=8, p=0.5) = (C(8,0)+C(8,1))/256 = 9/256
+        # two-sided = 18/256
+        self.assertAlmostEqual(p, 18 / 256, places=6)
+
+    def test_single_discordant_pair(self):
+        """b=1, c=0 → p=1.0 (single pair, cannot be significant)."""
+        p = mcnemar_p(1, 0)
+        # P(X<=0 | n=1, p=0.5) = 0.5; two-sided = min(1.0, 1.0) = 1.0
+        self.assertAlmostEqual(p, 1.0, places=6)
+
+    def test_symmetry_property(self):
+        """mcnemar_p(b,c) == mcnemar_p(c,b) — test is symmetric."""
+        for b, c in [(3, 7), (0, 5), (10, 2), (1, 4)]:
+            self.assertAlmostEqual(mcnemar_p(b, c), mcnemar_p(c, b), places=10)
+
+    def test_p_bounded_zero_one(self):
+        """p-value always in [0, 1]."""
+        for b in range(15):
+            for c in range(15):
+                p = mcnemar_p(b, c)
+                self.assertGreaterEqual(p, 0.0)
+                self.assertLessEqual(p, 1.0)
+
+
+class TestCompareMcNemarIntegration(unittest.TestCase):
+    """compare() returns mcnemar_b, mcnemar_c, mcnemar_p fields."""
+
+    def test_compare_includes_mcnemar(self):
+        g = {"Q01": "ket_luan_duoc", "Q02": "bi_bac",
+             "Q03": "chua_du_can_cu", "Q04": "khong_tra_loi"}
+        ns = {"Q01": "ket_luan_duoc", "Q02": "ket_luan_duoc",
+              "Q03": "chua_du_can_cu", "Q04": "khong_tra_loi"}
+        bl = {"Q01": "bi_bac", "Q02": "bi_bac",
+              "Q03": "ket_luan_duoc", "Q04": "khong_tra_loi"}
+        r = compare(ns, bl, g, "dev")
+        self.assertIn("mcnemar_b", r)
+        self.assertIn("mcnemar_c", r)
+        self.assertIn("mcnemar_p", r)
+        # Q01: NS correct, BL wrong → b; Q02: NS wrong, BL correct → c
+        # Q03: NS correct, BL wrong → b; Q04: both correct
+        self.assertEqual(r["mcnemar_b"], 2)
+        self.assertEqual(r["mcnemar_c"], 1)
+        self.assertAlmostEqual(r["mcnemar_p"], mcnemar_p(2, 1), places=6)
+
+    def test_compare_all_agree_mcnemar(self):
+        """Both systems identical → b=c=0, p=1.0."""
+        g = {"Q01": "ket_luan_duoc", "Q02": "bi_bac"}
+        r = compare(dict(g), dict(g), g, "dev")
+        self.assertEqual(r["mcnemar_b"], 0)
+        self.assertEqual(r["mcnemar_c"], 0)
+        self.assertEqual(r["mcnemar_p"], 1.0)
+
+    def test_markdown_contains_mcnemar(self):
+        g = {"Q01": "ket_luan_duoc"}
+        md = format_markdown(compare(g, g, g, "dev"))
+        self.assertIn("McNemar", md)
+        self.assertIn("Discordant", md)
+
+    def test_latex_contains_mcnemar_comment(self):
+        g = {"Q01": "ket_luan_duoc"}
+        tex = format_latex(compare(g, g, g, "dev"))
+        self.assertIn("McNemar", tex)
+
+
+class TestExportPairedMcNemar(unittest.TestCase):
+    """export_paper_tables.render_paired surfaces McNemar in table footer."""
+
+    def _result(self, b=3, c=1):
+        return {
+            "split": "dev", "total": b + c + 10,
+            "ns_accuracy": 0.8, "ns_correct": b + 8,
+            "bl_accuracy": 0.7, "bl_correct": c + 8, "delta": 0.1,
+            "per_label_ns": {}, "per_label_bl": {},
+            "contingency": {
+                "both_correct": [f"Q{i:02d}" for i in range(8)],
+                "ns_only_correct": [f"Q{i:02d}" for i in range(8, 8 + b)],
+                "baseline_only_correct": [f"Q{i:02d}" for i in range(8 + b, 8 + b + c)],
+                "both_wrong": [f"Q{i:02d}" for i in range(8 + b + c, 8 + b + c + 2)],
+            },
+            "mcnemar_b": b, "mcnemar_c": c,
+            "mcnemar_p": round(mcnemar_p(b, c), 6),
+        }
+
+    def test_mcnemar_in_paired_tex(self):
+        tex = render_paired(self._result(3, 1))
+        self.assertIn("Discordant", tex)
+        self.assertIn("McNemar", tex)
+        self.assertIn("b=3", tex)
+        self.assertIn("c=1", tex)
+
+    def test_mcnemar_no_leakage(self):
+        tex = render_paired(self._result(5, 2))
+        for token in ("cau_hoi", "can_cu", "verdict_raw"):
+            self.assertNotIn(token, tex)
+
+    def test_mcnemar_fallback_computes_on_the_fly(self):
+        """If mcnemar_p not in result, render_paired computes it."""
+        r = self._result(4, 0)
+        del r["mcnemar_p"]
+        tex = render_paired(r)
+        self.assertIn("McNemar", tex)
+        self.assertIn("p=", tex)
+
+
+# ---- run_milestone_eval tests -----------------------------------------------
+
+class TestMilestoneEvalDevReplay(unittest.TestCase):
+    """End-to-end dev replay via run_milestone_eval with synthetic fixtures."""
+
+    def setUp(self):
+        self._tmpdir = tempfile.mkdtemp(prefix="kltn_milestone_")
+        self._td = Path(self._tmpdir)
+        self._questions = [
+            {"id": "Q01", "cau_hoi": "Hoi 1?", "dap_an": "ket_luan_duoc",
+             "ngay": "2025-01-01"},
+            {"id": "Q02", "cau_hoi": "Hoi 2?", "dap_an": "bi_bac",
+             "ngay": "2025-02-01"},
+            {"id": "Q03", "cau_hoi": "Hoi 3?", "dap_an": "chua_du_can_cu",
+             "ngay": "2025-03-01"},
+        ]
+        self._q_path = self._td / "questions.json"
+        self._q_path.write_text(
+            json.dumps({"cau_hoi": self._questions}, ensure_ascii=False),
+            encoding="utf-8")
+        preds = {"summary": {"total": 3, "correct": 2, "accuracy": 0.6667},
+                  "results": [
+                      {"id": "Q01", "verdict": "ket_luan_duoc", "correct": True,
+                        "cache_hit": True},
+                      {"id": "Q02", "verdict": "bi_bac", "correct": True,
+                        "cache_hit": True},
+                      {"id": "Q03", "verdict": "ket_luan_duoc", "correct": False,
+                        "cache_hit": True},
+                  ]}
+        self._bl_out = self._td / "baseline.json"
+        self._bl_out.write_text(
+            json.dumps(preds, ensure_ascii=False), encoding="utf-8")
+        ns_path = self._td / "ns.jsonl"
+        ns_rows = [
+            {"id": "Q01", "ket_qua": "ket_luan_duoc"},
+            {"id": "Q02", "ket_qua": "bi_bac"},
+            {"id": "Q03", "ket_qua": "chua_du_can_cu"},
+        ]
+        with open(ns_path, "w", encoding="utf-8", newline="\n") as f:
+            for row in ns_rows:
+                f.write(json.dumps(row, ensure_ascii=False) + "\n")
+        self._ns_path = ns_path
+        self._out_dir = self._td / "out"
+
+    def tearDown(self):
+        import shutil
+        shutil.rmtree(self._tmpdir, ignore_errors=True)
+
+    def test_dev_replay_produces_output_files(self):
+        """Verify .md, .json, .tex outputs are created and clean."""
+        from unittest.mock import patch
+        import scripts.run_milestone_eval as mod
+
+        out_dir = self._out_dir
+
+        def fake_run_cmd(label, cmd, cwd=None):
+            # Simulate file creation that the real subprocesses would do
+            out_dir.mkdir(parents=True, exist_ok=True)
+            md = out_dir / "dev_paired_comparison.md"
+            tex = out_dir / "dev_paired_table.tex"
+            if "run_eval_pipeline" in " ".join(str(c) for c in cmd):
+                md.write_text(
+                    "# Paired Comparison -- split: **dev**\n"
+                    "**Total:** 3\n**NS accuracy:** 3/3 = 1.0\n",
+                    encoding="utf-8")
+            if "export_paper_tables" in " ".join(str(c) for c in cmd):
+                tex.write_text(
+                    r"% Paired comparison table -- dev" + "\n"
+                    r"\begin{table}[ht]" + "\n"
+                    r"\label{tab:paired-dev}" + "\n"
+                    r"\end{table}" + "\n",
+                    encoding="utf-8")
+            return 0
+
+        def fake_run_capture(cmd, cwd=None):
+            fake_json = json.dumps({
+                "split": "dev", "total": 3,
+                "ns_accuracy": 1.0, "ns_correct": 3,
+                "bl_accuracy": 0.6667, "bl_correct": 2, "delta": 0.3333,
+                "per_label_ns": {}, "per_label_bl": {},
+                "contingency": {
+                    "both_correct": ["Q01", "Q02"],
+                    "ns_only_correct": ["Q03"],
+                    "baseline_only_correct": [],
+                    "both_wrong": [],
+                },
+                "mcnemar_b": 1, "mcnemar_c": 0, "mcnemar_p": 1.0,
+                "contingency_counts": {
+                    "both_correct": 2, "ns_only_correct": 1,
+                    "baseline_only_correct": 0, "both_wrong": 0,
+                },
+            }, ensure_ascii=False, indent=2)
+            return 0, fake_json, ""
+
+        with patch.object(mod, "_run_cmd", side_effect=fake_run_cmd), \
+             patch.object(mod, "_run_capture", side_effect=fake_run_capture):
+            rc = mod.main([
+                "--split", "dev",
+                "--ns-predictions", str(self._ns_path),
+                "--questions", str(self._q_path),
+                "--baseline-out", str(self._bl_out),
+                "--out-dir", str(self._out_dir),
+            ])
+
+        self.assertEqual(rc, 0)
+        md = self._out_dir / "dev_paired_comparison.md"
+        jf = self._out_dir / "dev_paired_metrics.json"
+        tf = self._out_dir / "dev_paired_table.tex"
+        self.assertTrue(md.exists(), "Markdown output missing")
+        self.assertTrue(jf.exists(), "JSON output missing")
+        self.assertTrue(tf.exists(), "LaTeX output missing")
+        # Anti-leakage: no raw question text in outputs
+        md_text = md.read_text(encoding="utf-8")
+        self.assertNotIn("Hoi 1?", md_text)
+        tex_text = tf.read_text(encoding="utf-8")
+        for token in ("cau_hoi", "can_cu", "verdict_raw"):
+            self.assertNotIn(token, tex_text)
+
+
+# ---- extract_kb_stats tests -------------------------------------------------
+
+class TestExtractKbStats(unittest.TestCase):
+    """Verify KB stats parser on synthetic report fixtures."""
+
+    def setUp(self):
+        self._tmpdir = tempfile.mkdtemp(prefix="kltn_kbstats_")
+        self._td = Path(self._tmpdir)
+
+    def tearDown(self):
+        import shutil
+        shutil.rmtree(self._tmpdir, ignore_errors=True)
+
+    def _make_report_dir(self, base):
+        for sub in ("parse", "concepts", "predicates", "rules", "graph",
+                     "exceptions_explicit", "implicit_exceptions",
+                     "checks", "refs"):
+            (base / sub).mkdir(parents=True)
+
+    def test_parse_report_extraction(self):
+        import scripts.extract_kb_stats as mod
+        rd = self._td / "run_reports"
+        self._make_report_dir(rd)
+        (rd / "parse" / "parse_report_BLLD_45-2019.txt").write_text(
+            "số đơn vị theo loại: {'chuong': 17, 'dieu': 220, 'khoan': 638}\n"
+            "số Điều: 220 (manifest 220)\n", encoding="utf-8")
+        result = mod.parse_parse_report(rd, "BLLD_45-2019")
+        self.assertEqual(result["articles"], 220)
+        self.assertEqual(result["total_units"], 17 + 220 + 638)
+
+    def test_rules_report_extraction(self):
+        import scripts.extract_kb_stats as mod
+        rd = self._td / "run_reports"
+        self._make_report_dir(rd)
+        (rd / "rules" / "rules_report_BLLD_45-2019.txt").write_text(
+            "quy tắc: 1142 (cô lập 53); cạnh ngoại lệ dùng: 51; "
+            "quan hệ chặn: 187\n", encoding="utf-8")
+        result = mod.parse_rules_report(rd, "BLLD_45-2019")
+        self.assertEqual(result["rules"], 1142)
+        self.assertEqual(result["isolated_rules"], 53)
+        self.assertEqual(result["blocking_relations"], 187)
+
+    def test_graph_report_extraction(self):
+        import scripts.extract_kb_stats as mod
+        rd = self._td / "run_reports"
+        self._make_report_dir(rd)
+        (rd / "graph" / "graph_report.txt").write_text(
+            "cạnh ngữ nghĩa: 2806 {'refers_to': 2103, 'exception_of': 385}\n",
+            encoding="utf-8")
+        result = mod.parse_graph_report(rd)
+        self.assertEqual(result["total_edges"], 2806)
+        self.assertEqual(result["refers_to"], 2103)
+        self.assertEqual(result["exception_of"], 385)
+
+    def test_checks_report_extraction(self):
+        import scripts.extract_kb_stats as mod
+        rd = self._td / "run_reports"
+        self._make_report_dir(rd)
+        (rd / "checks" / "checks_report.txt").write_text(
+            "tổng kiểm lỗi: 0\n", encoding="utf-8")
+        result = mod.parse_checks(rd)
+        self.assertEqual(result["check_errors"], 0)
+
+    def test_render_markdown_output(self):
+        import scripts.extract_kb_stats as mod
+        stats = [
+            {"label": "A", "articles": 220, "rules": 1142},
+            {"label": "B", "articles": 220, "rules": 1298},
+        ]
+        out = self._td / "summary.md"
+        text = mod.render_markdown(stats, out)
+        self.assertTrue(out.exists())
+        self.assertIn("220", text)
+        self.assertIn("1142", text)
+        self.assertIn("1298", text)
+
+    def test_missing_report_returns_empty(self):
+        import scripts.extract_kb_stats as mod
+        rd = self._td / "nonexistent"
+        result = mod.parse_parse_report(rd)
+        self.assertEqual(result, {})
+
+
+# ---- verify_git_antileak tests -----------------------------------------------
+
+class TestGitAntileak(unittest.TestCase):
+    """Git anti-leakage guard: verify zero heldout files tracked."""
+
+    def test_check_passes_with_clean_index(self):
+        from scripts.verify_git_antileak import check_git_antileak
+        passed, violations = check_git_antileak()
+        self.assertTrue(passed)
+        self.assertEqual(len(violations), 0)
 
 
 if __name__ == "__main__":
     unittest.main()
+
+
+# ---- Manifest tests --------------------------------------------------------
+
+class TestWriteManifest(unittest.TestCase):
+    """--write-manifest: JSON receipt with ONLY aggregate counts + SHA-256."""
+
+    def _write_jsonl(self, records):
+        f = tempfile.NamedTemporaryFile(mode="w", suffix=".jsonl",
+                                        delete=False, encoding="utf-8", newline="\n")
+        for rec in records:
+            f.write(json.dumps(rec, ensure_ascii=False) + "\n")
+        f.close()
+        return Path(f.name)
+
+    def test_manifest_contains_only_allowed_keys(self):
+        from utils.baselines.heldout_freeze import freeze, write_manifest
+        recs = [
+            {"id": "H01", "cau_hoi": "Q1?", "ngay": "2025-06-01",
+             "dap_an": "ket_luan_duoc"},
+            {"id": "H02", "cau_hoi": "Q2?", "ngay": "2025-07-01",
+             "dap_an": "bi_bac"},
+        ]
+        path = self._write_jsonl(recs)
+        manifest_path = path.parent / "manifest.json"
+        try:
+            receipt = freeze(path, skip_scope=True)
+            write_manifest(receipt, manifest_path)
+            manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+            allowed = {"file", "record_count", "label_counts", "sha256",
+                       "schema_errors", "scope_warnings", "valid"}
+            self.assertEqual(set(manifest.keys()), allowed)
+        finally:
+            path.unlink()
+            manifest_path.unlink()
+
+    def test_manifest_no_question_text(self):
+        from utils.baselines.heldout_freeze import freeze, write_manifest
+        recs = [{"id": "H01", "cau_hoi": "SECRET_QUESTION_XYZ",
+                 "ngay": "2025-01-01", "dap_an": "ket_luan_duoc",
+                 "can_cu": ["SECRET_CAN_CU_ABC"]}]
+        path = self._write_jsonl(recs)
+        manifest_path = path.parent / "manifest.json"
+        try:
+            receipt = freeze(path, skip_scope=True)
+            write_manifest(receipt, manifest_path)
+            manifest_text = manifest_path.read_text(encoding="utf-8")
+            self.assertNotIn("SECRET_QUESTION_XYZ", manifest_text)
+            self.assertNotIn("SECRET_CAN_CU_ABC", manifest_text)
+        finally:
+            path.unlink()
+            manifest_path.unlink()
+
+    def test_manifest_label_counts(self):
+        from utils.baselines.heldout_freeze import freeze, write_manifest
+        recs = [
+            {"id": "H01", "cau_hoi": "Q1?", "ngay": "2025-01-01",
+             "dap_an": "ket_luan_duoc"},
+            {"id": "H02", "cau_hoi": "Q2?", "ngay": "2025-02-01",
+             "dap_an": "ket_luan_duoc"},
+            {"id": "H03", "cau_hoi": "Q3?", "ngay": "2025-03-01",
+             "dap_an": "bi_bac"},
+        ]
+        path = self._write_jsonl(recs)
+        manifest_path = path.parent / "manifest.json"
+        try:
+            receipt = freeze(path, skip_scope=True)
+            write_manifest(receipt, manifest_path)
+            manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+            self.assertEqual(manifest["label_counts"]["ket_luan_duoc"], 2)
+            self.assertEqual(manifest["label_counts"]["bi_bac"], 1)
+        finally:
+            path.unlink()
+            manifest_path.unlink()
+
+
+class TestVerifyManifest(unittest.TestCase):
+    """--verify-manifest: SHA-256 and record count match/tamper detection."""
+
+    def _write_jsonl(self, records):
+        f = tempfile.NamedTemporaryFile(mode="w", suffix=".jsonl",
+                                        delete=False, encoding="utf-8", newline="\n")
+        for rec in records:
+            f.write(json.dumps(rec, ensure_ascii=False) + "\n")
+        f.close()
+        return Path(f.name)
+
+    def test_verify_match(self):
+        from utils.baselines.heldout_freeze import (
+            freeze, write_manifest, verify_manifest)
+        recs = [{"id": "H01", "cau_hoi": "Q?", "ngay": "2025-01-01",
+                 "dap_an": "ket_luan_duoc"}]
+        path = self._write_jsonl(recs)
+        manifest_path = path.parent / "manifest.json"
+        try:
+            receipt = freeze(path, skip_scope=True)
+            write_manifest(receipt, manifest_path)
+            result = verify_manifest(path, manifest_path, skip_scope=True)
+            self.assertTrue(result["ok"])
+            self.assertTrue(result["sha256_match"])
+            self.assertTrue(result["count_match"])
+        finally:
+            path.unlink()
+            manifest_path.unlink()
+
+    def test_verify_tamper_detection(self):
+        from utils.baselines.heldout_freeze import (
+            freeze, write_manifest, verify_manifest)
+        recs = [{"id": "H01", "cau_hoi": "Q?", "ngay": "2025-01-01",
+                 "dap_an": "ket_luan_duoc"}]
+        path = self._write_jsonl(recs)
+        manifest_path = path.parent / "manifest.json"
+        try:
+            receipt = freeze(path, skip_scope=True)
+            write_manifest(receipt, manifest_path)
+            with open(path, "a", encoding="utf-8") as f:
+                f.write(json.dumps({"id": "H02", "cau_hoi": "Q2?",
+                                    "ngay": "2025-02-01",
+                                    "dap_an": "bi_bac"}) + "\n")
+            result = verify_manifest(path, manifest_path, skip_scope=True)
+            self.assertFalse(result["ok"])
+            self.assertFalse(result["sha256_match"])
+            self.assertFalse(result["count_match"])
+        finally:
+            path.unlink()
+            manifest_path.unlink()
+
+
+class TestAuditAntiLeakage(unittest.TestCase):
+    """Anti-leakage detection on synthetic fixtures."""
+
+    def test_leak_detected(self):
+        from scripts.audit_paper_numbers import check_heldout_leakage
+        with tempfile.TemporaryDirectory() as td:
+            td = Path(td)
+            heldout = td / "heldout.jsonl"
+            heldout.write_text(
+                '{"id":"H01","cau_hoi":"SECRET_Q_XYZ",'
+                '"ngay":"2025-01-01","dap_an":"ket_luan_duoc"}\n',
+                encoding="utf-8")
+            doc_dir = td / "docs"
+            doc_dir.mkdir()
+            (doc_dir / "test.md").write_text(
+                "Contains SECRET_Q_XYZ leaked\n", encoding="utf-8")
+            result = check_heldout_leakage(heldout, [doc_dir])
+            self.assertTrue(result["leaked"])
+            self.assertEqual(result["leak_count"], 1)
+
+    def test_no_leak(self):
+        from scripts.audit_paper_numbers import check_heldout_leakage
+        with tempfile.TemporaryDirectory() as td:
+            td = Path(td)
+            heldout = td / "heldout.jsonl"
+            heldout.write_text(
+                '{"id":"H01","cau_hoi":"SECRET_Q_XYZ",'
+                '"ngay":"2025-01-01","dap_an":"ket_luan_duoc"}\n',
+                encoding="utf-8")
+            doc_dir = td / "docs"
+            doc_dir.mkdir()
+            (doc_dir / "clean.md").write_text(
+                "No secrets here\n", encoding="utf-8")
+            result = check_heldout_leakage(heldout, [doc_dir])
+            self.assertFalse(result["leaked"])
+            self.assertEqual(result["leak_count"], 0)
+
+
+# ---- export_paper_tables tests ---------------------------------------------
+
+class TestExportSplitIsolation(unittest.TestCase):
+    """Dev vs heldout caption/label separation — core anti-mislabelling guard."""
+
+    def _single_metrics(self, n=34):
+        return {
+            "total": n, "correct": n - 2, "accuracy": round((n - 2) / n, 4),
+            "per_label": {
+                "ket_luan_duoc": {"precision": 0.9091, "recall": 0.8333, "f1": 0.8696},
+                "bi_bac": {"precision": 1.0, "recall": 0.8333, "f1": 0.9091},
+                "chua_du_can_cu": {"precision": 0.75, "recall": 1.0, "f1": 0.8571},
+                "khong_tra_loi": {"precision": 1.0, "recall": 0.4, "f1": 0.5714},
+            },
+            "confusion": {}, "mismatched_ids": [],
+            "cache_hits": 0, "api_calls": 0,
+        }
+
+    def test_dev_caption_contains_dev_not_heldout(self):
+        tex = render_single_system(self._single_metrics(34), "dev")
+        self.assertIn("Development Set (Dev-34)", tex)
+        self.assertNotIn("Heldout", tex)
+
+    def test_heldout_caption_contains_heldout_not_dev(self):
+        tex = render_single_system(self._single_metrics(30), "heldout")
+        self.assertIn("Heldout Test Set (Heldout-30)", tex)
+        self.assertNotIn("Development Set", tex)
+
+    def test_dev_label_contains_dev_not_heldout(self):
+        tex = render_single_system(self._single_metrics(), "dev")
+        self.assertIn(r"\label{tab:single-dev}", tex)
+        self.assertNotIn("tab:single-heldout", tex)
+
+    def test_heldout_label_contains_heldout_not_dev(self):
+        tex = render_single_system(self._single_metrics(), "heldout")
+        self.assertIn(r"\label{tab:single-heldout}", tex)
+        self.assertNotIn("tab:single-dev", tex)
+
+    def test_invalid_split_rejected(self):
+        with self.assertRaises(ValueError):
+            render_single_system(self._single_metrics(), "test")
+
+
+class TestExportSingleSystemTable(unittest.TestCase):
+    """Single-system table structure and LNCS conventions."""
+
+    def _metrics(self):
+        return {
+            "total": 4, "correct": 3, "accuracy": 0.75,
+            "per_label": {
+                "ket_luan_duoc": {"precision": 1.0, "recall": 0.75, "f1": 0.8571},
+                "bi_bac": {"precision": 0.5, "recall": 1.0, "f1": 0.6667},
+                "chua_du_can_cu": {"precision": 0.0, "recall": 0.0, "f1": 0.0},
+                "khong_tra_loi": {"precision": 1.0, "recall": 1.0, "f1": 1.0},
+            },
+        }
+
+    def test_has_booktabs_rules(self):
+        tex = render_single_system(self._metrics(), "dev")
+        self.assertIn(r"\toprule", tex)
+        self.assertIn(r"\midrule", tex)
+        self.assertIn(r"\bottomrule", tex)
+
+    def test_has_table_environment(self):
+        tex = render_single_system(self._metrics(), "dev")
+        self.assertIn(r"\begin{table}", tex)
+        self.assertIn(r"\end{table}", tex)
+
+    def test_display_labels_not_internal(self):
+        tex = render_single_system(self._metrics(), "dev")
+        self.assertIn("Concluded", tex)
+        self.assertIn("Refuted", tex)
+        self.assertNotIn("ket_luan_duoc", tex)
+        self.assertNotIn("bi_bac", tex)
+
+    def test_accuracy_in_caption(self):
+        tex = render_single_system(self._metrics(), "dev")
+        self.assertIn("0.7500", tex)
+
+
+
+class TestExportPairedTable(unittest.TestCase):
+    """Paired NS vs BL table with contingency counts."""
+
+    def _result(self, split="dev"):
+        return {
+            "split": split, "total": 4,
+            "ns_accuracy": 0.75, "ns_correct": 3,
+            "bl_accuracy": 0.5, "bl_correct": 2, "delta": 0.25,
+            "per_label_ns": {
+                "ket_luan_duoc": {"precision": 1.0, "recall": 0.75, "f1": 0.8571},
+                "bi_bac": {"precision": 0.5, "recall": 1.0, "f1": 0.6667},
+                "chua_du_can_cu": {"precision": 0.0, "recall": 0.0, "f1": 0.0},
+                "khong_tra_loi": {"precision": 1.0, "recall": 1.0, "f1": 1.0},
+            },
+            "per_label_bl": {
+                "ket_luan_duoc": {"precision": 0.5, "recall": 0.5, "f1": 0.5},
+                "bi_bac": {"precision": 0.5, "recall": 0.5, "f1": 0.5},
+                "chua_du_can_cu": {"precision": 0.0, "recall": 0.0, "f1": 0.0},
+                "khong_tra_loi": {"precision": 1.0, "recall": 1.0, "f1": 1.0},
+            },
+            "contingency": {
+                "both_correct": ["Q01", "Q02"],
+                "ns_only_correct": ["Q03"],
+                "baseline_only_correct": [],
+                "both_wrong": ["Q04"],
+            },
+        }
+
+    def test_paired_split_isolation_dev(self):
+        tex = render_paired(self._result("dev"))
+        self.assertIn("Development Set (Dev-4)", tex)
+        self.assertIn(r"\label{tab:paired-dev}", tex)
+        self.assertNotIn("Heldout", tex)
+
+    def test_paired_split_isolation_heldout(self):
+        tex = render_paired(self._result("heldout"))
+        self.assertIn("Heldout Test Set (Heldout-4)", tex)
+        self.assertIn(r"\label{tab:paired-heldout}", tex)
+        self.assertNotIn("Development Set", tex)
+
+    def test_contingency_counts_present(self):
+        tex = render_paired(self._result("dev"))
+        self.assertIn("Both Correct", tex)
+        self.assertIn("NS Only", tex)
+        self.assertIn("Baseline Only", tex)
+        self.assertIn("Both Wrong", tex)
+
+    def test_delta_in_caption(self):
+        tex = render_paired(self._result("dev"))
+        self.assertIn("0.2500", tex)
+
+    def test_both_systems_columns(self):
+        tex = render_paired(self._result("dev"))
+        self.assertIn("Neuro-symbolic", tex)
+        self.assertIn("Baseline", tex)
+
+
+
+class TestExportAntiLeakage(unittest.TestCase):
+    """Anti-leakage: reject input with forbidden keys, assert clean output."""
+
+    def test_input_with_cau_hoi_rejected(self):
+        m = {"total": 1, "accuracy": 1.0, "per_label": {},
+             "cau_hoi": "secret"}
+        with self.assertRaises(ValueError) as ctx:
+            render_single_system(m, "dev")
+        self.assertIn("cau_hoi", str(ctx.exception))
+
+    def test_input_with_can_cu_rejected(self):
+        m = {"total": 1, "accuracy": 1.0, "per_label": {},
+             "can_cu": ["secret"]}
+        with self.assertRaises(ValueError) as ctx:
+            render_single_system(m, "dev")
+        self.assertIn("can_cu", str(ctx.exception))
+
+    def test_input_with_explanation_rejected(self):
+        m = {"total": 1, "accuracy": 1.0, "per_label": {},
+             "explanation": "secret"}
+        with self.assertRaises(ValueError) as ctx:
+            render_single_system(m, "dev")
+        self.assertIn("explanation", str(ctx.exception))
+
+    def test_input_with_verdict_raw_rejected(self):
+        m = {"total": 1, "accuracy": 1.0, "per_label": {},
+             "verdict_raw": "secret"}
+        with self.assertRaises(ValueError) as ctx:
+            render_single_system(m, "dev")
+        self.assertIn("verdict_raw", str(ctx.exception))
+
+    def test_nested_forbidden_key_rejected(self):
+        m = {"total": 1, "accuracy": 1.0, "per_label": {},
+             "details": {"cau_hoi": "nested"}}
+        with self.assertRaises(ValueError) as ctx:
+            render_single_system(m, "dev")
+        self.assertIn("cau_hoi", str(ctx.exception))
+
+    def test_clean_output_has_no_forbidden(self):
+        m = {"total": 1, "correct": 1, "accuracy": 1.0,
+             "per_label": {
+                 "ket_luan_duoc": {"precision": 1.0, "recall": 1.0, "f1": 1.0},
+                 "bi_bac": {"precision": 0.0, "recall": 0.0, "f1": 0.0},
+                 "chua_du_can_cu": {"precision": 0.0, "recall": 0.0, "f1": 0.0},
+                 "khong_tra_loi": {"precision": 0.0, "recall": 0.0, "f1": 0.0},
+             }}
+        tex = render_single_system(m, "dev")
+        for f in ("cau_hoi", "can_cu", "verdict_raw"):
+            self.assertNotIn(f, tex)
+
+    def test_paired_input_with_leakage_rejected(self):
+        r = {"split": "dev", "total": 1, "ns_accuracy": 1.0,
+             "bl_accuracy": 1.0, "delta": 0.0,
+             "per_label_ns": {}, "per_label_bl": {},
+             "contingency": {}, "cau_hoi": "leak"}
+        with self.assertRaises(ValueError):
+            render_paired(r)
+
+
+
+# ---- verify_bib_sync tests -------------------------------------------------
+
+class TestBibSyncParseCiteKeys(unittest.TestCase):
+    def test_single_key(self):
+        self.assertEqual(parse_cite_keys(r"\cite{foo2024}"), {"foo2024"})
+
+    def test_multiple_keys_comma(self):
+        self.assertEqual(parse_cite_keys(r"\cite{a,b,c}"), {"a", "b", "c"})
+
+    def test_multiple_cite_commands(self):
+        self.assertEqual(
+            parse_cite_keys(r"See \cite{a} and \cite{b,c}"),
+            {"a", "b", "c"})
+
+    def test_no_cites(self):
+        self.assertEqual(parse_cite_keys("no citations here"), set())
+
+
+class TestBibSyncParseBibKeys(unittest.TestCase):
+    def test_article(self):
+        self.assertEqual(
+            parse_bib_keys("@article{foo2024,\n  author={F},\n}"),
+            {"foo2024"})
+
+    def test_inproceedings(self):
+        self.assertEqual(
+            parse_bib_keys("@inproceedings{bar2023,\n}"), {"bar2023"})
+
+    def test_multiple_entries(self):
+        self.assertEqual(
+            parse_bib_keys("@article{a,\n}\n@misc{b,\n}\n@book{c,\n}"),
+            {"a", "b", "c"})
+
+
+class TestBibSyncParseBibitemKeys(unittest.TestCase):
+    def test_single_bibitem(self):
+        self.assertEqual(
+            parse_bibitem_keys(r"\bibitem{guha2024} Guha et al."),
+            {"guha2024"})
+
+    def test_multiple_bibitems(self):
+        self.assertEqual(
+            parse_bibitem_keys(r"\bibitem{a} A. \bibitem{b} B."),
+            {"a", "b"})
+
+
+
+class TestBibSyncVerify(unittest.TestCase):
+    """End-to-end verify() with synthetic fixtures."""
+
+    def setUp(self):
+        self._td = Path(tempfile.mkdtemp(prefix="kltn_bibsync_"))
+
+    def tearDown(self):
+        import shutil
+        shutil.rmtree(self._td, ignore_errors=True)
+
+    def _write(self, name, content):
+        p = self._td / name
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text(content, encoding="utf-8")
+        return p
+
+    def test_clean_pass(self):
+        tex = self._write("paper.tex", r"\cite{foo2024} \cite{bar2023}")
+        bib = self._write("refs.bib",
+                          "@article{foo2024,\n}\n@inproceedings{bar2023,\n}")
+        errors, warnings = verify(
+            cite_sources=[tex], bib_sources=[bib], bibitem_sources=[])
+        self.assertEqual(errors, [])
+
+    def test_missing_key_detected(self):
+        tex = self._write("paper.tex", r"\cite{missing_key}")
+        bib = self._write("refs.bib", "@article{other2024,\n}")
+        errors, _ = verify(
+            cite_sources=[tex], bib_sources=[bib], bibitem_sources=[])
+        self.assertTrue(any("MISSING" in e and "missing_key" in e
+                           for e in errors))
+
+    def test_duplicate_key_across_bibs(self):
+        tex = self._write("paper.tex", r"\cite{dup2024}")
+        b1 = self._write("a.bib", "@article{dup2024,\n}")
+        b2 = self._write("b.bib", "@article{dup2024,\n}")
+        errors, _ = verify(
+            cite_sources=[tex], bib_sources=[b1, b2], bibitem_sources=[])
+        self.assertTrue(any("DUPLICATE" in e and "dup2024" in e
+                           for e in errors))
+
+    def test_bibitem_satisfies_cite(self):
+        tex = self._write("paper.tex",
+                          r"\cite{inline2024} text \bibitem{inline2024} R.")
+        errors, _ = verify(
+            cite_sources=[tex], bib_sources=[], bibitem_sources=[tex])
+        self.assertEqual(errors, [])
+
+    def test_no_cite_sources_no_errors(self):
+        bib = self._write("refs.bib", "@article{foo,\n}")
+        errors, _ = verify(
+            cite_sources=[], bib_sources=[bib], bibitem_sources=[])
+        self.assertEqual(errors, [])

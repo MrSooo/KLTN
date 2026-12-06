@@ -1,0 +1,77 @@
+{
+  "total": 34,
+  "correct": 26,
+  "accuracy": 0.7647,
+  "per_label": {
+    "ket_luan_duoc": {
+      "tp": 22,
+      "fp": 8,
+      "fn": 0,
+      "precision": 0.7333,
+      "recall": 1.0,
+      "f1": 0.8462
+    },
+    "bi_bac": {
+      "tp": 3,
+      "fp": 0,
+      "fn": 5,
+      "precision": 1.0,
+      "recall": 0.375,
+      "f1": 0.5455
+    },
+    "chua_du_can_cu": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 3,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "khong_tra_loi": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    }
+  },
+  "confusion": {
+    "ket_luan_duoc": {
+      "ket_luan_duoc": 22,
+      "bi_bac": 0,
+      "chua_du_can_cu": 0,
+      "khong_tra_loi": 0
+    },
+    "bi_bac": {
+      "ket_luan_duoc": 5,
+      "bi_bac": 3,
+      "chua_du_can_cu": 0,
+      "khong_tra_loi": 0
+    },
+    "chua_du_can_cu": {
+      "ket_luan_duoc": 3,
+      "bi_bac": 0,
+      "chua_du_can_cu": 0,
+      "khong_tra_loi": 0
+    },
+    "khong_tra_loi": {
+      "ket_luan_duoc": 0,
+      "bi_bac": 0,
+      "chua_du_can_cu": 0,
+      "khong_tra_loi": 1
+    }
+  },
+  "mismatched_ids": [
+    "B03",
+    "B05",
+    "B07",
+    "B08",
+    "B12",
+    "B24",
+    "B25",
+    "B29"
+  ],
+  "cache_hits": 34,
+  "api_calls": 0
+}
