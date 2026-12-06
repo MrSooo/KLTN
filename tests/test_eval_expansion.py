@@ -152,7 +152,7 @@ class TestOutputFiles(unittest.TestCase):
         il = [l for l in EVAL_INPUT_PATH.read_text("utf-8").strip().split("\n") if l]
         al = [l for l in DAP_AN_PATH.read_text("utf-8").strip().split("\n") if l]
         self.assertEqual(len(il), len(al))
-        self.assertGreaterEqual(len(il), 40)
+        self.assertGreaterEqual(len(il), 70)
     def test_mid_align(self):
         il = EVAL_INPUT_PATH.read_text("utf-8").strip().split("\n")
         al = DAP_AN_PATH.read_text("utf-8").strip().split("\n")
@@ -191,6 +191,176 @@ class TestOutputFiles(unittest.TestCase):
     def test_no_duplicate_mids(self):
         mids = [json.loads(l)["mid"] for l in EVAL_INPUT_PATH.read_text("utf-8").strip().split("\n")]
         self.assertEqual(len(mids), len(set(mids)))
+    def test_minority_label_counts(self):
+        """chua_du_can_cu >= 8, khong_tra_loi >= 6 after expansion."""
+        da_lines = DAP_AN_PATH.read_text("utf-8").strip().split("\n")
+        from collections import Counter
+        nd = Counter(json.loads(l)["nhan_dung"] for l in da_lines if l)
+        self.assertGreaterEqual(nd.get("chua_du_can_cu", 0), 8)
+        self.assertGreaterEqual(nd.get("khong_tra_loi", 0), 6)
+    def test_temporal_coverage(self):
+        """At least 5 pre-2021 and 5 post-2021 items with explicit dates."""
+        ei_lines = EVAL_INPUT_PATH.read_text("utf-8").strip().split("\n")
+        pre = post = 0
+        for l in ei_lines:
+            nh = json.loads(l).get("ngay_hoi")
+            if nh and str(nh) < "2021-01-01": pre += 1
+            elif nh and str(nh) >= "2021-01-01": post += 1
+        self.assertGreaterEqual(pre, 5)
+        self.assertGreaterEqual(post, 5)
+    def test_temporal_fields_populated(self):
+        """Pre-2021 items have luat_hieu_luc_ngay_hoi=False."""
+        ei_lines = EVAL_INPUT_PATH.read_text("utf-8").strip().split("\n")
+        da_lines = DAP_AN_PATH.read_text("utf-8").strip().split("\n")
+        for ei_l, da_l in zip(ei_lines, da_lines):
+            ei = json.loads(ei_l)
+            da = json.loads(da_l)
+            nh = ei.get("ngay_hoi")
+            if nh and str(nh) < "2021-01-01":
+                self.assertFalse(da["luat_hieu_luc_ngay_hoi"])
+                self.assertIsInstance(da["can_cu_BLLD2019_tuong_ung"], list)
+                self.assertIn(da["pham_vi_neu_ap_BLLD2019"], VALID_PHAM_VI)
+    def test_chua_du_can_cu_schema_parity(self):
+        """chua_du_can_cu items have same schema as other labels."""
+        da_lines = DAP_AN_PATH.read_text("utf-8").strip().split("\n")
+        for l in da_lines:
+            r = json.loads(l)
+            if r["nhan_dung"] == "chua_du_can_cu":
+                self.assertIn(r["pham_vi"], VALID_PHAM_VI)
+                self.assertIn(r["loai"], VALID_LOAI)
+                self.assertIsInstance(r["luat_hieu_luc_ngay_hoi"], bool)
+    def test_khong_tra_loi_schema_parity(self):
+        """khong_tra_loi items have ngoai_pham_vi scope and out_of_scope type."""
+        da_lines = DAP_AN_PATH.read_text("utf-8").strip().split("\n")
+        for l in da_lines:
+            r = json.loads(l)
+            if r["nhan_dung"] == "khong_tra_loi":
+                self.assertEqual(r["pham_vi"], "ngoai_pham_vi")
+                self.assertEqual(r["loai"], "out_of_scope")
+                self.assertFalse(r["khop_luat_su"])
+
+
+class TestMergeAndDedup(unittest.TestCase):
+    """Tests for merge_and_dedup.py: near-duplicate detection, cross-corpus, reindex."""
+    def _imp(self):
+        from scripts.eval_expansion.merge_and_dedup import (
+            _normalize, _tokenize, _jaccard, _seq_ratio, _canonical_sig,
+            find_internal_duplicates, find_cross_corpus_overlaps,
+            deduplicate, reindex,
+        )
+        return dict(normalize=_normalize, tokenize=_tokenize, jaccard=_jaccard,
+                    seq_ratio=_seq_ratio, canonical_sig=_canonical_sig,
+                    find_dupes=find_internal_duplicates,
+                    find_cross=find_cross_corpus_overlaps,
+                    dedup=deduplicate, reindex=reindex)
+
+    def test_jaccard_identical(self):
+        m = self._imp()
+        t = {"a", "b", "c"}
+        self.assertAlmostEqual(m["jaccard"](t, t), 1.0)
+
+    def test_jaccard_disjoint(self):
+        m = self._imp()
+        self.assertAlmostEqual(m["jaccard"]({"a"}, {"b"}), 0.0)
+
+    def test_jaccard_partial(self):
+        m = self._imp()
+        self.assertAlmostEqual(m["jaccard"]({"a", "b"}, {"b", "c"}), 1/3)
+
+    def test_seq_ratio_identical(self):
+        m = self._imp()
+        self.assertAlmostEqual(m["seq_ratio"]("hello world", "hello world"), 1.0)
+
+    def test_seq_ratio_different(self):
+        m = self._imp()
+        self.assertLess(m["seq_ratio"]("abc", "xyz"), 0.3)
+
+    def test_canonical_sig_case_insensitive(self):
+        m = self._imp()
+        s1 = m["canonical_sig"](["BLLD_45-2019.D35"], "ket_luan_duoc", "Hello")
+        s2 = m["canonical_sig"](["BLLD_45-2019.D35"], "ket_luan_duoc", "hello")
+        self.assertEqual(s1, s2)
+
+    def test_find_internal_duplicates_detects(self):
+        m = self._imp()
+        ei = [
+            {"mid": "X-001", "tinh_huong": "Công ty A sa thải NLĐ vì trộm cắp",
+             "menh_de": "NSDLĐ được sa thải", "ngay_hoi": None},
+            {"mid": "X-002", "tinh_huong": "Công ty A sa thải NLĐ vì trộm cắp tại nhà máy",
+             "menh_de": "NSDLĐ được sa thải NLĐ", "ngay_hoi": None},
+            {"mid": "X-003", "tinh_huong": "Hoàn toàn khác biệt",
+             "menh_de": "Không liên quan", "ngay_hoi": None},
+        ]
+        da = [
+            {"mid": "X-001", "nhan_dung": "ket_luan_duoc",
+             "can_cu_dung": ["BLLD_45-2019.D125"], "pham_vi": "blld",
+             "loai": "in_scope", "ma_cau_hoi": "A",
+             "nguon_url": "https://thuvienphapluat.vn"},
+            {"mid": "X-002", "nhan_dung": "ket_luan_duoc",
+             "can_cu_dung": ["BLLD_45-2019.D125"], "pham_vi": "blld",
+             "loai": "in_scope", "ma_cau_hoi": "B",
+             "nguon_url": "https://luatminhkhue.vn"},
+            {"mid": "X-003", "nhan_dung": "bi_bac",
+             "can_cu_dung": [], "pham_vi": "blld",
+             "loai": "in_scope", "ma_cau_hoi": "C",
+             "nguon_url": "https://molisa.gov.vn"},
+        ]
+        dupes = m["find_dupes"](ei, da)
+        self.assertGreater(len(dupes), 0)
+        pairs = [(d[0], d[1]) for d in dupes]
+        self.assertIn((0, 1), pairs)
+
+    def test_find_internal_no_false_positive(self):
+        m = self._imp()
+        ei = [
+            {"mid": "X-001", "tinh_huong": "Nghỉ hưu tuổi 60",
+             "menh_de": "Đủ điều kiện", "ngay_hoi": None},
+            {"mid": "X-002", "tinh_huong": "Sa thải vì trộm",
+             "menh_de": "Hợp pháp", "ngay_hoi": None},
+        ]
+        da = [
+            {"mid": "X-001", "nhan_dung": "ket_luan_duoc",
+             "can_cu_dung": ["BLLD_45-2019.D169"], "pham_vi": "blld",
+             "loai": "in_scope", "ma_cau_hoi": "A", "nguon_url": "https://a.vn"},
+            {"mid": "X-002", "nhan_dung": "ket_luan_duoc",
+             "can_cu_dung": ["BLLD_45-2019.D125"], "pham_vi": "blld",
+             "loai": "in_scope", "ma_cau_hoi": "B", "nguon_url": "https://b.vn"},
+        ]
+        dupes = m["find_dupes"](ei, da)
+        self.assertEqual(len(dupes), 0)
+
+    def test_cross_corpus_overlap(self):
+        m = self._imp()
+        ei = [{"mid": "X-001",
+               "tinh_huong": "Công ty A sa thải NLĐ vì trộm cắp",
+               "menh_de": "NSDLĐ được sa thải", "ngay_hoi": None}]
+        cross = ["Công ty A sa thải NLĐ vì trộm cắp tại nhà máy"]
+        overlaps = m["find_cross"](ei, cross)
+        self.assertGreater(len(overlaps), 0)
+
+    def test_deduplicate_keeps_first(self):
+        m = self._imp()
+        ei = [{"mid": f"X-{i+1:03d}", "tinh_huong": f"T{i}"} for i in range(4)]
+        da = [{"mid": f"X-{i+1:03d}", "nhan_dung": "ket_luan_duoc"} for i in range(4)]
+        dupes = [(0, 2, "jaccard", 0.6), (1, 3, "seqmatch", 0.85)]
+        f_ei, f_da, dropped = m["dedup"](ei, da, dupes)
+        self.assertEqual(len(f_ei), 2)
+        self.assertEqual(dropped, [2, 3])
+
+    def test_reindex_sequential(self):
+        m = self._imp()
+        recs = [{"mid": "old-1", "x": 1}, {"mid": "old-2", "x": 2}]
+        result = m["reindex"](recs, "X")
+        self.assertEqual(result[0]["mid"], "X-001")
+        self.assertEqual(result[1]["mid"], "X-002")
+        self.assertEqual(result[0]["x"], 1)
+
+    def test_reindex_no_mutation(self):
+        m = self._imp()
+        recs = [{"mid": "old-1", "x": 1}]
+        result = m["reindex"](recs, "Y")
+        self.assertEqual(recs[0]["mid"], "old-1")
+        self.assertEqual(result[0]["mid"], "Y-001")
 
 
 if __name__ == "__main__":
