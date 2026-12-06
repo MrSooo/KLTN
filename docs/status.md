@@ -1,6 +1,32 @@
 # Trạng thái dự án
 
-Cập nhật lần cuối: 03/12/2026 (hai vòng sửa trên dev, A99). Nhánh làm việc: `v4_final` (đã gộp bản sửa parse A68 và gỡ chuỗi cũ A69; trạng thái trước khi gỡ: tag `chuoi-cu-truoc-khi-go`).
+Cập nhật lần cuối: 06/12/2026 (bàn giao Mac sang máy khác, A102). Nhánh làm việc: `quy_uoc_v3` (từ `v4_final` + A101 + công cụ chẩn đoán; chưa gộp vào `v4_final`) (đã gộp bản sửa parse A68 và gỡ chuỗi cũ A69; trạng thái trước khi gỡ: tag `chuoi-cu-truoc-khi-go`).
+
+## 000000. BÀN GIAO 06/12: Mac sang máy khác (đọc đầu tiên; chi tiết số ở `docs/decisions.md` A102)
+**Nhánh:** `quy_uoc_v3` (đã push). Có A101 (QUY_UOC v3, prompt `chon-mau-4`, cổng ô X), bộ chấm có cột chẩn đoán loại tri thức, hai công cụ gắn nhãn/xuất dev, hai script đo KB, các báo cáo nghiên cứu ở `docs/research/`. Test đã chạy trên Mac (Python 3.12, chạy từng file `tests/test_*.py`): pattern_selection 41, question_answering 24, bộ chấm 15, gắn nhãn 10, xuất dev 4, đều 0 lỗi. CHƯA chạy `run_all --viewer --tests` đầy đủ; TEST (bộ giấu) CHƯA chạy.
+
+**Chủ đề tài đã chốt (06/12):** KB hiện tại "lỗi banh xác", muốn DỰNG LẠI (không ngại tốn token, ngại thiết kế sai); giữ lõi hình thức hoá neural-symbolic, lớp dự phòng RAG/đồ thị được hoan nghênh; không cần thắng LLM, chỉ cần ngang. Không chạy thêm thực nghiệm vá trên KB cũ (chủ đề tài đã bực việc đó).
+
+**Chẩn đoán gốc (số ở A102, trên KB vòng 2 `d6a20ca3853940c3`, dev 110 câu; `[ĐÃ CHẠY]` trừ khi ghi khác):**
+1. Một khái niệm trong KB = một đoạn chữ thô, không phải khái niệm: 93% atom chỉ xuất hiện ở 1 Điều, 75% dài hơn 5 âm tiết, 32% (288/905) dài hơn 15 âm tiết (cả mệnh đề); 45% có ít nhất một dấu hiệu rác (9% rác nặng).
+2. B1 khớp đầu mệnh đề phải ĐÚNG cả cặp (op, A, X): 28 câu có A hoặc X đúng nhưng đầu không khớp. Liên kết giữa các quy tắc qua atom chung gần như không có (khoảng 5/318 guard `not cam` trỏ tới một đầu thật).
+3. 1.6 chạy từng đơn vị và tập mẫu đóng: 99 đơn vị `khac` nằm dưới câu dẫn `khong_quy_tac` (rớt cả hai nửa), khoảng 21% đơn vị là `khac` đứng riêng; 106/591 quy tắc (18%) có dấu hiệu đứt đoạn (57 = 10% là ô bị cắt cụt).
+4. Vá trên KB cũ không đủ: nới khớp đầu (`KLTN_NOI_KHOP=bo_A`) +3 câu có căn cứ (12 sang 15, ổn định 3 lần) nhưng số câu trả lời sai tăng 23 sang 44; nới ứng viên (K 2 lần) gần như không thêm; F1 không đổi.
+
+**Thiết kế dựng lại (advisor đề xuất, CHƯA ĐƯỢC chủ đề tài duyệt, chưa viết mã):** bộ từ vựng đóng suy ra tất định từ luật rồi chủ đề tài duyệt (chủ thể, trạng thái pháp lý, đại lượng số, thuật ngữ định nghĩa); ô chữ là khoảng chữ khớp từng byte; gom câu dẫn cùng đơn vị con vào một lời gọi; QA có dò thân mệnh đề để phân biệt "xung đột" và "chưa biết"; đường cập nhật tăng dần phải bằng dựng lại từ đầu; chủ đề tài tự viết ca thử ngữ nghĩa cho Chương III; không bao giờ để LLM đặt tên vị từ (đã giết hướng 1). Đổi QD-011, QD-012, QUY_UOC: là quyết định Phần 0.
+
+**Việc cần chủ đề tài quyết trước khi viết mã (theo thứ tự):**
+1. Duyệt hay sửa thiết kế dựng lại ở trên; thứ tự (Chương III trước, QD-016).
+2. Duyệt bộ từ vựng đóng (cần bản liệt kê tất định từ luật; chưa sinh).
+3. Viết ca thử ngữ nghĩa Chương III và ngưỡng nhận TRƯỚC khi chạy.
+4. P4 "hoàn tất phủ định": giữ, bỏ hay giới hạn cho danh sách đóng.
+5. Thẻ thiết kế (AGENT_RULES mục 3) rồi mới viết mã; hỏi advisor trước khi tuyên bố xong.
+
+**Còn mở nhỏ:** đánh dấu `docs/research/proposal.md` là đã bị thay thế (chưa làm); tra Luật ban hành văn bản quy phạm pháp luật trước khi mã hoá thứ tự ưu tiên lex; 19 câu dev có căn cứ gold rỗng nhưng chỉ 3 nhãn `luat_khong_noi`: chưa giải thích.
+
+**Không có trong repo (chuyển tay nếu cần):** KB vòng 2 dựng lại được từ cache đã commit (băm khớp trên Mac); KB v3 (băm `3ead8aca7f5ca6c8`) KHÔNG còn trên đĩa Mac và cache 1.7 lần chạy lại của nó không nằm trong repo, nên không dựng lại nguyên bản được; cache `chon-mau-4` (1.6) đã commit. Gold, nhãn loại tri thức, pred B1, `chia_dev_test.json`, thư mục thí nghiệm nới khớp: ở ngoài repo trên Mac, không push.
+
+**Công cụ mới (đều ở `utils/`, test ở `tests/`):** `kb_dem_dut_doan_va_rac.py <data_processed>` và `kb_do_lien_ket.py <data_processed>` (chỉ đọc KB); `gan_nhan_tri_thuc.py` (gắn nhãn loại tri thức, chỉ chạy ở máy có gold, từ chối đường dẫn trong repo; agent không được chạy với gold thật); `xuat_dev_de_kiem.py` (trang HTML xem dev); `question_answering_score.py` thêm khối "(10) CHẨN ĐOÁN LOẠI TRI THỨC" và `per[mid]` cho từng câu. Cờ thử trong `src/question_answering.py` (mặc định không đổi): `KLTN_K_A`, `KLTN_K_X`, `KLTN_NOI_KHOP` (`bo_A`, `bo_X8`).
 
 ## 00000. BÀN GIAO 03/12 tối: Mac sang Windows (đọc đầu tiên, rồi tới mục 0000)
 **Việc đã xong ở Mac (đã push, nhánh `v4_final`):** chẩn đoán 110 câu dev trên pred vòng 2 chạy lại ở Mac (A100 ở `docs/decisions.md`: nguyên nhân theo nhóm, hai người đọc đồng ý 96/110, kappa 0,84); cột một chiều ở bộ chấm (`utils/question_answering_score.py`, test 14/14 bằng Python 3.12); phân loại 53 đơn vị 1.6 bị loại trên cả kho (bằng phát lại cổng trên cache, không gọi LLM); cận trên (đã đính chính, xem bên dưới). Chưa sửa mã bước nào (1.6, 1.7, 1.8, B1, B2), chưa chạy tập test, chưa chạy `run_all --viewer --tests` đầy đủ sau thay đổi bộ chấm (chỉ chạy test của bộ chấm).
