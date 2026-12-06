@@ -21,7 +21,7 @@ ten.model          = claude-sonnet-5-5
 hop_cat.model      = claude-sonnet-5-5
 hop_cat.effort     = high
 api.provider       = ckey
-api.model          = deepseek-v4.1-flash
+api.model          = tranhieu13102003/claude-opus-5.5
 api.base_url       = https://api.xah.io
 api.rpm            = 200
 api.luot_moi_ngay  = 7000
@@ -85,9 +85,10 @@ max_output_tokens  = 32000
 | `trich` | `claude-opus-5-5` | Anthropic (trả phí theo token) | 1.6A bản cũ (`concepts.py`): khoá cache của 204 lô đã chạy bằng phiên Claude Code |
 | `ten` | `claude-sonnet-5-5` | không có đường gọi API | 1.6B: nhãn model nằm trong khoá cache và đối chiếu model do phiên Claude Code tự khai |
 | `hop_cat` | `claude-sonnet-5-5`, effort `high` | không có đường gọi API | model và effort mà hộp cát của 1.6A theo KU, 1.6B, 1.7, 1.9 đòi trong nhật ký (A39; đưa vào cấu hình ở A46) |
-| `api` | `deepseek-v4.1-flash` | máy chủ trung gian ckey (`api.base_url`, trả phí theo token) | bộ chạy hộp cát `sandbox_api.py` (A46) |
+| `api` | `tranhieu13102003/claude-opus-5.5` (đổi từ `deepseek-v4.1-flash` ngày 07/12, A105) | máy chủ trung gian ckey của BÊN THỨ BA (`api.base_url`, trả phí theo token); KHÔNG phải API Claude chính thức của Anthropic | bộ chạy hộp cát `sandbox_api.py` (A46) |
 
 Ghi chú:
+- Vai `api` 07/12 (A105): ckey là dịch vụ trung gian của bên thứ ba; tên `tranhieu13102003/claude-opus-5.5` là tên tuyến do bên đó đặt, máy chủ chỉ báo lại đúng ID đã gửi, nên KHÔNG chứng minh model thật phía sau là Claude Opus 5.5 và không phải một lời gọi API Claude của Anthropic. Mọi số đo ghi theo tên tuyến này kèm `model_bao` trong bản ghi. Cache cũ của 1.6, 1.7 và `sandbox_api` (khoá có model `deepseek-v4.1-flash`) không trúng với `api.model` mới; các khoá `ckey.*`, `ckey2.*`... và `tach*`/`gflash.*` giữ nguyên làm lịch sử (KHÔNG dùng `--llm-run ckey` cho việc mới: profile đó vẫn trỏ deepseek/Gemini). CẢNH BÁO dựng lại 1.6/B1 cũ từ cache: `pattern_selection.api_model()` đọc thẳng dòng `^api.model` (profile `--llm-run` không áp cho nó) và khoá cache có model, nên với `api.model` mới `xuat` rồi `sandbox_api` sẽ hụt cache cả 954 lô và gọi LIVE Opus. Muốn dựng lại KB cũ phải tạm đặt `api.model = deepseek-v4.1-flash` (lấy từ git, commit trước A105) TRƯỚC `xuat`, rồi trả lại. `[ĐỌC MÃ]` src/pattern_selection.py:692-697; runbook 1.6 chưa chạy lại sau khi đổi.
 - `trich` và `ten` không còn gọi API từ A36: phần LLM của bước 1.6 chạy bằng phiên Claude Code trong thư mục làm việc ngoài repo (`docs/operations/llm_sandbox.md`). Khoá cấu hình vẫn cần để `replay` đọc đúng bản ghi cache.
 - Bản làm lại của bước 1.6A (`propositions.py`) ghi model và effort vào thư mục làm việc (`cau_hinh.json`) lúc dựng thư mục; không truyền tham số thì lấy `trich.model`. Đường chạy đã chốt (A39) là Sonnet 5.5, effort `high`, nên phải truyền tường minh `claude-sonnet-5-5 high` khi dựng (xem `docs/operations/llm_sandbox.md`). Model nằm trong khoá cache của bản ghi.
 - `ten` không nằm trong `EXTRA_ROLES` của `llm_client.py` vì không có đường gọi API. `api` cũng không, để `run_all --llm live` không đòi khoá ckey.
