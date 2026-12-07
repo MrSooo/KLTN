@@ -120,7 +120,8 @@ def test_resolver_blld_year_by_grounds_not_signing_date():
     assert res.resolve(tail, docs["ND_152-2020"]) == ("doc", "BLLD_45-2019")
     assert res.resolve(tail, docs["ND_28-2020"])[0] == "pending"
     assert res.resolve(refs.DocTail("Nghị định", False, "145/2020/NĐ-CP", None, 0), docs["ND_152-2020"]) == ("doc", "ND_145-2020")
-    assert res.resolve(refs.DocTail("Nghị định", False, "38/2022/NĐ-CP", None, 0), docs["ND_74-2024"])[0] == "pending"
+    assert res.resolve(refs.DocTail("Nghị định", False, "38/2022/NĐ-CP", None, 0), docs["ND_74-2024"]) == ("doc", "ND_38-2022")
+    assert res.resolve(refs.DocTail("Nghị định", False, "128/2025/NĐ-CP", None, 0), docs["ND_219-2025"])[0] == "pending"
     assert res.resolve(refs.DocTail("Nghị định", True, None, None, 0), docs["TT_10-2020-BLDTBXH"])[0] == "error"
 
 

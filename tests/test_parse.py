@@ -177,7 +177,7 @@ def test_numbering_checks():
 
 def test_all_documents_pass_gate():
     docs = corpus.load_manifest()
-    assert len(docs) == 18
+    assert len(docs) == 19
     for d in docs.values():
         parsed = parse.parse_document(d)
         assert not parsed.errors, (d.doc_id, parsed.errors[:3])

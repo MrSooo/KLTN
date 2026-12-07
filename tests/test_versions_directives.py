@@ -162,9 +162,13 @@ def test_whole_document_replacement_and_pending_targets():
     ctx, store, events, as_of = chain()
     assert all(v[-1].effective_to == D(2022, 1, 17) for k, v in store.vers.items() if k.startswith("ND_28-2020."))
     assert all(v[-1].effective_to == D(2026, 9, 10) for k, v in store.vers.items() if k.startswith("ND_12-2022."))
+    # Chuỗi lương tối thiểu 90/2019 -> 38/2022 -> 74/2024 phải đóng đúng ngày, không để hai mức lương cùng hiệu lực (A108).
+    assert all(v[-1].effective_to == D(2022, 7, 1) for k, v in store.vers.items() if k.startswith("ND_90-2019."))
+    assert all(v[-1].effective_to == D(2024, 7, 1) for k, v in store.vers.items() if k.startswith("ND_38-2022."))
     numbers = {p["target_number"] for p in store.pending}
-    assert "38/2022/NĐ-CP" in numbers and "128/2025/NĐ-CP" in numbers and "35/2022/NĐ-CP" in numbers
-    assert any(e["p"] == "replaces" and e["o"] == "external:38/2022/NĐ-CP" for e in store.edges)
+    assert "38/2022/NĐ-CP" not in numbers and "128/2025/NĐ-CP" in numbers and "35/2022/NĐ-CP" in numbers
+    assert any(e["p"] == "replaces" and e["o"] == "ND_38-2022" for e in store.edges)
+    assert any(e["p"] == "replaces" and e["o"] == "external:157/2018/NĐ-CP" for e in store.edges), "đích ngoài kho vẫn được ghi cạnh"
 
 
 def test_conditional_effect_pending_event():

@@ -2,7 +2,7 @@
 
 Cập nhật lần cuối: 07/12/2026 (A105: trả lời mục 9, đổi model sang Claude Opus, bản giao cho phiên review; trước đó 06/12 tối: nghiên cứu sâu và hướng thiết kế lại, A103–A104; bàn giao Mac sang Windows). Nhánh làm việc: `quy_uoc_v3` (từ `v4_final` + A101 + công cụ chẩn đoán; chưa gộp vào `v4_final`) (đã gộp bản sửa parse A68 và gỡ chuỗi cũ A69; trạng thái trước khi gỡ: tag `chuoi-cu-truoc-khi-go`).
 
-**07/12 chiều:** đã có review vòng 1 của Fable (chép ở `docs/design/review_brief.md` Phụ lục R); bản giao vòng 2 là mục V của file đó; chốt mới ở `docs/decisions.md` A106, A107.
+**07/12 chiều:** đã có review vòng 1 của Fable (chép ở `docs/design/review_brief.md` Phụ lục R); file đó đã viết lại thành hồ sơ vòng cuối, tự đủ (A109); chốt mới ở `docs/decisions.md` A106–A109. NĐ 38/2022 đã nạp (19 văn bản); NĐ 371/2026 có file, chưa nạp.
 
 ## 00000000. BÀN GIAO 07/12: chờ phiên review cuối (đọc đầu tiên; chi tiết ở `docs/decisions.md` A105)
 **Đọc `docs/design/review_brief.md`** (bản giao một lần cho phiên review fable: đề tài, pipeline hiện tại và vì sao hỏng, lỗi quy trình đã mắc, thiết kế đề xuất, số đo, dữ liệu trên đĩa, gold, chưa chắc, cổng G0–G9 bản đời thường, câu hỏi cho phiên review). Yêu cầu đầu ra của phiên review: phản biện thiết kế + kế hoạch chi tiết cho agent Sonnet chạy theo khuôn thẻ `AGENT_RULES.md` mục 3.

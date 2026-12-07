@@ -1,52 +1,349 @@
-# Bản giao cho phiên review cuối (fable) và lập kế hoạch chi tiết
+# Hồ sơ giao review và chốt pipeline (vòng cuối)
 
-Soạn 07/12/2026, nhánh `quy_uoc_v3` (HEAD 5380810 lúc soạn). Đây là bản giao cho phiên review; `[v2]` đã bổ sung vòng 2 (mục V và Phụ lục R, soạn trên HEAD c48bf0a); chỉ tóm tắt và trỏ tới nguồn, không thay `docs/status.md` (trạng thái) hay `docs/decisions.md` (quyết định). Khi hai nơi lệch nhau thì theo mã, đĩa, rồi `decisions.md` Phần 0, rồi A105 (mục này).
+Soạn 07/12/2026, nhánh `quy_uoc_v3`. File này **tự đủ** và thay toàn bộ bản giao hai vòng trước (bản vòng 1: commit `5380810`; bản vòng 2: `d5d76f5`). Chỉ cần đọc từ trên xuống; các file khác là nguồn để kiểm (mục 15).
 
-Nhãn: `[ĐÃ CHẠY]` có lệnh/file, `[ĐỌC MÃ]`, `[ĐỌC CỦA AGENT]` người đọc là agent, `[ĐỀ XUẤT]`, `[CHƯA ĐO]`, `[CHỦ ĐỀ TÀI]` lời của chủ đề tài. Mọi số trên dev là: 110 câu, một bộ nhãn BLLĐ-2019, 1–2 lần chạy, nhiễu ±2, model rẻ `deepseek-v4.1-flash` (tên gửi đi; model thật phía sau không truy được, xem mục 3), dev đã bị nhìn nhiều lần.
+**Nhãn:** `[ĐÃ CHẠY]` có lệnh hoặc file; `[ĐỌC MÃ]`; `[ĐỌC TÀI LIỆU]`; `[ĐỌC CỦA AGENT]` người đọc nghĩa là agent; `[ĐỀ XUẤT]`; `[CHƯA ĐO]`; `[CHƯA KIỂM]`; `[CHỦ ĐỀ TÀI]` lời hoặc quyết định của chủ đề tài; `[THÊM]` agent tự thêm, chủ đề tài gạch được. Khi các nguồn lệch nhau thì theo thứ tự: mã và dữ liệu trên đĩa, `decisions.md` Phần 0, các mục A mới nhất, rồi file này.
 
-File này là tài liệu VIẾT TAY thêm cho phiên review (`[THÊM]`, không thuộc vai nào trong CONTRIBUTING §6); sau phiên review nên gộp vào `status.md` hoặc xoá. `pipeline_redesign.html` cũng viết tay (không có nguồn md), nên sửa nhãn P4 ở A105 là sửa trực tiếp. Thư mục `kltn_pilot_p0` chỉ có trên máy Windows này, ngoài repo.
+**Mục lục:** 1 Nhiệm vụ · 2 Đề tài và kỳ vọng · 3 Quyết định hiện hành · 4 Pipeline hiện có · 5 Update engine · 6 Dữ liệu · 7 Vì sao hai đợt pipeline trước không đạt · 8 Số đo nền và pilot · 9 Nghiên cứu và bài của nhóm · 10 Thiết kế đang đề xuất · 11 Gold · 12 Review vòng 1 và kết quả kiểm · 13 Hạ tầng và luật làm việc · 14 Câu hỏi phải trả lời · 15 Danh sách đọc · 16 Chỉ mục quyết định · Phụ lục A (lời nguyên văn) · Phụ lục R (review vòng 1).
 
-## V. VÒNG 2 (07/12): đọc mục này trước, rồi mới tới mục 0–11
+---
 
-Mục 0–11 là bản giao vòng 1, giữ nguyên số mục vì bản review vòng 1 trích theo đó; chỗ đã sửa ghi `[v2]`. Bản review vòng 1 (Fable 5.2) chép nguyên văn ở **Phụ lục R** cuối file. Lệch nhau thì theo: mã và đĩa, rồi `decisions.md` Phần 0, rồi A106, rồi mục V.
+## 1. Nhiệm vụ
 
-### V.0 Vòng 2 cần ra gì
-1. Trả lời từng câu hỏi của chủ đề tài ở V.4 bằng lời đời thường, ngắn. Đây là phần vòng 1 chưa nhận được.
-2. Thiết kế lại phần update engine theo sự thật ở V.2.
-3. `[THÊM]` Đối chiếu số pilot (mục 4, 5) với `docs/research/` và `pilot_scripts/`, rồi xét lại phương án A/B/C. Số trên dev không chạy lại được vì cần gold.
-4. Sửa kế hoạch K0–K11 theo V.2 và V.3. Chủ đề tài bảo không lấy mốc 15/12 làm giới hạn và chưa nêu hạn nào khác (V.1); `[THÊM]` vẫn xếp theo thứ tự rẻ nhất mà cho nhiều thông tin nhất, và đánh dấu đường tối thiểu.
-5. Phiên review không sửa chữ prompt, không đọc hay suy đoán gold, không chạy `--llm live`, không commit.
+### 1.1 Đây là vòng cuối
+`[CHỦ ĐỀ TÀI] 07/12`: review và **chốt pipeline một lần này**, sau đó đóng băng quyết định rồi mới làm. Vì vậy:
+- Không để việc gì "chờ vòng review sau". Chỗ chưa đủ dữ liệu thì chốt một phương án mặc định, nêu phép đo sẽ kiểm nó, và luật chuyển nhánh ghi sẵn (ra thế này làm gì, ra thế kia làm gì).
+- Kế hoạch mô tả **một** pipeline, không phải một thực đơn phương án. Các phương án đã loại chỉ xuất hiện trong phiếu quyết định, kèm lý do loại.
+- Trình tự sau đó: chủ đề tài đọc, đóng băng; agent Sonnet làm từng thẻ, chủ đề tài duyệt từng bước.
 
-### V.1 Chủ đề tài chốt thêm sau vòng 1 (`decisions.md` A106; chưa phải Phần 0)
-- **Mốc bài báo:** "bỏ qa mốc này đi đừng lấy nó làm giới hạn". `docs/paper_milestones.md` (nộp 15/12) không còn là ràng buộc; file đó còn dựa trên chuỗi cũ và bộ 34 câu đã bỏ.
-- **Vòng 2:** "cần, bổ sung mọi thứ cho t, viết file check sao cho đủ".
-- **NĐ 38/2022:** "là t chủ động bỏ ra để test update engine đó." Việc kho thiếu nó là CÓ CHỦ Ý. Đề nghị "bổ sung NĐ 38/2022" ở câu 4 của review vòng 1, và đề xuất tương tự của agent, đều rút. `[THÊM]` Coi văn bản này như heldout: không tìm, không đọc, không đưa nội dung vào repo cho tới lúc đo.
-  - Cái mất: tới lúc nạp, kho sai với câu hỏi lương tối thiểu kể từ khi NĐ 38/2022 có hiệu lực, và NĐ 90/2019 chồng NĐ 74/2024 từ 01/7/2024. Mọi phép đo lọc ngày hay truy hồi trước đó phải loại hoặc gắn cờ chủ đề lương tối thiểu.
-- **ĐỔI cùng ngày (A107):** "thôi đổi ý rồi, nạp luôn đi, KB đánh version là được, để biết được là update engine có tác dụng". NĐ 38/2022 sẽ được nạp bằng cách dựng lại cả kho; lúc soạn CHƯA nạp (chờ file). Dòng "coi như heldout" ở trên không còn hiệu lực. Kỳ vọng ghi trước ở A107.
-- **Luật 71/2025 và NĐ 371/2026** cũng không có trong kho; chủ đề tài CHƯA nói có chủ ý hay không. Đừng suy từ câu trả lời về NĐ 38.
+### 1.2 Bốn nội dung phải review
+- **R1. Khung luận văn và vai của s(CASP).** Chọn khung; viết ra từng câu tuyên bố mà luận văn bảo vệ được, bằng chứng mỗi câu cần, và kết quả nào làm câu đó sai.
+- **R2. Update engine.** Phải chứng minh điều gì, bằng ca thử nào, và các lỗ ở mục 5 xử lý ra sao.
+- **R3. Thước đo.** Gold, mốc so sánh và ngưỡng nhỏ nhất mà một người làm nổi, giải thích được bằng lời thường.
+- **R4. Kế hoạch thực thi.** Viết lại kế hoạch K0–K11 của vòng 1 thành bản chạy được (mục 12 chỉ ra các thẻ không chạy được hoặc đang bị luật chặn).
 
-### V.2 Update engine: mã hiện chưa nạp tăng dần được
-- `[ĐỌC MÃ src/versions.py:180-183, 207-227]` Mỗi lần chạy tạo kho rỗng, đọc cả manifest, sắp văn bản theo (ngày hiệu lực, ngày ban hành, mã), rồi áp từng sự kiện. `--until` chỉ cắt đuôi. Không có đường đọc lại kho cũ để nạp thêm.
-- `[ĐỌC MÃ, grep trong src/]` "Quan hệ chờ đích" chỉ được ghi ra `pending_links.jsonl`; không thấy chỗ nào đọc lại để nối khi đích xuất hiện.
-- `[ĐỌC MÃ src/versions.py:120-138, chưa chạy]` `new_version` nối vào phiên bản cuối cùng đã thêm. Áp muộn một sự kiện có ngày sớm hơn nhiều khả năng cho khoảng hiệu lực sai.
-- **Hệ quả cho K2 của vòng 1:** bỏ-một-văn-bản và hoán vị thứ tự nạp sẽ khớp theo cấu tạo, hoặc không diễn đạt được. K2 chưa chứng minh gì cho tới khi có đường "áp một sự kiện lên kho đã có".
-- **Ca NĐ 38/2022 là ca "đến muộn":** ngày hiệu lực thuộc 2022, nạp khi kho đã tới 2026. Móc nối đã có: `ND_74-2024.D5.K2` đang chờ đích `38/2022/NĐ-CP` (thay thế, từ 01/7/2024) `[ĐÃ CHẠY pending_links.jsonl]`.
-- Chỉ thêm một dòng manifest rồi dựng lại thì văn bản được sắp đúng chỗ theo ngày: đó là thử đọc chỉ thị trên văn bản chưa thấy, KHÔNG phải thử cập nhật tăng dần. Ngoài ra còn các bước 1.1, 1.2, 2.2 chạy trên văn bản mới (2.2 có LLM nên cache sẽ hụt); tôi chưa đọc `directives.Context.build` nên chưa biết 2.3–2.4 cần gì từ chúng.
-- `[THÊM]` Câu hỏi cho vòng 2: "nạp tăng dần" được định nghĩa thế nào; phải viết mã gì; kỳ vọng nào ghi TRƯỚC khi mở NĐ 38 (AGENT_RULES 6.1), ví dụ: quan hệ chờ được nối, đơn vị của NĐ 90 được đóng (suy từ ghi chú manifest, có thể sai nếu chỉ thay một phần), kết quả nạp thêm bằng dựng lại; mã có phải đóng băng trước khi mở văn bản không (ca này chỉ dùng được một lần). `A107`: NĐ 38 sẽ nạp bằng dựng lại, trước khi có đường nạp thêm; việc còn lại cho vòng 2 là thiết kế đường đó và cách thử.
+Các bước máy 1.1–1.5 và 2.2–2.4 đã được quyết giữ (QD-008); chỉ review lại chỗ nào làm hỏng R1–R4.
 
-### V.3 Kiểm bản review vòng 1 (agent, 07/12; cùng họ model, không phải kiểm độc lập)
-Mã: T = "Tóm tắt một trang"; P = gạch đầu dòng mục 1.2; M = mục 2; Đ = mục 5; K = mục 6 của Phụ lục R. "Ý kiến" nghĩa là chưa kiểm được bằng mã hay đĩa.
+### 1.3 Đầu ra: hai file trong `docs/design/`
+`[THÊM]` tên file và khuôn dưới đây.
+
+**(1) `redesign_plan.md`**, theo thứ tự:
+
+a) **Phiếu quyết định** để chủ đề tài đóng băng. Mỗi quyết định gồm: câu hỏi một câu đời thường; một ví dụ lấy từ kho; các phương án, được gì mất gì; **phương án mặc định đề xuất** và lý do; đổi mã QD hay A nào; chặn thẻ nào; câu chữ đề xuất để chủ đề tài chép vào Phần 0 (agent không tự ghi). Phải đủ để đóng băng hết trong một lần đọc. Tối thiểu gồm: khung (R1); update engine (R2); gold và phần việc chủ đề tài tự làm (QD-009, AGENT_RULES §8); QD-005; QD-011, QD-012, QD-020 và việc đóng băng 1.6–1.9; QD-013 đến QD-019; từ vựng; model và tuyến gọi; uỷ quyền nào cho agent còn hiệu lực (mục 3.2); ngưỡng; phạm vi kho (NĐ 90/2019 và NĐ 28/2020 theo luật 2012; NĐ 371/2026; Luật 71/2025). Cái chặn nhiều thẻ nhất đứng đầu.
+
+b) **Trả lời mục 14**, cả 14.1 và 14.2.
+
+c) **Kế hoạch theo thẻ.** Mỗi thẻ là một lượt làm, một thay đổi, và có đủ: (1) mục đích một câu và quyết định phải đóng băng trước; (2) file đọc, file tạo hoặc sửa bằng đường dẫn thật, hàm và chữ ký, định dạng vào ra kèm một ví dụ từ kho; (3) lệnh chạy nguyên văn; (4) test phải viết, tên và điều được khẳng định; (5) kỳ vọng ghi trước khi chạy, có số; (6) luật dừng có số và việc làm khi trượt, không có "sửa cho tới khi đạt"; (7) chủ đề tài đọc hoặc làm gì, bao nhiêu mục, ước bao lâu; (8) có gọi LLM không, nếu có thì số lời gọi, bản nháp prompt chờ duyệt, các trường, cổng máy; (9) không làm gì. Kèm sơ đồ phụ thuộc, đường tối thiểu và thứ tự cắt bỏ khi thiếu thời gian.
+
+**(2) `pipeline_redesign.html`: viết lại tại chỗ** thành bản thiết kế sau review (bản hiện tại giữ trong git ở `d5d76f5`). Một file tự chứa, SVG và CSS nằm trong file, không tải gì từ mạng, nhiều sơ đồ hơn chữ. Gồm: sơ đồ ba luồng (dựng kho, hỏi đáp, cập nhật văn bản mới), mỗi khối ghi do máy tất định, LLM hay người làm, và là giữ, làm mới hay bỏ; một ví dụ đi hết luồng hỏi đáp; sơ đồ phụ thuộc các thẻ với chỗ phải duyệt và chỗ có cổng; bảng đổi gì so với bản trước và vì sao; biểu đồ chỉ vẽ số có nguồn, ghi nhãn và nguồn ngay dưới biểu đồ, số chưa đo thì để trống.
+
+### 1.4 Ràng buộc của phiên review
+Không sửa chữ prompt; không đọc, tìm hay suy đoán gold; không chạy `--llm live`; không commit; không ghi Phần 0; không nạp NĐ 371/2026 vào kho; không sửa mã. Số nào định dựa vào thì kiểm trên mã và đĩa (`python -I src/run_all.py --llm off --viewer --tests`, Windows thêm `-X utf8`); không kiểm được thì ghi `[CHƯA KIỂM]`.
+
+---
+
+## 2. Đề tài và kỳ vọng
+
+**Đề tài:** cơ sở tri thức Bộ luật Lao động thích nghi theo ngày hiệu lực. QD-001: (1) dựng KB gốc từ toàn bộ BLLĐ 45/2019; (2) update engine cập nhật KB theo văn bản hướng dẫn mới. QD-002: LLM chỉ hỗ trợ trích ngữ nghĩa, kiến trúc không phụ thuộc một model. Định hướng ban đầu là neural-symbolic (LLM trích, s(CASP) suy luận).
+
+**Kỳ vọng và ràng buộc của chủ đề tài** (diễn đạt lại; nguyên văn ở Phụ lục A và `decisions.md`):
+
+| Nội dung | Nguồn |
+|---|---|
+| Lõi s(CASP) là kỳ vọng của chủ đề tài, không phải của người hướng dẫn; không hợp bài toán thì không ép. Yêu cầu phản biện thẳng, không chiều ý | A104 |
+| Muốn giữ lõi neural-symbolic; RAG hoặc đồ thị làm dự phòng được hoan nghênh; không cần thắng LLM, ngang là đủ; ngại nhất là thiết kế sai | `status.md` (agent tóm tắt lời) |
+| Đã đồng ý dùng RAG làm trục | A105 |
+| Chấp nhận kết quả xấu; cần số đo trung thực và biết lỗi ở tầng nào | QD-010 |
+| Muốn tìm nguyên nhân, không muốn vá lắt nhắt hay chống chế cho qua cổng; sửa phải bao quát, không bám dev | A78, A96, A99, A100 |
+| Muốn làm nhanh; không muốn khảo sát kéo dài | A78, A80 |
+| Ngại đọc số lượng lớn và tự nhận cách chấm tay chưa nhất quán; không muốn chạy tay các bước có gold | A80; 07/12 |
+| BLLĐ 2012 nằm ngoài đề tài | A104 |
+| Không lấy mốc nộp bài 15/12 làm giới hạn; chưa nêu hạn nào khác | A106 |
+| Người hướng dẫn sẽ chấm sau; chưa hỏi họ về hai bài cập nhật tri thức của nhóm, chủ đề tài chọn cứ làm | 06/12 |
+| Cần hiểu và tự bảo vệ được từng bước; duyệt từng bước | quy tắc làm việc |
+| Muốn nhìn thiết kế qua sơ đồ và biểu đồ | 07/12 |
+
+---
+
+## 3. Quyết định hiện hành
+
+### 3.1 Phần 0 (chỉ chủ đề tài ghi) `[ĐỌC TÀI LIỆU decisions.md:19-51]`
+| Mã | Nội dung | Trạng thái và ghi chú |
+|---|---|---|
+| QD-001 | Luận văn hai phần: KB gốc từ toàn BLLĐ 2019; update engine theo văn bản hướng dẫn mới | Đã quyết |
+| QD-002 | LLM chỉ hỗ trợ trích ngữ nghĩa; không phụ thuộc một model | Đã quyết. Dùng một model cho mọi việc làm yếu bằng chứng (A105) |
+| QD-003 | Giữ cấu trúc hai phần; bỏ cách trích cũ (tách mệnh đề, đặt tên vị từ, quy tắc) | Đã quyết |
+| QD-004 | Phạm vi KB gốc: toàn bộ BLLĐ 2019 | Đã quyết |
+| QD-005 | Không omni-prompt; mỗi lời gọi một tác vụ, ít trường, trường nào cũng được dùng | Đã quyết |
+| QD-006 | Lưu trace mọi lời gọi LLM | Đã quyết (A66: không lưu raw response) |
+| QD-007 | Hạn chế sửa prompt; trước mốc báo cáo mỗi bước tối đa một vòng | Đã quyết; đã lệch có chủ ý ở A96, A99 |
+| QD-008 | Giữ các bước máy 1.1–1.5 và 2.2–2.4 | Đã quyết |
+| QD-009 | Gold giữ kín với agent; chủ đề tài tự chấm | Đã quyết; có ngoại lệ một lần (A90–A100); A105 muốn agent soạn gold mới, **chưa ghi Phần 0** |
+| QD-010 | Chấp nhận kết quả xấu; ưu tiên số đo trung thực | Đã quyết |
+| QD-011 | Cách trích: (a) LLM chọn mẫu câu và khoảng chữ | Đã điền (a) nhưng vẫn nằm trong bảng "Chưa quyết"; thiết kế mới bỏ (a) |
+| QD-012 | Bộ khái niệm toàn cục hay theo Chương | Còn mở (A67: "bộ toàn cục"; A102 đề nghị đổi) |
+| QD-013 | "Cụ thể thắng chung", ưu tiên giữa `phai`, `-phai`, `cam` | Còn mở, chưa cài |
+| QD-014 | Giữ "cấm thắng được" không, phạm vi nào | Còn mở (A64 giữ cho 1.9) |
+| QD-015 | Ngày mặc định cho câu hỏi không có ngày | Còn mở (A86 tạm dùng ngày chạy) |
+| QD-016 | Chương thử đầu (đề xuất Chương III) | Còn mở |
+| QD-017 | Ngưỡng tỉ lệ sai do người đánh dấu | Còn mở, chưa có số |
+| QD-018 | Ngưỡng trượt cổng | Còn mở (AGENT_RULES §10 dùng 20%) |
+| QD-019 | Trần token và luật chia | Còn mở |
+| QD-020 | Duyệt `QUY_UOC.md` v1 | Còn mở trong Phần 0 (thực tế đã tới v3) |
+
+### 3.2 Quyết định ngoài Phần 0 còn ảnh hưởng
+- **Đóng băng:** 1.6 (từ 30/11), 1.7, 1.8 (A82), 1.9: ghi "tới đợt chỉnh cuối". Sau đó A96, A99, A101 có mở sửa; sổ không có dòng đóng băng lại hay gỡ hẳn.
+- A69: chuỗi đời đầu đã gỡ (tag `chuoi-cu-truoc-khi-go`); không còn mã đối chứng "cập nhật tăng dần bằng dựng lại".
+- A65: `AGENT_RULES.md` và `PIPELINE_REVIEW.md` là luật làm việc. A66: framework không gắn cứng vào BLLĐ.
+- A105 (chưa vào Phần 0): RAG có cổng làm trục; nhãn "sai" chỉ khi luật quy định trái tường minh; bỏ P4 (hoàn tất phủ định) khỏi kho mới; nạp các văn bản đang có; agent gán gold với bốn điều kiện (mục 11); ngưỡng G0–G9 ghi tạm; đổi model sang Claude Opus qua ckey.
+- A106, A107, A108: bỏ mốc 15/12; nạp NĐ 38/2022; đã nạp, đạt 4/4 kỳ vọng.
+- Uỷ quyền trong A83–A103: phần đọc gold, sửa prompt, commit được ghi gắn với từng việc hoặc từng phiên; riêng A92/A93 (gặp khó thì hỏi advisor, kể cả duyệt thẻ; không gồm prompt, Phần 0, live, commit) sổ **không ghi hạn**. `[THÊM]` Đề xuất coi tất cả là hết hiệu lực cho kế hoạch mới tới khi chủ đề tài nói lại; đây là một dòng của phiếu quyết định.
+
+### 3.3 Chỗ thiết kế đang đề xuất đụng quyết định cũ
+QD-005 (lời gọi trích "mỗi Điều, tám trường"); QD-011, QD-012, QD-020 (bỏ mẫu câu làm điểm vào, bỏ khái niệm toàn cục); QD-009 và AGENT_RULES §8 (agent soạn gold); đóng băng 1.6–1.9. Mỗi chỗ là một dòng trong phiếu quyết định.
+
+---
+
+## 4. Pipeline hiện có
+
+Phạm vi: 1.1–1.5, 2.2–2.4, checks, graph chạy trên cả 19 văn bản; **1.6–1.9 và B1–B3 chỉ chạy trên BLLĐ**.
+
+| Bước (module trong `src/`) | Việc | LLM | Trong `run_all` | Số hiện tại | Trạng thái |
+|---|---|---|---|---|---|
+| 1.1 `parse` | Tách đơn vị, đầu văn bản, khối trích dẫn | không | có | BLLĐ 220 Điều, 638 khoản, 267 điểm, 0 lỗi | giữ |
+| 1.2 `refs` | Cạnh cấu trúc và dẫn chiếu, chờ đích | không | có | cả kho 2.106 `refers_to` | giữ |
+| 1.3 `delegation` | Điều khoản giao quy định chi tiết (regex) | không | có | BLLĐ 51 chặt, 5 lỏng; `checks` không kiểm bước này | giữ |
+| 1.4 `article_type` | Nhãn Điều theo tiêu đề | không | có | 927 Điều và phụ lục | giữ |
+| 1.5 `exceptions_explicit`, `exceptions_general` | Cạnh `exception_of`, nút điều kiện | không | có | cả kho 386 cạnh | giữ |
+| 2.2 `links` | `based_on`, `details` | **có** (Gemini, hai vai; một model kiểm model kia) | có | 11 `based_on`, 49 `details`, 18 chờ; cạnh của NĐ 38 mới ở mức từ khoá | giữ |
+| 2.3 `directives`, `directives_rare` | Đọc chỉ thị sửa đổi | không | qua 2.4 | 0 chỉ thị lạ, 1 không khớp đích | giữ |
+| 2.4 `versions` | Kho phiên bản [từ, đến) | không | có | 9.333 đơn vị, 9.462 phiên bản, 261 cạnh, 35 chờ đích | giữ |
+| `checks`, `graph`, viewer | Kiểm độc lập, đồ thị gộp, trang xem | không | có | 9.509 nút, 2.813 cạnh | giữ |
+| 1.6 `pattern_selection` | LLM chọn mẫu câu Q1–Q12 hoặc `khac` và khoảng chữ; máy chạy cổng | có | **không** | 954 lô; trên đĩa 901 đạt | đóng băng |
+| 1.7 `concept_selection` | Gắn khái niệm cho mỗi khoảng, gộp bằng LLM | có | **không** | 2.450 khoảng, 1.639 khái niệm, trong đó 1.389 dùng một lần | đóng băng |
+| 1.8 `rule_assembly` | Lắp luật lệ có vai | không | **không** | 591 luật; 471 mục không lắp | đóng băng |
+| 1.9 `scasp_compile` | Biên dịch s(CASP), cổng G1–G5 | không | **không** | 550 luật, 905 atom; 28/66 cạnh ngoại lệ không nối; không có chuỗi suy diễn bắc cầu | đóng băng |
+| B1 `question_answering` | LLM dịch câu hỏi thành (toán tử, hành vi, đối tượng), rồi chọn điều kiện | có | **không** | dev 110: xem mục 7 | có mã |
+| B2, B3 | Chạy s(CASP), máy gán nhãn | không | **không** | như trên; test chưa chạy | có mã |
+
+2.1 chưa thiết kế; 2.5–2.7 đã gỡ. Nguồn: `[ĐỌC MÃ]`, `docs/run_reports/` và báo cáo của agent đọc; số của 1.6–1.9 phần lớn lấy từ báo cáo trên đĩa, `[CHƯA KIỂM]` lại bằng cách chạy.
+
+**KB trên đĩa không khớp mã:** trace 1.6 là `chon-mau-3`, mã hiện là `chon-mau-4` `[ĐÃ CHẠY]`. Bản KB dựng bằng `chon-mau-4` không còn trên đĩa (A102).
+
+**Bẫy gọi live:** `pattern_selection.api_model()` đọc thẳng `api.model` (nay là Opus) và khoá cache có tên model, nên chạy lại 1.6 hoặc B1 sẽ hụt toàn bộ cache; `sandbox_api` luôn gọi live khi hụt; `concept_selection.py chay` mặc định `--llm live` `[ĐỌC MÃ concept_selection.py:636]`. Không chạy các lệnh này.
+
+---
+
+## 5. Update engine
+
+### 5.1 Hiện làm gì
+Mỗi văn bản là một sự kiện (`directives.apply_event`). `versions.main` tạo kho rỗng, đọc cả manifest, sắp theo (ngày hiệu lực, ngày ban hành, mã) rồi áp lần lượt `[ĐỌC MÃ]`. Toàn bộ 2.3–2.4 chạy bằng luật viết tay, không gọi LLM; dựng lại cả kho mất khoảng 0,7 giây `[ĐÃ CHẠY]`.
+
+Loại chỉ thị xử lý được (`docs/reference/directive_types.md`): sửa hoặc bổ sung "như sau"; thay hoặc bỏ cụm từ; bãi bỏ đơn vị bằng câu "Bãi bỏ…"; hết hiệu lực cả văn bản; bổ sung danh mục; hết hiệu lực theo chủ đề (chia theo tiêu đề Chương); hiệu lực có điều kiện và kích hoạt; có thời hạn, áp dụng thay; so bản hợp nhất với BLLĐ. Các loại hiếm (16, 19–26) chưa có ca thật, chỉ kiểm bằng ví dụ tự soạn.
+
+### 5.2 Các lỗ đã thấy
+| Lỗ | Mức chắc chắn |
+|---|---|
+| Không có đường nạp thêm vào kho đã có; lần nào cũng dựng lại | `[ĐỌC MÃ versions.py]` |
+| Hàng chờ (`pending_links.jsonl`) chỉ được ghi, không chỗ nào đọc lại để nối khi đích xuất hiện (dựng lại thì được giải lại theo thứ tự) | `[ĐỌC MÃ, grep]` |
+| Câu "Điều/khoản X của văn bản khác **hết hiệu lực**" luôn vào hàng chờ, **kể cả khi đích đã có trong kho** (biến đích được tính rồi không dùng). Bốn ca hiện có đều trỏ ra ngoài kho nên chưa sai, nhưng văn bản mới viết kiểu này sẽ không được áp | `[ĐỌC MÃ directives.py:525-533; ĐÃ CHẠY pending_links]` |
+| Tạm ngưng và đánh số lại giải đích theo chính văn bản mới, nên có thể không áp được lên văn bản khác | agent phụ đọc mã, `[CHƯA KIỂM]` |
+| Kích hoạt hiệu lực có điều kiện đòi cụm mô tả nằm nguyên văn trong Điều 1 của văn bản mới | `[ĐỌC MÃ directives.py:621-638]` |
+| Câu hiệu lực chỉ được quét ở Điều có nhãn hiệu lực/chuyển tiếp | agent phụ đọc mã, `[CHƯA KIỂM]` |
+| Mẫu biểu, phụ lục bị sửa mà kho không có thì chỉ ghi cờ | agent phụ đọc mã |
+
+### 5.3 Đã chứng minh được gì
+- **NĐ 38/2022** (thêm ngày 07/12, một dòng manifest, dựng lại) đạt 4/4 kỳ vọng ghi trước `[ĐÃ CHẠY]`: 116/116 đơn vị đóng tại 01/7/2024 do NĐ 74/2024; 123/123 đơn vị NĐ 90/2019 đóng tại 01/7/2022; không văn bản nào khác đổi phiên bản; quan hệ đang chờ của NĐ 74 thành cạnh. Đây là ca **dễ** (một câu hết hiệu lực cả văn bản), không kiểm nạp tăng dần, chưa người nào đối chiếu mức lương với bản gốc. Bốn file test đã đổi theo (A108); 12/12 bước và 22 bộ test đạt ở `off` và `replay`.
+- **Chưa chứng minh:** "kho sau khi nạp thêm bằng kho dựng lại". `PIPELINE_REVIEW` C5/M4 đòi khớp 100%.
+
+### 5.4 Ca khó đang có sẵn: NĐ 371/2026 (chưa nạp)
+File ở `data/raw/labor/dev/`, chưa có dòng manifest; file dừng ở Điều 15 khoản 6, **thiếu phụ lục** (Mẫu số 01–07). Điều 13 khoản 2 chấm dứt "nội dung về tuyển dụng, quản lý người lao động Việt Nam làm việc cho tổ chức, cá nhân nước ngoài" của NĐ 152/2020, mô tả theo nội dung chứ không kê số Điều (hiện Điều 22–28 NĐ 152 còn 39 đơn vị mở). NĐ 283/2026 Điều 66 khoản 3 đang chờ nghị định này. `[ĐỌC MÃ, chưa chạy, ghi sau khi đã đọc file]` Dự đoán: phần chờ của NĐ 283 **không** được kích hoạt, vì NĐ 283 viết "về tuyển dụng… cho tổ chức" còn Điều 1 NĐ 371 viết "về việc tuyển dụng… cho các tổ chức". Chưa biết câu chấm dứt theo nội dung có được bắt không.
+
+### 5.5 Thay đổi theo ngày thật sự có bao nhiêu `[ĐÃ CHẠY versions.jsonl]`
+121 đơn vị có từ hai phiên bản trở lên, đều thuộc NĐ 152; trong đó chỉ **34 đơn vị đổi chữ** (12 đơn vị đổi chuỗi chữ số), 87 đơn vị chỉ đổi trạng thái. **BLLĐ không có đơn vị nào đổi chữ**, chỉ thêm khoản 8a Điều 154 từ 01/01/2026. Phần còn lại của "thích nghi theo ngày" là thay thế nguyên văn bản (xử phạt 28→12→283, lương tối thiểu 90→38→74, lao động nước ngoài 152→219), và kho **không nối** đơn vị cũ với đơn vị mới qua văn bản thay thế.
+
+---
+
+## 6. Dữ liệu
+
+### 6.1 Kho phiên bản, ngày as_of 2026-09-10 `[ĐÃ CHẠY]`
+| Văn bản | Nội dung | Hiệu lực từ | Số Điều | Đơn vị | Trạng thái đơn vị |
+|---|---|---|---|---|---|
+| BLLD_45-2019 | Bộ luật Lao động | 2021-01-01 | 220 | 1.167 | còn hiệu lực |
+| ND_90-2019 | Lương tối thiểu vùng 2020 (theo luật 2012) | 2020-01-01 | 6 | 123 | hết, do ND_38-2022 |
+| ND_28-2020 | Xử phạt (theo luật 2012) | 2020-04-15 | 58 | 739 | hết, do ND_12-2022 |
+| ND_135-2020 | Tuổi nghỉ hưu | 2021-01-01 | 9 | 105 | còn |
+| TT_10-2020-BLDTBXH | Hợp đồng lao động, nghề ảnh hưởng sinh sản | 2021-01-01 | 12 | 296 | còn |
+| ND_145-2020 | Điều kiện lao động, quan hệ lao động | 2021-02-01 | 115 | 929 | còn |
+| ND_152-2020 | Lao động nước ngoài; người Việt làm cho tổ chức nước ngoài | 2021-02-15 | 30 | 274 | 40 còn, 139 hết, 95 tạm ngưng |
+| TT_11-2020-BLDTBXH | Danh mục nghề nặng nhọc, độc hại | 2021-03-01 | 3 | 2.212 | còn |
+| TT_09-2020-BLDTBXH | Lao động chưa thành niên | 2021-03-15 | 13 | 404 | còn |
+| ND_12-2022 | Xử phạt | 2022-01-17 | 64 | 972 | hết, do ND_283-2026 |
+| TT_18-2021-BLDTBXH | Giờ làm công việc thời vụ, gia công | 2022-02-01 | 10 | 44 | còn |
+| ND_38-2022 | Lương tối thiểu 2022 | 2022-07-01 | 5 | 116 | hết, do ND_74-2024 |
+| ND_70-2023 | Sửa ND_152 | 2023-09-18 | 3 | 55 | còn |
+| TT_19-2023-BLDTBXH | Bổ sung danh mục nghề | 2024-02-15 | 2 | 178 | còn |
+| ND_74-2024 | Lương tối thiểu 2024 | 2024-07-01 | 5 | 27 | còn |
+| ND_219-2025 | Lao động nước ngoài | 2025-08-07 | 36 | 254 | còn |
+| VBHN_125-2025 | BLLĐ hợp nhất theo Luật 71/2025 | 2026-01-01 | 220 | không tạo đơn vị riêng | dùng để so, thêm khoản 8a |
+| NQ_66-16-2026 | Cắt giảm thủ tục (thời hạn đến 28/02/2027) | 2026-04-15 | 19 | 265 | còn |
+| ND_283-2026 | Xử phạt | 2026-09-10 | 68 | 1.173 | 1.155 còn, 18 chờ sự kiện |
+
+Tổng 19 văn bản, 9.333 đơn vị: 7.131 còn hiệu lực, 2.089 hết, 95 tạm ngưng, 18 chờ sự kiện. 35 quan hệ chờ đích, phần lớn trỏ tới văn bản thời luật cũ ngoài kho; hai văn bản mới hơn là 35/2022/NĐ-CP và 128/2025/NĐ-CP.
+
+### 6.2 Ngoài kho và chỗ hở
+- **Luật 71/2025/QH15** (Công nghiệp công nghệ số): không có file. Với BLLĐ, theo bản hợp nhất, nó chỉ thêm khoản 8a Điều 154 (một nhóm người nước ngoài không cần giấy phép lao động); thay đổi này vào kho bằng so bản hợp nhất, không bằng đọc chỉ thị. Vậy update engine ở cấp luật **chưa có ca thật nào**.
+- **NĐ 371/2026:** mục 5.4.
+- Chủ đề tài báo sẽ có một số nghị định áp dụng trong năm 2027; chưa có file.
+- So mức từ giữa BLLĐ 2019 và VBHN 125/2025: 9 Điều khác chữ, chỉ Điều 154 đổi nội dung; Điều 185 chép "điều 189" thành "điều 89" (nghi lỗi chép, chưa kết luận).
+- Ghi chú về NĐ 38 ở dòng NĐ 90 và NĐ 74 của `manifest.csv` đã cũ và đã được sửa ngày 07/12; mã không đọc hai cột ghi chú.
+
+### 6.3 Điều khoản chuyển tiếp `[ĐỌC CỦA AGENT, từ kho; chưa phép thử nào]`
+Đây là chỗ lọc theo **một** ngày có thể không đủ:
+| Đơn vị | Quy tắc | Lọc [từ, đến) theo ngày sự việc |
+|---|---|---|
+| `ND_28-2020.D57`, `ND_12-2022.D63` | Áp dụng nghị định mới nếu không quy định trách nhiệm hoặc quy định nhẹ hơn (D63 còn đòi: đã phát hiện, chưa ra quyết định xử phạt) | không đủ: phải so hai mức phạt |
+| `ND_283-2026.D67.K2` | Hành vi bắt đầu trước, còn diễn ra khi nghị định mới có hiệu lực thì áp dụng nghị định mới | không đủ: phải biết hành vi còn tiếp diễn |
+| `ND_283-2026.D67.K1` | Hành vi đã kết thúc trước thì áp dụng văn bản tại lúc có hành vi | đủ |
+| `ND_219-2025.D34.K1-K2` | Giấy phép đã cấp dùng tiếp tới hết hạn; hồ sơ đã nộp giải quyết theo quy định cũ | không đủ: phải biết ngày cấp, ngày nộp |
+| `NQ_66-16-2026.D18` | Hồ sơ đã tiếp nhận trước thì theo luật lúc tiếp nhận | cần ngày nộp, không phải ngày hỏi |
+| `ND_135-2020.D7` | Chuyển tiếp về tuổi nghỉ hưu theo tháng sinh | phụ thuộc dữ kiện cá nhân |
+
+### 6.4 Quy tắc áp dụng văn bản
+Điều 58 Luật 64/2025/QH15 (chủ đề tài cung cấp, chưa đối chiếu bản gốc; nguyên văn ở Phụ lục A): áp dụng theo thời điểm hành vi hoặc sự kiện, hồi tố chỉ khi văn bản ghi; văn bản cấp cao hơn thắng; cùng cơ quan thì văn bản ban hành sau thắng; điều ước quốc tế (trừ Hiến pháp); ngoại lệ do Quốc hội quy định. Điều này không nêu "cụ thể thắng chung". Chưa cài vào mã.
+
+---
+
+## 7. Vì sao hai đợt pipeline trước không đạt
+
+### 7.1 Đợt một (đã gỡ, A69)
+Tách mệnh đề, đặt tên vị từ, sinh quy tắc. Gần 30 vòng sửa không tiến. `PIPELINE_REVIEW.md` §2 ghi nguyên nhân quy trình: thước đo do LLM soạn và LLM chấm; cổng kiểm hình dạng được báo như kiểm đúng nghĩa; một prompt làm nhiều việc; liên kết toàn cục ẩn.
+
+### 7.2 Đợt hai (1.6–1.9, B1–B3)
+Dev 110 câu, một bộ nhãn theo BLLĐ 2019, nhiễu khoảng ±2, dev đã bị nhìn nhiều lần. Ba cột: đúng nhãn có căn cứ / đúng nhãn / số câu trả lời.
+
+| Mốc | Kết quả |
+|---|---|
+| Nền | 9 / 12 / 33 |
+| Sau vòng sửa 1 | 12 / 17 / 41 |
+| Sau vòng sửa 2 | 12 / 18 / 38 |
+| Sửa quy ước mẫu câu (ba lần chạy) | 13,13,13 / 19,19,18 / 37,38,38 |
+
+`[ĐỌC TÀI LIỆU decisions.md A94–A102]`. Bốn lỗi chồng nhau (đếm máy cộng ba người đọc là agent, đồng ý 82–87%; đó là độ đồng ý, không phải độ đúng):
+1. Ép mỗi đơn vị vào một mẫu câu làm mất hoặc sai ý.
+2. Khái niệm là đoạn chữ thô: 93% atom chỉ xuất hiện ở một Điều, 45% có dấu hiệu rác; gộp bằng LLM ước 66 đúng, 190 sai trên 256 cặp (mẫu 48 dòng).
+3. Luật vỡ khi lắp: 106/591 luật đứt hoặc cô lập.
+4. Câu hỏi phải khớp chính xác đầu luật; nới khớp thì đúng có căn cứ 12→15 nhưng câu trả lời sai 23→44.
+
+Phân loại 110 câu ở mốc nền: 37 câu đơn vị quyết định không có mệnh đề, 14 sai nghĩa, 15 cần nhiều bước, 17 căn cứ rỗng, 11 lỗi dịch câu hỏi, còn lại là nhóm khác. Kết luận lúc đó: vá từng chỗ không nâng điểm vì xác suất qua cả chuỗi là tích.
+
+**Hoàn tất phủ định (P4)** là một thành phần ở B2: điều kiện không được nêu thì coi là không thoả. Đó không phải suy luận nhiều bước. Trên KB cũ P4 trả lời 12 câu, đúng nhãn 4, đúng lý do 1.
+
+### 7.3 Số đã rút, không được dùng
+"Trần 89–92%"; "30 câu nằm sau lỗi gold, trần khoảng 50/110"; truy hồi 57/68; "43 câu ngoài kho" (thuộc bộ nhãn khác, đúng là 20); "mọi câu hỏi ngày 2024–2026" (thực tế 2019–2026); nhánh symbolic đúng 52–57% và 63–79%. Một số phần thân của báo cáo nghiên cứu trong `docs/research/` còn giữ số cũ.
+
+---
+
+## 8. Số đo nền và pilot (06/12)
+
+**Điều kiện:** BLLĐ 220 Điều, dev 110 câu (chỉ BLLĐ 81, ngoài kho 20, cần văn bản hướng dẫn 9; có căn cứ BLLĐ 91; nhãn sai 59, đúng 47, không đủ 4), model `deepseek-v4.1-flash` qua ckey, 1–2 lần chạy. Script không lưu tên model máy chủ báo nên **không truy được model thật**. Không lọc ngày, không người đọc nghĩa. `[ĐÃ CHẠY]` theo `pilot_thuc_nghiem.md` và A104.
+
+| Cấu hình | Nhãn đúng /110 | Nhãn đúng và Điều trích đúng |
+|---|---|---|
+| Pipeline symbolic đợt hai (mốc nền, chấm lại trong pilot) | 12 | 8 |
+| Luôn đáp "sai" | 59 | — |
+| LLM đóng sách | 96–97 | 45 |
+| RAG BM25 top-3 Điều | 94–95 | 62–63 |
+| Symbolic có cấu trúc trả lời trước, RAG lo phần còn lại | 76–78 | — |
+
+- Truy hồi BM25 lấy đủ Điều căn cứ ở top-3/5/10: 65/71/75 trên 91; ở mức Khoản top-5: 56/91.
+- Trích quy phạm theo vai (một lời gọi mỗi Điều): 220/220 JSON hợp lệ, 817 quy phạm, 97,4% khoảng chữ khớp nguyên văn, độ phủ ký tự trung vị 82%, p10 46%; 306 có điều kiện, 155 có số, 37 có ngoại lệ, 44 cờ "đóng". **Chưa đo đúng nghĩa.**
+- Đánh giá symbolic có cấu trúc: phủ 62–72 câu, đúng 63–69% so với RAG khoảng 91–92% trên cùng tập; trích dẫn không thắng RAG. Bước chọn cực không ổn định: hai lời nhắc cho "không" 56/91 và 14/91, trùng nhau 41/91.
+- Sửa đổi giả định (16 câu agent viết, một lần): đóng sách 11/16, RAG trên văn bản cũ 7/16, RAG trên văn bản đã sửa 14/16, nhánh cấu trúc 4–10/14. Cỡ mẫu không đủ để kết luận.
+- RAG và đóng sách đồng ý 92/110, trong đó đúng 88.
+- Cỡ mẫu: 110 câu từ khoảng 74 tình huống (chưa đối chiếu đĩa); chỉ phát hiện được chênh lệch cặp cỡ 10 câu.
+
+---
+
+## 9. Nghiên cứu và bài của nhóm
+
+### 9.1 Văn liệu `[ĐỌC TÀI LIỆU]`; phần lớn là preprint 2026, nhiều bài chỉ đọc tóm tắt
+| Kết luận | Nguồn chính |
+|---|---|
+| LLM tự dịch luật sang Prolog không thắng ổn định việc đọc thẳng | Jurayj, arXiv 2508.21051 (AAAI 2026) |
+| Luật do người mã hoá: thua ở suy ra đúng/sai (86,80 so 94,85), thắng ở phép tính số và khi luật bị đổi | arXiv 2605.16052 |
+| Không hệ logic nào thắng LLM mạnh ổn định ở nhãn đúng/sai luật thành văn | tổng hợp COLIEE Task 4 và hai bài trên |
+| Lọc theo ngày đưa kết quả câu theo ngày từ 24% lên 87% | Prior, arXiv 2605.23497 (ICAIL 2026) |
+| Dựng văn bản hợp nhất bằng LLM sai nhiều (khớp tuyệt đối 50,3% một bước, 20,5% nhiều bước) | Prior et al., NLLP 2025 |
+| Đồ thị chủ yếu giúp câu nhiều bước | GraphRAG-Bench và liên quan |
+| Gộp khái niệm bằng độ tương đồng vector rủi ro với phủ định, trái nghĩa | arXiv 2504.00584 |
+
+Phiên bản hoá đơn vị luật đã có người làm. Kiểm "nạp tăng dần bằng dựng lại" thì **chưa tìm thấy** công bố, với tìm kiếm hạn chế. Có bộ hỏi đáp công khai trùng miền, **không được mở**.
+
+### 9.2 Ba bài của nhóm người hướng dẫn (gốc repo)
+| Bài | Phương pháp | Số công bố | Điểm cần lưu ý |
+|---|---|---|---|
+| PAPER_02 (giao thông) | Đồ thị bộ ba, gộp đồng nghĩa bằng PhoBERT, ký tự đại diện | đúng 137/180 | không có baseline, không nêu người chấm |
+| PAPER_03 (hình sự) | LLM tách câu, cổng cosine, luật theo bốn dạng | 85–96% theo sáu loại câu | 96,36% của 22 câu là 21,2 câu; không nêu nguồn câu, người chấm |
+| PAPER_04 (đất đai; luật Ấn Độ) | Toán tử thêm/sửa/xoá không có ngày, phủ định mặc định, phân xử ba nguyên tắc | 73,1% trên 119 câu đất đai | không có thí nghiệm cho cập nhật, ngoại lệ, phân xử |
+
+Cả ba không công bố mã, prompt, phân tích lỗi; thước đo khác đề tài. Hướng đang đề xuất: dùng lại khung khe và từ vựng, bỏ cổng cosine và toán tử xoá. Hai bài **cập nhật tri thức** của nhóm (KSE 2024, SN Computer Science 2025) **chưa ai đọc** và không có trong repo; đây là điểm chặn mọi tuyên bố tính mới. Theo ghi chú qua công cụ tóm tắt, nhóm còn một hệ BLLĐ 2019 (PeerJ 2024, 62% trên 209 câu) `[CHƯA KIỂM]`.
+
+---
+
+## 10. Thiết kế đang đề xuất (chưa phải Phần 0; đây là thứ cần review, không phải điều đã chốt)
+
+**Lõi:** RAG có lọc theo ngày trên kho phiên bản làm trục; trích quy phạm theo vai làm lớp cấu trúc; cổng tất định; s(CASP) có điều kiện.
+- **Dựng kho:** giữ 1.1–1.5; kho phiên bản đã có sẵn; chỉ mục BM25 Điều và Khoản, bắt buộc lọc theo ngày τ trước khi xếp hạng; trích quy phạm (nguồn, loại, chủ thể, hành vi, điều kiện, ngoại lệ, cờ đóng, số), mọi ô là khoảng chữ khớp từng byte; từ vựng đóng nhỏ (vai, đại lượng, thuật ngữ Điều 3), chủ đề tài duyệt; bỏ mẫu câu làm điểm vào, bỏ khái niệm toàn cục và gộp bằng LLM.
+- **Hỏi đáp:** xác định τ → truy hồi lọc ngày → nhánh 1: RAG trả nhãn, căn cứ, đoạn trích (**đây là nhãn được báo cáo**) → cổng tất định (đoạn trích là chuỗi con nguyên văn, đơn vị còn hiệu lực tại τ, số khớp) → nhánh 2 đối chiếu rẻ để xếp độ tin → nhánh 3 có điều kiện cho câu có số hoặc điều kiện đóng: máy hoặc s(CASP) kết luận, không ghi đè nhãn.
+- **Cập nhật:** trích chỉ thị sửa đổi, đóng khoảng cũ, mở bản mới, không xoá, chỉ trích lại phần bị chạm, so với dựng lại.
+
+**Vai s(CASP): còn mở.** Agent đề xuất "người kiểm của RAG"; chủ đề tài hỏi vì sao không để s(CASP) giải trước và chưa nhận đề xuất. Review vòng 1 đề xuất phương án C: s(CASP) quyết văn bản và phiên bản áp dụng, RAG trả lời nội dung.
+
+**Cổng đề xuất (chưa đóng băng):**
+| Cổng | Đo gì | Ngưỡng tạm | Hiện tại |
+|---|---|---|---|
+| G0 | Mọi mốc so trên cùng bộ nhãn, khoảng tin cậy theo tình huống | không kết luận trên số tạm | chưa có |
+| G1 | Đếm trên đĩa số câu qua mốc, ngoài kho, rỗng căn cứ | có báo cáo | chưa |
+| G2 | Truy hồi lọc ngày không tệ hơn nền | không thấp hơn 65/71/75 | chưa lọc ngày |
+| G3 | Trích quy phạm: khớp byte, phủ, người đọc 100 mục | khoảng được nhận khớp 100%; lỗi nghĩa ≤5/100 | 97,4%, chưa người đọc |
+| G4 | Cổng trích dẫn bắt câu trích sai | bắt ≥50%, báo nhầm ≤10% | chưa chạy |
+| G5 | s(CASP) phải hơn đối chiếu rẻ | hơn có ý nghĩa, hoặc nhận là không thêm gì | trượt |
+| G6 | Cực ổn định khi đổi cách diễn đạt | trùng ≥90% | 45% |
+| G7 | Sửa đổi giả định: symbolic so RAG | chênh có ý nghĩa | n=16, không đủ |
+| G8 | Gold thời gian ≥60 cặp tối thiểu, ≥30 câu "không đủ" | thắng "RAG lọc ngày" mới được nói hơn | chưa có gold |
+| G9 | Test chạy một lần, ngưỡng đóng băng trước | không chỉnh sau khi nhìn | — |
+| GU | Nạp thêm một văn bản cho cùng kho với dựng lại | 100% | chưa có đường nạp thêm |
+
+---
+
+## 11. Gold
+**Vấn đề của bộ hiện có** (không nêu nội dung): chỉ 4 nhãn "không đủ"; 20 câu ngoài kho mà gold hầu như gán đúng hoặc sai, đóng sách đúng 16/20; 29 câu thuộc thời BLLĐ 2012 nhưng chấm theo nhãn BLLĐ 2019; 74 tình huống cho 110 câu, một nguồn duy nhất; chưa có độ đồng thuận gán nhãn; nguồn là trang công khai nên model có thể đã thấy. Chủ đề tài đồng ý thiết kế gold đang có vấn đề.
+
+**Đề xuất `[ĐỀ XUẤT]`, chưa duyệt từng mục:** ba tập con báo riêng (lõi; ranh giới theo ngày; không đủ hoặc ngoài kho); nhãn theo cặp (tình huống, τ) kèm mã phiên bản căn cứ và ngày sự việc; cặp tối thiểu hai bên một mốc; ≥30 câu "không đủ căn cứ" viết có chủ đích; nguồn viết từ văn bản luật, không thu thập hỏi đáp từ web; bảng mốc so gồm luôn sai, luôn đúng, chỉ mệnh đề, đóng sách, RAG không lọc ngày, RAG lọc ngày, oracle Điều, chỉ symbolic.
+
+**Điều kiện chủ đề tài đã đồng ý cho việc agent gán gold:** agent gán chỉ thấy luật và tình huống; người gán thứ hai ngoài họ Claude; chủ đề tài đọc mọi ca bất đồng và một mẫu ca đồng ý; ghi rõ "agent soạn, chủ đề tài duyệt". Việc này đụng AGENT_RULES §8 và chưa ghi Phần 0.
+
+**Chấm mà agent không đọc gold:** mã đã có cơ chế (biến `KLTN_HELDOUT_DIR`, chế độ `"heldout": true` của `sandbox_api`, bộ chấm chỉ in số tổng; A85–A88).
+
+**Baseline P0** (đo lại đóng sách và RAG bằng model mới): bộ chạy pilot đã vá nằm ngoài repo trên máy của chủ đề tài, lưu tên model máy chủ báo, bộ chấm chỉ in số tổng; **chưa chạy trên gold thật** và không đi theo repo. Chủ đề tài nói không chạy tay nữa và giao cách chạy cho phiên review (C13).
+
+---
+
+## 12. Review vòng 1 và kết quả kiểm
+
+Bản review vòng 1 (Fable 5.2) chép nguyên văn ở Phụ lục R, gồm phản biện thiết kế, phương án C, bảng ngưỡng thay thế và kế hoạch K0–K11. Bảng dưới là agent kiểm lại; agent cùng họ model nên **không phải kiểm độc lập**. Mã: T = "Tóm tắt một trang"; P = mục 1.2; M = mục 2; Đ = mục 5; K = mục 6 của Phụ lục R. "Ý kiến" là chưa kiểm được bằng mã hay đĩa. Số trong bảng tả kho **trước** khi nạp NĐ 38; "mục N" trong bảng là mục của bản giao vòng 1.
 
 | Điểm | Kết quả | Nhãn, bằng chứng |
 |---|---|---|
 | T1 kho phiên bản đã có | Đúng: 9.217 đơn vị, 9.346 phiên bản, 260 cạnh. Vòng 1 có kể 2.2–2.4 ở mục 2 nhưng mục 4 và P1 viết như việc mới | `[ĐÃ CHẠY]` `docs/run_reports/versions/versions_report.txt` |
 | T2 update engine không có cổng | Đúng. Yêu cầu khớp 100% đã có ở `PIPELINE_REVIEW` (C5, M4), bị rơi khỏi bảng G | `[ĐỌC TÀI LIỆU]` |
-| T3 NĐ 90/2019 không bị đóng | Đúng: 123 đơn vị `effective_to` rỗng; NĐ 74/2024 có 27 đơn vị mở từ 01/7/2024. Nay là trạng thái "trước khi nạp" có chủ ý (V.1) | `[ĐÃ CHẠY]` `data/processed/versions/versions.jsonl` |
-| T4 phương án C | Ý kiến. Độ dày: xem K7 | |
+| T3 NĐ 90/2019 không bị đóng | Đúng: 123 đơn vị `effective_to` rỗng; NĐ 74/2024 có 27 đơn vị mở từ 01/7/2024. Đã đóng sau khi nạp NĐ 38 (mục 5.3 của hồ sơ này) | `[ĐÃ CHẠY]` `data/processed/versions/versions.jsonl` |
+| T4 phương án C | Ý kiến. Độ dày: xem K7 và mục 6.3 của hồ sơ này | |
 | T5 bốn ngưỡng vô nghĩa | Ý kiến, chưa kiểm | |
 | T6 trích mỗi Điều 8 trường trái QD-005 | Đúng với chữ của mục 4; mục 10b sót | `[ĐỌC TÀI LIỆU]` |
 | T7 giấu nhãn vô ích khi Claude soạn gold | Ý kiến | |
-| T8 sáu việc chủ đề tài phải tự làm | Chờ chủ đề tài; xem lời chủ đề tài ở V.4 | |
+| T8 sáu việc chủ đề tài phải tự làm | Chờ chủ đề tài; xem Phụ lục A | |
 | P1 bản ghi quy phạm chưa chứng minh giúp RAG | Đúng là chưa có phép đo trong mục 5 | `[ĐỌC TÀI LIỆU]` |
 | P2 G4 kiểm hiệu lực là thừa | Ý kiến | |
 | P3 G4 không bắt trích đúng chữ sai Điều | Ý kiến | |
@@ -56,8 +353,8 @@ Mã: T = "Tóm tắt một trang"; P = gạch đầu dòng mục 1.2; M = mục 
 | P7 mỗi Điều một lời gọi | Như T6 | |
 | P8 độ phủ p10 46% nghĩa là có thể sót quy phạm | Ý kiến; số lấy từ mục 5, chưa kiểm lại | |
 | M1 coi kho phiên bản là việc sẽ làm | Như T1 | |
-| M2 lỗ chuỗi; Luật 71/2025 không có | Đúng: manifest không có dòng cho Luật 71/2025, chỉ có VBHN 125. NĐ 38: xem V.1 | `[ĐÃ CHẠY]` `manifest.csv` |
-| M3 loại NĐ 90, 28 vì "theo BLLĐ 2012" có thể quá tay | Chờ chủ đề tài (chuyện dùng làm cặp tối thiểu trong gold). Riêng NĐ 90/2019 phải ở lại kho: nó là văn bản bị NĐ 38/2022 thay trong ca thử của chủ đề tài (V.1). | |
+| M2 lỗ chuỗi; Luật 71/2025 không có | Đúng: manifest không có dòng cho Luật 71/2025, chỉ có VBHN 125. NĐ 38: đã nạp | `[ĐÃ CHẠY]` `manifest.csv` |
+| M3 loại NĐ 90, 28 vì "theo BLLĐ 2012" có thể quá tay | Chờ chủ đề tài (chuyện dùng làm cặp tối thiểu trong gold). Riêng NĐ 90/2019 ở lại kho: nó là văn bản bị NĐ 38/2022 thay. | |
 | M4 thay đổi ít và lệch chủ đề | Số khớp: NĐ 70 chạm 34, NĐ 219 chạm 95, đóng 739 và 972, BLLĐ thêm 1 đơn vị | `[ĐÃ CHẠY]` versions_report |
 | M5 không nối đơn vị cũ–mới qua nghị định thay thế | Đúng: chỉ có 13 cạnh `replaces` mức đơn vị, từ NĐ 70 sang NĐ 152; 28→12→283 chỉ ở mức văn bản | `[ĐÃ CHẠY]` `version_edges.jsonl` |
 | M6 người gán thứ hai qua ckey không chứng minh được | Ý kiến | |
@@ -66,13 +363,13 @@ Mã: T = "Tóm tắt một trang"; P = gạch đầu dòng mục 1.2; M = mục 
 | M9 thử phản thực sinh máy | Ý kiến | |
 | M10 chạy lại nền trên dev cũ ít thông tin | Ý kiến | |
 | M11 53 file cache chưa theo dõi | Máy Windows này không có file chưa theo dõi nào trong `data/llm_cache`; chưa rõ 53 file ở đâu | `[ĐÃ CHẠY git status]` |
-| Đ1 bỏ hết người khỏi thước đo | Chờ chủ đề tài (V.4) | |
-| Đ2 chưa hỏi người hướng dẫn | Chủ đề tài đã trả lời "chưa, cứ làm đi" (V.4, Q9) | |
+| Đ1 bỏ hết người khỏi thước đo | Chờ chủ đề tài (Phụ lục A) | |
+| Đ2 chưa hỏi người hướng dẫn | Chủ đề tài đã trả lời "chưa, cứ làm đi" (Phụ lục A, Q9) | |
 | Đ3 một tuyến ckey | Chờ chủ đề tài | |
-| Đ4 chưa có hạn nộp | Có `paper_milestones.md` (15/12) mà vòng 1 sót; chủ đề tài bỏ mốc (V.1) | `[ĐỌC TÀI LIỆU]` |
+| Đ4 chưa có hạn nộp | Có `paper_milestones.md` (15/12) mà vòng 1 sót; chủ đề tài bỏ mốc (A106) | `[ĐỌC TÀI LIỆU]` |
 | K0 gỡ chặn quản trị | Việc đang bị luật chặn: agent soạn hay chấm gold (QD-009, AGENT_RULES 8, `.claude/CLAUDE.md`); trích mỗi Điều và bỏ mẫu câu (QD-005, 011, 012, 020; đóng băng 1.6–1.9 ở A78, A80, A82, A83); sửa prompt, `--llm live` | `[ĐỌC TÀI LIỆU]` |
 | K1 điều tra kho | Cổng tổng khớp số trên đĩa. Chưa đếm "ca lọc khoảng xử lý sai" mà K7 cần | |
-| K2 đối chứng cập nhật | Không chạy được như đã viết (V.2) | `[ĐỌC MÃ]` |
+| K2 đối chứng cập nhật | Không chạy được như đã viết (mục 5.2 của hồ sơ này) | `[ĐỌC MÃ]` |
 | K3 chấm lại nền | Đụng QD-009; A90–A94, A98 có ủy quyền một lần cho dev, chưa xét còn hiệu lực không | |
 | K4 chẩn đoán nhiễm nguồn | Chưa kiểm | |
 | K5 chỉ mục lọc ngày | Cổng "lọc và không lọc y hệt" sẽ trượt trên mã đúng nếu kho chỉ-BLLĐ gồm khoản 8a Điều 154 (có từ 01/01/2026) | `[ĐÃ CHẠY versions.jsonl]` |
@@ -85,8 +382,118 @@ Mã: T = "Tóm tắt một trang"; P = gạch đầu dòng mục 1.2; M = mục 
 
 Mục 3 (bảng ngưỡng thay thế) và mục 4 (trả lời mục 11) của Phụ lục R: ý kiến, chưa kiểm; ngưỡng vẫn CHƯA đóng băng.
 
-### V.4 Câu hỏi và lo ngại của chủ đề tài, nguyên văn (06/12 tối)
-Vòng 1 chỉ chuyển một phần thành mục 11. Lỗi chính tả giữ nguyên.
+Việc review vòng 1 chưa biết và nay đã có: NĐ 38 đã nạp; các lỗ ở mục 5.2; số thay đổi thật ở mục 5.5; điều khoản chuyển tiếp ở mục 6.3; các câu hỏi của chủ đề tài ở mục 14.
+
+---
+
+## 13. Hạ tầng và luật làm việc
+
+### 13.1 Hạ tầng
+- Python 3.10+, chỉ thư viện chuẩn; chạy bằng `python -I`. SWI-Prolog 10+ cùng pack `scasp` (cần cho 1.9, B2); đường dẫn Windows được chép cứng trong mã. Máy Windows của chủ đề tài có cài; test thiếu `swipl` sẽ in "bỏ qua" mà vẫn tính đạt.
+- `docs/llm_config.md`: `api.model = tranhieu13102003/claude-opus-5.5` qua **ckey, dịch vụ trung gian bên thứ ba**; tên tuyến không chứng minh model thật. `[CHỦ ĐỀ TÀI]` không dùng deepseek nữa; không cần hỏi lại hạn mức hay cảnh báo về ckey.
+- Phiên review có thể chạy trên máy khác: chỉ có repo đã push; `data/processed/` không nằm trong git, dựng lại bằng `run_all --llm off`. Gold và khoá API không đi theo repo.
+- Máy Windows từng báo lỗi RAM (30/11).
+
+### 13.2 Luật mà mọi thẻ trong kế hoạch phải tuân (`.claude/AGENT_RULES.md`)
+- Chưa có thẻ được duyệt thì không viết mã (§3). Một lần chạy đổi một thứ (2.2); không sửa theo từng câu sai (2.3); qua cổng không phải là đúng (2.4); không dùng LLM chấm LLM (2.5); không thêm heuristic toàn cục hay mở phạm vi ngoài thẻ (2.6, 2.7); không bịa số (2.9); bế tắc thì hỏi (2.10).
+- Lời gọi LLM (§4): một việc, khoảng năm trường trở xuống, trần token ghi trước, bắt đầu ra cụt bằng máy, lưu trace, khoá cache theo model, bước, phiên bản, băm; thử năm đầu vào và chờ người đọc trước khi chạy lớn. Sửa chữ prompt đã chạy thì nâng `PROMPT_VERSION`.
+- Số đo (§6): ngưỡng ghi trước, ít nhất ba lần chạy, trong vùng nhiễu thì ghi "không phân biệt được", người duyệt nghĩa trên mẫu có seed.
+- Báo cáo (§7): tối đa một trang, bốn nhãn, có "Điều tôi không chắc" và "Điều tôi không đồng ý".
+- Gold (§8): ngoài repo, agent không đọc hay đoán; test tối đa ba lần. §10: dừng khi trượt cổng trên 20%, đầu ra cụt trên 10%, thẻ mâu thuẫn mã, tuyến lỗi liên tiếp.
+- Dự án: không `--llm live` khi chủ đề tài chưa bảo; không commit hay push khi chưa được bảo, commit không có dòng ghi công; khoá API chỉ ở biến môi trường; mỗi lượt làm một bước rồi dừng.
+
+---
+
+## 14. Câu hỏi phải trả lời
+
+Trả lời trước, lý do sau. Không biết thì nói không biết và nói cách đo. Agent soạn hồ sơ cùng họ model với người review, nên hai bên đồng ý không phải là kiểm chứng: với mỗi kết luận chính, chỉ cho chủ đề tài cách tự kiểm mà không phải tin ai.
+
+### 14.1 Câu hỏi của chủ đề tài (nguyên văn ở Phụ lục A)
+| Mã | Câu hỏi |
+|---|---|
+| C1 | Nếu bỏ s(CASP) thì đề tài còn suy luận tất định không? |
+| C2 | Tính neural-symbolic của đề tài còn lại gì, nhất là phần symbolic? |
+| C3 | Pipeline mới dùng gì để giải quyết các vấn đề của hai đợt trước? |
+| C4 | Khi một câu hỏi đến thì lúc nào dùng RAG, lúc nào dùng suy luận tất định? |
+| C5 | Vì sao không để s(CASP) giải trước, kiểm thấy sai mới dùng RAG? Dùng RAG ngay từ đầu thì có kiểm chứng được câu trả lời không? |
+| C6 | "Từ vựng cần người duyệt" nghĩa là gì; có phải đọc hàng ngàn khái niệm để loại rác không? |
+| C7 | Nếu người duyệt từ vựng sai và làm mất nghĩa thì sao? |
+| C8 | "Suy luận nhiều bước" là gì, có phải suy luận khả huỷ; bỏ đi thì có mất khả năng trả lời câu hỏi ngoại lệ lồng nhau? |
+| C9 | Vì sao còn vin vào BLLĐ 2012 khi văn bản cập nhật liên tục; chỉ dùng 2019 được không? |
+| C10 | Chừa một số nghị định áp dụng năm 2027 để thử việc nạp sau này: làm thế nào? |
+| C11 | Agent gán gold chính xác hơn người gán tay: có nên và với điều kiện gì? |
+| C12 | Các ngưỡng nghĩa là gì? Giải thích mỗi ngưỡng bằng một ví dụ đếm. |
+| C13 | Chủ đề tài không chạy tay nữa: baseline P0 và các bước chấm chạy thế nào để agent không đọc gold, và phần nào vẫn bắt buộc chủ đề tài làm? |
+
+### 14.2 Vấn đề agent đề nghị phản biện
+- **H1. Còn gì là neural-symbolic?** Update engine không gọi LLM. Nếu nhánh s(CASP) trả lời nội dung không đạt và lớp áp dụng mỏng, "neural" chỉ còn RAG, "symbolic" chỉ còn lọc ngày. Có đủ không? Nếu không, thêm gì là nhỏ nhất mà thật?
+- **H2. Đường "nạp tăng dần" có đáng viết không?** Dựng lại cả kho mất chưa đến một giây, phần đắt chỉ là trích bằng LLM. Tuyên bố đúng là "kho tăng dần bằng kho dựng lại" hay "văn bản mới chỉ buộc trích lại đúng đơn vị bị chạm"?
+- **H3. Ca nào làm update engine trượt?** NĐ 38 là ca dễ. Xét NĐ 371 (mục 5.4) và các lỗ mục 5.2. Đó có phải chỗ phần neural nên vào update engine không? Đưa vào hàng chờ người thì tính đạt hay trượt?
+- **H4. Đi hết một ví dụ thật.** Lương tối thiểu tháng vùng I tại 01/6/2021, 01/01/2023, 01/01/2025 là 4.420.000 (NĐ 90 Điều 3), 4.680.000 (NĐ 38), 4.960.000 (NĐ 74) `[ĐÃ CHẠY versions.jsonl; chưa đối chiếu bản gốc]`. Bước nào máy, bước nào LLM, cái gì kiểm được, cái gì không.
+- **H5. Lớp áp dụng theo thời gian có đủ dày không?** Dựa trên mục 6.3: bao nhiêu loại câu hỏi mà lọc khoảng theo một ngày trả sai; s(CASP) làm được gì mà vài hàm Python không làm được? Không có thì nói thẳng.
+- **H6. Đo mà không trông nhiều vào công người.** Cặp câu theo ngày có sinh bằng máy được không, khi chỉ 34 đơn vị đổi chữ và phần còn lại là thay nguyên văn bản? Nhãn sinh từ chính kho đang đo thì kho sai không lộ ra: phá vòng đó thế nào? Việc người bắt buộc làm là bao nhiêu giờ, không làm thì bỏ tuyên bố nào?
+- **H7. Từ vựng đóng** có thật cần không? Nếu cần mà duyệt sai thì mất gì, phát hiện bằng cách nào?
+- **H8. Ngoại lệ.** Kho có 386 cạnh `exception_of`. Bỏ suy luận khả huỷ thì loại câu hỏi nào không trả lời được hoặc không giải thích được?
+- **H9. Chuỗi đợt hai** (đúng nhãn có căn cứ 9 ở mốc nền, 12–13 sau các vòng sửa; mục 7.2): đưa vào luận văn như kết quả âm, làm mốc so, hay bỏ? Viết sao cho trung thực mà không phải chạy lại?
+- **H10. Giữ agent thực thi khỏi lặp lỗi:** rào nào trong thẻ để không vá theo từng lỗi, không báo "cổng đạt" thành "đúng", không làm quá một thẻ khi chưa duyệt?
+- **H11. Bước 2.2** dùng một model kiểm model khác (trái chữ `CONTRIBUTING` "không dùng LLM kiểm LLM") và văn bản mới thì cần gọi live. Giữ, đổi hay bỏ?
+- **H12. Hai bài cập nhật của nhóm** chưa đọc: trước khi đóng băng khung, chủ đề tài phải kiểm điều gì trong đó, và khung nào vẫn đứng được nếu nhóm đã làm phiên bản hoá?
+- **H13. Nếu là người chấm,** câu hỏi khó nhất cho đề tài này là gì, và hiện trả lời được chưa?
+- **H14. Một model cho mọi việc** (soạn gold, trích, trả lời, đối chiếu): tương quan lỗi đến đâu, giảm bằng gì, và QD-002 chứng minh bằng gì?
+- **H15. Điều 58 và ngày áp dụng.** τ là ngày sự việc chứ không phải ngày hỏi: cài vào bước nào, xử câu hỏi có nhiều ngày hoặc không có ngày ra sao, đo bằng cặp nào?
+- **H16. Giữ kín test khi agent là người soạn:** sửa AGENT_RULES §8 thế nào, rào nào là rào kỹ thuật thật chứ không chỉ là lời dặn?
+
+---
+
+## 15. Danh sách đọc (mọi file được git theo dõi đều rơi vào một dòng)
+**Nên đọc:**
+| File | Vì sao |
+|---|---|
+| `README.md`, `CONTRIBUTING.md` | tổng quan, quy tắc (một phần lỗi thời) |
+| `.claude/*` | luật cứng, quy ước mẫu câu, sổ lỗi |
+| `docs/status.md` | các mục đầu; phần sau là lịch sử |
+| `docs/decisions.md` | Phần 0 và chỉ mục mục 16 |
+| `docs/design/review_brief.md`, `docs/design/pipeline_redesign.html` | hồ sơ này; sơ đồ cần viết lại |
+| `docs/design/pipeline_design.md`, `docs/design/steps_1_1_to_1_5.md`, `docs/reference/directive_types.md` | mô hình dữ liệu, bước máy, loại chỉ thị |
+| `docs/run_reports/versions/*` | số của kho phiên bản |
+| `docs/research/reports/KB luật lai RAG symbolic.md`, `docs/research/research_notes/KB luật lai RAG symbolic/*`, `docs/research/post_mortem/*` | bằng chứng cho thiết kế (có chỗ còn số cũ, mục 7.3) |
+| `docs/llm_config.md` | model, tuyến |
+
+**Đọc khi cần:**
+| File | Vì sao |
+|---|---|
+| `docs/design/concept_selection.md`, `pattern_selection.md`, `question_answering.md`, `rule_assembly.md`, `scasp_compile.md`, `typed_rules.md` | thẻ của chuỗi đợt hai |
+| `docs/overview.md`, `docs/roadmap.md`, `docs/reference/method.md`, `labor_code_survey.md` | một phần lỗi thời |
+| `docs/research/findings/*`, `docs/research/proposal.md` (đã bị thay), các báo cáo và ghi chú còn lại | nghiên cứu trước |
+| `PAPER_02/03/04`, `paper.tex`, `docs/HuongDan_VietLai_S3_S4.md`, `method_writing_guide.md`, `DRAFT_PAPER_METHODS_LATEX.pdf` | bài của nhóm, bản thảo |
+| `docs/run_reports/*` còn lại, `src/*`, `tests/*`, `utils/*`, `data/raw/labor/*`, `data/subsets/*` | mã, dữ liệu, báo cáo |
+
+**Bỏ qua:**
+| File | Vì sao |
+|---|---|
+| `docs/paper_milestones.md` | mốc đã bỏ (A106) |
+| `main.tex`, `samplepaper.tex`, `Scientific Paper Writing Cookbook*.md` | khuôn và hướng dẫn viết |
+| `graphify-out/*`, `data/llm_cache/*`, `.gitignore`, `.gitattributes` | công cụ sinh, cache, cấu hình |
+| `reference/teammate_y/*` | Bộ luật Dân sự bản tiếng Anh, chưa tích hợp |
+
+**Không được mở:** `data/eval_dev/*`; gold và heldout ở bất cứ đâu; nhánh của đồng đội. `decisions.md` có vài dòng nhắc nơi để dữ liệu đo: không đi theo các đường dẫn đó.
+
+## 16. Chỉ mục `decisions.md` (A1–A64 là lịch sử, A65)
+| Chủ đề | Mục |
+|---|---|
+| Luật làm việc, phạm vi, gỡ chuỗi đời đầu | A65, A66, A67, A69, A71 |
+| Bước 1.1 | A68 |
+| Bước 1.6 | A70, A72–A79 |
+| Bước 1.7, 1.8, 1.9 | A80; A81, A82; A83, A84 |
+| Hỏi đáp B1–B3 | A85–A89 |
+| Gold, chấm, uỷ quyền | A90–A94, A97, A98 |
+| Chẩn đoán và sửa trên dev | A95, A96, A99–A102 |
+| Thiết kế lại và vòng review | A103 (một phần bị đính chính), A104–A109 |
+
+---
+
+## Phụ lục A. Lời chủ đề tài, nguyên văn
+Giữ nguyên chữ và lỗi chính tả, để người review thấy đúng điều được hỏi.
 
 - "1. Nếu từ bỏ c(sasp) thì đề tài còn suy luận tất định không?"
 - "2. tính neuron symbolic của đề tài sẽ còn gì? Đặc biệt là tính symbolic"
@@ -118,194 +525,16 @@ Vòng 1 chỉ chuyển một phần thành mục 11. Lỗi chính tả giữ ngu
   > 5. Việc áp dụng văn bản quy phạm pháp luật trong nước không được cản trở việc thực hiện điều ước quốc tế mà nước Cộng hòa xã hội chủ nghĩa Việt Nam là thành viên. Trường hợp văn bản quy phạm pháp luật trong nước và điều ước quốc tế mà nước Cộng hòa xã hội chủ nghĩa Việt Nam là thành viên có quy định khác nhau về cùng một vấn đề thì áp dụng quy định của điều ước quốc tế đó, trừ Hiến pháp.
   >
   > 6. Việc áp dụng pháp luật khác với quy định tại các khoản 1, 2, 3, 4 và 5 Điều này do Quốc hội quy định.
-- Các câu còn lại tối 06/12 (đổi model, ckey là bên thứ ba, không hỏi lại hạn mức) đã nằm ở mục 9.
+- Các câu còn lại tối 06/12 (đổi model, ckey là bên thứ ba, không hỏi lại hạn mức): xem mục 13.1.
 
-### V.5 Bản giao vòng 1 đã sót gì
-1. `docs/paper_milestones.md` (nộp 15/12).
-2. `docs/research/` không nằm trong danh sách đọc.
-3. Không nói rõ kho phiên bản đã có.
-4. Mục 10b sót xung đột QD-005; bảng mục 10 sót cổng update engine.
-5. Nêu thiếu NĐ 38/2022 nhưng không nói kho đang giữ NĐ 90/2019 còn hiệu lực.
-6. Không chép các câu hỏi của chủ đề tài (V.4).
-7. Không nhắc `data/eval_dev/` còn bộ 34 câu và gold lát cũ (đã bỏ, KHÔNG mở).
-
-### V.6 Danh sách đọc (mọi file được git theo dõi đều rơi vào một dòng)
-**Đọc:**
-| File | Vì sao |
-|---|---|
-| `README.md`, `CONTRIBUTING.md` | tổng quan, quy tắc |
-| `.claude/*` | luật cứng, quy ước mẫu câu, sổ lỗi |
-| `docs/status.md` | dòng 1–132; phần sau là lịch sử |
-| `docs/decisions.md` | Phần 0 và chỉ mục V.7 |
-| `docs/design/review_brief.md`, `docs/design/pipeline_redesign.html` | bản giao, sơ đồ thiết kế đề xuất |
-| `docs/design/pipeline_design.md`, `docs/design/steps_1_1_to_1_5.md`, `docs/reference/directive_types.md` | mô hình dữ liệu, các bước máy, loại chỉ thị |
-| `docs/overview.md` | có ví dụ cập nhật "NĐ giả 2027" (khoảng dòng 400–510); phần chuỗi cũ là lịch sử |
-| `docs/llm_config.md` | model, tuyến |
-| `docs/run_reports/versions/*` | số của kho phiên bản |
-| `docs/research/reports/KB luật lai RAG symbolic.md`, `docs/research/research_notes/KB luật lai RAG symbolic/*` (gồm `pilot_scripts/`), `docs/research/post_mortem/*` | bằng chứng cho thiết kế đề xuất |
-
-**Đọc nếu cần:**
-| File | Vì sao |
-|---|---|
-| `docs/design/concept_selection.md`, `pattern_selection.md`, `question_answering.md`, `rule_assembly.md`, `scasp_compile.md`, `typed_rules.md` | thẻ của chuỗi hiện tại |
-| `docs/reference/method.md`, `labor_code_survey.md`, `docs/roadmap.md` | một phần lỗi thời |
-| `docs/research/findings/*`, `docs/research/proposal.md` (đã bị thay), hai báo cáo và hai thư mục ghi chú còn lại trong `docs/research/` | nghiên cứu trước |
-| `PAPER_02/03/04`, `paper.tex`, `docs/HuongDan_VietLai_S3_S4.md`, `method_writing_guide.md`, `DRAFT_PAPER_METHODS_LATEX.pdf` | bài của nhóm, bản thảo |
-| `docs/run_reports/*` còn lại, `src/*`, `tests/*`, `utils/*`, `data/raw/labor/*`, `data/subsets/*` | mã, dữ liệu, báo cáo |
-
-**Bỏ qua:**
-| File | Vì sao |
-|---|---|
-| `docs/paper_milestones.md` | mốc đã bỏ (A106) |
-| `main.tex`, `samplepaper.tex`, `Scientific Paper Writing Cookbook*.md` | khuôn và hướng dẫn viết |
-| `graphify-out/*`, `data/llm_cache/*`, `.gitignore`, `.gitattributes` | do công cụ sinh, cache, cấu hình git |
-| `reference/teammate_y/*` | Bộ luật Dân sự bản tiếng Anh, chưa tích hợp |
-
-**Không được mở:** `data/eval_dev/*` (đã bỏ, AGENT_RULES 9); gold và heldout ngoài repo; nhánh của đồng đội (có thể chứa dữ liệu đo).
-
-### V.7 Chỉ mục `decisions.md` (A1–A64 là lịch sử, A65)
-| Chủ đề | Mục |
-|---|---|
-| Luật làm việc, phạm vi, gỡ chuỗi cũ | A65, A66, A67, A69, A71 |
-| Bước 1.1 | A68 |
-| Bước 1.6 | A70, A72–A79 |
-| Bước 1.7, 1.8, 1.9 | A80; A81, A82; A83, A84 |
-| Hỏi đáp B1–B3 | A85–A89 |
-| Gold, chấm, ủy quyền | A90–A94, A97, A98 |
-| Chẩn đoán và sửa trên dev | A95, A96, A99, A100 (A101, A102 là gạch đầu dòng ngay trong mục A100) |
-| Thiết kế lại | A103 (một phần bị đính chính), A104, A105, A106 |
-
-## 0. Phiên review cần làm gì
-1. Phản biện thiết kế ở mục 4 và các quyết định ở mục 5, kể cả chỗ chủ đề tài đã chốt (luật dự án: không chiều ý, nêu cái mất).
-2. Chỉ ra điều tôi (agent) có thể đã hiểu sai hoặc bỏ sót, nhất là ở mục 3 (lỗi đã mắc) và mục 8 (chưa chắc).
-3. Lập **kế hoạch chi tiết để một agent Sonnet chạy từng bước** (chủ đề tài chạy phần cần gold): mỗi bước theo khuôn thẻ `AGENT_RULES.md` mục 3 (đầu vào, đầu ra, ai làm, cổng, khi trượt, số đo, không làm), thứ tự, lệnh, điểm dừng cần advisor, điểm cần chủ đề tài duyệt, ngưỡng ghi TRƯỚC khi chạy.
-4. Phiên review không được làm: sửa chữ prompt, đọc hay suy đoán gold, chạy `--llm live` trên pipeline, commit.
-
-`[v2]` Danh sách đọc đầy đủ ở mục V.6 (vòng 1 sót `docs/research/`).
-
-## 1. Đề tài và điều phải chứng minh
-- Luận văn (QD-001/002, `PIPELINE_REVIEW.md` §1): (1) dựng KB từ BLLĐ 45/2019 kết hợp neural (LLM trích) và symbolic (s(CASP)); (2) update engine: nạp văn bản hướng dẫn mới thì KB cập nhật theo ngày hiệu lực, kết quả phải giống dựng lại từ đầu; (3) LLM chỉ là công cụ, kiến trúc không phụ thuộc một model.
-- `[CHỦ ĐỀ TÀI]` (A104): s(CASP) là kỳ vọng của chủ đề tài, không phải của thầy; "nếu không hợp bài toán thì đừng ép"; không cần thắng LLM, chỉ cần ngang; BLLĐ 2012 ngoài đề tài; gold do agent soạn, chủ đề tài duyệt; người hướng dẫn chấm sau.
-- Hai bài chung nền của nhóm (PAPER_02/03/04) và hai bài cập nhật tri thức (KSE 2024, SN CS 2025, CHƯA đọc): xem `pipeline_redesign.html` §5 và ghi chú ở `docs/research/research_notes/KB luật lai RAG symbolic/`.
-
-## 2. Pipeline hiện tại và vì sao hỏng
-Chuỗi (`docs/status.md`, `docs/design/`): 1.1 parse, 1.2 tham chiếu chéo, 1.3 uỷ quyền, 1.4 loại Điều, 1.5 ngoại lệ (tất định, giữ, chưa đo lại); 1.6 chọn mẫu câu (LLM chọn một trong Q1–Q12/`khac` + khoảng chữ, `QUY_UOC.md`); 1.7 chọn khái niệm (gộp bằng LLM); 1.8 lắp luật; 1.9 biên dịch s(CASP); B1 dịch câu hỏi, B2 chạy s(CASP), B3 gán nhãn; 2.2–2.4 phiên bản theo ngày.
-
-Số của chuỗi hiện tại, dev 110: đúng nhãn **12** (có căn cứ 12/110 = 10,9%; nhãn+Điều 8); trả lời 33–41 câu; ba lần chạy KB QUY_UOC v3 cùng 13/13/13 `[ĐÃ CHẠY]` (A101). QUY_UOC v3 làm sạch mệnh đề nhưng điểm đầu-cuối không đổi ngoài nhiễu.
-
-Bốn lỗi chồng nhau (A100–A102, `[ĐÃ CHẠY]` đếm máy + `[ĐỌC CỦA AGENT]` ba người đọc Opus, đồng ý 82,7%, kappa 0,78; đó là đồng ý, không phải đúng):
-1. Ép một đơn vị vào một mẫu làm mất ý: 1.6 làm mất 18 câu, làm sai 11.
-2. Khái niệm là đoạn chữ thô: 93% atom chỉ ở 1 Điều, 45% có dấu hiệu rác, gộp LLM ước 66 đúng/190 sai trên 256 cặp (mẫu 48 dòng).
-3. Luật vỡ khi lắp: 106/591 luật đứt hoặc cô lập.
-4. B1 khớp đầu (op, A, X) chính xác: 28 câu có A hoặc X đúng nhưng đầu lệch. Nới khớp: đúng có căn cứ 12→15 nhưng câu trả lời sai 23→44.
-Vá từng chỗ không nhấc điểm (xác suất qua cả chuỗi là tích). Chủ đề tài chốt 06/12: dựng lại, không vá KB cũ.
-
-P4 (một thành phần ở B2) = **hoàn tất phủ định** kiểu thế giới đóng (điều kiện không được nêu thì coi là không thoả; `decisions.md:1226`). KHÔNG phải "suy luận nhiều bước" (nhãn đó trong `pipeline_redesign.html` ghi sai, đã sửa ở A105). Trên KB cũ P4 trả lời 12 câu, đúng nhãn 4, đúng lý do 1; tắt P4 thì đúng nghiêm 17→13 (`decisions.md:1248`).
-
-## 3. Lỗi quy trình đã mắc (đừng lặp lại)
-- ~30 vòng sửa chuỗi cũ không tiến; thước do LLM soạn và LLM chấm; cổng hình dạng báo như kiểm đúng; omni-prompt; liên kết toàn cục ẩn (`PIPELINE_REVIEW.md` §2).
-- Sửa nhiều thứ một vòng, sửa theo câu sai, chỉnh chữ prompt theo kết quả dev (1.6 `chon-mau-4` soạn sau chẩn đoán trên dev, A101; hai bản lời nhắc "cực" ở pilot): trái AGENT_RULES 2.2, 2.3, 8.3.
-- 03–04/12: "30 câu gold sai nằm sau lever 'luật không nói X'" và "trần ≈ 50/110" là đọc sai cột của người đọc; đã rút (A100 đính chính).
-- 06/12 (A104): "mọi câu dev hỏi ngày 2024–2026" sai (thực 2019–2026); trộn hai bộ nhãn (số "43 ngoài kho" thuộc bộ kia; đúng là 20); "trần 92% nếu cực hoàn hảo" là đếm vòng tròn; hàm dựng văn bản bỏ sót câu dẫn của Điều.
-- 07/12 (phiên này, đã bắt kịp): nhãn P4 sai trong HTML; suýt ghi "BLLĐ có sửa đổi" từ so chuỗi 9 Điều (diff mức từ: chỉ 1 Điều đổi nội dung); công cụ shell nuốt một nửa dấu `\` làm hỏng regex bộ chấm trong lúc viết (đã sửa, thử trên chuỗi mẫu).
-- Số của model: các script pilot cũ KHÔNG lưu model máy chủ báo (`pilot_scripts/base_llm.py`, hàm `call`), nên các số "deepseek" của pilot không truy lại được model thật; 1.6 có khoá cache mang tên danh nghĩa `deepseek-v4.1-flash` trong khi bản ghi ghi tuyến thật `dungcsnd113/gemini-flash-3.8` (`docs/status.md`, mục 01/12). Máy Windows nhà từng báo lỗi RAM (30/11).
-- Dev đã bị nhìn nhiều lần (A95): chỉ là mốc tham chiếu, không phải thước nghiệm thu.
-
-## 4. Thiết kế đề xuất (CHƯA phải Phần 0; sơ đồ ở `pipeline_redesign.html`)
-Lõi: **RAG có lọc theo ngày trên kho có phiên bản làm trục; trích quy phạm theo vai làm lớp cấu trúc; cổng tất định; s(CASP) có điều kiện.**
-
-A. Dựng kho: giữ 1.1–1.5; kho đơn vị Điều/Khoản/Điểm có khoảng hiệu lực [từ, đến), không xoá bản cũ; chỉ mục BM25 Điều+Khoản, **bắt buộc lọc theo ngày τ trước khi xếp hạng**; trích quy phạm theo vai (nguồn, loại, chủ thể, hành vi, điều kiện tất cả/một trong, ngoại lệ, cờ đóng, số), một lời gọi mỗi Điều (câu dẫn + mục con cùng lúc), mọi ô là khoảng chữ khớp từng byte; từ vựng đóng nhỏ (vai, đại lượng kèm đơn vị, thuật ngữ Điều 3; sinh tất định, chủ đề tài duyệt; hành động KHÔNG vào từ vựng). Bỏ: mẫu đóng Q1–Q12 làm điểm vào, khái niệm toàn cục, gộp LLM/cosine, LLM kiểm LLM.
-B. Hỏi đáp: xác định ngày τ (không rõ thì gắn cờ, không đoán) → truy hồi lọc ngày → **nhánh 1: RAG đọc đơn vị + bản ghi quy phạm, trả nhãn + căn cứ + đoạn trích nguyên văn (đây là nhãn được báo cáo)** → **cổng G4 tất định** (đoạn trích là chuỗi con nguyên văn; đơn vị còn hiệu lực tại τ; số và đơn vị đo khớp văn bản) → nhánh 2 đối chiếu rẻ (đóng sách hoặc diễn đạt khác) chỉ để xếp mức tin cậy → nhánh 3 (có điều kiện) cho câu có số/điều kiện đóng: LLM chọn quy phạm và phán điều kiện bằng lựa chọn đóng, máy tính kết luận/s(CASP) dựng cây chứng minh, **không ghi đè nhãn**.
-C. Cập nhật: trích chỉ dẫn sửa đổi (loại, đơn vị đích, ngày hiệu lực; mỗi trường khoảng chữ khớp byte) → không đoán, hàng chờ người nếu không xác định → đóng khoảng cũ, mở bản mới, không xoá → chỉ trích lại tập bị chạm → so với dựng lại toàn bộ (tương đương mới phát hành). `[CHƯA ĐO]`; mã tính tập tác động đã gỡ ở A69.
-Vai s(CASP) `[ĐỀ XUẤT agent; chủ đề tài mới hỏi "sao không để s(CASP) giải trước", chưa nhận đề xuất]`: người kiểm của RAG; chỉ được đứng trước ở lớp hẹp (số, ngày, điều kiện đóng) nếu qua G5. Lý do không để s(CASP) trả lời trước rồi RAG dự phòng: lúc chạy không có tín hiệu báo s(CASP) sai (24/41 câu pipeline cũ trả lời sai mà "tự tin", `decisions.md:1228`); cấu hình đó đo được 76–78/110 so với RAG một mình 94.
-
-## 5. Số đo nền (dev 110, một bộ nhãn BLLĐ-2019; phạm vi: chỉ BLLĐ 81, ngoài kho 20, cần văn bản hướng dẫn 9; có căn cứ BLLĐ 91; nhãn sai 59 / đúng 47 / không đủ 4)
-| Cấu hình | Nhãn đúng | Nhãn + Điều trích |
-|---|---|---|
-| Chuỗi symbolic hiện tại | 12 | 8 |
-| Luôn đáp "sai" | 59 | — |
-| RAG BM25 top-3 Điều | 94–95 | 62–63 |
-| LLM đóng sách | 96–97 | 45 |
-| Symbolic có cấu trúc trả lời rồi RAG lo phần còn lại | 76–78 | — |
-
-`[ĐÃ CHẠY]` (pilot `docs/research/research_notes/KB luật lai RAG symbolic/pilot_thuc_nghiem.md`, script ở `pilot_scripts/`): truy hồi Điều đủ căn cứ top-3/5/10 = 65/71/75 trên 91 (Khoản top-5 56/91); symbolic có cấu trúc phủ 62–72 câu, đúng 63–69% so với RAG ≈91–92% cùng tập, trích dẫn không thắng RAG; bước chọn cực bất ổn (hai lời nhắc: "không" 56/91 và 14/91, trùng 41/91); trích quy phạm 220 Điều: 220/220 JSON, 817 quy phạm, 97,4% khoảng chữ khớp byte (độ phủ ký tự trung vị 82%, p10 46%), 306 có điều kiện, 155 có số, 37 có ngoại lệ, 44 cờ đóng, **chưa người đọc nghĩa**; sửa đổi giả định n=16 do agent viết: RAG trên văn bản đã sửa 14/16, nhánh cấu trúc 4–10/14 (không dùng kết luận). RAG và đóng sách đồng ý 92/110, đúng 88 (96%); symbolic với RAG đồng ý 39–55% câu, đúng 95–96%.
-Cỡ mẫu: n=110 từ khoảng 74 tình huống (chưa đối chiếu trên đĩa): phải bootstrap theo tình huống; McNemar chính xác b=10, c=2 → p=0,039 `[TÍNH TAY]`.
-Văn liệu `[ĐỌC TÀI LIỆU]` (phần lớn preprint 2026, có bài chỉ đọc tóm tắt): không có hệ logic nào thắng LLM mạnh ở nhãn đúng/sai luật thành văn; symbolic thắng ở phép tính số và nhiễu loạn; lọc theo ngày một mình đưa kết quả theo ngày từ 24–40% lên 87% (luật Đức), 0% lên 83–87% (thuế Pháp); phiên bản hoá đơn vị luật đã có người làm (de Martim, luatdo); kiểm nạp tăng dần so với dựng lại: chưa thấy công bố (tìm kiếm hạn chế).
-
-## 6. Dữ liệu trên đĩa (`data/raw/labor/manifest.csv`, 18 văn bản)
-- BLLĐ 45/2019 (220 Điều) + 17 văn bản ngoài BLLĐ (thư mục `dev` là nhóm tài liệu, KHÔNG phải gold): ND 90/2019, ND 28/2020, ND 135/2020, TT 10/2020, ND 145/2020, ND 152/2020, TT 11/2020, TT 09/2020, ND 12/2022, TT 18/2021, ND 70/2023, TT 19/2023, ND 74/2024, ND 219/2025, VBHN 125/2025 (BLLĐ hợp nhất theo Luật 71/2025, hiệu lực 1/1/2026), NQ 66.16/2026 (hiệu lực 15/4/2026, thời hạn đến 28/02/2027), ND 283/2026 (10/9/2026).
-- `[ĐÃ CHẠY]` diff mức từ BLLĐ 2019 và VBHN 125/2025: 9 Điều khác chữ, chỉ **Điều 154 đổi nội dung** (thêm khoản 8a, Luật 71/2025); 42, 73, 125, 143, 217, 219, 220 là định dạng/chú thích/chữ ký; Điều 185 ghi "điều 189" thành "điều 89" (nghi lỗi chép, chưa kết luận). Phần đầu VBHN liệt kê đúng một văn bản sửa đổi, nên trong phạm vi bản hợp nhất ngày 27/8/2025 BLLĐ có 1 mốc; sau ngày đó chưa biết.
-- Chuỗi mốc theo ngày: lương tối thiểu 90/2019→(38/2022 KHÔNG có; `[v2]` cố ý giữ ngoài kho, V.1)→74/2024; xử phạt 28/2020→12/2022→283/2026; lao động nước ngoài 152/2020→70/2023→219/2025 (và 371/2026 hiệu lực 15/11/2026, chưa có file). NĐ 90/2019 và NĐ 28/2020 ban hành theo BLLĐ 2012. Nên số mốc "sạch" dùng làm cặp tối thiểu ít hơn số chuỗi.
-- Văn bản NĐ áp dụng trong 2027: CHƯA có trên đĩa `[CHỦ ĐỀ TÀI] 07/12`; là ca thử nạp thật khi có. Thử cơ chế trước bằng nạp tuần tự rồi so với dựng lại.
-- Điều 58 Luật 64/2025/QH15 (chủ đề tài dán 07/12, chưa đối chiếu bản gốc): khoản 2 áp dụng theo thời điểm hành vi/sự kiện, hồi tố chỉ khi văn bản ghi → τ là ngày sự việc, không phải ngày hỏi; khoản 3 cấp cao hơn thắng; khoản 4 cùng cơ quan thì ban hành sau thắng; khoản 5 điều ước quốc tế (trừ Hiến pháp); khoản 6 ngoại lệ do Quốc hội quy định. Không có "cụ thể thắng chung" (Ω "Specificity" của P04 không có căn cứ ở đây). Thứ bậc các loại văn bản ở điều khác, chưa có. Chưa cài vào mã (QD-013).
-
-## 7. Gold: vấn đề và thiết kế lại
-Vấn đề `[ĐÃ CHẠY]` trên dev (test không đọc): chỉ 4 nhãn "không đủ" nên lớp này không đo được; 20 câu ngoài kho gold hầu như gán đúng/sai và đóng sách đúng 16/20 bằng kiến thức đời thường (RAG 11/20); 29/110 câu thuộc thời BLLĐ 2012 nhưng chấm theo nhãn "nếu áp BLLĐ 2019" (nhãn đổi 2 câu, căn cứ đổi 23); ngày hỏi dev 2019–2026 (13/16/19/14/18/21/3/6); 74 tình huống cho 110 câu, 26/30 tình huống lẫn nhãn, một nguồn duy nhất `[chưa đối chiếu trên đĩa]`; chưa có độ đồng thuận gán nhãn nào. Nguồn gold là một trang hỏi đáp công khai: model có thể đã thấy.
-Thiết kế lại `[ĐỀ XUẤT agent]`; chủ đề tài mới đồng ý Q2 ("gold đang có vấn đề") và Q7 (agent gán, 4 điều kiện bên dưới), CHƯA duyệt từng mục sau: ba tập con báo riêng (lõi; ranh giới theo ngày; không-đủ/ngoài-kho); gắn nhãn theo cặp (tình huống, τ) kèm mã phiên bản căn cứ, **ghi ngày sự việc** (hoặc ghi rõ ngày hỏi trùng ngày sự việc, theo Điều 58 khoản 2); cặp tối thiểu (hai ngày hai bên mốc), câu "không đổi", câu bẫy; viết đối nghịch ≥30 câu "không đủ căn cứ"; nguồn thứ hai viết từ văn bản luật, không thu thập hỏi đáp pháp luật; căn cứ ở ba mức, chấm tập (precision, recall, F2); bảng nhiều cột; baseline bắt buộc (luôn sai, luôn đúng, chỉ-mệnh-đề, đóng sách, RAG không lọc ngày, RAG lọc ngày, oracle Điều, chỉ symbolic); ≥60 cặp tối thiểu (ước, chưa tính công suất).
-Điều kiện `[CHỦ ĐỀ TÀI] 07/12 "ừ"` cho người gán: (1) agent gán chỉ thấy luật + tình huống; (2) người gán thứ hai NGOÀI họ Claude; (3) chủ đề tài tự đọc mọi ca bất đồng + mẫu ngẫu nhiên ca đồng ý; (4) ghi rõ "agent soạn, chủ đề tài duyệt". Đụng AGENT_RULES §8 (agent không đọc gold) và `.claude/CLAUDE.md` ("mọi kiểm nghĩa do chủ đề tài làm"): đổi là quyết định Phần 0, chưa ghi.
-
-## 8. Chưa chắc / rủi ro (để review soi)
-- Mọi số baseline: dev đã bị nhìn, 1–2 lần, một model rẻ, tuyến thật không rõ. Kết luận "symbolic thua" có thể đổi với model mạnh hơn.
-- Đúng nghĩa của 817 quy phạm; cờ "đóng"; độ phủ p10 46%.
-- Trần thật của bước chọn cực `[CHƯA ĐO]` (con số 89–92% đã rút).
-- s(CASP) thêm gì ngoài lọc ngày: chưa có bằng chứng; kịch bản âm là kết quả trung thực hợp lệ nếu cổng đóng băng trước và test chạy một lần.
-- Tính mới hẹp: chỉ đứng được sau khi gold thiết kế lại; không có cơ sở nói "vượt LLM+RAG" hay "vượt nhóm"; hai bài cập nhật của nhóm chưa đọc; vài điểm số học bất thường trong ba bài (ví dụ ô Loại 1 Bảng 1 PAPER_03 ứng 21,2/22 câu) là câu hỏi cho người hướng dẫn, chưa hỏi `[CHỦ ĐỀ TÀI] 07/12: cứ làm`.
-- Đóng sách bị phồng do nhiễu nguồn gold; RAG và đóng sách cùng họ model nên sai tương quan.
-- Gold do Claude soạn mà hệ chạy bằng Claude: điểm có thể bị thổi lên; cần nói trong luận văn.
-- Đổi sang một model (mục 9) làm yếu bằng chứng cho QD-002 (kiến trúc không phụ thuộc model).
-- Tái dựng văn bản hợp nhất bằng LLM sai nhiều (Prior et al., NLLP 2025: khớp tuyệt đối 50,3% sửa đổi một bước, 20,51% nhiều bước) `[ĐỌC TÀI LIỆU]`: lỗi cộng dồn có thật.
-- Điều 185 trong VBHN ("89"); BLLĐ sau 27/8/2025 chưa biết có sửa đổi nào.
-
-## 9. Hạ tầng LLM và quyết định model
-- `[CHỦ ĐỀ TÀI] 07/12`: ckey đổi sang **`tranhieu13102003/claude-opus-5.5`**, không dùng deepseek nữa; không hỏi lại hạn mức, không cần cảnh báo.
-- `[ĐÃ CHẠY]` một lời gọi qua `llm_client._call_ckey` (giao thức Anthropic Messages, `api.base_url = https://api.xah.io`, khoá `CKEY_API_KEY` trong biến môi trường): trả JSON đúng, 43 token vào, 9 ra, 13 VND; máy chủ báo lại đúng id đã gửi (không chứng minh model thật phía sau). Hai id (opus và deepseek) đều được báo lại đúng id đã gửi.
-- `[ĐÃ CHẠY]` 07/12 theo lời chủ đề tài "đổi đi": `docs/llm_config.md` đã đổi `api.model = tranhieu13102003/claude-opus-5.5`, kèm ghi chú ckey là dịch vụ trung gian của BÊN THỨ BA, KHÔNG phải API Claude chính thức của Anthropic (ID chỉ là tên tuyến, không chứng minh model thật). `run_all --llm off` rồi `--llm replay` (cùng `--viewer --tests`) đều XONG 12/12, 22 bộ test OK. Đổi model đổi khoá cache: bản ghi cũ của `sandbox_api` (1.6, B1) không trúng với cấu hình mới (1.6 chưa nối `run_all` nên test không chạm); muốn dựng lại KB cũ để so phải dùng cấu hình cũ (git). CẢNH BÁO dựng lại 1.6/B1 cũ từ cache: `pattern_selection.api_model()` đọc thẳng dòng `^api.model` (profile `--llm-run` không áp cho nó) và khoá cache có model, nên với `api.model` mới `xuat` rồi `sandbox_api` sẽ hụt cache cả 954 lô và gọi LIVE Opus. Muốn dựng lại KB cũ phải tạm đặt `api.model = deepseek-v4.1-flash` (lấy từ git, commit trước A105) TRƯỚC `xuat`, rồi trả lại. `[ĐỌC MÃ]` src/pattern_selection.py:692-697; runbook 1.6 chưa chạy lại sau khi đổi. Không dùng `--llm-run ckey` cho việc mới: `ckey.ten.model` và `ckey.hop_cat.model` vẫn là deepseek, `ckey.api.model_du_phong` là tuyến Gemini; profile đó giữ làm lịch sử. Kế hoạch phải kiểm tuyến thật ghi trong trace (`model_bao`, chi phí).
-- P0 đã chuẩn bị, ngoài repo: `C:\Users\TusPC\Documents\kltn_pilot_p0\` (`recall.py`, `base_llm.py` đã vá: model từ `PILOT_MODEL`, gold từ `GOLD_DEV_DIR`, lưu `model_bao`; `cham_nen.py` chấm theo bộ nhãn BLLĐ-2019, chỉ in số tổng, đếm bản ghi lỗi). Đã thử đường ống bằng 2 câu tổng hợp; CHƯA chạy trên gold thật (chủ đề tài chạy; nay chủ đề tài nói không test tay nữa). `GOLD_DEV_DIR` cần đúng hai file `dap_an_dev.jsonl`, `chan_doan_dev.jsonl` (gold nằm ngoài repo, trước đây ở máy Mac).
-- Phiên review chạy trên MÁY KHÁC (chủ đề tài 07/12): `kltn_pilot_p0` (có đường dẫn tuyệt đối của máy Windows này trong bản vá), gold và khoá `CKEY_API_KEY` không đi theo repo; dùng repo đã push, dựng `data/processed/` lại bằng `run_all --llm off`.
-- Luật cứng: không `--llm live` trên pipeline khi chủ đề tài chưa bảo; mọi đầu ra LLM qua cổng máy; không LLM kiểm LLM; đổi chữ prompt đã chạy thì nâng `PROMPT_VERSION`; khoá API chỉ ở biến môi trường; không commit, không `Co-Authored-By`.
-
-## 10. Kế hoạch khung và cổng (bản đời thường; ngưỡng CHƯA đóng băng, Q10)
-`[CHỦ ĐỀ TÀI]` Q10 "theo đề xuất" nhưng chủ đề tài nói không hiểu ngưỡng; agent ghi "tạm, chưa đóng băng" và viết lại dưới đây. Phiên review đề xuất ngưỡng cuối; chủ đề tài đọc hiểu rồi mới đóng băng.
-| Cổng | Đo gì, nói đời thường | Ngưỡng đề xuất | Hiện tại |
-|---|---|---|---|
-| G0 | Mọi baseline chấm trên cùng một bộ nhãn, khoảng tin cậy tính theo tình huống (không coi 110 câu là độc lập) | Không kết luận nào dựa trên số tạm | Chưa có bootstrap theo tình huống |
-| G1 | Đếm trên đĩa: bao nhiêu câu qua mốc sửa đổi, ngoài kho, rỗng căn cứ, tình huống bị tách dev/test | Có báo cáo đếm | Chưa |
-| G2 | Truy hồi có lọc ngày không tệ hơn nền | Không thấp hơn 65/71/75 trên 91 trong nhiễu | Nền có, chưa lọc ngày |
-| G3 | Trích quy phạm: chữ có thật (khớp byte), phủ, số mục vào=ra; chủ đề tài đọc 100 quy phạm | 100% khoảng được nhận khớp byte; lỗi nghĩa ≤5/100 | 97,4% chưa vòng sửa; chưa người đọc |
-| G4 | Cổng trích dẫn tất định bắt được câu trích sai mà không báo nhầm | Bắt ≥50% câu trích sai; báo nhầm ≤10% câu đúng | Chưa chạy |
-| G5 | Nhánh s(CASP) phải hơn đối chiếu rẻ (RAG đồng ý đóng sách: 96% đúng ở độ phủ 84%) | Hơn có ý nghĩa, hoặc nhận là không thêm gì về nhãn | Trượt: 39–55% phủ |
-| G6 | Cực đúng/sai ổn định khi đổi cách diễn đạt | Trùng ≥90% qua ≥3 cách | 45% (41/91) |
-| G7 | Sửa đổi giả định (đổi số/ngày/ngưỡng) trên câu có số: symbolic so RAG | Chênh cặp có ý nghĩa, cần vài chục câu chủ đề tài viết | n=16 agent viết, không đủ |
-| G8 | Gold thời gian mới ≥60 cặp tối thiểu + ≥30 câu "không đủ" | "KB theo ngày" chỉ được nói hơn "RAG lọc ngày" nếu thắng có ý nghĩa ở nhóm lật nhãn; không thì nhận bộ lọc ngày là đủ | Chưa có gold |
-| G9 | Test chạy một lần, ngưỡng đóng băng trước | Không chỉnh sau khi nhìn | — |
-| GU `[v2]`, từ `PIPELINE_REVIEW` C5/M4 và GU của review vòng 1 | Nạp thêm một văn bản vào kho đã có phải cho cùng kho với dựng lại từ đầu | 100% (theo `PIPELINE_REVIEW` C5, M4) | Chưa có đường nạp thêm (V.2) |
-Pha: P0 đo lại + đếm đĩa + chạy lại baseline bằng model mới + bắt đầu soạn gold (G0, G1); P1 truy hồi trên kho phiên bản + cổng trích dẫn (G2, G4; `[v2]` kho phiên bản đã có, xem V.3 T1); P2 trích quy phạm có vòng sửa + chủ đề tài đọc mẫu (G3); P3 gold mới + thử symbolic hẹp (G5–G8); P4 đóng băng, test một lần (G9). Dừng/hạ vai nếu: không câu nào qua mốc (bỏ tuyên bố "theo ngày" ở mức nhãn); G4 bắt <50% hoặc báo nhầm >10% (bỏ tuyên bố giá trị kiểm chứng); G3 lỗi nghĩa >5/100 (chỉ giữ chữ gốc cho RAG); symbolic không vượt G5 và không thắng G7 (hạ xuống vai truy vết, ghi kết quả âm).
-Công suất: n=110 chỉ phát hiện chênh cặp cỡ 10 câu; nên đặt cổng "không kém về nhãn + lợi ích cụ thể ở tập con nhắm trúng" (trích dẫn, từ chối, cặp quanh mốc, câu có số).
-
-## 10b. Thiết kế mới đụng Phần 0 và các bước đóng băng ở đâu (chủ đề tài phải gỡ trước khi kế hoạch chạm vào)
-- QD-011 đã chọn (a) mẫu câu Q1–Q12 làm điểm vào; thiết kế mới bỏ điểm vào này. QD-012 (bộ khái niệm toàn cục) và QD-020 (`QUY_UOC.md` v1) thành lỗi thời nếu duyệt.
-- QD-013 (cụ thể thắng chung / ưu tiên) và QD-015 (ngày mặc định): liên quan Điều 58 khoản 2 (τ là ngày sự việc). QD-014 (cấm thắng được), QD-016 (Chương III trước), QD-017/018/019 (ngưỡng, trần token) cần xét lại.
-- 1.6–1.9 đang ĐÓNG BĂNG theo A78, A80, A82, A83 (prompt `chon-mau-4`, `src/pattern_selection.py`, `src/concept_selection.py`...): mọi thay đổi ở mục 4 là quyết định của chủ đề tài và phải ghi `decisions.md`; đổi chữ prompt thì nâng `PROMPT_VERSION`.
-
-- `[v2]` QD-005 (không omni-prompt, ít trường) đụng lời gọi trích "mỗi Điều, 8 trường" ở mục 4.
-
-## 11. Câu hỏi cụ thể cho phiên review
-0. So hai thứ tự: "s(CASP) trước, RAG dự phòng" (ý chủ đề tài) và "RAG trước, s(CASP) kiểm" (đề xuất agent). Chủ đề tài muốn được phản biện chỗ này; đừng coi đề xuất agent là đã chốt. Dữ liệu ủng hộ đề xuất: mục 4.
-1. Thứ tự P0–P4 và ngưỡng ở mục 10 có đúng và đủ không; ngưỡng nào vô nghĩa với n này?
-2. Khung "RAG trục + s(CASP) người kiểm" có đứng được như một luận văn neural-symbolic, hay nên đổi hẳn khung (so sánh có kiểm soát; hay giữ symbolic làm lõi cho lớp hẹp)? Cái mất của mỗi hướng.
-3. Một model (Claude) cho mọi việc: gold, trích, trả lời, kiểm. Tương quan và cách giảm với điều kiện (2) ở mục 7; QD-002 chứng minh bằng gì.
-4. Update engine: ca thử nào đủ chứng minh "nạp tăng dần == dựng lại" khi chưa có văn bản 2027; thứ tự nạp tuần tự 17 văn bản có hợp lý; lỗ hổng chuỗi (thiếu NĐ 38/2022, NĐ 371/2026). `[v2]` NĐ 38/2022 thiếu là cố ý (V.1, V.2).
-5. Gold mới: ai viết, bao nhiêu, kiểm độc lập thế nào khi người gán thứ hai phải ngoài họ Claude và chủ đề tài duyệt; cách giữ test kín khi agent là người soạn (sửa AGENT_RULES §8 thế nào cho an toàn).
-6. Từ vựng đóng: ai duyệt gì, mặc định Giữ hay Bỏ, quy mô thật (Điều 3 BLLĐ có 9 khoản; số mục vai và đại lượng chưa đo).
-7. Điều 58 (nếu bản dán đúng): cài thế nào, vào bước nào, đo bằng cặp nào.
-8. Bước nào tôi nên làm trước để tránh lặp lỗi mục 3: thứ tự rẻ-nhất-có-thông-tin (P0 đếm đĩa trước khi tốn LLM?).
-9. Chủ đề tài không muốn tự chạy tay các bước có gold (07/12). Kế hoạch phải cho agent chạy được bước chấm mà không đọc gold: dựa trên cơ chế có sẵn (`KLTN_HELDOUT_DIR`, chế độ `"heldout": true` của `src/sandbox_api.py`, bộ chấm chỉ in số tổng; A85–A88), và nói rõ phần nào vẫn bắt buộc chủ đề tài làm.
+Ngày 07/12:
+- "bỏ qa mốc này đi đừng lấy nó làm giới hạn"
+- "là t chủ động bỏ ra để test update engine đó." Sau đó đổi: "thôi đổi ý rồi, nạp luôn đi, KB đánh version là được, để biết được là update engine có tác dụng"
 
 ---
 
 ## Phụ lục R. Bản review vòng 1 (Fable 5.2), chép nguyên văn
-
-Chữ của phiên review, không sửa. Kết quả kiểm ở mục V.3. Các tiêu đề bên dưới là của bản review.
+Các tham chiếu "mục 4", "mục 10", "mục 11", "10b" trong bản này trỏ tới bản giao vòng 1: `git show 5380810:docs/design/review_brief.md`.
 
 <!-- BAT DAU PHU LUC R -->
 # Phản biện thiết kế A105 và kế hoạch chạy từng bước

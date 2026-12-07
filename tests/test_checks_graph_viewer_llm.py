@@ -60,9 +60,9 @@ def test_checks_detects_broken_version_intervals():
 
 def test_graph_has_no_dangling_ends_and_expected_sizes():
     docs, nodes, edges = gr.build()
-    assert len(docs) == 18
+    assert len(docs) == 19
     ty = {t: sum(1 for n in nodes.values() if n["type"] == t) for t in ("document", "dieu", "dieu_kien", "pl")}
-    assert ty["document"] == 18 and ty["dieu"] == 893 - 220 and ty["pl"] == 28 and ty["dieu_kien"] > 50
+    assert ty["document"] == 19 and ty["dieu"] == 898 - 220 and ty["pl"] == 29 and ty["dieu_kien"] > 50
     for e in edges:
         assert e["s"] in nodes and e["o"] in nodes, e
     preds = {e["p"] for e in edges}
@@ -83,7 +83,7 @@ def test_viewer_data_is_consistent_with_graph():
     import viewer
     data = viewer.build_data()
     assert data["asOf"] == "2026-09-10" and "2025-08-07" in data["dates"] and "2023-09-18" in data["dates"]
-    assert len(data["docs"]) == 18 and data["nodes"] and data["edges"]
+    assert len(data["docs"]) == 19 and data["nodes"] and data["edges"]
     html = viewer.render({**data, "nodes": data["nodes"][:5], "edges": []})
     assert "/*DATA*/" not in html and "/*CYTOSCAPE*/" not in html and "</script" not in html.split("const DATA")[1].split("(function")[0]
 
