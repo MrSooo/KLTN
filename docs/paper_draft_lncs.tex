@@ -1,0 +1,615 @@
+\documentclass[runningheads]{llncs}
+\usepackage[T5]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{url}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta}
+\usepackage[hidelinks]{hyperref}
+\usepackage[expansion=false]{microtype}
+
+\newcommand{\pending}[1]{\textcolor{gray}{#1}}
+
+\title{Neuro-Symbolic Vietnamese Legal Question Answering with
+       Nested Exceptions and Temporal Validity\thanks{Code and artifacts:
+       \url{https://github.com/duc-y/neo-legal-vn}.}}
+\titlerunning{Neuro-Symbolic Vietnamese Legal QA}
+
+\author{Duc-Y Nguyen\thanks{Corresponding author.} \and
+        [Co-authors]}
+\authorrunning{D.-Y. Nguyen et al.}
+\institute{Faculty of Computer Science, University of Information Technology,
+           VNU-HCM, Ho Chi Minh City, Vietnam}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Standalone large language models (LLMs) exhibit affirmative bias on defeasible
+statutory question answering: when a legal conclusion depends on nested
+exceptions, temporal validity windows, or missing premises, the model defaults
+to a positive verdict rather than abstaining. We present a neuro-symbolic
+pipeline that decouples offline knowledge-base compilation from online
+verifiable query resolution over Vietnamese statutory law. Nine deterministic
+stages ($A1$--$A9$) parse the Vietnamese Civil Code 2015 Part~IV
+(Inheritance)~\cite{blds2015} and a Labor Code 2019
+subset~\cite{bldd2019} into grounded \textsc{s(CASP)}~\cite{arias2018sasp}
+answer-set programs with explicit exception-blocking predicates at nesting
+depths $d \in \{1,2,3\}$ and half-open temporal version intervals. On a
+34-item development diagnostic, the Direct-LLM baseline (temperature ${=}0.0$,
+disk-cached replay) achieves $26/34 = 76.47\%$ accuracy but shows systematic
+affirmative bias: $3/8$ recall on \texttt{bi\_bac} (refuted) and $0/3$ on
+\texttt{chua\_du\_can\_cu} (insufficient basis). A frozen 30-item heldout
+benchmark (SHA-256 verified, label distribution 11/9/8/2 across the four
+verdict classes) is reserved for final comparison. We report development-set
+error analysis, knowledge-base structural audit, and heldout evaluation cells
+pending December~9--10 experimental runs, with exact McNemar paired
+significance testing~\cite{mcnemar1947}.
+\keywords{Neuro-symbolic reasoning \and defeasible logic \and s(CASP)
+          \and legal question answering \and Vietnamese statutory law
+          \and evaluation discipline}
+\end{abstract}
+
+
+\section{Introduction}
+
+Statutory question answering demands more than text generation. A legal
+conclusion under the Vietnamese Civil Code or Labor Code depends on
+(i)~rule hierarchies where a clause fires only when all its premises hold,
+(ii)~nested exceptions---\emph{`except where otherwise provided in
+Article~X of this Code,'} where the exception itself admits a further
+exception---at depths $d \in \{1,2,3\}$,
+(iii)~temporal validity windows split by amending decrees along half-open
+date intervals, and
+(iv)~explicit abstention when premises are unprovable
+(\texttt{chua\_du\_can\_cu}) or the question falls outside the compiled norm
+corpus (\texttt{khong\_tra\_loi}).
+
+Pure LLMs conflate plausible statutory paraphrase with deductive entailment.
+On a 34-item development diagnostic over Vietnamese inheritance and labor
+law, a deterministic Direct-LLM baseline (temperature ${=}0.0$, disk-cached
+replay) achieves $26/34 = 76.47\%$ overall accuracy but collapses to $3/8$
+recall on refuted provisions (\texttt{bi\_bac}) and $0/3$ on
+insufficient-basis cases (\texttt{chua\_du\_can\_cu})---a systematic
+affirmative bias where the model defaults to \texttt{ket\_luan\_duoc}
+(conclusion holds) regardless of exception structure. Pure logic programming,
+conversely, bottlenecks on manual encoding: translating Vietnamese statutory
+prose into grounded rules requires domain experts to enumerate every exception
+chain by hand.
+
+We address this tension with a neuro-symbolic pipeline that decouples offline
+knowledge-base compilation from online verifiable query resolution. The scope
+covers two Vietnamese statutory corpora: the Civil Code 2015
+Part~IV (Inheritance, Articles 609--662)~\cite{blds2015} and a Labor Code
+2019 subset (\texttt{lldnn})~\cite{bldd2019}. Evaluation follows a strict
+split discipline: a 34-item development set for iterative pipeline tuning
+(frozen after diagnosis) and a SHA-256-verified 30-item heldout set (label
+distribution 11/9/8/2) reserved for final comparison.
+
+\textbf{Contributions.}
+(i)~An automated nine-stage compilation pipeline ($A1$--$A9$) that transforms
+Vietnamese statutory text into grounded \textsc{s(CASP)} answer-set programs
+with nested exception-blocking predicates and temporal version intervals,
+eliminating manual rule encoding.
+(ii)~A four-way verdict taxonomy (\texttt{ket\_luan\_duoc}, \texttt{bi\_bac},
+\texttt{chua\_du\_can\_cu}, \texttt{khong\_tra\_loi}) with explicit
+abstention mechanisms that separate refutation from insufficient premises
+from out-of-scope queries.
+(iii)~A disciplined evaluation protocol with development-set error analysis, a
+frozen heldout benchmark, and exact McNemar paired significance testing, with
+scope limits and failure modes reported upfront rather than concealed.
+
+
+\section{Related Work}
+
+\paragraph{Legal Question Answering and Statutory Reasoning.}
+Legal reasoning benchmarks such as LegalBench~\cite{guha2024legalbench}
+measure statutory interpretation across English-language tasks, yet they do
+not model defeasibility or temporal amendment chains.
+LINC~\cite{agarwal2023linc} frames legal fact-finding as logical constraint
+satisfaction over evidence texts, improving faithfulness, but operates over a
+single snapshot of the norm corpus rather than tracking which rule version
+applies at the event date. Early work on computational legal
+argumentation~\cite{gordon1995subjection,mccarty1989language} established
+that statutory reasoning maps naturally onto non-monotonic logics, but
+required manual rule encoding by domain experts. Our pipeline addresses the
+temporal gap: stage~$A4$ applies amending directives through a grammar of six
+revision patterns ($R1$--$R6$), producing versioned intervals with explicit
+$\mathit{previous\_version}$ links so that the in-force rule set is
+recomputed at the query date~$\tau$.
+
+\paragraph{Neuro-Symbolic Rule Extraction and Answer Set Programming.}
+Answer-set programming provides a declarative semantics for defeasible rules,
+and \textsc{s(CASP)}~\cite{arias2018sasp} extends ASP with goal-directed,
+constraint answer-set solving that produces human-readable justification
+trees rather than opaque models. This is essential for legal AI: a
+practitioner must see \emph{why} a provision was blocked by an exception, not
+merely that the output was negative. Logic-LM~\cite{pan2023logiclm} couples
+an LLM with a Prolog fact checker over pure first-order logic but stops
+short of defeasible negation-as-failure and answer-set decision procedures;
+it cannot represent the nested-exception pattern---\emph{`Article~35 applies
+\emph{except} where Article~29 provides otherwise, unless Article~37.K4
+further restricts'}---that pervades Vietnamese labor and civil law. Recent
+neuro-symbolic hybrids~\cite{zhong2024lambdanet,dash2024neurosymbolic} let
+an LLM propose a reasoning chain and a symbolic module verify or repair it,
+but none address which version of the rule applies at the event date. Our
+compilation from parsed statutory text to grounded \textsc{s(CASP)} programs
+preserves nested exception structure and makes it queryable.
+
+\paragraph{Defeasible Reasoning with Nested Exceptions and Temporal Validity.}
+Argumentation frameworks~\cite{dung1995acceptable,sartor2005legal} showed
+that defeasible reasoning---rules with exceptions that themselves admit
+exceptions---maps onto non-monotonic logics with well-defined semantics. In
+statutory law, amending decrees split the normative state along half-open
+temporal intervals: a question answered affirmatively under the 2015 Code may
+become refuted after a 2021 decree changes the relevant clause. Most legal
+NLP systems treat the corpus as a single snapshot; version-aware reasoning
+remains rare outside purpose-built regulatory tools. Our pipeline closes this
+gap through a temporal resolution layer that selects the applicable rule
+version at query time, separating the offline compilation (which produces all
+versions) from the online query path (which selects the in-force subset).
+
+\paragraph{Selective Abstention and Evaluation Discipline.}
+LLMs can be prompted to express uncertainty~\cite{kadavath2022know} and to
+produce calibrated confidence scores~\cite{tian2023calibration}, but the
+abstention trigger is typically a low-confidence logit rather than a
+structural mismatch between the question and the available knowledge. In
+statutory domains with a closed norm corpus, a wrong \emph{`according to
+Article~X'} is worse than no answer at all. Our pipeline grounds every verdict
+in a deterministic symbolic proof; when no proof exists, the system emits an
+explicit \texttt{chua\_du\_can\_cu} or \texttt{khong\_tra\_loi} verdict
+rather than a confident-sounding hallucination. This design choice demands
+rigorous evaluation discipline: development-set scores for pipeline tuning
+must be clearly separated from heldout-set scores for final comparison, and
+small-sample significance testing (exact McNemar rather than asymptotic
+$\chi^2$) is necessary at $N{=}30$.
+
+
+\section{Neuro-Symbolic Legal Reasoning Framework}
+
+Figure~\ref{fig:overview} gives the system overview. The pipeline decomposes
+into an \emph{offline} knowledge-base compilation phase (stages $A1$--$A9$)
+and an \emph{online} query resolution phase.
+
+\begin{figure}[t]
+\centering
+\resizebox{\columnwidth}{!}{%
+\begin{tikzpicture}[
+  every node/.style={font=\scriptsize},
+  block/.style={rectangle, draw, rounded corners=2pt,
+    minimum width=2.2cm, minimum height=0.42cm, align=center},
+  arr/.style={-Stealth, thick},
+]
+\node[block, fill=blue!8] (corpus) at (0, 0) {Corpus $\mathcal{K}$};
+\node[block] (a12) at (0, -0.65) {$A1$--$A2$: Parse \& Cite};
+\node[block] (a36) at (0, -1.30) {$A3$--$A6$: Exceptions};
+\node[block] (a78) at (0, -1.95) {$A7$--$A8$: Merge \& Rules};
+\node[block] (a9)   at (0, -2.60) {$A9$: Compile};
+\node[block, fill=green!10] (kb) at (0, -3.25) {KB $\Pi$};
+\node[block, fill=orange!10] (query) at (3.6, 0) {Query $q$};
+\node[block] (temp) at (3.6, -0.65) {Temporal Sel.};
+\node[block] (gate) at (3.6, -1.30) {Premise Gate};
+\node[block] (prove) at (3.6, -1.95) {\textsc{s(CASP)} Prove};
+\node[block, fill=orange!10] (verdict) at (3.6, -3.25)
+  {Verdict $y \in \mathcal{Y}$};
+\draw[arr] (corpus) -- (a12);
+\draw[arr] (a12) -- (a36);
+\draw[arr] (a36) -- (a78);
+\draw[arr] (a78) -- (a9);
+\draw[arr] (a9) -- (kb);
+\draw[arr] (kb.east) -- ++(0.5,0) |- (temp.west);
+\draw[arr] (query) -- (temp);
+\draw[arr] (temp) -- (gate);
+\draw[arr] (gate) -- (prove);
+\draw[arr] (prove) -- (verdict);
+\node[font=\scriptsize\bfseries] at (0, 0.45) {Offline};
+\node[font=\scriptsize\bfseries] at (3.6, 0.45) {Online};
+\end{tikzpicture}%
+}
+\caption{System overview. \textbf{Left:} offline KB compilation
+($A1$--$A9$) transforms corpus~$\mathcal{K}$ into grounded
+\textsc{s(CASP)} program~$\Pi$. \textbf{Right:} online query resolution
+routes $q{=}(s,p,t)$ through temporal selection, premise-sufficiency
+gating, and \textsc{s(CASP)} proof search to produce verdict
+$y \in \mathcal{Y}$ with justification tree.}
+\label{fig:overview}
+\end{figure}
+
+\subsection{Problem Formulation}\label{sec:formulation}
+
+Let $\mathcal{K}$ denote a statutory corpus comprising a finite set of
+diplomas (codes, decrees), each organized into chapters, articles
+(\textit{điều}), clauses (\textit{khoản}), and points (\textit{điểm}). A
+query is a tuple $q = (s, p, t)$ where $s$ is a scenario description
+(\textit{tình huống}), $p$ is a proposition (\textit{mệnh đề}) to evaluate,
+and $t$ is a query date (\textit{ngày hỏi}) determining the applicable rule
+version. The decision space is:
+\begin{equation}\label{eq:verdict-space}
+\mathcal{Y} = \{\texttt{ket\_luan\_duoc},\;
+               \texttt{bi\_bac},\;
+               \texttt{chua\_du\_can\_cu},\;
+               \texttt{khong\_tra\_loi}\}
+\end{equation}
+corresponding to: (i)~the proposition is entailed with all premises satisfied
+and no exception blocking, (ii)~refuted by an active exception,
+(iii)~available facts do not establish all required premises, and
+(iv)~the question falls outside the compiled knowledge base. The task is to
+compute $f\!: \mathcal{K} \times \mathcal{Q} \to \mathcal{Y}$ such that
+every positive verdict is supported by an inspectable symbolic proof tree and
+every negative verdict identifies the blocking condition.
+
+
+\subsection{Automated KB Compilation (Stages $A1$--$A9$)}\label{sec:compilation}
+
+The compilation pipeline decomposes into nine deterministic stages, each
+producing a versioned artifact that feeds the next.
+
+\textbf{$A1$---Unit segmentation.}
+The raw statutory text is tokenized into a hierarchy of units $(d, k, \pi)$
+where $d$ is the article number, $k$ the clause, and $\pi$ the point. Each
+unit receives a diploma-prefixed identifier (e.g.,
+\texttt{BLDS2015.D621.K1.a} for Civil Code Art.~621, Cl.~1, Pt.~a;
+Vietnamese \textit{đ} maps to \texttt{dd}).
+
+\textbf{$A2$---Citation graph extraction.}
+Structural \texttt{contains}/\texttt{part\_of} edges and semantic
+\texttt{refers\_to} edges are emitted. A dedicated resolver handles
+enumerated point-lists---\emph{`các điểm a, b, c, đ và g khoản 1 Điều
+này'}---expanding the bare run of letters into one target per argument,
+yielding five intra-corpus edges.
+
+\textbf{$A3$--$A6$---Exception extraction and versioning.}
+In-unit exceptions (\texttt{except}), general cross-article exceptions, and
+cross-document exceptions (\texttt{exception\_of}) are surfaced. Stage~$A4$
+applies amending decrees through a grammar of six revision patterns
+($R1$--$R6$), producing half-open version intervals
+$[t_{\mathit{open}}, t_{\mathit{close}})$ with explicit
+$\mathit{previous\_version}$ links.
+
+\textbf{$A7$---Graph merge and structural checks.}
+Edge sources are merged, duplicate and same-text nodes detected, and a
+five-family scanner ($S_{\mathit{scan}}$) checks for \textit{dead\_rule},
+\textit{duplicate}, \textit{broken\_link}, \textit{blocking\_cycle}, and
+\textit{contradiction} anomalies.
+
+\textbf{$A8$---Rule extraction.}
+Defeasible rules $r = (\mathit{rid}, \mathit{source}, \mathit{head},
+\mathit{body})$ are extracted from the merged graph. Implicit
+exceptions---where a later article overrides an earlier one without explicit
+\texttt{except} markers---are encoded as additional \texttt{exception\_of}
+edges. A quarantine set isolates units that fail syntactic or grounding
+checks.
+
+\textbf{$A9$---s(CASP) compilation.}
+The extracted rules are compiled into a grounded \textsc{s(CASP)}
+program~$\Pi$. The existential negation-as-failure rule
+$\mathit{blocked}(U) \leftarrow \mathit{exception\_of}(\_, U)$ is replaced
+with a unary grounded rule $\mathit{blocked}(U) \leftarrow
+\mathit{has\_exception}(U)$, necessary for termination: the binary-only rule
+forces \textsc{s(CASP)} to unroll an existential \texttt{forall} over every
+exception fact and fails to terminate within two minutes, whereas the unary
+grounded rule answers in seconds.
+
+\subsection{Temporal Resolution and Query-Time Symbolic
+           Verification}\label{sec:temporal}
+
+At query time, the system performs three steps:
+
+\textbf{Temporal selection.}
+Given query date $t$, the in-force rule set $\Pi_t \subseteq \Pi$ is computed
+by selecting the version of each unit whose half-open interval
+$[t_{\mathit{open}}, t_{\mathit{close}})$ contains $t$. For the Labor Code,
+BLLĐ~10/2012/QH13 governs $t < \text{2021-01-01}$ and
+BLLĐ~45/2019/QH14 governs $t \geq \text{2021-01-01}$;
+Decree~135/2020~\cite{decree135_2020} introduces retirement-age transitions
+at the same boundary.
+
+\textbf{Premise-sufficiency gating.}
+Before invoking proof search, the system checks whether scenario~$s$ provides
+sufficient facts for all premises of the matching rule. If one or more
+premises remain unprovable, the verdict is \texttt{chua\_du\_can\_cu}
+(insufficient basis) rather than \texttt{bi\_bac} (refuted). This separation
+prevents the symbolic engine from returning a negative proof when the actual
+issue is missing information.
+
+\textbf{s(CASP) top-down proof search.}
+The grounded program $\Pi_t$ is queried with proposition~$p$.
+\textsc{s(CASP)} performs goal-directed, top-down proof search producing an
+inspectable justification tree. If the proof succeeds: \texttt{ket\_luan\_duoc};
+if it fails due to an active exception ($\mathit{blocked}(U)$ succeeds via
+$\mathit{has\_exception}(U)$): \texttt{bi\_bac}; if no matching rule exists
+in $\Pi_t$: \texttt{khong\_tra\_loi}.
+
+Algorithm~\ref{alg:pipeline} summarizes the full pipeline.
+
+\begin{algorithm}[t]
+\caption{Neuro-Symbolic Legal QA Pipeline}
+\label{alg:pipeline}
+\begin{algorithmic}[1]
+\Require Statutory corpus $\mathcal{K}$; query $q = (s, p, t)$
+\Ensure Verdict $y \in \mathcal{Y}$ with justification tree $J$
+\State \textbf{// Offline: KB Compilation ($A1$--$A9$)}
+\State $U \leftarrow A1\_parse(\mathcal{K})$
+\State $G \leftarrow A2\_citations(U)$
+\State $E \leftarrow A3\_A6\_exceptions(G)$
+\State $G' \leftarrow A7\_merge(G, E)$
+\State $R \leftarrow A8\_rules(G')$
+\State $\Pi \leftarrow A9\_compile(R)$
+\hfill\textit{\color{gray}// grounded NAF}
+\State \textbf{// Online: Query Resolution}
+\State $\Pi_t \leftarrow \{r \in \Pi : t \in [t_{\mathit{open}}(r),\,
+       t_{\mathit{close}}(r))\}$
+\State $P \leftarrow match\_premises(\Pi_t,\, s)$
+\If{$P = \emptyset$}
+    \State \Return \texttt{khong\_tra\_loi}
+\EndIf
+\If{$\exists\; \mathit{pr} \in P : \mathit{unprovable}(\mathit{pr}, s)$}
+    \State \Return \texttt{chua\_du\_can\_cu}
+\EndIf
+\State $J \leftarrow sCASP\_prove(\Pi_t,\, p)$
+\If{$J = \bot$}
+    \State \Return \texttt{bi\_bac}
+\EndIf
+\State \Return $(\texttt{ket\_luan\_duoc},\; J)$
+\end{algorithmic}
+\end{algorithm}
+
+
+\section{Experiments and Analysis}\label{sec:experiments}
+
+\subsection{Experimental Setup}\label{sec:setup}
+
+We evaluate on two Vietnamese statutory corpora: the Civil Code 2015
+Part~IV (Inheritance, Articles 609--662)~\cite{blds2015} and a Labor Code
+2019 subset (\texttt{lldnn})~\cite{bldd2019} covering unilateral
+termination, retirement, and disciplinary provisions.
+
+\textbf{Split discipline.}
+The evaluation follows a strict two-split protocol. The development set
+(Dev-34, $N{=}34$) was used for iterative pipeline tuning and is frozen
+after diagnostic analysis. The heldout set (Heldout-30, $N{=}30$) was
+compiled independently, assigned labels by a separate process, and frozen
+with SHA-256 hash \texttt{098bcc6d\ldots e3fe} before any pipeline
+evaluation. The label distribution is 11 \texttt{ket\_luan\_duoc}, 9
+\texttt{bi\_bac}, 8 \texttt{chua\_du\_can\_cu}, and 2
+\texttt{khong\_tra\_loi}. All 30 items are date-dependent (100\%).
+
+\textbf{Direct-LLM baseline.}
+The baseline system receives the full scenario and proposition in the prompt
+and returns a four-way verdict. All runs use temperature ${=}0.0$ for
+deterministic output, and predictions are disk-cached for exact replay (zero
+API calls on re-run).
+
+\textbf{Neuro-symbolic system.}
+The pipeline compiles the statutory corpus offline (stages $A1$--$A9$) and
+resolves queries online through temporal selection, premise-sufficiency
+gating, and \textsc{s(CASP)} proof search. We report $K{=}3$ independent
+runs with $\mathit{mean} \pm \mathit{std}$ and majority-vote consensus.
+
+\textbf{Statistical testing.}
+Paired comparisons between Direct-LLM and neuro-symbolic predictions use the
+exact two-sided McNemar test~\cite{mcnemar1947}, appropriate for the small
+sample size ($N{=}30$) where asymptotic $\chi^2$ approximation is
+unreliable.
+
+\subsection{Knowledge Base Compilation and Structural Audit}
+
+Table~\ref{tab:kb-stats} reports the compiled knowledge-base statistics for
+both corpora. The Civil Code Part~IV yields 185 input units (with text at
+stage $A8$) compiling to 215 in-force units at stage $A9$, with 363
+propositions, 562 predicates, and 202 \textsc{s(CASP)} rules. The citation
+graph contains 25 \texttt{refers\_to} edges and 24 total
+\texttt{exception\_of} facts (11 implicit from $A8$, 13 from earlier
+stages). Six units are quarantined for failing syntactic or grounding checks.
+The Labor Code \texttt{lldnn} subset (6 articles covering termination,
+retirement, and discipline) compiles 45 in-force units with 38 rules, 19
+\texttt{refers\_to} edges, and 19 \texttt{exception\_of} facts (10 from
+$A6$ general exceptions, 9 from $A8$ implicit exceptions). The five-family
+graph scanner reports zero errors across both corpora.
+
+\begin{table}[t]
+\centering
+\caption{Knowledge-base compilation statistics. BLDS 2015: 185 input units
+with text at $A8$, 215 in-force at $A9$ (versioned duplicates). Exception
+column: implicit ($A8$) / total compiled.}
+\label{tab:kb-stats}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+\textbf{Corpus} & \textbf{Units} & \textbf{Prop.} & \textbf{Pred.}
+  & \textbf{Rules} & \texttt{ref\_to} \\
+\midrule
+BLDS 2015 P\,IV & 215 & 363 & 562 & 202 & 25 \\
+BLLĐ 2019 (\texttt{lldnn}) & 45 & --- & --- & 38 & 19 \\
+\midrule
+\textbf{Corpus} & \textbf{Qz} & \multicolumn{2}{c}{\textbf{exc\_of}}
+  & \multicolumn{2}{c}{\textbf{Scan errors}} \\
+\midrule
+BLDS 2015 P\,IV & 6 & \multicolumn{2}{c}{11 / 24}
+  & \multicolumn{2}{c}{0} \\
+BLLĐ 2019 (\texttt{lldnn}) & 0 & \multicolumn{2}{c}{9 / 19}
+  & \multicolumn{2}{c}{0} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+\subsection{Development Error Analysis and Heldout Evaluation}
+
+\textbf{Table~\ref{tab:dev34-llm}---Development-set Direct-LLM diagnostic
+(dev-only).}
+On Dev-34, the Direct-LLM baseline achieves $26/34 = 76.47\%$ overall
+accuracy. All 8 errors share the same failure mode: the model predicts
+\texttt{ket\_luan\_duoc} when the gold label is non-affirmative. Recall on
+\texttt{bi\_bac} is $3/8 = 37.5\%$; on \texttt{chua\_du\_can\_cu} it is
+$0/3 = 0\%$. The \texttt{ket\_luan\_duoc} class achieves perfect recall
+($22/22$) at the cost of $8$ false positives drawn from the other three
+classes. Precision on \texttt{ket\_luan\_duoc} is $22/30 = 0.733$,
+reflecting the affirmative bias: the model defaults to a positive verdict
+when the correct answer requires refutation or abstention.
+
+\begin{table}[t]
+\centering
+\caption{Dev-34 Direct-LLM baseline (development-only). Per-label
+precision, recall, F1. $N{=}34$, accuracy ${=} 26/34 = 76.47\%$. All 8
+errors are affirmative bias: the model predicts \texttt{ket\_luan\_duoc}
+when the gold label is non-affirmative.}
+\label{tab:dev34-llm}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\textbf{Label} & \textbf{P} & \textbf{R} & \textbf{F1}
+  & \textbf{TP / Total} \\
+\midrule
+\texttt{ket\_luan\_duoc}   & 0.733 & 1.000 & 0.846 & 22/22 \\
+\texttt{bi\_bac}           & 1.000 & 0.375 & 0.545 &  3/8  \\
+\texttt{chua\_du\_can\_cu} & 0.000 & 0.000 & 0.000 &  0/3  \\
+\texttt{khong\_tra\_loi}   & 1.000 & 1.000 & 1.000 &  1/1  \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Table~\ref{tab:heldout-main}---Heldout-30 main results.}
+Table~\ref{tab:heldout-main} reports the primary comparison on the frozen
+30-item heldout set. Direct-LLM and neuro-symbolic predictions are paired
+per item; the exact two-sided McNemar test~\cite{mcnemar1947} assesses
+whether the disagreement rate differs significantly. Cells marked
+\pending{--} are scheduled for December~9--10 experimental runs and must
+not be filled with estimated values.
+
+\begin{table}[t]
+\centering
+\caption{Heldout-30 main results ($N{=}30$). Direct-LLM baseline vs.\
+neuro-symbolic pipeline ($K{=}3$ runs). Cells marked \pending{--} are
+pending December~9--10 experimental runs.}
+\label{tab:heldout-main}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\textbf{System} & \textbf{Acc.} & \textbf{P (avg)}
+  & \textbf{R (avg)} & \textbf{F1 (avg)} \\
+\midrule
+Direct-LLM
+  & \pending{--} & \pending{--} & \pending{--} & \pending{--} \\
+Neuro-sym.\ ($K{=}3$)
+  & \pending{--} $\pm$ \pending{--}
+  & \pending{--} & \pending{--} & \pending{--} \\
+Consensus (maj.\ vote)
+  & \pending{--} & \pending{--}
+  & \pending{--} & \pending{--} \\
+\midrule
+McNemar $p$ (exact, two-sided)
+  & \multicolumn{4}{c}{\pending{--}} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Exception Depth, Temporal Transitions, and Failure Modes}
+
+The compiled knowledge base encodes exceptions at three nesting depths. In
+the Civil Code Part~IV, inheritance disqualification (Article~621) operates
+at $d{=}1$; compulsory heir provisions (Article~644) interact with
+disclaimer rules (Article~620) at $d{=}2$; and cross-references between
+disqualification and compulsory heir exceptions reach $d{=}3$. The Labor
+Code \texttt{lldnn} subset exhibits similar nesting in unilateral
+termination provisions (Articles 35--37) where exception chains span three
+levels.
+
+Temporal transitions at the 2021-01-01 boundary affect retirement-age
+provisions under Decree~135/2020~\cite{decree135_2020}, which modifies
+Article~169 Clauses 2--3 of the Labor Code. The versioning layer correctly
+splits the half-open intervals: prior clause versions close at
+2021-01-01, and amended versions open with $\mathit{previous\_version}{=}1$.
+The affected set captures dependent referers (D169.K3, D169.K4) that must be
+re-evaluated under the new version.
+
+We identify two primary failure categories in the neuro-symbolic pipeline:
+(i)~\emph{upstream LLM extraction errors}, where the initial proposition or
+predicate extraction at stages $A2$--$A3$ produces incorrect
+\texttt{refers\_to} or \texttt{exception\_of} edges that propagate into
+frozen rules, and (ii)~\emph{symbolic grounding failures}, where the
+\textsc{s(CASP)} engine encounters deeply nested exception chains at $d{=}3$
+that increase proof search latency. The grounded negation-as-failure
+optimization ($\mathit{blocked}(U) \leftarrow \mathit{has\_exception}(U)$)
+mitigates the latter but does not eliminate it entirely for the deepest
+nesting levels.
+
+
+\section{Limitations and Scope Boundaries}\label{sec:limitations}
+
+Several limitations bound the scope of this work.
+
+\textbf{Temporal decree coverage.}
+The versioning layer (stage~$A4$) currently handles amendment directives for
+the \texttt{lldnn} subset under Rule~4 of the revision grammar. Broader
+decree coverage---including decrees that modify civil procedure or introduce
+entirely new articles---requires extending the directive grammar beyond the
+six patterns ($R1$--$R6$) validated on the current corpora.
+
+\textbf{Upstream extraction error propagation.}
+The compilation pipeline depends on LLM-generated proposition and predicate
+extraction at stages $A2$--$A3$. Errors at this stage propagate into frozen
+\texttt{refers\_to} and \texttt{exception\_of} edges that the symbolic
+engine cannot repair. The quarantine set (6 units for BLDS 2015 P\,IV)
+isolates units that fail syntactic or grounding checks, but subtle semantic
+errors in extracted rules remain undetected.
+
+\textbf{Finite sample size.}
+The heldout benchmark contains $N{=}30$ items. At this sample size,
+asymptotic $\chi^2$ approximation for McNemar's test is unreliable; we
+therefore use the exact two-sided test~\cite{mcnemar1947}. The label
+distribution (11/9/8/2) is imbalanced, with \texttt{khong\_tra\_loi}
+under-represented at 2 items, limiting statistical power for that class.
+
+\textbf{s(CASP) grounding latency.}
+The grounded negation-as-failure optimization ($\mathit{blocked}(U)
+\leftarrow \mathit{has\_exception}(U)$) reduces proof search time from
+non-termination to seconds on the labor sample, but deeply nested exception
+chains at $d{=}3$ still incur higher latency than $d{=}1$ queries. Scaling
+to the full Civil Code (all 6 parts, ${\sim}$1800 articles) will require
+further optimization of the grounding strategy.
+
+
+\section{Conclusion and Future Work}\label{sec:conclusion}
+
+We presented a neuro-symbolic pipeline that compiles Vietnamese statutory
+provisions with nested exceptions and temporal validity windows into grounded
+\textsc{s(CASP)} answer-set programs, decoupling offline knowledge-base
+construction from online verifiable query resolution. The nine-stage
+compilation ($A1$--$A9$) eliminates manual rule encoding while preserving
+the nested exception structure that pervades Vietnamese civil and labor law.
+On a 34-item development diagnostic, the Direct-LLM baseline exhibits
+systematic affirmative bias ($3/8$ recall on refuted provisions, $0/3$ on
+insufficient basis), motivating the symbolic verification layer. A frozen
+30-item heldout benchmark with exact McNemar testing provides disciplined
+final evaluation; results pending December~9--10 runs will determine whether
+the neuro-symbolic pipeline significantly outperforms the Direct-LLM
+baseline on this heldout set.
+
+Future work extends the pipeline in three directions: (i)~automated decree
+ingestion beyond the \texttt{lldnn} subset, expanding the revision grammar
+to handle cross-code amendments; (ii)~verifier-guided preference tuning for
+rule extraction, using the symbolic engine's justification trees as feedback
+signals to improve upstream LLM extraction accuracy; and (iii)~scaling the
+knowledge base to the full Vietnamese Civil Code with optimized grounding
+strategies for deeply nested exception chains.
+
+\paragraph{Availability.}
+Code, compiled knowledge-base artifacts, and the heldout freeze manifest are
+available at \url{https://github.com/duc-y/neo-legal-vn}.
+
+\paragraph{Acknowledgments.}
+This work was supported by the Faculty of Computer Science, University of
+Information Technology, VNU-HCM.
+
+\paragraph{Disclosure of Interests.}
+The authors have no competing interests to declare.
+
+\bibliographystyle{splncs04}
+\bibliography{paper_draft_lncs}
+
+\end{document}
+
