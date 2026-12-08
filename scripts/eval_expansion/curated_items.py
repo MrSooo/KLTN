@@ -8,6 +8,7 @@ Diversity: >=15 distinct BLLĐ 2019 Articles, all 4 labels, temporal mix,
 6 source domains. No luatvietnam.vn.
 """
 from typing import Any
+from scripts.eval_expansion.curated_items_batch3 import BATCH3_ITEMS as _BATCH3
 
 CURATED_ITEMS: list[dict[str, Any]] = [
     {"tinh_huong": "Công ty A sáp nhập với công ty B, ảnh hưởng việc làm 50 NLĐ.", "menh_de": "NSDLĐ phải xây dựng phương án sử dụng lao động khi sáp nhập.", "ngay_hoi": None, "nhan_dung": "ket_luan_duoc", "can_cu": ["BLLD_45-2019.D43.K1"], "pham_vi": "blld", "loai": "in_scope", "khop_luat_su": True, "ma_cau_hoi": "MS-CI-001", "nguon_url": "https://thuvienphapluat.vn", "ghi_chu": "Đ43.K1"},
@@ -124,4 +125,4 @@ CURATED_ITEMS: list[dict[str, Any]] = [
     {"tinh_huong": "Năm 2021, công ty muốn ký hợp đồng lao động thời vụ 02 tháng cho công việc thu hoạch mùa.", "menh_de": "Công ty được ký HĐLĐ thời vụ 02 tháng theo BLLĐ 2019.", "ngay_hoi": "2021-07-01", "nhan_dung": "bi_bac", "can_cu": ["BLLD_45-2019.D20.K1"], "pham_vi": "blld", "loai": "in_scope", "khop_luat_su": True, "ma_cau_hoi": "MS-CI-083", "nguon_url": "https://luatduonggia.vn", "ghi_chu": "Đ20: BLLĐ 2019 chỉ 03 loại HĐ, bỏ thời vụ/mùa vụ"},
     # Post-2021: overtime cap normal business Art. 107
     {"tinh_huong": "Năm 2023, doanh nghiệp thương mại yêu cầu NLĐ làm thêm 250 giờ/năm.", "menh_de": "DN được yêu cầu NLĐ làm thêm 250 giờ/năm vì chưa vượt giới hạn 200 giờ.", "ngay_hoi": "2023-09-01", "nhan_dung": "bi_bac", "can_cu": ["BLLD_45-2019.D107.K2"], "pham_vi": "blld", "loai": "in_scope", "khop_luat_su": True, "ma_cau_hoi": "MS-CI-084", "nguon_url": "https://thuvienphapluat.vn", "ghi_chu": "Đ107.K2: 200h thường; 300h chỉ dệt may, da giày, điện tử..."},
-]
+] + _BATCH3
