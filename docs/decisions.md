@@ -751,3 +751,38 @@ So với lần chạy `ckey` (DeepSeek, A46; đo cùng script trên đầu ra 1.
 **Việc còn lại khi có tuyến (theo thứ tự):** (1) lượt 2 cả BLLĐ: `KLTN_LLM_RUN=tach2 python -X utf8 -I src/clause_roles.py goi all` rồi `nhap`; (2) `predicates.py --nhung`, `--xuat`, `sandbox_api.py`, `--nhap` (tach2); (3) 1.7 `implicit_exceptions.py xuat/nhap` (tach2; cặp dựng từ sổ 1.6B mới); (4) `run_all --llm-run tach2 --llm replay`; (5) 1.9: `answering.py xuat` cho tach2 x3, `sandbox_api.py` (với `--lan K` cho lần 2, 3) cho cả 9 hộp cát, `nhap` với `KLTN_LAN=K`, rồi `answering.py` với `KLTN_LAN=K` và chấm bằng `utils/llm_runs/score_blld_questions.py`; (6) bộ test đầy đủ. Tuyến cấu hình ở `clause_roles.MODEL_DU_PHONG_3` và các khoá `*.hoi_dap.model`, `tach2.*.model`.
   - 26/11 tối: `martha02091945/gemini-3.8-flash` (user chỉ) khớp vân tay token 6/6 với tuyến cũ (kể cả phần cache: 2038 + 2133 = 4171); chạy được lượt 2 117/881 khoản và dịch 1.9 `tach` lần 1 (7/7 lô), lần 2 (6/7), rồi 429 (16 luồng; giảm còn 4, `LUONG`) và 404. Phát hiện: nhiều lỗi 403 là do User-Agent mặc định của Python (`Python-urllib`); cùng khoá, `curl` được. **User chốt:** mọi lời gọi HTTP dùng `llm_client.USER_AGENT` (không dùng User-Agent mặc định: có tuyến khoá tài khoản theo nó); không dùng `cuzem3` (user: model giả; token lệch tỉ lệ ×1,19). `devdoclang/gemini-3.8-flash` không dùng: số token vào thay đổi giữa các lần (6619-7556 cho cùng lời gửi) và tự nhận có chỉ dẫn hệ thống chèn thêm (vai trợ lý lập trình).
   - 26/11 khuya: kiểm thêm, không dùng: `thanhnhan9023/gemini-3.8-flash-high` (token lệch +184..+200 không cố định, mã phản hồi kiểu Anthropic `msg_01`, cache kiểu Anthropic: có thể là Claude đội tên), `thanhnhan9023/claude-sonnet-5.5` (nhận các tham số Sonnet 5.5 thật từ chối, không trả khối thinking: không xác minh được), `tanynguyen97/gemini-3.8-flash` (token ×1,355 đều: tokenizer khác; bỏ qua `max_tokens`). **`daongocson12022004/gemini-3.8-flash-high` sống lại:** 1 lượt thử D101.K1 ra đúng 4171 token (trùng tuyến gốc). User dặn không gọi dồn (sợ tuyến chết hay bị khoá): chạy tiếp 1-2 luồng, gặp 429/403 thì dừng, không thử lại dồn. Khi chuyển sang tuyến này: đổi `MODEL_DU_PHONG_3`, các khoá `*.model` trong `docs/llm_config.md`, và dựng lại các hộp cát 1.9 chưa xong (`cau_hinh.json` ghi model `martha02091945`; `tach_lan1` đã đủ thì giữ).
+---
+
+**A63 (08/12/2026): đóng băng mốc chạy, đổi khung bài báo LNCS, chia mục theo tác giả.**
+
+**Quyết định.** Ba việc chốt cùng lúc cho đợt chạy mốc cuối:
+- (a) **Đóng băng ảnh chụp KB tốt nhất trước khi refactor** để dùng chạy đánh giá mốc. Ảnh chụp này là căn cứ duy nhất của dự đoán Dev-34 và Heldout-30; không sửa chữa thủ công số dự đoán. Mọi ô Heldout-30 chưa đo (3 lần `mean ± std`, biểu quyết đa số, điểm Heldout của Direct-LLM, `p` McNemar chính xác) giữ `\pending{--}` cho đến lúc chạy 09--10/12.
+- (b) **Đổi khung bài báo** (`docs/paper_draft_lncs.tex`) từ "hệ thống đã đạt trần end-to-end" sang **nghiên cứu chẩn đoán thực nghiệm**: các kiểu hỏng cấu trúc của tầng trích quy tắc và của LLM trực tiếp là phát hiện chính. Cụ thể: s(CASP) chứng minh loại bỏ thiên lệch khẳng định của Direct-LLM (Dev-34: 26/34 = 76,47%, thu hồi `bi_bac` 3/8, `chua_du_can_cu` 0/2) khi tiền đề đã neo; nhưng trích quy tắc tự động hỏng ở dẫn chiếu chỉ thị chưa giải ("điều này") và ở khuôn trích đóng làm rơi ngoại lệ lồng $d \in \{1,2,3\}$.
+- (c) **Chia mục theo tác giả** để đợt ghép 11--14/12 không đụng dòng: **Tú Lê** chịu Mục 3 (Phương pháp) và xuất dự đoán KB đóng băng Dev-34/Heldout-30; **Đức Ý** chịu Tóm tắt, Mục 1, 2, 4, 5, 6, gộp thống kê và ráp LaTeX cuối. Ma trận sở hữu ghi ở `docs/MANUSCRIPT_MERGE_PLAN.md`.
+
+**Lý do.** Số 76,47% của Direct-LLM gây hiểu nhầm nếu đứng một mình: cả tám lỗi là cùng một kiểu (đoán `ket_luan_duoc` khi nhãn không phải khẳng định). Báo cáo thẳng các kiểu hỏng đo đếm được trung thực hơn là tuyên bố trần; chia mục theo đúng chỗ ai đang làm để không nảy xung đột ghép.
+
+**Chỗ chưa kiểm / cái giá.** Số Heldout-30 trống cho tới 09--10/12 nên bài chưa có con số end-to-end nào của pipeline; kết luận hiện chỉ nói được "bỏ thiên lệch khi neo đúng", chưa nói được "hơn Direct-LLM đo bằng McNemar". Cột ngoại lệ ở Bảng 1 của bài cũng còn `\pending{--}` vì chưa dẫn lại từ ảnh chụp đóng băng. Các tập tin đóng băng trong đợt này (xem mục guardrail của `docs/MANUSCRIPT_MERGE_PLAN.md`) không được sửa.
+
+---
+
+**A64 (09/12/2026): bàn giao toàn bộ hoàn thiện bản thảo LNCS cho Đức Ý.**
+
+**Quyết định.** `Duc-Y Nguyen` nhận toàn bộ trách nhiệm thi hành còn lại cho
+Mục 3, chạy đánh giá, điền số liệu và gộp bản thảo LNCS. Le Minh Thanh Tu
+không còn nhiệm vụ viết hay đánh giá còn lại. Bốn tác giả không thay đổi.
+
+**Kết quả đã đo.** Heldout-30 vượt mã SHA-256 tệp đóng băng
+`098bcc6d...1e8e96333ec41d825c10eb0e3fe` (đếm đầy đủ ở giấy: `098bcc6d67168c332fbea09345c01ed4e97d883ee96333ec41d825c10eb0e3fe`).
+Ba lần chạy Config-A neuro-symbolic đều cho 6/30 = 20,0%, không sai lệch
+giữa các lần. Direct-LLM Heldout-30 không đo được bằng replay vì hai tuyến
+cache đều không có bản ghi cho 30 câu; không gọi API trực tiếp. Vì vậy không
+điền số McNemar Heldout-30, không suy ra hoặc ngoại suy điểm.
+
+Dev-34 replay Config-A cho 5/34 = 14,7%; Direct-LLM replay cho 26/34 = 76,5%.
+So sánh McNemar chính xác cho hai nhánh Dev-34 có $b=22$, $c=1$, $p=5.7\times10^{-6}$.
+Cột BLDS 2015 ghi 11 cạnh ngầm trên 24 cạnh ngoại lệ tổng.
+
+**Canh gác.** Không sửa `src/`, `paper/`, `data/heldout/`, `data/eval_dev/`,
+`data/processed/`, `utils/baselines/`, hoặc `.env`. Không ghi câu hỏi, chuỗi
+`can_cu`, hoặc đáp án nhãn vàng thô vào bản thảo hay báo cáo.

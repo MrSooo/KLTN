@@ -1,37 +1,20 @@
 """Minimal OpenAI-compatible chat client (urllib only) — zero deps so `-I` stays clean.
 
-Reads LLM_* from the project `.env`. No key+model => enabled() is False and complete()
-returns None — that's the contract: LLM-backed steps then fall back to their deterministic
-path instead of guessing.
+Reads LLM_* from the process environment. No key+model => enabled() is False and
+complete() returns None — LLM-backed steps then fall back to deterministic behavior.
 """
 import json
 import os
-import sys
+import time
 import urllib.error
 import urllib.request
-from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
-
-
-def _load_dotenv(path=None):
-    """Pull `<repo>/.env` into os.environ; real env vars already set win."""
-    path = path or ROOT / ".env"
-    try:
-        with open(path, encoding="utf-8") as f:
-            for raw in f:
-                line = raw.strip()
-                if not line or line.startswith("#") or "=" not in line:
-                    continue
-                key, _, value = line.partition("=")
-                key, value = key.strip(), value.strip().strip("\"'")
-                if key and key not in os.environ:
-                    os.environ[key] = value
-    except OSError:
-        pass
+MAX_ATTEMPTS = 3
+RETRY_BASE_SECONDS = 0.5
 
 
-_load_dotenv()
+class LLMRequestError(RuntimeError):
+    """A configured LLM request failed after the permitted attempts."""
 
 
 def _env(name):
@@ -73,7 +56,7 @@ def _extract_content(body):
 
 
 def complete(prompt, system=None, temperature=None, max_tokens=None):
-    """Call chat completions; return the text content, or None when unconfigured / on error."""
+    """Call chat completions; return content, None if unconfigured, or raise on failure."""
     if not enabled():
         return None
     base = _env("LLM_BASE_URL") or "https://api.openai.com/v1"
@@ -102,9 +85,33 @@ def complete(prompt, system=None, temperature=None, max_tokens=None):
                  "Authorization": "Bearer " + _env("LLM_API_KEY")},
     )
     try:
-        with urllib.request.urlopen(request, timeout=int(_env("LLM_TIMEOUT") or 60)) as resp:
-            body = json.loads(resp.read().decode("utf-8"))
-    except (urllib.error.URLError, urllib.error.HTTPError, OSError, ValueError) as e:
-        print(f"[llm] LLM call failed, skipping: {e}", file=sys.stderr)
-        return None
-    return _extract_content(body)
+        timeout = float(_env("LLM_TIMEOUT") or 60)
+    except ValueError as exc:
+        raise ValueError("LLM_TIMEOUT must be a positive number of seconds") from exc
+    if timeout <= 0:
+        raise ValueError("LLM_TIMEOUT must be a positive number of seconds")
+
+    for attempt in range(MAX_ATTEMPTS):
+        try:
+            with urllib.request.urlopen(request, timeout=timeout) as resp:
+                body = json.loads(resp.read().decode("utf-8"))
+            content = _extract_content(body)
+            if content is None:
+                raise LLMRequestError("LLM response has no textual choices[0].message.content")
+            return content
+        except urllib.error.HTTPError as exc:
+            retryable = exc.code == 429 or 500 <= exc.code <= 599
+            if not retryable or attempt + 1 == MAX_ATTEMPTS:
+                raise LLMRequestError(
+                    f"LLM HTTP {exc.code} after {attempt + 1} attempt(s)"
+                ) from exc
+        except (urllib.error.URLError, OSError) as exc:
+            if attempt + 1 == MAX_ATTEMPTS:
+                raise LLMRequestError(
+                    f"LLM transport failed after {attempt + 1} attempt(s): {type(exc).__name__}"
+                ) from exc
+        except (UnicodeDecodeError, json.JSONDecodeError) as exc:
+            raise LLMRequestError(f"LLM returned an invalid JSON response: {exc}") from exc
+        time.sleep(RETRY_BASE_SECONDS * (2 ** attempt))
+
+    raise AssertionError("unreachable")

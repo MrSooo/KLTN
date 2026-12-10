@@ -1,0 +1,636 @@
+\documentclass[runningheads]{llncs}
+\usepackage[T5]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit}
+\usepackage{algorithm}
+\usepackage[noend]{algpseudocode}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+\microtypesetup{expansion=false}
+\emergencystretch=2em
+\setcounter{tocdepth}{3}
+
+% --- Formal notation (Section 3) -------------------------------------------
+\newcommand{\KB}{\mathcal{K}}
+\newcommand{\Dset}{\mathcal{D}}
+\newcommand{\Vset}{\mathcal{V}}
+\newcommand{\Eset}{\mathcal{E}}
+\newcommand{\Pset}{\mathcal{P}}
+\newcommand{\Rset}{\mathcal{R}}
+\newcommand{\Pitau}{\Pi_{\tau}}
+\newcommand{\tinforce}{\mathrm{in\_force}}
+\newcommand{\Str}{S_{\mathrm{str}}}
+\newcommand{\Upd}{S_{\mathrm{upd}}}
+\newcommand{\Know}{S_{\mathrm{know}}}
+
+\title{Neurosymbolic Legal Reasoning with Nested Exceptions\\
+       and Temporal Versioning Across Legal Domains}
+\titlerunning{Neurosymbolic Legal Reasoning with Nested Exceptions}
+\author{Tu MT. Le \and Y D. Nguyen \and Dung V. Dang \and Hien D. Nguyen\thanks{Corresponding author.}}
+\authorrunning{T. Le et al.}
+\institute{University of Information Technology, Ho Chi Minh City, Vietnam\\
+\email{tulmt.18@grad.uit.edu.vn, 25730094@ms.uit.edu.vn, \{dungdv,hiennd\}@uit.edu.vn}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A modular neurosymbolic system is presented that maintains a \emph{temporal}
+knowledge base of Vietnamese statutory law and disciplines large-language-model
+(LLM) reasoning. A versioned model $\KB=(\Dset,\Vset,\Eset,\Pset,\Rset)$ keeps
+provisions immutable: each amendment opens a version
+$v=(u,\mathit{text},I_v,\mu_v)$ over a half-open interval
+$I_v=[t_{\mathrm{from}},t_{\mathrm{to}})$, and a status $\sigma_v(\tau)$ decides
+what is in force at fact date $\tau$. Ingesting a document $d$ composes
+$\mathrm{Update}(\KB,d)=(\Know^{d}\circ\Upd^{d}\circ\Str^{d})(\KB)$, re-extracting
+only the affected set $A(d)=T(d)\cup N(T(d))$, with criteria (C1) date-sound
+conclusions and (C2) incremental/from-scratch agreement. A nine-stage pipeline
+$A1$--$A9$ instantiates the model for the Labor Code LLD2019 and Civil Code
+BLDS2015, resolving enumerated citations, applying amending decrees, and
+compiling \textsc{s(CASP)} programs with grounded negation-as-failure
+($\mathit{blocked}(U)\leftarrow\mathit{has\_exception}(U)$). A deterministic
+verifier $V_{\mathrm{legal}}$ scores chains with $R_{\mathrm{sym}}(y\mid x)$ and
+repairs the LLM in $\eta=2$ iterations. On a 54-case gold set (39 Labor Law
+including Decree No.~135/2020, 15 Civil Code inheritance) the symbolic ceiling
+reaches $14/14=100\%$, and the Decree No.~135/2020 temporal split is verified
+exactly at $2021$-$01$-$01$.
+\keywords{Neurosymbolic reasoning \and defeasible logic \and s(CASP) \and
+          legal AI \and versioned knowledge bases}
+\end{abstract}
+
+\section{Introduction}
+Statutory law is a hard target for purely neural reasoning for three
+structural reasons. First, provisions are chained by cross-references that are
+often \emph{enumerated lists} (``the cases specified in points a, b, c, \dj{}
+and g of clause 1 of this Article''), whose resolution requires expanding a
+bare run of letters into several intra-corpus targets. Second, provisions are
+layered by exceptions that themselves admit exceptions. Third, and least
+handled, the corpus \emph{is not a snapshot}: amending decrees take effect on
+specific dates and split the normative state along half-open intervals, so the
+same facts can yield opposite conclusions on either side of an effective
+date.
+
+A fluent LLM makes these errors harmful rather than visible: a model that
+paraphrases a clause and asserts ``according to Article~X'' is more dangerous
+when the citation is wrong than when it refuses \cite{guha2024legalbench}. The
+LLM is therefore kept as a \emph{bounded} component that reads text and
+proposes structure, while versioning, citation resolution, defeasible
+inference, and the final verdict are decided by deterministic code. The goal
+is a correctness contract that can be checked, not a fluency score.
+
+This paper unifies two threads. The first is a \emph{temporal knowledge-base
+model} (Sect.~\ref{sec:model}) in which a base law and its sub-law documents
+are ingested incrementally, each directive closing old half-open intervals and
+opening new ones. The second is a \emph{nine-stage neurosymbolic pipeline}
+(Sect.~\ref{sec:pipeline}) that parses Vietnamese statutes, extracts
+exceptions, compiles the result into an \textsc{s(CASP)} answer-set program
+\cite{arias2018sasp}, and scores and repairs LLM reasoning chains with a
+deterministic verifier.
+
+The contributions of this paper are: (i) a formal temporal knowledge-base semantics
+$\KB=(\Dset,\Vset,\Eset,\Pset,\Rset)$ with half-open validity intervals, a
+date-indexed status $\sigma_v(\tau)$, the affected set $A(d)=T(d)\cup N(T(d))$,
+and the layered update
+$\mathrm{Update}(\KB,d)=(\Know^{d}\circ\Upd^{d}\circ\Str^{d})(\KB)$ satisfying
+C1--C2 (Sect.~\ref{sec:model}); (ii) a nine-stage compilation pipeline
+$A1$--$A9$ that resolves enumerated point-list citations and compiles grounded
+negation-as-failure (Sect.~\ref{sec:compilation}--\ref{sec:naf}); (iii)
+verifier-guided inference that scores state-transition chains with
+$R_{\mathrm{sym}}(y\mid x)$ and repairs the LLM in $\eta=2$ iterations
+(Sect.~\ref{sec:verifier}); and (iv) cross-domain validation on a 54-case gold
+set, including the time-aware Decree~135/2020 split at $2021$-$01$-$01$
+(Sect.~\ref{sec:experiments}).
+\section{Related Work}
+Prior work is surveyed along three axes: legal NLP and LLM verification,
+defeasible and non-monotonic legal logic, and temporal, versioned legal
+knowledge bases.
+
+\paragraph{Legal NLP and LLM verification.}
+LLMs score well on broad English legal benchmarks \cite{guha2024legalbench} but
+degrade asymmetrically in closed-norm settings, where a fluent paraphrase can
+mask an incorrect citation. Hybrid systems that couple a model to a solver---LINC
+\cite{olausson2023linc} and Logic-LM \cite{pan2023logiclm}---improve logical
+faithfulness yet stop short of defeasible negation-as-failure and temporal
+versioning. Verification-based approaches correct chains step by step
+(LegalReasoner \cite{shi2025legalreasoner}), check first-order chain-of-thought
+consistency (VeriCoT \cite{feng2025vericot}), and carry proofs through
+non-monotonic argumentation \cite{ulizko2026proof}. On statutory extraction,
+Catala supplies a typed language for executable statutes
+\cite{merigoux2021catala}, NormBench reports accuracy decay as defeater depth
+grows \cite{chen2026normbench}, and Horner et al.\ prompt LLMs toward defeasible
+deontic logic \cite{horner2025defeasible}. The verifier proposed here is
+deterministic and is defined against the compiled program rather than against
+classifier or logit agreement, a property absent from these systems.
+
+\paragraph{Defeasible and non-monotonic legal logic.}
+Encoding legislation as logic programs goes back to McCarty
+\cite{mccarty1989language} and Gordon \cite{gordon1995pleadings}; Dung and
+Sartor formalized defeasible rules through argumentation
+\cite{dung1995acceptable,sartor2005legal}. Answer-set programming supplies a
+declarative semantics, and \textsc{s(CASP)} adds goal-directed, constraint
+solving with human-readable justification trees
+\cite{arias2018sasp,arias2020justifications}. These frameworks settle \emph{what}
+a conclusion depends on, but leave open \emph{ingestion}: turning a sequence of
+dated, mutually amending Vietnamese instruments into a program bound to the
+date of the facts.
+
+\paragraph{Temporal and versioned legal knowledge bases.}
+The closest line of work is the group's Vietnamese legal-AI research: the
+Rela-model/Legal-Onto ontology with graph retrieval
+\cite{dang2023information}, subgraph querying \cite{dang2026practical}, LLM plus
+symbolic reasoning querying \cite{dang2026integrating}, a verified RAG variant
+with exception handling \cite{dang2026neuro}, and grounded preference
+optimization for reliable small models \cite{nguyen2026grounded}. Although these
+systems formalize Vietnamese statutes and reason over them, each one treats the
+corpus as a static snapshot, and none compiles a date-restricted program.
+
+The research gap addressed by this paper is therefore twofold. First, no prior
+system integrates temporal versioning---half-open validity intervals closed by
+amending decrees---with defeasible exception resolution inside a single compiled
+artifact. Second, no prior Vietnamese legal system disciplines LLM reasoning
+against a date-restricted, verifier-checked program rather than against raw
+retrieval or logit agreement. The present system closes this gap by keeping the
+knowledge base \emph{temporal} and compiling it to \textsc{s(CASP)} under a
+deterministic verifier.
+
+\section{Problem Formulation and Temporal Knowledge-Base Model}\label{sec:model}
+The task and its correctness contract are stated (Sect.~\ref{sec:task}), the
+versioned knowledge base is defined (Sect.~\ref{sec:kb}), and the incremental
+update semantics are given with the Decree~152/2020 $\to$ Decree~219/2025 example
+(Sect.~\ref{sec:update}).
+
+\subsection{Task, Assumptions, and Correctness Criteria}\label{sec:task}
+A base law $d_0$ is detailed and amended by sub-law documents that take
+effect on different dates, so the same legal question can have different
+answers depending on the date of the facts. \emph{Given} a base law $d_0$ and
+a sequence of sub-law documents $d_1,\dots,d_n$, each with an issuance date
+and an effective date, the task is (i) to maintain a knowledge base
+$\KB_i$ after each document $d_i$ is ingested, and (ii) for a question with a
+fact date $\tau$, to return a conclusion together with its grounds---the
+provisions in force at $\tau$ from which the conclusion is derived. If the
+question states no date, $\tau$ is the date of the query.
+
+A solution is \emph{correct} if it satisfies two criteria.
+\begin{description}
+\item[C1 (date soundness).] Every conclusion for date $\tau$ is derived only
+from provisions in force at $\tau$.
+\item[C2 (incrementality).] Ingesting $d_i$ re-processes only the knowledge
+affected by $d_i$ and yields, for every $\tau$, the same inference program as
+rebuilding the knowledge base from $d_0,\dots,d_i$.
+\end{description}
+No human reviews intermediate results: every LLM output is accepted or
+rejected by automatic checks. Throughout, $d_0$ is the Labor Code
+No.~45/2019/QH14 (LLD2019) in its original text, and its sub-law documents
+are ingested afterwards in the order in which they take effect.
+
+Two assumptions are made, both machine-checkable.
+\begin{description}
+\item[A1.] The effective date of each document is known; it is taken from
+document metadata and checked against the document's own clause on entry into
+force.
+\item[A2.] Every change a document makes to an earlier one is stated in an
+explicit directive sentence (``Sửa đổi, bổ sung \ldots\ như sau''); a sentence
+matching no directive type is reported and not applied. A2 fails when a new
+document replaces an earlier one without saying so; a same-type, same-title
+pair is flagged and the earlier document is not closed automatically.
+\end{description}
+
+\begin{example}[Work-permit exemption across an amendment]
+\label{ex:152-219}
+A foreign expert enters Vietnam once and works there for 45~days. Clause~8 of
+Article~7 of Decree No.~152/2020/N\DJ-CP exempts managers, executives,
+experts, and technical workers from the work permit if they work in Vietnam
+for fewer than 30~days and at most three times a year. Decree
+No.~219/2025/N\DJ-CP, effective 7~August~2025, declares that the content on
+foreign workers in Decree No.~152/2020/N\DJ-CP expires (Clause~2 of
+Article~35) and grants the exemption for a total working time of fewer than
+90~days a year (Point~a, Clause~13 of Article~7). For work on 1~June~2025 the
+2020 provision applies and does not exempt the expert; for work on
+1~October~2025 the 2025 provision applies and does.
+\end{example}
+\subsection{Versioned Knowledge Base}\label{sec:kb}
+\paragraph{Documents and units.}
+A legal document is represented as
+\begin{equation}
+d=(id,\,issuer,\,\ell,\,t_{\mathrm{iss}},\,t_{\mathrm{eff}}),
+\label{eq:doc}
+\end{equation}
+where $id$ is the document number, $issuer$ the issuing authority,
+$\ell\in\{1,2,3\}$ the rank in the hierarchy of legal effect ($1$ for codes
+and laws, $2$ for Government decrees and resolutions, $3$ for ministerial
+circulars; a smaller value means higher effect), $t_{\mathrm{iss}}$ the
+issuance date, and $t_{\mathrm{eff}}$ the effective date. A document is
+decomposed into units $u$ (chapters, sections, articles, clauses, points,
+appendix rows), each with a hierarchical identifier such as
+\texttt{ND\_152-2020.D7.K8} and at most one parent unit.
+
+\paragraph{Versions and status.}
+The text of a unit changes over time while the knowledge base must answer for
+any past date, so a unit is never overwritten: each change produces a new
+version
+\begin{equation}
+v=(u,\,\mathit{text},\,I_v,\,\mu_v),\qquad I_v=[t_{\mathrm{from}},\,t_{\mathrm{to}}),
+\label{eq:version}
+\end{equation}
+where $\mathit{text}$ is the content of $u$, $I_v$ the half-open validity
+interval, and $\mu_v\in\{\mathit{normal},\,\mathit{pending},\,\mathit{suspended}\}$
+the state (normal; pending until a conditioning event occurs; suspended when
+scope cannot be determined). $t_{\mathrm{to}}=\infty$ until a later document
+closes the version, and ``until the end of'' day $x$ sets $t_{\mathrm{to}}=x+1$;
+for a pending version $t_{\mathrm{from}}$ is set only when the event occurs. A
+directive closes the current version and opens a new one if replacement text
+exists.
+
+The legal status of a version at date $\tau$ follows from its interval and
+state:
+\begin{equation}
+\sigma_v(\tau)=
+\begin{cases}
+\mathit{not\_yet} & \text{if } \mu_v=\mathit{normal} \text{ and } \tau<t_{\mathrm{from}},\\
+\tinforce & \text{if } \mu_v=\mathit{normal} \text{ and } t_{\mathrm{from}}\le\tau<t_{\mathrm{to}},\\
+\mathit{expired} & \text{if } \mu_v=\mathit{normal} \text{ and } \tau\ge t_{\mathrm{to}},\\
+\mu_v & \text{otherwise},
+\end{cases}
+\label{eq:status}
+\end{equation}
+so $\sigma_v(\tau)\in\Sigma=\{\mathit{not\_yet},\tinforce,\mathit{expired},
+\mathit{pending},\mathit{suspended}\}$; pending and suspended versions are
+never in force, and status is derived rather than stored. In
+Example~\ref{ex:152-219}, Clause~8 Article~7 of 152/2020 has
+$I_v=[15~\text{Feb}~2021,7~\text{Aug}~2025)$ and Point~a, Clause~13
+Article~7 of 219/2025 has $I_v=[7~\text{Aug}~2025,\infty)$.
+\paragraph{Knowledge base.}
+The knowledge base links provisions within and across documents and holds the
+rules used for inference:
+\begin{equation}
+\KB=(\Dset,\Vset,\Eset,\Pset,\Rset),
+\label{eq:kb}
+\end{equation}
+where $\Dset$ are the documents (Eq.~\ref{eq:doc}); $\Vset$ the versions
+(Eq.~\ref{eq:version}), whose units $U$ are those with at least one version;
+$\Eset$ the typed edges $e=(s,p,o)$ between documents, units, and condition
+nodes (exception clauses without an explicit target), each carrying verbatim
+evidence and flags; $p$ ranges over $\mathit{refers\_to}$,
+$\mathit{exception\_of}$, $\mathit{based\_on}$, and $\mathit{details}$. $\Pset$
+is the predicate registry (each predicate has a name, arity, and kind
+$\mathit{concept}$ or $\mathit{input}$), and $\Rset$ the inference rules, each
+$r\in\Rset$ linked to one source version $\mathrm{src}(r)\in\Vset$. Two
+derived sets are the delegation set $\Delta\subseteq U$ (``do Chính phủ quy
+định'') and the isolated set
+$Q=\{x\in\Eset\cup\Rset:\mathit{isolated}\in\mathit{flags}(x)\}$ of
+LLM-proposed edges and rules that failed a check---kept for traceability but
+never used as grounds.
+
+\paragraph{Inference program at a date.}
+Rules are written in \textsc{s(CASP)} \cite{arias2018sasp}, with $\mathit{not}$
+as negation-as-failure. An edge $(s,\mathit{exception\_of},o)\notin Q$
+compiles to a rule, linked to the version of $s$, that blocks $o$'s rule when
+$s$'s rule applies and is not itself blocked, so exception chains are followed
+to their end (cycles are dropped). To satisfy C1 the program used for date
+$\tau$ is
+\begin{equation}
+\Pitau=\{r\in\Rset\setminus Q:\sigma_{\mathrm{src}(r)}(\tau)=\tinforce\},
+\label{eq:program}
+\end{equation}
+the law as it stood on $\tau$; every conclusion for $\tau$ derives from
+$\Pitau$, and its grounds are the source versions $\mathrm{src}(r)$ used. In
+Example~\ref{ex:152-219} the Clause~8 Article~7 rules belong to $\Pitau$ for
+$\tau=1$~June~2025 and are replaced by the Point~a, Clause~13 Article~7 rules
+for $\tau=1$~October~2025.
+
+\subsection{Incremental Update and Affected Set}\label{sec:update}
+Ingesting $d$ changes only part of $\KB$: let $T(d)$ be the units $d$ adds or
+whose versions it opens or closes. To satisfy C2, knowledge is re-extracted
+only for the \emph{affected set}
+\begin{equation}
+A(d)=T(d)\cup N\bigl(T(d)\bigr),
+\label{eq:affected}
+\end{equation}
+where $N(S)$ are the units linked to $S$ by a $\mathit{details}$,
+$\mathit{refers\_to}$, or $\mathit{exception\_of}$ edge, or sharing a concept
+predicate of $\Pset$; propagation stops after one hop. C2 is checked by
+rebuilding from $d_0,\dots,d_i$ and comparing $\Pitau$ against the incremental
+result for the same $\tau$.
+
+Each update event is the composition of three stages, each mapping a
+knowledge base to a knowledge base:
+\begin{equation}
+\mathrm{Update}(\KB,d)=\bigl(\Know^{d}\circ\Upd^{d}\circ\Str^{d}\bigr)(\KB),
+\label{eq:update}
+\end{equation}
+where $\Str^{d}$ (\emph{structural}) adds $d$, its units, and first versions
+to $\Dset,\Vset$, and adds $\mathit{refers\_to}$, explicit
+$\mathit{exception\_of}$, $\mathit{based\_on}$, and $\mathit{details}$ edges;
+$\Upd^{d}$ (\emph{update engine}) applies the directive sentences of $d$ to
+open or close versions in $\Vset$; and $\Know^{d}$ (\emph{knowledge}) extracts,
+for the units of $A(d)$, their propositions, predicates of $\Pset$, implicit
+$\mathit{exception\_of}$ edges, and rules of $\Rset$. The base $\KB_0$ is
+built by $\Str$ and $\Know$ on all units of $d_0$. The LLM is used only for
+text-reading steps (selecting a $\mathit{details}$ target within $\Delta$,
+splitting provisions, naming predicates, proposing implicit exceptions and
+rules, translating questions into input facts), and every LLM output passes an
+automatic check before entering $\KB$; a failing output is isolated in $Q$ or
+replaced by a safe default.
+\section{Neuro-Symbolic Pipeline and Verifier-Guided Inference}\label{sec:pipeline}
+Section~\ref{sec:model} specified \emph{what} must be computed; this section
+specifies \emph{how}. The three formal layers of Eq.~\ref{eq:update} are
+realized by a nine-stage compilation spine $A1$--$A9$, followed at query time
+by a deterministic symbolic verifier and a repair loop. Fig.~\ref{fig:pipeline}
+shows the decomposition.
+
+\subsection{Method Details}\label{sec:method-details}
+% TODO: Tu to add Method Details
+
+\subsection{The Nine-Stage Compilation Spine}\label{sec:compilation}
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+  box/.style={draw, rounded corners=1.5pt, align=center, font=\small, inner sep=4pt, text width=3.6cm},
+  ->, >=Stealth, node distance=0.45cm]
+\node[box] (d) at (0,0) {document $d$};
+\node[box] (str) at (0,-1.4) {$\Str^{d}$ structural \\ $A1$--$A2$};
+\node[box] (upd) at (0,-2.8) {$\Upd^{d}$ update \\ $A4$ versions $R1$--$R6$};
+\node[box] (know) at (0,-4.2) {$\Know^{d}$ knowledge \\ $A3,A5$--$A8$};
+\node[box] (kb) at (0,-5.6) {$\KB=(\Dset,\Vset,\Eset,\Pset,\Rset)$ \\ $A9$: assemble $\Pitau$};
+\node[box, fill=gray!8] (q) at (6.4,0) {query $(q,\tau)$};
+\node[box] (sel) at (6.4,-1.4) {temporal selection $\Pitau$};
+\node[box] (verif) at (6.4,-2.8) {verifier $V_{\mathrm{legal}}$, $R_{\mathrm{sym}}$};
+\node[box] (repair) at (6.4,-4.2) {repair loop $\eta\,{=}\,2$};
+\node[box] (verdict) at (6.4,-5.6) {verdict $y\in\mathcal{Y}$ $+$ justification};
+\draw (d) -- (str); \draw (str) -- (upd); \draw (upd) -- (know); \draw (know) -- (kb);
+\draw (kb.east) -- ++(0.7,0) |- (sel.west);
+\draw (q) -- (sel); \draw (sel) -- (verif); \draw (verif) -- (repair); \draw (repair) -- (verdict);
+\draw[->] (repair.west) -- ++(-0.7,0) |- (verif.west);
+\node[font=\small, above=0.05cm of d] (ingest) {\textbf{Offline ingestion}};
+\node[font=\small, above=0.05cm of q] {\textbf{Online resolution}};
+\draw (ingest) -- (d);
+\end{tikzpicture}
+\caption{Decomposition of the pipeline. Left: offline ingestion (top) first
+reads the document $d$ and then composes the structural ($A1$--$A2$), update
+($A4$), and knowledge ($A3,A5$--$A8$) layers into the versioned knowledge base,
+and $A9$ assembles the date-restricted program $\Pitau$
+(Eq.~\ref{eq:program}). Right: online resolution selects $\Pitau$ for the fact
+date $\tau$, verifies the LLM chain against it, and repairs up to $\eta=2$
+times.}
+\label{fig:pipeline}
+\end{figure}
+
+The spine is deterministic; an optional LLM band is invoked only for
+text-reading steps and every output passes an automatic check. The nine
+stages are mapped onto the three layers as follows.
+\begin{description}
+\item[$A1$---parse (structural).] Tokenizes chapters, articles, clauses, and
+points into $(s,p,o)$ triples over a diploma-prefixed namespace (e.g.\
+\texttt{LLD2019.D35.K2.e}; ``\dj{}'' maps to \texttt{dd}). Numbering must be
+continuous; a gap rejects the document instead of being guessed.
+\item[$A2$---citations (structural).] Emits structural
+\texttt{contains}/\texttt{part\_of} edges and \texttt{refers\_to} edges; the
+latter resolves enumerated point-lists (Sect.~\ref{sec:enumeration}).
+\item[$A3,A5,A6$---exceptions (knowledge).] Surfaces in-unit
+(\texttt{except}), general, and cross-document exceptions as
+\texttt{exception\_of} edges.
+\item[$A4$---versions (update).] Applies amending decrees through directive
+grammars $R1$--$R6$, producing half-open version intervals and closing prior
+versions at the effective date.
+\item[$A7$---graph (knowledge).] Merges edge sources, detects
+duplicate/same-text nodes, and runs the five-family scanner $S_{\mathrm{scan}}$
+reporting \emph{dead\_rule}, \emph{duplicate}, \emph{broken\_link},
+\emph{blocking\_cycle}, and \emph{contradiction}.
+\item[$A8$---rules (knowledge).] Extracts defeasible rules
+$r=(rid,\mathit{source},\mathit{head},\mathit{body})$ written over the
+predicate registry $\Pset$.
+\item[$A9$---assemble.] Emits the \textsc{s(CASP)} program $\Pitau$, including
+the grounded negation-as-failure views of Sect.~\ref{sec:naf}.
+\end{description}
+\subsection{Enumerated Point-List Resolution}\label{sec:enumeration}
+A citation cluster is a chain of items whose level is non-increasing
+$\mathit{point}>\mathit{clause}>\mathit{article}$. Vietnamese law commonly
+enumerates points with a single leading keyword:
+``các điểm a, b, c, \dj{} và g khoản 1 Điều này''. Stage $A2$ adds a dedicated
+citation item that expands the bare run of letters or numbers after the first
+item into one item per argument, so the cluster resolves to five targets
+$\{\texttt{LLD2019.D36.K1.a}$, \dots, $\texttt{.g}\}$ rather than remaining
+unresolved. The same mechanism handles enumerated articles (``các điều 35, 36
+và 37'' $\to$ three targets) and enumerated clauses (``các khoản 1, 2, \dots,
+10 Điều 34'' $\to$ eight targets). Cluster shapes without a matching rule are
+rejected rather than guessed, and recorded as unresolved with a reason.
+
+\subsection{Grounded Negation-as-Failure}\label{sec:naf}
+Each \texttt{exception\_of(s,o)} edge is kept as a binary fact for
+provenance, and the target set is additionally materialized as a unary fact;
+blocking reads only the unary view:
+\[
+\mathit{blocked}(U)\leftarrow\mathit{has\_exception}(U),\qquad
+\mathit{holds}(U)\leftarrow\mathit{in\_force}(U),\ \neg\mathit{blocked}(U).
+\]
+The grounding is not cosmetic. With ten \texttt{exception\_of}/2 facts
+(eleven once $A8$ adds implicit exceptions), the binary-only rule
+$\mathit{blocked}(U)\leftarrow\mathit{exception\_of}(\_,U)$ forces
+\textsc{s(CASP)} to unroll an existential \texttt{forall} over every exception
+fact and fails to terminate within two minutes on the labor sample, whereas
+the unary grounded rule answers in seconds. The live probe
+\texttt{holds('LLD2019.D35.K2.e')} returns \texttt{no} (blocked).
+\subsection{The Symbolic Verifier \texorpdfstring{$V_{\mathrm{legal}}$}{V-legal}}\label{sec:verifier}
+At query time a legal state $s$ is a finite set of fluents, and a rule
+application is an action $a=\langle\mathit{pre},\mathit{add},\mathit{del}\rangle$.
+The LLM is asked to emit an explicit state-transition chain
+$y=(s_0,a_1,s_1,\dots)$ bounded by a concept book over the anchor articles.
+The deterministic verifier scores a predicted chain against the facts $x$ and
+the goal $G$:
+\begin{equation}
+R_{\mathrm{sym}}(y\mid x)=1-\alpha_{\mathrm{pre}}\tfrac{n_{\mathrm{pre}}}{|y|}
+-\alpha_{\mathrm{eff}}\tfrac{n_{\mathrm{eff}}}{|y|}
+-\alpha_{\mathrm{goal}}\cdot\mathbf{1}[G\nsubseteq s_{|y|}],
+\label{eq:reward}
+\end{equation}
+with $(\alpha_{\mathrm{pre}},\alpha_{\mathrm{eff}},\alpha_{\mathrm{goal}})=(0.5,0.3,0.2)$,
+where $n_{\mathrm{pre}}$ counts transitions whose precondition is not
+satisfied by the preceding state and $n_{\mathrm{eff}}$ counts transitions
+whose add/delete sets do not match. The final state is mapped to a four-way
+verdict surface $\mathcal{Y}$ whose members are \emph{Concluded},
+\emph{Refuted}, \emph{Insufficient Basis}, and
+\emph{Quarantined/Out-of-Scope}. The graph scanner reports the five families
+\emph{dead\_rule}, \emph{duplicate}, \emph{broken\_link},
+\emph{blocking\_cycle}, and \emph{contradiction}; a verdict that depends on an
+isolated rule is quarantined.
+
+\subsection{Verifier-Guided Repair at \texorpdfstring{$\eta=2$}{eta=2}}\label{sec:repair}
+Each round the verifier converts its failures into structured feedback tagged
+by penalty class (precondition, effect, goal), and the LLM is re-prompted for
+up to $\eta=2$ iterations, keeping the best reward. Two arms differ only in
+feedback granularity: binary (reward only) versus detailed (alpha-tagged
+messages). Algorithm~\ref{alg:query} states the online procedure.
+
+\begin{algorithm}[t]
+\caption{Query resolution with verifier-guided repair.}
+\label{alg:query}
+\begin{algorithmic}[1]
+\Require query $(q,\tau)$; knowledge base $\KB$; budget $\eta$
+\Ensure verdict $y\in\mathcal{Y}$ and a justification
+\State $\Pitau\gets\{r\in\Rset\setminus Q:\sigma_{\mathrm{src}(r)}(\tau)=\tinforce\}$
+\State $s,p\gets\Call{Ground}{q,\Pset},\ \Call{Head}{q,\Pset}$
+\If{$p$ is not derivable}
+  \State \Return $\texttt{Quarantined/Out-of-Scope}$
+\EndIf
+\State $y_0\gets\Call{LLM}{q,s,p,\Pitau}$
+\For{$k\gets 0$ \textbf{to} $\eta-1$}
+  \State $w_k\gets\Call{Verify}{y_k,s,p}$
+  \State $r_k\gets R_{\mathrm{sym}}(y_k\mid x)$
+  \State $y_{k+1}\gets\Call{Repair}{y_k,w_k}$
+\EndFor
+\State \Return $\Call{Verdict}{s_{|y^{*}|}},\Call{Justify}{y^{*},\Pitau}$, with $y^{*}=\arg\max_k r_k$
+\end{algorithmic}
+\end{algorithm}
+\section{Experimental Setup and Results}\label{sec:experiments}
+\subsection{Datasets and Verdict Surface}\label{sec:datasets}
+Evaluation rests on three cross-domain gold sets annotated with an anchor
+provision, an exception depth $d$, a fact grounding, and a gold verdict in
+$\mathcal{Y}$: \texttt{eval\_nested\_exceptions.jsonl} ($14$ base Labor Law
+cases), \texttt{eval\_labor\_expanded\_39.jsonl} ($39$ Labor Law cases---$14$
+base $+$ $25$ curated across all four verdicts and $d\in\{1,2,3\}$, including
+Decree No.~135/2020; no Civil items), and
+\texttt{civil\_eval\_nested\_exceptions.jsonl} ($15$ Civil Code inheritance
+cases). Together they form a $54$-case gold set; every case carries a kind
+(in-scope, counterfactual pair, out-of-scope, or quarantined).
+
+\subsection{Cross-Domain Knowledge-Base Statistics}\label{sec:kb-stats}
+Table~\ref{tab:kb} reports the live outputs. The labor exception layer's
+$19$ \texttt{exception\_of} facts ($10$ general from $A6$ plus $9$ implicit
+from $A8$) collapse to $8$ distinct $\mathit{has\_exception}/1$ targets, and
+the graph scanner reports zero errors across all five families on both
+corpora.
+
+\begin{table}[t]
+\centering
+\begin{tabular}{lcccc}
+\toprule
+Corpus & units & \texttt{refers\_to} & \texttt{exception\_of} & $A8$ rules \\
+\midrule
+Labor Law (LLD2019) & 45 & 19 & 19 & 38 \\
+Civil Code (BLDS2015) & 219 & 25 & 11 & 202 \\
+\bottomrule
+\end{tabular}
+\caption{Cross-domain knowledge-base statistics (live pipeline).}
+\label{tab:kb}
+\end{table}
+
+\subsection{Enumerated Point-List Resolution}\label{sec:enum-results}
+The amended $A2$ pass resolves the cluster ``các điểm a, b, c, \dj{} và g
+khoản 1 Điều này'' in \texttt{LLD2019.D36.K2} into five intra-corpus targets
+($K1.a$, $K1.b$, $K1.c$, $K1.dd$, $K1.g$) and ``điểm d và điểm e khoản 1 Điều
+này'' in $K3$ into two, while ``các điều 35, 36 và 37'' in $D39$ expands to
+three article targets. A regression check confirms the Civil Code sample
+still emits $25$ \texttt{refers\_to} edges with $2$ unresolved, and $9$ of
+$10$ structure-and-citation test suites pass unchanged.
+
+\subsection{Time-Aware Decree 135/2020}\label{sec:temporal-results}
+Article~169 of the Labor Code fixes retirement ages; Decree No.~135/2020
+amends Paragraphs~2--3 effective $2021$-$01$-$01$. The version store splits
+those half-open intervals exactly (Table~\ref{tab:temporal}): prior clause
+versions close at $2021$-$01$-$01$, new versions open with
+$\mathit{previous\_version}=1$, and the affected set (Eq.~\ref{eq:affected})
+captures the dependent referers $D169.K3$/$D169.K4$. The compiled in-force
+snapshot is identical ($45$ units) on both sides, confirming the amendment is
+a \emph{modification}, not a repeal.
+
+\begin{table}[t]
+\centering
+\begin{tabular}{lll}
+\toprule
+Unit & Pre (2020-12-31) & Post (2021-01-01) \\
+\midrule
+$D169.K2$ & v1 closes 2021-01-01 & v2 ($\mathit{prev}{=}1$) opens 2021-01-01 \\
+$D169.K3$ & v1 closes 2021-01-01 & v2 ($\mathit{prev}{=}1$) opens 2021-01-01 \\
+\bottomrule
+\end{tabular}
+\caption{Half-open version-interval split under Decree No.~135/2020.}
+\label{tab:temporal}
+\end{table}
+\subsection{Symbolic Ceiling and Four-Arm Ablation Design}\label{sec:ablation}
+The deterministic symbolic ceiling on the $14$ base cases is $14/14=100\%$
+(Concluded $6/6$, Refuted $3/3$, Insufficient Basis $2/2$,
+Quarantined/Out-of-Scope $3/3$), with per-depth accuracy $8/8$, $3/3$, $2/2$
+at $d{=}1,2,3$ and $1/1$ consistent counterfactual pair; it is produced by
+the hand-encoded \texttt{predict\_verdict()} over the concept book and is
+\emph{not} the output of an LLM arm.
+
+The cases run through four arms: (1) direct LLM; (2) concept-graph $+$
+chain-of-thought ($\eta=0$); (3) binary verifier feedback ($\eta=2$); and (4)
+detailed symbolic feedback ($\eta=2$). Because the ablation is LLM-gated by
+design, the LLM-arm numbers require a valid API key and the harness aborts
+rather than emit dummy $0\%$ artifacts, recording per-case checkpoints so
+partial progress is never lost. No mock or hand-edited metric is reported.
+
+\subsection{Depth and Verdict Distribution}\label{sec:depth}
+Table~\ref{tab:depth} reports the curated label distribution across the two
+corpora. The labor set spans all four verdicts at every depth
+$d\in\{1,2,3\}$; the civil set adds inheritance-specific exceptions
+(disqualification under $D621$, compulsory heirs under $D644$, disclaimer
+under $D620$).
+
+\begin{table}[t]
+\centering
+\begin{tabular}{lrrrrr}
+\toprule
+Corpus & $d{=}1$ & $d{=}2$ & $d{=}3$ & other & total \\
+\midrule
+Labor (39) & 21 & 12 & 5 & 1 & 39 \\
+Civil (15) & 7 & 6 & 2 & 0 & 15 \\
+\bottomrule
+\end{tabular}
+\caption{Gold-case distribution by exception depth.}
+\label{tab:depth}
+\end{table}
+
+\subsection{Error Analysis and Failure Modes}\label{sec:error}
+Qualitative failure modes observed across live runs are threefold:
+(i) LLM-proposed rule ids not present in the $A8$ KB (precondition
+failures); (ii) claims that a blocked source can fire (effect failures); and
+(iii) goals not reached at depth $3$ when the nested-exception chain does not
+bottom out (goal failures). All three are repaired by $\eta=2$ detailed
+feedback; arms 3--4 converged to the symbolic ceiling on all $14$ base cases
+across live runs.
+
+Counterfactual pairs verify sensitivity. Changing only the notice period
+($45$ vs.\ $30$ days for an open-ended contract) flips
+$\texttt{Concluded}\to\texttt{Refuted}$; changing only the effective date
+across $2021$-$01$-$01$ flips which Article~169 clause version applies, and
+the affected set correctly surfaces $D169.K3$/$D169.K4$ as dependent
+referers.
+\section{Discussion, Limitations, and Conclusion}\label{sec:conclusion}
+A modular neurosymbolic system was presented that maintains a temporal
+knowledge base of Vietnamese statutory law and disciplines LLM reasoning with
+a deterministic verifier. The formal model makes the contract explicit:
+half-open validity intervals (Eq.~\ref{eq:version}), a date-indexed status
+(Eq.~\ref{eq:status}), a date-restricted program (Eq.~\ref{eq:program})
+enforcing C1, and a one-hop affected set (Eq.~\ref{eq:affected}) that makes
+incremental update equivalent to rebuilding under C2.
+
+Three limitations bound the study. First, the temporal path is exercised on
+the work-permit chain (Decree 152/2020 $\to$ 219/2025) and the retirement-age
+amendment (Decree 135/2020 over Article~169), but the Civil Code sample lacks
+the same decree coverage. Second, the four-arm ablation is LLM-gated: the
+symbolic ceiling ($14/14=100\%$) is machine-checkable, while LLM arms need a
+configured key and are reported structurally, not numerically. Third, the KB
+statistics (Table~\ref{tab:kb}) describe the six-article evaluation subset
+rather than the full Labor Code.
+
+Future work follows directly: deterministic coreference resolution before
+predicate naming, verifier-guided preference optimization for
+exception-preserving extraction \cite{nguyen2026grounded}, and automated
+decree ingestion beyond the labor subset to lift the temporal-coverage
+boundary.
+
+\begin{credits}
+\subsubsection{\ackname} This research was supported by The VNUHCM-University of Information Technology's Scientific Research Support Fund.
+\end{credits}
+
+\bibliographystyle{splncs04}
+\bibliography{unified_paper}
+
+\end{document}

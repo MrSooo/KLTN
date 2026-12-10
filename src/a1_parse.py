@@ -44,6 +44,11 @@ EXPECTED_DIEU = {
     "lld2019_labor.md": [35, 36, 37, 39, 46, 169],
 }
 
+# Dãy số Section mong đợi của từng file nguồn Anh, theo thứ tự xuất hiện.
+EXPECTED_SECTIONS = {
+    "en_statute.md": [1, 2, 3, 4, 5],
+}
+
 # Chữ của Điểm: bảng chữ trong văn bản luật (có đ, không có f j w z). Không dùng [a-z].
 DIEM_LETTERS = "abcdđeghiklmnopq"
 
@@ -57,6 +62,51 @@ RE_HEADING = re.compile(r"^#{1,2}(\s|$)")  # chỉ # và ## mới được bỏ 
 RE_CHUONG = re.compile(r"^## Chương ([IVXLCDM]+) [–-] (.+)$")
 CHUONG_TYPE = "chuong"
 
+# ---- Hệ thống statutory Anh: Section > Subsection > Paragraph > Clause > Subparagraph ----
+# Các mẫu khớp heading Anh trong file .md nguồn Anh.
+RE_SECTION = re.compile(r"^## Section (\d+)\.\s*(.*)$")
+RE_SUBSECTION = re.compile(r"^\((\d+)\)\s*(.*)$")
+RE_PARAGRAPH = re.compile(r"^\(([a-z])\)\s*(.*)$")
+RE_CLAUSE = re.compile(r"^\(([ivxlcdm]+)\)\s*(.*)$")
+RE_SUBPARAGRAPH = re.compile(r"^\(([A-Z])\)\s*(.*)$")
+RE_ROMAN_CANONICAL = re.compile(r"^(?=.+$)m{0,4}(cm|cd|d?c{0,3})(xc|xl|l?x{0,3})(ix|iv|v?i{0,3})$", re.I)
+
+# Cấp bậc của hệ thống Anh (thấp nhất lên cao nhất) và mã tương ứng.
+EN_LEVELS = ("section", "subsection", "paragraph", "clause", "subparagraph")
+EN_LEVEL_TYPE = ("section", "subsection", "paragraph", "clause", "subparagraph")
+
+# Bảng chữ cho Paragraph (a-z) và Subparagraph (A-Z).
+EN_PARAGRAPH_LETTERS = "abcdefghijklmnopqrstuvwxyz"
+EN_SUBPARAGRAPH_LETTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+EN_CLAUSE_ROMAN_DIGITS = "ivxlcdm"
+
+_ROMAN_MAP = {"i": 1, "v": 5, "x": 10, "l": 50, "c": 100, "d": 500, "m": 1000}
+
+def _roman_to_int(s):
+    """Chuyển số La Mã (viết thường) thành int: i=1, ii=2, iv=4, v=5, ..."""
+    total = 0
+    prev = 0
+    for c in reversed(s.lower()):
+        val = _ROMAN_MAP.get(c, 0)
+        if val < prev:
+            total -= val
+        else:
+            total += val
+        prev = val
+    return total
+
+def _int_to_roman(n):
+    """Chuyển int thành số La Mã viết thường (1->i, 2->ii, 4->iv, 5->v, ...)."""
+    vals = [(1000, "m"), (900, "cm"), (500, "d"), (400, "cd"), (100, "c"),
+            (90, "xc"), (50, "l"), (40, "xl"), (10, "x"), (9, "ix"),
+            (5, "v"), (4, "iv"), (1, "i")]
+    out = ""
+    for v, sym in vals:
+        while n >= v:
+            out += sym
+            n -= v
+    return out
+
 # Dòng gốc của para mà bắt đầu bằng các tiền tố này thì rất có thể là Khoản/Điểm/tiêu đề sai định dạng.
 SUSPECT_PREFIXES = ("- ", "**", "#")
 
@@ -66,8 +116,8 @@ SKIP_HEADING = "tiêu đề #/##"
 
 
 class Token(NamedTuple):
-    kind: str     # chuong | dieu | khoan | diem | para
-    label: str    # số điều / số khoản / chữ điểm; "" với para
+    kind: str     # chuong | dieu | khoan | diem | section | subsection | paragraph | clause | subparagraph | para
+    label: str    # số điều / số khoản / chữ điểm / số section / v.v.; "" với para
     text: str     # phần chữ đã làm sạch
     line_no: int  # số dòng trong file nguồn (từ 1), khớp với step 1
 
@@ -118,7 +168,9 @@ def tokenize(text):
 
     for line_no, raw in enumerate(lines, 1):
         line = normalize(raw)
-        for kind, regex in (("chuong", RE_CHUONG), ("dieu", RE_DIEU), ("khoan", RE_KHOAN), ("diem", RE_DIEM)):
+        for kind, regex in (("chuong", RE_CHUONG), ("dieu", RE_DIEU), ("khoan", RE_KHOAN), ("diem", RE_DIEM),
+                            ("section", RE_SECTION), ("subsection", RE_SUBSECTION), ("paragraph", RE_PARAGRAPH),
+                            ("clause", RE_CLAUSE), ("subparagraph", RE_SUBPARAGRAPH)):
             m = regex.match(line)  # khớp mẫu đầu tiên thì dừng
             if m:
                 tokens.append(Token(kind, m.group(1), clean_text(m.group(2)), line_no))
@@ -143,12 +195,12 @@ def tokenize(text):
 @dataclass
 class Unit:
     id: str
-    type: str            # chuong | dieu | khoan | diem
-    number: str          # nhãn gốc: "XXII", "621", "1", "a" / "đ"
-    heading: str | None  # chỉ Chương và Điều có
+    type: str            # chuong | dieu | khoan | diem | section | subsection | paragraph | clause | subparagraph
+    number: str          # nhãn gốc: "XXII", "621", "1", "a" / "đ" / "1" / "(a)" / "i" / "A"
+    heading: str | None  # chỉ Chương, Điều và Section có
     parts: list          # list[str] các đoạn chữ; ghép bằng "\n" khi ghi ra
     source_line: int     # dòng của nhãn trong file nguồn
-    chuong: str | None = None  # chỉ Điều: mã Chương chứa nó (None nếu file không có Chương)
+    chuong: str | None = None  # chỉ Điều/Section: mã Chương/Section chứa nó (None nếu file không có Chương/Section)
 
 
 class ParseError(NamedTuple):
@@ -168,12 +220,21 @@ def diem_code(label):
     return label.replace("đ", "dd")
 
 
-def parse(tokens, expected_dieu, prefix=DOC_PREFIX):
-    """Máy trạng thái duyệt list token, dựng các đơn vị Điều > Khoản > Điểm.
+def parse(tokens, expected=None, prefix=DOC_PREFIX):
+    """Máy trạng thái duyệt list token, dựng các đơn vị theo hệ thống của văn bản.
 
-    expected_dieu: dãy số Điều mong đợi theo thứ tự. Mọi lỗi được thu vào `errors`, parser vẫn đi
-    tiếp; sau lỗi, bộ đếm được đồng bộ lại theo số thực tế để lỗi không lan sang các dòng sau.
+    expected: dãy số Điều (Việt Nam) hoặc Section (Anh) mong đợi theo thứ tự.
+    Mọi lỗi được thu vào `errors`, parser vẫn đi tiếp; sau lỗi, bộ đếm được đồng bộ
+    lại theo số thực tế để lỗi không lan sang các dòng sau.
     """
+    is_english = any(t.kind in EN_LEVELS for t in tokens)
+    if is_english:
+        return _parse_english(tokens, expected, prefix)
+    return _parse_vietnamese(tokens, expected, prefix)
+
+
+def _parse_vietnamese(tokens, expected_dieu, prefix):
+    """Máy trạng thái duyệt list token, dựng các đơn vị Điều > Khoản > Điểm (tiếng Việt)."""
     units, errors, notes, chapters = [], [], [], []
     expected_dieu = list(expected_dieu)
     chuong = dieu = khoan = None  # Chương / Điều / Khoản hiện tại
@@ -246,10 +307,131 @@ def parse(tokens, expected_dieu, prefix=DOC_PREFIX):
     if n_dieu < len(expected_dieu):
         last = tokens[-1].line_no if tokens else 0
         errors.append(ParseError(last, f"hết file nhưng còn thiếu Điều: {expected_dieu[n_dieu:]}"))
-    if chapters:  # file có Chương thì mọi Điều phải thuộc một Chương (không đoán Chương cho Điều đứng trước Chương đầu tiên)
+    if chapters:  # file có Chương thì mọi Điều phải thuộc một Chương
         errors += [ParseError(u.source_line, f"Điều {u.number} đứng trước Chương đầu tiên") for u in units
                    if u.type == "dieu" and u.chuong is None]
     return Parsed(units, errors, notes, tuple(chapters))
+
+
+def _parse_english(tokens, expected_sections, prefix):
+    """Máy trạng thái duyệt list token, dựng các đơn vị Section > Subsection > Paragraph > Clause > Subparagraph (tiếng Anh).
+
+    expected_sections: dãy số Section mong đợi theo thứ tự.
+    """
+    units, errors, notes, sections = [], [], [], []
+    expected_sections = list(expected_sections)
+    section = subsection = paragraph = clause = None  # English hierarchy state
+    n_section = 0          # số phần tử expected_sections đã dùng
+    subsection_no = 0      # số Subsection gần nhất trong Section hiện tại
+    para_idx = -1          # chỉ số trong EN_PARAGRAPH_LETTERS của Paragraph gần nhất trong Subsection
+    clause_idx = 0         # số La Mã của Clause gần nhất trong Paragraph hiện tại
+    subparagraph_idx = -1  # chỉ số trong EN_SUBPARAGRAPH_LETTERS của Subparagraph gần nhất
+
+    def err(t, reason):
+        errors.append(ParseError(t.line_no, reason))
+
+    for i, t in enumerate(tokens):
+        prev = tokens[i - 1] if i else None
+
+        if t.kind == "paragraph" and paragraph is not None and RE_ROMAN_CANONICAL.fullmatch(t.label):
+            para_next = para_idx + 1
+            clause_next = clause_idx + 1
+            label_value = _roman_to_int(t.label)
+            is_next_paragraph = label_value == para_next + 1 and para_next < len(EN_PARAGRAPH_LETTERS)
+            is_next_clause = label_value == clause_next
+            if is_next_paragraph and is_next_clause:
+                err(t, f"nhãn ({t.label}) mơ hồ giữa Paragraph và Clause")
+                continue
+            if not is_next_paragraph and is_next_clause:
+                t = t._replace(kind="clause")
+
+        if t.kind == "section":
+            number = int(t.label)
+            want = expected_sections[n_section] if n_section < len(expected_sections) else None
+            if number == want:
+                n_section += 1
+            else:
+                err(t, f"Section {number} thừa, ngoài danh sách mong đợi" if want is None
+                    else f"Section {number}, mong đợi Section {want}")
+                rest = expected_sections[n_section:]
+                n_section += rest.index(number) + 1 if number in rest else 1
+            section = Unit(f"{prefix}.S{t.label}", "section", t.label, t.text, [], t.line_no)
+            sections.append(section)
+            # Không thêm section vào units (như Chương không thêm vào units ở tiếng Việt)
+            subsection = paragraph = clause = None
+            subsection_no, para_idx = 0, -1
+            clause_idx, subparagraph_idx = 0, -1
+
+        elif t.kind == "subsection":
+            if section is None:
+                err(t, f"Subsection {t.label} khi chưa có Section")
+                continue
+            number = int(t.label)
+            if number != subsection_no + 1:
+                err(t, f"Subsection {number}, mong đợi Subsection {subsection_no + 1} (Section {section.number})")
+            subsection = Unit(f"{section.id}.SS{t.label}", "subsection", t.label, None,
+                              [t.text] if t.text else [], t.line_no)
+            units.append(subsection)
+            subsection_no, para_idx, clause_idx, subparagraph_idx = number, -1, 0, -1
+            paragraph = clause = None
+
+        elif t.kind == "paragraph":
+            if subsection is None:
+                err(t, f"Paragraph {t.label} khi chưa có Subsection" + (f" (Section {section.number})" if section else ""))
+                continue
+            idx = EN_PARAGRAPH_LETTERS.index(t.label)
+            if idx != para_idx + 1:
+                want = EN_PARAGRAPH_LETTERS[para_idx + 1] if para_idx + 1 < len(EN_PARAGRAPH_LETTERS) else "(hết bảng chữ)"
+                err(t, f"Paragraph {t.label}, mong đợi Paragraph {want} (Section {section.number}, Subsection {subsection.number})")
+            paragraph = Unit(f"{subsection.id}.P{t.label}", "paragraph", t.label, None,
+                             [t.text] if t.text else [], t.line_no)
+            units.append(paragraph)
+            para_idx, clause, subparagraph_idx = idx, None, -1
+
+        elif t.kind == "clause":
+            if paragraph is None:
+                err(t, f"Clause {t.label} khi chưa có Paragraph" + (f" (Section {section.number})" if section else ""))
+                continue
+            if not RE_ROMAN_CANONICAL.fullmatch(t.label):
+                err(t, f"Clause {t.label} không phải số La Mã hợp lệ (Section {section.number}, Subsection {subsection.number}, Paragraph {paragraph.number})")
+                continue
+            number = _roman_to_int(t.label)
+            if number != clause_idx + 1:
+                err(t, f"Clause ({t.label}), mong đợi Clause ({_int_to_roman(clause_idx + 1)}) "
+                    f"(Section {section.number}, Subsection {subsection.number}, Paragraph {paragraph.number})")
+            clause_idx, subparagraph_idx = number, -1
+            clause = Unit(f"{paragraph.id}.C{t.label}", "clause", t.label, None,
+                          [t.text] if t.text else [], t.line_no)
+            units.append(clause)
+
+        elif t.kind == "subparagraph":
+            if clause is None:
+                err(t, f"Subparagraph {t.label} khi chưa có Clause" + (f" (Section {section.number})" if section else ""))
+                continue
+            idx = EN_SUBPARAGRAPH_LETTERS.index(t.label)
+            if idx != subparagraph_idx + 1:
+                want = EN_SUBPARAGRAPH_LETTERS[subparagraph_idx + 1] if subparagraph_idx + 1 < len(EN_SUBPARAGRAPH_LETTERS) else "(hết bảng chữ)"
+                err(t, f"Subparagraph ({t.label}), mong đợi Subparagraph ({want}) "
+                    f"(Section {section.number}, Subsection {subsection.number}, Paragraph {paragraph.number}, Clause ({clause.number}))")
+            subparagraph = Unit(f"{clause.id}.SP{t.label}", "subparagraph", t.label, None,
+                                [t.text] if t.text else [], t.line_no)
+            units.append(subparagraph)
+            subparagraph_idx = idx
+
+        else:  # para: vào đơn vị sâu nhất hiện tại
+            target = clause or paragraph or subsection or section
+            if target is None:
+                err(t, "đoạn chữ khi chưa có Section")
+                continue
+            if not t.text:
+                err(t, "đoạn chữ rỗng sau khi làm sạch")
+                continue
+            target.parts.append(t.text)
+
+    if n_section < len(expected_sections):
+        last = tokens[-1].line_no if tokens else 0
+        errors.append(ParseError(last, f"hết file nhưng còn thiếu Section: {expected_sections[n_section:]}"))
+    return Parsed(units, errors, notes, tuple(sections))
 
 
 def step1_check_data(path=SAMPLE):
@@ -306,13 +488,17 @@ def fail_if_suspicious(result):
 def load_parsed(path):
     """Đọc file, tokenize (phải sạch) rồi parse. Trả về (Tokenized, Parsed); chưa kiểm lỗi parse."""
     path = Path(path)
-    if path.name not in EXPECTED_DIEU:
-        raise SystemExit(f"chưa khai báo dãy Điều mong đợi cho {path.name} trong EXPECTED_DIEU")
+    if path.name in EXPECTED_DIEU:
+        expected = EXPECTED_DIEU[path.name]
+    elif path.name in EXPECTED_SECTIONS:
+        expected = EXPECTED_SECTIONS[path.name]
+    else:
+        raise SystemExit(f"chưa khai báo dãy số mong đợi cho {path.name} trong EXPECTED_DIEU/EXPECTED_SECTIONS")
     prefix = law_registry.prefix_for(path.stem)  # BLDS2015 mặc định; lld2019_labor.md -> LLD2019
     with open(path, encoding="utf-8", newline="") as f:
         result = tokenize(f.read())
     fail_if_suspicious(result)
-    return result, parse(result.tokens, EXPECTED_DIEU[path.name], prefix=prefix)
+    return result, parse(result.tokens, expected, prefix=prefix)
 
 
 def fail_if_errors(parsed):
@@ -333,9 +519,9 @@ def to_triples(units, chapters=()):
     for u in sorted([*units, *chapters], key=lambda u: u.source_line):
         triples.append((u.id, "type", u.type))
         triples.append((u.id, "number", u.number))
-        if u.heading is not None:  # Chương và Điều
+        if u.heading is not None:  # Chương, Điều và Section
             triples.append((u.id, "heading", u.heading))
-        if u.chuong is not None:  # chỉ Điều, khi file có Chương
+        if u.chuong is not None:  # chỉ Điều/Section, khi file có Chương/Section
             triples.append((u.id, "chuong", u.chuong))
         if u.parts:
             triples.append((u.id, "text", "\n".join(u.parts)))
@@ -373,7 +559,8 @@ def step3_parse(path=SAMPLE):
     """Step 3: dựng Điều > Khoản > Điểm. Ghi a1_notes.txt; thoát mã 1 nếu còn lỗi parse."""
     _, parsed = load_parsed(path)
 
-    indent = {"dieu": "", "khoan": "  ", "diem": "    "}
+    indent = {"section": "", "subsection": "  ", "paragraph": "    ", "clause": "      ", "subparagraph": "        ",
+              "dieu": "", "khoan": "  ", "diem": "    "}
     for u in parsed.units:
         head = f" {u.heading[:40]!r}" if u.heading is not None else ""
         parts = [p[:40] for p in u.parts]

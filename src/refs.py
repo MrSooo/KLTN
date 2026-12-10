@@ -45,6 +45,25 @@ KEYWORD_RE = re.compile(r"(?<!\w)(?:điều|khoản|điểm)[ ]+(?:\d|này(?!\w)
 LEVEL = {"điều": 0, "khoản": 1, "điểm": 2}
 LEVEL_TYPE = ("dieu", "khoan", "diem")
 
+# ---- cụm dẫn chiếu tiếng Anh: Section > Subsection > Paragraph > Clause > Subparagraph ----
+# Section 1, subsection (1), paragraph (a), clause (i), subparagraph (A); danh sách: "paragraphs (a), (b), and (c)".
+EN_NUM = r"\d+(?!\w)"
+EN_LET_LOWER = r"[a-z](?!\w)"
+EN_LET_UPPER = r"[A-Z](?!\w)"
+EN_ROMAN = r"[ivxlcdm]+(?!\w)"
+EN_LISTSEP = r"(?:,[ ]*|[ ]+(?:and|or)[ ]+)"
+EN_NUMLIST = rf"{EN_NUM}(?:{EN_LISTSEP}{EN_NUM})*"
+EN_LETLIST = rf"{EN_LET_LOWER}(?:{EN_LISTSEP}{EN_LET_LOWER})*"
+EN_UPPERLIST = rf"{EN_LET_UPPER}(?:{EN_LISTSEP}{EN_LET_UPPER})*"
+EN_ROMANLIST = rf"{EN_ROMAN}(?:{EN_LISTSEP}{EN_ROMAN})*"
+EN_ITEM = rf"(?<!\\w)(?:(?:section|subsection|paragraph|clause|subparagraph)[ ]+(?:this(?!\\w)|{EN_NUMLIST}|{EN_LETLIST}|{EN_UPPERLIST}|{EN_ROMANLIST}))"
+EN_SEP = r"(?:[,;][ ]*|[ ]+(?:and|or)[ ]+|[ ]+of[ ]+|[ ]+)"
+EN_CHAIN_RE = re.compile(rf"{EN_ITEM}(?:{EN_SEP}{EN_ITEM})*", re.I)
+EN_ITEM_RE = re.compile(rf"(?<!\\w)(?:(section|subsection|paragraph|clause|subparagraph)[ ]+(this(?!\\w)|{EN_NUMLIST}|{EN_LETLIST}|{EN_UPPERLIST}|{EN_ROMANLIST}))", re.I)
+EN_KEYWORD_RE = re.compile(r"(?<!\\w)(?:section|subsection|paragraph|clause|subparagraph)[ ]+(?:\d|this(?!\\w)|[a-z][a-z]?|[A-Z]|[ivxlcdm]+)(?!\w)", re.I)
+EN_LEVEL = {"section": 10, "subsection": 11, "paragraph": 12, "clause": 13, "subparagraph": 14}
+EN_LEVEL_TYPE = ("section", "subsection", "paragraph", "clause", "subparagraph")
+
 # Phụ lục: "Phụ lục I", "Phụ lục I.7", "Phụ lục 2"; kèm "ban hành kèm theo <văn bản>" thì đuôi là văn bản đó.
 PL_REF_RE = re.compile(r"(?<!\w)Phụ lục[ ]+([IVX]+(?:\.\d+)?|\d+)(?!\w)(?:[ ]+ban hành kèm theo)?")
 
@@ -105,6 +124,9 @@ def norm_number(s):
 PARENT_TYPES = {
     "chuong": {None}, "muc": {"chuong", None}, "dieu": {"muc", "chuong", None}, "khoan": {"dieu"},
     "diem": {"khoan", "dieu"}, "pl": {None}, "pl_muc": {"pl", "pl_muc"}, "pl_row": {"pl", "pl_muc"},
+    # English statutory hierarchy: Section > Subsection > Paragraph > Clause > Subparagraph
+    "section": {None}, "subsection": {"section"}, "paragraph": {"subsection"},
+    "clause": {"paragraph"}, "subparagraph": {"clause"},
 }
 
 
@@ -184,6 +206,32 @@ def split_chain(text, start, end):
     return groups
 
 
+def split_english_chain(text, start, end):
+    """Tách một chuỗi mục tiếng Anh thành các dẫn chiếu riêng. Tương tự split_chain nhưng dùng EN_ITEM_RE và EN_LEVEL."""
+    groups, cur, last_level, last_this = [], [], None, False
+    for m in EN_ITEM_RE.finditer(text, start, end):
+        kind = m[1].casefold()
+        body = m[2]
+        level = EN_LEVEL[kind]
+        args = ["this"] if body.casefold() == "this" else [a.lower() for a in re.split(EN_LISTSEP, body)]
+        # "paragraph (a), (b), and (c) of subsection (1) of Section 1": mục Section sau paragraph là dẫn chiếu riêng
+        if cur and (level > last_level or last_this or (level == 10 == last_level and len(cur) > 1)):
+            groups.append(Group(cur, cur_start, cur_end))
+            cur = []
+        if not cur:
+            cur_start = m.start()
+        cur.append((level, args))
+        cur_end, last_level, last_this = m.end(), level, args == ["this"]
+    if cur:
+        groups.append(Group(cur, cur_start, cur_end))
+    # Viết lược: "paragraph (a) and paragraph (b) of subsection (1) of this Section" - Section chỉ nêu ở dẫn chiếu cuối
+    for i in range(len(groups) - 2, -1, -1):
+        nxt = groups[i + 1]
+        if groups[i].items[-1][0] > 10 and nxt.items[-1][0] == 10:
+            groups[i] = Group(groups[i].items + [nxt.items[-1]], groups[i].start, groups[i].end)
+    return groups
+
+
 def parse_tail(text, pos):
     """Đuôi văn bản đứng ngay sau vị trí pos (hết cụm), hoặc None."""
     m = TAIL_KIND_RE.match(text, pos)
@@ -214,7 +262,7 @@ def parse_tail(text, pos):
 
 
 def find_refs(unit_id, text):
-    """Các cụm dẫn chiếu trong text của một đơn vị: điều/khoản/điểm và phụ lục, kèm đuôi văn bản."""
+    """Các cụm dẫn chiếu trong text của một đơn vị: điều/khoản/điểm và subsection/paragraph/clause/subparagraph, kèm đuôi văn bản."""
     refs = []
     for m in CHAIN_RE.finditer(text):
         tail = parse_tail(text, m.end())
@@ -222,6 +270,14 @@ def find_refs(unit_id, text):
         groups = split_chain(text, m.start(), m.end())
         for i, g in enumerate(groups):
             this = g.items[-1][1] == ["này"]  # dẫn chiếu kết thúc bằng 'này' tự nêu văn bản; còn lại dùng đuôi chung của chuỗi
+            end = chain_end if i == len(groups) - 1 and not this else g.end
+            refs.append(Ref(unit_id, text[g.start:end], g.start, end, merge_runs(g.items), None, None if this else tail))
+    for m in EN_CHAIN_RE.finditer(text):
+        tail = parse_tail(text, m.end())
+        chain_end = tail.end if tail else m.end()
+        groups = split_english_chain(text, m.start(), m.end())
+        for i, g in enumerate(groups):
+            this = g.items[-1][1] == ["this"]  # dẫn chiếu kết thúc bằng 'this' tự nêu văn bản
             end = chain_end if i == len(groups) - 1 and not this else g.end
             refs.append(Ref(unit_id, text[g.start:end], g.start, end, merge_runs(g.items), None, None if this else tail))
     for m in PL_REF_RE.finditer(text):
@@ -245,43 +301,83 @@ def is_directive(text):
 # ---- đích của cụm ----
 
 def code_segment(level, arg):
-    """Đoạn mã: Điều 5 -> D5, khoản 2 -> K2, điểm a -> a (đ -> dd như id của 1.1)."""
-    return f"D{arg}" if level == 0 else f"K{arg}" if level == 1 else parse.diem_code(arg)
+    """Đoạn mã: Điều 5 -> D5, khoản 2 -> K2, điểm a -> a (đ -> dd như id của 1.1).
+    Anh: Section 1 -> S1, subsection (1) -> SS1, paragraph (a) -> P(a), clause (i) -> C(i), subparagraph (A) -> SP(A).
+    English levels are offset by 10 to avoid collision with Vietnamese levels.
+    """
+    if level == 0:
+        return f"D{arg}"  # Điều
+    if level == 1:
+        return f"K{arg}"  # khoản
+    if level == 2:
+        return parse.diem_code(arg)  # điểm
+    # English levels: section=10, subsection=11, paragraph=12, clause=13, subparagraph=14
+    if level == 10:  # section
+        return f"S{arg}"
+    if level == 11:  # subsection
+        return f"SS{arg}"
+    if level == 12:  # paragraph
+        return f"P({arg})"
+    if level == 13:  # clause
+        return f"C({arg})"
+    if level == 14:  # subparagraph
+        return f"SP({arg})"
+    return arg
 
 
 def enclosing(unit_id, level, units):
-    """Tổ tiên (hoặc chính nó) có type đúng cấp level, đi ngược theo `parent`. Không có thì None."""
+    """Tổ tiên (hoặc chính nó) có type đúng cấp level, đi ngược theo `parent`. Không có thì None.
+    Hỗ trợ cả cấp tiếng Việt (điều=0, khoản=1, điểm=2) và tiếng Anh (section=10, subsection=11, ...).
+    """
+    # Map level to unit type(s)
+    if level in (0, 1, 2):  # Vietnamese
+        want_type = LEVEL_TYPE[level]
+    elif level in (10, 11, 12, 13, 14):  # English
+        want_type = EN_LEVEL_TYPE[level - 10]
+    else:
+        return None
     cur = units.get(unit_id)
     while cur is not None:
-        if cur["type"] == LEVEL_TYPE[level]:
+        if cur["type"] == want_type:
             return cur["id"]
         cur = units.get(cur.get("parent"))
     return None
 
 
 def chain_targets(source, runs, units, doc_id):
-    """Mã đích trong văn bản doc_id; (danh sách, lý do lỗi). Cấp phải giảm liên tiếp và kết thúc ở Điều hoặc 'này'.
-    Cụm nhiều cấp chỉ một đích sâu nhất ('điểm a khoản 1 Điều 5'); nhóm cấp cao cuối cùng dùng chung cho nhóm trước nó."""
+    """Mã đích trong văn bản doc_id; (danh sách, lý do lỗi). Cấp phải giảm liên tiếp và kết thúc ở Điều/Section hoặc 'này'/'this'.
+    Cụm nhiều cấp chỉ một đích sâu nhất ('điểm a khoản 1 Điều 5', 'paragraph (a) of subsection (1) of Section 1');
+    nhóm cấp cao cuối cùng dùng chung cho nhóm trước nó."""
     levels = [lv for lv, _ in runs]
     if levels != list(range(levels[0], levels[0] - len(levels), -1)):
         return None, f"cấp các mục không giảm liên tiếp {levels}"
+    is_english = levels[0] >= 10  # English levels are offset by 10
     anchor_level, anchor_args = runs[-1]
-    this = [args == ["này"] for _, args in runs]
+    this = [args == ["này"] or args == ["this"] for _, args in runs]
     if any(this[:-1]) or (this[-1] and len(anchor_args) > 1):
-        return None, "'này' chỉ được là mục đứng cuối và đứng riêng"
+        return None, "'này'/'this' chỉ được là mục đứng cuối và đứng riêng"
     if any(len(args) > 1 for _, args in runs[1:]) and len(runs) > 1:
-        return None, "mục cấp trên có nhiều hơn một đối số"  # chỉ mục thấp nhất được là danh sách ('khoản 1, 2 và 3 Điều 5')
+        return None, "mục cấp trên có nhiều hơn một đối số"  # chỉ mục thấp nhất được là danh sách ('khoản 1, 2 và 3 Điều 5', 'paragraphs (a), (b), and (c) of subsection (1)')
     if this[-1]:
-        if anchor_level == 2:
-            return None, "'điểm này' chưa có quy tắc"
-        encl = enclosing(source, anchor_level, units)
-        if encl is None:
-            return None, f"không có {LEVEL_TYPE[anchor_level]} chứa {source}"
+        # 'này'/'this' đứng cuối: lấy tổ tiên ở cấp anchor_level của source
+        if is_english:
+            if anchor_level == 12:  # paragraph
+                return None, "'paragraph this' chưa có quy tắc"
+            encl = enclosing(source, anchor_level, units)
+            if encl is None:
+                return None, f"không có {EN_LEVEL_TYPE[anchor_level - 10]} chứa {source}"
+        else:
+            if anchor_level == 2:
+                return None, "'điểm này' chưa có quy tắc"
+            encl = enclosing(source, anchor_level, units)
+            if encl is None:
+                return None, f"không có {LEVEL_TYPE[anchor_level]} chứa {source}"
         prefixes = [encl]
-    elif anchor_level == 0:
-        prefixes = [f"{doc_id}.{code_segment(0, a)}" for a in anchor_args]
+    elif (anchor_level == 0) or (is_english and anchor_level == 10):
+        # Top level: Điều (Vietnamese) hoặc Section (English)
+        prefixes = [f"{doc_id}.{code_segment(anchor_level, a)}" for a in anchor_args]
     else:
-        return None, "cụm kết thúc bằng khoản/điểm, không có Điều"
+        return None, "cụm kết thúc bằng cấp thấp hơn Điều/Section, không có cấp cao nhất"
     for level, args in reversed(runs[:-1]):
         prefixes = [f"{p}.{code_segment(level, a)}" for p in prefixes for a in args]
     return prefixes, None
@@ -397,7 +493,7 @@ def extract(doc, units, all_units, resolver, available):
             unresolved.append({"unit": unit, "phrase": phrase, "reason": reason})
 
     for uid, u in units.items():
-        if u["type"] not in ("dieu", "khoan", "diem") or not u.get("text"):
+        if u["type"] not in ("dieu", "khoan", "diem", "section", "subsection", "paragraph", "clause", "subparagraph") or not u.get("text"):
             continue
         text = u["text"]
         if is_directive(text):

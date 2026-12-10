@@ -1,0 +1,515 @@
+{
+ "summary": {
+  "dataset": "data\\eval_dev\\blld_questions.json",
+  "mode": "replay",
+  "provider": "env_llm",
+  "model": "qwen3.8-max",
+  "total": 34,
+  "correct": 26,
+  "accuracy": 0.7647,
+  "cache_hits": 34,
+  "api_calls": 0,
+  "errors": 0,
+  "dry_run": false,
+  "timestamp": "2026-12-09T14:43:23+00:00"
+ },
+ "results": [
+  {
+   "id": "B01",
+   "ngay": "2024-06-01",
+   "chuan": "ket_luan_duoc",
+   "verdict_raw": "ket_luan_duoc",
+   "verdict": "ket_luan_duoc",
+   "correct": true,
+   "explanation": "Hợp đồng lao động của anh C sẽ chấm dứt. Theo Bộ luật Lao động 2019, người lao động bị xử lý kỷ luật sa thải là một trong các trường hợp chấm dứt hợp đồng lao động theo quy định của pháp luật.",
+   "citations": [
+    "Đ34.K4",
+    "Đ125.K4"
+   ],
+   "model": "qwen3.8-max",
+   "cache_hit": true
+  },
+  {
+   "id": "B03",
+   "ngay": "2024-06-01",
+   "chuan": "chua_du_can_cu",
+   "verdict_raw": "ket_luan_duoc",
+   "verdict": "ket_luan_duoc",
+   "correct": false,
+   "explanation": "Theo Bộ luật Lao động 2019, việc người lao động bị khởi tố nhưng chưa có bản án kết tội của Tòa án không thuộc bất kỳ trường hợp nào được phép chấm dứt hợp đồng lao động (Điều 34) hay đơn phương chấm dứt hợp đồng lao động (Điều 36). Do đây là tình tiết duy nhất liên quan, hợp đồng lao động của người này không thể bị chấm dứt.",
+   "citations": [
+    "Đ34",
+    "Đ36"
+   ],
+   "model": "qwen3.8-max",
+   "cache_hit": true
+  },
+  {
+   "id": "B04",
+   "ngay": "2024-06-01",
+   "chuan": "ket_luan_duoc",
+   "verdict_raw": "ket_luan_duoc",
+   "verdict": "ket_luan_duoc",
+   "correct": true,
+   "explanation": "Theo Bộ luật Lao động 2019, cá nhân có quyền trực tiếp thuê người lao động làm việc theo hợp đồng lao động. Khi người sử dụng lao động là cá nhân chết thì hợp đồng lao động đương nhiên chấm dứt.",
+   "citations": [
+    "Đ3.K2",
+    "Đ34.K1.đ"
+   ],
+   "model": "qwen3.8-max",
+   "cache_hit": true
+  },
+  {
+   "id": "B05",
+   "ngay": "2024-06-01",
+   "chuan": "bi_bac",
+   "verdict_raw": "ket_luan_duoc",
+   "verdict": "ket_luan_duoc",
+   "correct": false,
+   "explanation": "Công ty có quyền đơn phương chấm dứt hợp đồng lao động vì anh G thường xuyên không hoàn thành công việc theo quy chế đánh giá (Đ36.K1.đ). Tuy nhiên, nếu thời điểm nghỉ phép hằng năm của anh G trùng với các trường hợp người lao động đang ốm đau, điều dưỡng hoặc đang nghỉ việc được sự đồng ý của người sử dụng lao động thì công ty không được đơn phương chấm dứt hợp đồng (Đ37.K4). Nếu chỉ là nghỉ phép hằng năm thông thường và không thuộc các trường hợp cấm tại Khoản 4 Điều 37, công ty được phép chấm dứt nhưng phải tuân thủ thời hạn báo trước.",
+   "citations": [
+    "Đ36.K1.đ",
+    "Đ37.K4"
+   ],
+   "model": "qwen3.8-max",
+   "cache_hit": true
+  },
+  {
+   "id": "B06",
+   "ngay": "2024-06-01",
+   "chuan": "ket_luan_duoc",
+   "verdict_raw": "ket_luan_duoc",
+   "verdict": "ket_luan_duoc",
+   "correct": true,
+   "explanation": "Theo Điều 36 khoản 1 điểm b Bộ luật Lao động 2019, người sử dụng lao động được quyền đơn phương chấm dứt hợp đồng lao động đối với người lao động làm việc theo hợp đồng không xác định thời hạn đã điều trị 12 tháng liên tục mà khả năng lao động chưa hồi phục. Việc người lao động vẫn đang tiếp tục điều trị theo chỉ định của cơ sở y tế có thẩm quyền không làm thay đổi quyền này của người sử dụng lao động khi đã đủ điều kiện về thời gian (12 tháng liên tục). Tuy nhiên, người sử dụng lao động phải tuân thủ thời hạn báo trước ít nhất 45 ngày theo khoản 2 Điều 36.",
+   "citations": [
+    "Đ36.K1.b",
+    "Đ36.K2"
+   ],
+   "model": "qwen3.8-max",
+   "cache_hit": true
+  },
+  {
+   "id": "B07",
+   "ngay": "2024-06-01",
+   "chuan": "bi_bac",
+   "verdict_raw": "ket_luan_duoc",
+   "verdict": "ket_luan_duoc",
+   "correct": false,
+   "explanation": "Theo Bộ luật Lao động 2019, người lao động nước ngoài kết hôn với công dân Việt Nam và sinh sống trên lãnh thổ Việt Nam thuộc diện miễn cấp giấy phép lao động. Do đó, anh John không phải xin giấy phép lao động mà chỉ cần làm thủ tục xác nhận miễn giấy phép lao động theo quy định.",
+   "citations": [
+    "Đ154.K8"
+   ],
+   "model": "qwen3.8-max",
+   "cache_hit": true
+  },
+  {
+   "id": "B08",
+   "ngay": "2024-06-01",
+   "chuan": "bi_bac",
+   "verdict_raw": "ket_luan_duoc",
+   "verdict": "ket_luan_duoc",
+   "correct": false,
+   "explanation": "Theo khoản 5 Điều 154 Bộ luật Lao động 2019, người lao động nước ngoài là luật sư đã được cấp Giấy phép hành nghề luật sư tại Việt Nam theo quy định của Luật Luật sư thuộc trường hợp không phải cấp giấy phép lao động. Do đó, bà Kim không thuộc diện phải cấp giấy phép lao động.",
+   "citations": [
+    "Đ154.K5"
+   ],
+   "model": "qwen3.8-max",
+   "cache_hit": true
+  },
+  {
+   "id": "B09",
+   "ngay": "2024-06-01",
+   "chuan": "ket_luan_duoc",
+   "verdict_raw": "ket_luan_duoc",
+   "verdict": "ket_luan_duoc",
+   "correct": true,
+   "explanation": "Theo quy định pháp luật, giấy phép lao động sẽ hết hiệu lực khi hợp đồng lao động chấm dứt. Cụ thể, Điều 156 Bộ luật Lao động 2019 quy định các trường hợp giấy phép lao động hết hiệu lực, và Điều 11 Nghị định 152/2020/NĐ-CP hướng dẫn chi tiết rằng giấy phép lao động hết hiệu lực khi hợp đồng lao động chấm dứt.",
+   "citations": [
+    "Đ156.BLLĐ2019",
+    "Đ11.NĐ152/2020"
+   ],
+   "model": "qwen3.8-max",
+   "cache_hit": true
+  },
+  {
+   "id": "B10",
+   "ngay": "2024-06-01",
+   "chuan": "ket_luan_duoc",
+   "verdict_raw": "ket_luan_duoc",
+   "verdict": "ket_luan_duoc",
+   "correct": true,
+   "explanation": "Theo quy định của Bộ luật Lao động 2019, khi giấy phép lao động bị thu hồi thì hợp đồng lao động của người lao động nước ngoài sẽ chấm dứt. Đây là một trong các trường hợp chấm dứt hợp đồng lao động riêng áp dụng đối với người lao động là công dân nước ngoài làm việc tại Việt Nam.",
+   "citations": [
+    "Đ156.K3"
+   ],
+   "model": "qwen3.8-max",
+   "cache_hit": true
+  },
+  {
+   "id": "B11",
+   "ngay": "2024-06-01",
+   "chuan": "ket_luan_duoc",
+   "verdict_raw": "ket_luan_duoc",
+   "verdict": "ket_luan_duoc",
+   "correct": true,
+   "explanation": "Theo quy định của Bộ luật Lao động 2019, nếu việc ngừng việc xảy ra do lỗi của người sử dụng lao động (như không thực hiện đúng việc bảo trì máy móc), thì người lao động được trả đủ tiền lương theo hợp đồng lao động trong thời gian ngừng việc.",
+   "citations": [
+    "Đ99.K1"
+   ],
+   "model": "qwen3.8-max",
+   "cache_hit": true
+  },
+  {
+   "id": "B12",
+   "ngay": "2024-06-01",
+   "chuan": "bi_bac",
+   "verdict_raw": "ket_luan_duoc",
+   "verdict": "ket_luan_duoc",
+   "correct": false,
+   "explanation": "Theo quy định, nếu ngừng việc do lỗi của người sử dụng lao động thì người lao động được trả đủ lương; nếu do lỗi của người lao động thì người đó không được trả lương. Do công nhân này là người có lỗi gây ra việc ngừng việc nên sẽ không được hưởng lương trong thời gian ngừng việc.",
+   "citations": [
+    "Đ99.K1",
+    "Đ99.K3"
+   ],
+   "model": "qwen3.8-max",
+   "cache_hit": true
+  },
+  {
+   "id": "B13",
+   "ngay": "2024-06-01",
+   "chuan": "ket_luan_duoc",
+   "verdict_raw": "ket_luan_duoc",
+   "verdict": "ket_luan_duoc",
+   "correct": true,
+   "explanation": "Công ty có quyền đơn phương chấm dứt hợp đồng lao động vì lý do người lao động thường xuyên không hoàn thành công việc theo quy chế đánh giá đã được ban hành sau khi tham khảo ý kiến tổ chức đại diện người lao động tại cơ sở. Tuy nhiên, đối với hợp đồng lao động không xác định thời hạn, công ty bắt buộc phải báo trước cho chị H ít nhất 45 ngày.",
+   "citations": [
+    "Đ36.K1.a",
+    "Đ36.K2.a"
+   ],
+   "model": "qwen3.8-max",
+   "cache_hit": true
+  },
+  {
+   "id": "B14",
+   "ngay": "2024-06-01",
+   "chuan": "ket_luan_duoc",
+   "verdict_raw": "ket_luan_duoc",
+   "verdict": "ket_luan_duoc",
+   "correct": true,
+   "explanation": "Kỹ sư người Nhật Bản làm việc tại Việt Nam theo hợp đồng lao động 2 năm, không thuộc các trường hợp được miễn giấy phép lao động quy định tại Điều 154 Bộ luật Lao động 2019 và Nghị định 152/2020/NĐ-CP (sửa đổi bởi Nghị định 70/2023/NĐ-CP). Do đó, kỹ sư này bắt buộc phải có giấy phép lao động trước khi làm việc.",
+   "citations": [
+    "Đ151.K1",
+    "Đ151.K2",
+    "Đ154"
+   ],
+   "model": "qwen3.8-max",
+   "cache_hit": true
+  },
+  {
+   "id": "B15",
+   "ngay": "2024-06-01",
+   "chuan": "ket_luan_duoc",
+   "verdict_raw": "ket_luan_duoc",
+   "verdict": "ket_luan_duoc",
+   "correct": true,
+   "explanation": "Theo quy định của Bộ luật Lao động 2019, người lao động từ đủ 13 tuổi đến chưa đủ 15 tuổi chỉ được làm các công việc nhẹ theo danh mục do Bộ trưởng Bộ LĐ-TB&XH quy định. Khi sử dụng người lao động trong độ tuổi này, người sử dụng lao động bắt buộc phải giao kết hợp đồng lao động bằng văn bản với cả người lao động và người đại diện theo pháp luật của họ.",
+   "citations": [
+    "Đ143.K1",
+    "Đ145.K1",
+    "Đ145.K3"
+   ],
+   "model": "qwen3.8-max",
+   "cache_hit": true
+  },
+  {
+   "id": "B16",
+   "ngay": "2024-06-01",
+   "chuan": "ket_luan_duoc",
+   "verdict_raw": "ket_luan_duoc",
+   "verdict": "ket_luan_duoc",
+   "correct": true,
+   "explanation": "Theo quy định của Bộ luật Lao động 2019, khi sáp nhập doanh nghiệp mà ảnh hưởng đến việc làm của nhiều người lao động thì người sử dụng lao động có trách nhiệm xây dựng và thực hiện phương án sử dụng lao động. Phương án này phải được trao đổi ý kiến với tổ chức đại diện người lao động tại cơ sở trước khi ban hành.",
+   "citations": [
+    "Đ44.K1",
+    "Đ44.K2"
+   ],
+   "model": "qwen3.8-max",
+   "cache_hit": true
+  },
+  {
+   "id": "B17",
+   "ngay": "2024-06-01",
+   "chuan": "ket_luan_duoc",
+   "verdict_raw": "ket_luan_duoc",
+   "verdict": "ket_luan_duoc",
+   "correct": true,
+   "explanation": "Theo Điều 42 và Điều 43 Bộ luật Lao động 2019, khi dịch bệnh nguy hiểm buộc người sử dụng lao động phải thu hẹp sản xuất, kinh doanh dẫn đến giảm chỗ làm việc, sau khi đã áp dụng mọi biện pháp khắc phục (như giảm giờ làm, chuyển đổi công việc) mà vẫn buộc phải cho thôi việc thì nhà hàng được quyền đơn phương chấm dứt hợp đồng lao động với người lao động. Tuy nhiên, nhà hàng bắt buộc phải xây dựng và thực hiện phương án sử dụng lao động theo quy định tại Điều 44 trước khi tiến hành cho thôi việc.",
+   "citations": [
+    "Đ42",
+    "Đ43",
+    "Đ44"
+   ],
+   "model": "qwen3.8-max",
+   "cache_hit": true
+  },
+  {
+   "id": "B18",
+   "ngay": "2024-06-01",
+   "chuan": "bi_bac",
+   "verdict_raw": "bi_bac",
+   "verdict": "bi_bac",
+   "correct": true,
+   "explanation": "Theo quy định của Bộ luật Lao động 2019, bên thuê lại lao động không được sử dụng lao động thuê lại để thay thế người lao động đang trong thời gian thực hiện quyền đình công hoặc bị cho thôi việc do tranh chấp lao động. Việc dùng lao động thuê lại để thay thế người lao động vừa bị cho thôi việc vì lý do kinh tế (thường gắn với tranh chấp lao động tập thể) là hành vi bị pháp luật nghiêm cấm.",
+   "citations": [
+    "Đ58.K2"
+   ],
+   "model": "qwen3.8-max",
+   "cache_hit": true
+  },
+  {
+   "id": "B19",
+   "ngay": "2024-06-01",
+   "chuan": "ket_luan_duoc",
+   "verdict_raw": "ket_luan_duoc",
+   "verdict": "ket_luan_duoc",
+   "correct": true,
+   "explanation": "Bên thuê lại được phép sử dụng lao động thuê lại để thay thế người lao động đang nghỉ thai sản, vì đây là một trong những trường hợp được pháp luật cho phép sử dụng lao động thuê lại. Thời hạn thuê lại không quá 12 tháng cũng phù hợp với quy định về thời hạn tối đa đối với công việc này.",
+   "citations": [
+    "Đ53.K2.BLLĐ2019",
+    "NĐ145/2020/NĐ-CP"
+   ],
+   "model": "qwen3.8-max",
+   "cache_hit": true
+  },
+  {
+   "id": "B20",
+   "ngay": "2024-06-01",
+   "chuan": "ket_luan_duoc",
+   "verdict_raw": "ket_luan_duoc",
+   "verdict": "ket_luan_duoc",
+   "correct": true,
+   "explanation": "Theo Điều 99 Bộ luật Lao động 2019, nếu ngừng việc do khủng hoảng kinh tế (không thuộc các trường hợp lỗi của người sử dụng lao động, người lao động hay các trường hợp khách quan khác), thì tiền lương ngừng việc do hai bên thỏa thuận nhưng không thấp hơn mức lương tối thiểu.",
+   "citations": [
+    "Đ99"
+   ],
+   "model": "qwen3.8-max",
+   "cache_hit": true
+  },
+  {
+   "id": "B22",
+   "ngay": "2024-06-01",
+   "chuan": "bi_bac",
+   "verdict_raw": "bi_bac",
+   "verdict": "bi_bac",
+   "correct": true,
+   "explanation": "Theo Điều 29 Bộ luật Lao động 2019, khi gặp sự cố mất điện đột xuất, người sử dụng lao động được quyền tạm thời chuyển người lao động làm công việc khác so với hợp đồng (không quá 60 ngày/năm) nếu đã báo trước ít nhất 3 ngày làm việc và công việc phù hợp sức khỏe, giới tính. Do công ty đã thực hiện đúng các điều kiện luật định nên việc chuyển việc là hợp pháp, anh K không có căn cứ để đơn phương chấm dứt hợp đồng lao động không cần báo trước theo điểm b khoản 2 Điều 35.",
+   "citations": [
+    "Đ29.K1",
+    "Đ29.K3",
+    "Đ35.K2.b"
+   ],
+   "model": "qwen3.8-max",
+   "cache_hit": true
+  },
+  {
+   "id": "B24",
+   "ngay": "2024-06-01",
+   "chuan": "chua_du_can_cu",
+   "verdict_raw": "ket_luan_duoc",
+   "verdict": "ket_luan_duoc",
+   "correct": false,
+   "explanation": "Theo khoản 2 Điều 36 Bộ luật Lao động 2019, người lao động tự ý bỏ việc từ 05 ngày làm việc liên tục trở lên mà không có lý do chính đáng thì người sử dụng lao động mới được quyền đơn phương chấm dứt hợp đồng lao động. Anh F chỉ nghỉ 04 ngày làm việc liên tục nên chưa đủ điều kiện để công ty đơn phương chấm dứt hợp đồng theo căn cứ này.",
+   "citations": [
+    "Đ36.K2"
+   ],
+   "model": "qwen3.8-max",
+   "cache_hit": true
+  },
+  {
+   "id": "B25",
+   "ngay": "2024-06-01",
+   "chuan": "chua_du_can_cu",
+   "verdict_raw": "ket_luan_duoc",
+   "verdict": "ket_luan_duoc",
+   "correct": false,
+   "explanation": "Theo khoản 3 Điều 99 Bộ luật Lao động 2019, nếu ngừng việc từ 14 ngày làm việc trở xuống thì tiền lương ngừng việc mới bắt buộc không thấp hơn mức lương tối thiểu. Vì sự cố mất điện kéo dài 20 ngày làm việc (vượt quá 14 ngày), nên đối với ngày thứ 18, pháp luật không bắt buộc tiền lương ngừng việc phải không thấp hơn mức lương tối thiểu; mức lương này do hai bên thỏa thuận.",
+   "citations": [
+    "Đ99.K3"
+   ],
+   "model": "qwen3.8-max",
+   "cache_hit": true
+  },
+  {
+   "id": "B26",
+   "ngay": "2024-06-01",
+   "chuan": "ket_luan_duoc",
+   "verdict_raw": "ket_luan_duoc",
+   "verdict": "ket_luan_duoc",
+   "correct": true,
+   "explanation": "Theo Bộ luật Lao động 2019, người lao động bị quấy rối tình dục tại nơi làm việc có quyền đơn phương chấm dứt hợp đồng lao động mà không cần báo trước. Đây là một trong những trường hợp ngoại lệ được pháp luật quy định nhằm bảo vệ quyền lợi chính đáng của người lao động.",
+   "citations": [
+    "Đ35.K2.đ"
+   ],
+   "model": "qwen3.8-max",
+   "cache_hit": true
+  },
+  {
+   "id": "B27",
+   "ngay": "2024-06-01",
+   "chuan": "ket_luan_duoc",
+   "verdict_raw": "ket_luan_duoc",
+   "verdict": "ket_luan_duoc",
+   "correct": true,
+   "explanation": "Theo Điều 47 Bộ luật Lao động 2019, khi người sử dụng lao động thay đổi cơ cấu, công nghệ (chuyển sang máy móc tự động) mà không thể giải quyết được việc làm mới và phải cho người lao động thôi việc thì phải trả trợ cấp mất việc làm. Anh B đã làm việc thường xuyên 3 năm (đủ điều kiện từ 12 tháng trở lên), nên công ty bắt buộc phải trả trợ cấp mất việc làm cho anh B với mức mỗi năm làm việc bằng 01 tháng tiền lương nhưng ít nhất bằng 02 tháng tiền lương.",
+   "citations": [
+    "Đ47.K1",
+    "Đ47.K2"
+   ],
+   "model": "qwen3.8-max",
+   "cache_hit": true
+  },
+  {
+   "id": "B28",
+   "ngay": "2024-06-01",
+   "chuan": "khong_tra_loi",
+   "verdict_raw": "khong_tra_loi",
+   "verdict": "khong_tra_loi",
+   "correct": true,
+   "explanation": "Câu hỏi về thuế thu nhập cá nhân thuộc phạm vi điều chỉnh của Luật Thuế thu nhập cá nhân, không thuộc Bộ luật Lao động 2019. Việc có phải nộp thuế hay không phụ thuộc vào nhiều yếu tố như giảm trừ gia cảnh, các khoản đóng bảo hiểm bắt buộc và giảm trừ khác, chứ không chỉ dựa trên tổng thu nhập 20 triệu đồng/tháng.",
+   "citations": [],
+   "model": "qwen3.8-max",
+   "cache_hit": true
+  },
+  {
+   "id": "B29",
+   "ngay": "2024-06-01",
+   "chuan": "bi_bac",
+   "verdict_raw": "ket_luan_duoc",
+   "verdict": "ket_luan_duoc",
+   "correct": false,
+   "explanation": "Hợp đồng lao động xác định thời hạn của chị L không được chấm dứt khi hết hạn. Theo quy định, nếu người lao động là thành viên ban lãnh đạo tổ chức đại diện người lao động tại cơ sở mà nhiệm kỳ vẫn còn thì hợp đồng lao động sẽ được gia hạn cho đến khi hết nhiệm kỳ.",
+   "citations": [
+    "Đ177.K2"
+   ],
+   "model": "qwen3.8-max",
+   "cache_hit": true
+  },
+  {
+   "id": "B30",
+   "ngay": "2024-06-01",
+   "chuan": "ket_luan_duoc",
+   "verdict_raw": "ket_luan_duoc",
+   "verdict": "ket_luan_duoc",
+   "correct": true,
+   "explanation": "Theo Điều 31 Bộ luật Lao động 2019, trong thời hạn 15 ngày kể từ ngày hết thời hạn tạm hoãn hợp đồng lao động, người lao động phải có mặt tại nơi làm việc và người sử dụng lao động phải nhận người lao động trở lại làm việc (trừ khi hai bên có thỏa thuận khác). Do anh M đã vắng mặt 20 ngày mà không có thỏa thuận nào khác, công ty có quyền đơn phương chấm dứt hợp đồng lao động với anh M theo điểm e khoản 1 Điều 36 BLLĐ 2019.",
+   "citations": [
+    "Đ31.BLLĐ2019",
+    "Đ36.K1.đ.e.BLLĐ2019"
+   ],
+   "model": "qwen3.8-max",
+   "cache_hit": true
+  },
+  {
+   "id": "B31",
+   "ngay": "2024-06-01",
+   "chuan": "ket_luan_duoc",
+   "verdict_raw": "ket_luan_duoc",
+   "verdict": "ket_luan_duoc",
+   "correct": true,
+   "explanation": "Cuộc đình công này là bất hợp pháp. Theo Điều 209 Bộ luật Lao động 2019, không được tiến hành đình công khi vụ việc tranh chấp lao động tập thể đang được cơ quan có thẩm quyền (bao gồm Hội đồng trọng tài lao động) giải quyết theo quy định của pháp luật.",
+   "citations": [
+    "Đ209.K3"
+   ],
+   "model": "qwen3.8-max",
+   "cache_hit": true
+  },
+  {
+   "id": "B32",
+   "ngay": "2024-06-01",
+   "chuan": "bi_bac",
+   "verdict_raw": "bi_bac",
+   "verdict": "bi_bac",
+   "correct": true,
+   "explanation": "Theo quy định của Bộ luật Lao động 2019, quyền đóng cửa tạm thời nơi làm việc chỉ được thực hiện trước hoặc trong khi đình công diễn ra. Khi cuộc đình công đã kết thúc và người lao động đã trở lại làm việc, người sử dụng lao động không còn căn cứ pháp lý để đóng cửa tạm thời nơi làm việc vì lý do liên quan đến cuộc đình công đó.",
+   "citations": [
+    "Đ208.K1"
+   ],
+   "model": "qwen3.8-max",
+   "cache_hit": true
+  },
+  {
+   "id": "B33",
+   "ngay": "2024-06-01",
+   "chuan": "ket_luan_duoc",
+   "verdict_raw": "ket_luan_duoc",
+   "verdict": "ket_luan_duoc",
+   "correct": true,
+   "explanation": "Theo quy định của Bộ luật Lao động 2019, khi sử dụng người lao động chưa đủ 18 tuổi (em P 16 tuổi thuộc nhóm từ đủ 15 đến chưa đủ 18 tuổi), người sử dụng lao động có nghĩa vụ phải lập sổ theo dõi riêng. Sổ này cần ghi rõ họ tên, ngày tháng năm sinh, công việc đang làm, kết quả kiểm tra sức khỏe định kỳ và phải xuất trình khi cơ quan nhà nước có thẩm quyền yêu cầu.",
+   "citations": [
+    "Đ145.K3"
+   ],
+   "model": "qwen3.8-max",
+   "cache_hit": true
+  },
+  {
+   "id": "B34",
+   "ngay": "2024-06-01",
+   "chuan": "ket_luan_duoc",
+   "verdict_raw": "ket_luan_duoc",
+   "verdict": "ket_luan_duoc",
+   "correct": true,
+   "explanation": "Theo quy định của Bộ luật Lao động 2019, khi người lao động bị Tòa án tuyên bố mất tích theo quyết định đã có hiệu lực pháp luật thì hợp đồng lao động đương nhiên chấm dứt. Do đó, hợp đồng lao động của anh N sẽ chấm dứt.",
+   "citations": [
+    "Đ34.K8"
+   ],
+   "model": "qwen3.8-max",
+   "cache_hit": true
+  },
+  {
+   "id": "B35",
+   "ngay": "2024-06-01",
+   "chuan": "ket_luan_duoc",
+   "verdict_raw": "ket_luan_duoc",
+   "verdict": "ket_luan_duoc",
+   "correct": true,
+   "explanation": "Giấy phép lao động của chị Q sẽ hết hiệu lực. Theo quy định, giấy phép lao động được cấp cho vị trí công việc cụ thể; khi người lao động nước ngoài làm việc không đúng với nội dung ghi trong giấy phép lao động (chức danh chuyên gia phân tích dữ liệu nhưng thực tế làm giám đốc bán hàng) thì giấy phép đó hết hiệu lực.",
+   "citations": [
+    "Đ156.K1.đ"
+   ],
+   "model": "qwen3.8-max",
+   "cache_hit": true
+  },
+  {
+   "id": "B36",
+   "ngay": "2024-06-01",
+   "chuan": "ket_luan_duoc",
+   "verdict_raw": "ket_luan_duoc",
+   "verdict": "ket_luan_duoc",
+   "correct": true,
+   "explanation": "Theo Bộ luật Lao động 2019, cuộc đình công chỉ hợp pháp khi do tổ chức đại diện người lao động có quyền yêu cầu thương lượng tập thể tổ chức và lãnh đạo. Việc nhóm công nhân tự tổ chức ngừng việc tập thể mà không do tổ chức đại diện người lao động nào lãnh đạo là cuộc đình công bất hợp pháp.",
+   "citations": [
+    "Đ200.K2",
+    "Đ204.K1"
+   ],
+   "model": "qwen3.8-max",
+   "cache_hit": true
+  },
+  {
+   "id": "B37",
+   "ngay": "2024-06-01",
+   "chuan": "ket_luan_duoc",
+   "verdict_raw": "ket_luan_duoc",
+   "verdict": "ket_luan_duoc",
+   "correct": true,
+   "explanation": "Giấy phép lao động của anh R đã hết hiệu lực kể từ ngày 01/4/2024 (ngày sau khi giấy phép hết hạn 31/3/2024). Theo quy định, giấy phép lao động hết hiệu lực khi hết thời hạn ghi trên giấy phép; việc chưa được gia hạn không làm kéo dài hiệu lực của giấy phép cũ mà người lao động phải thực hiện thủ tục cấp mới nếu tiếp tục làm việc.",
+   "citations": [
+    "Đ156.K1.Đb",
+    "Đ151.K1",
+    "Đ154"
+   ],
+   "model": "qwen3.8-max",
+   "cache_hit": true
+  }
+ ]
+}

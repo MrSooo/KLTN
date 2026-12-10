@@ -4,8 +4,9 @@
 Đầu ra: data/processed/a3/a3_exceptions_<stem>.jsonl (s, p, o, evidence, method) và docs/bao_cao_chay/a3/a3_unhandled_<stem>.txt.
 Chiều cạnh: s là phần ngoại lệ, o là quy tắc bị ngoại trừ.
 
-  Quy tắc 1, not_apply_pattern: đơn vị U có "không áp dụng". Nếu cụm dẫn chiếu (a2.CHAIN_RE) đứng NGAY trước nó, chỉ
-    cách dấu cách, thì mỗi đích của cụm (a2.group_targets) là o, s = U. Evidence là từ đầu cụm đến hết "không áp dụng".
+  Quy tắc 1, not_apply_pattern: đơn vị U có "không áp dụng" hoặc "shall not apply". Nếu cụm dẫn chiếu
+    (a2.CHAIN_RE / a2.EN_CHAIN_RE) đứng NGAY trước nó, chỉ cách dấu cách, thì mỗi đích của cụm
+    (a2.group_targets) là o, s = U. Evidence là từ đầu cụm đến hết trigger.
   Quy tắc 2, except_list_pattern: text của U có "trừ" (hoặc "ngoại trừ") và kết thúc bằng "sau đây:". Mỗi đơn vị con trực
     tiếp C của U là s, o = U. Evidence là câu chứa "trừ", nằm trong text của U (= o); câu là toàn bộ text của đơn vị.
 
@@ -30,6 +31,8 @@ EXCEPT_LIST = "except_list_pattern"
 METHODS = (NOT_APPLY, EXCEPT_LIST)
 
 NOT_APPLY_KIND = "không áp dụng"
+EN_NOT_APPLY_KIND = "shall not apply"
+NOT_APPLY_KINDS = (NOT_APPLY_KIND, EN_NOT_APPLY_KIND)
 EXCEPT_KINDS = ("trừ", "ngoại trừ")  # "ngoại trừ" là một cụm, cũng khớp quy tắc 2 (user xác nhận)
 LIST_END = "sau đây:"
 
@@ -50,7 +53,11 @@ def kind_of(phrase):
 
 def phrase_before(text, pos):
     """Cụm dẫn chiếu đứng ngay trước vị trí pos, chỉ cách dấu cách (không vắt qua dòng mới); không có thì None."""
-    for m in a2.CHAIN_RE.finditer(text):
+    matches = sorted(
+        (*a2.CHAIN_RE.finditer(text), *a2.EN_CHAIN_RE.finditer(text)),
+        key=lambda match: match.start(),
+    )
+    for m in matches:
         if m.end() <= pos and not text[m.end():pos].strip(" "):
             return m
     return None
@@ -85,7 +92,7 @@ def find_exceptions(units, structural):
         n_except = sum(1 for _, kind in hits if kind in EXCEPT_KINDS)
         for m, kind in hits:
             new, method = [], None
-            ref = phrase_before(text, m.start()) if kind == NOT_APPLY_KIND else None
+            ref = phrase_before(text, m.start()) if kind in NOT_APPLY_KINDS else None
             if ref:
                 method = NOT_APPLY
                 evidence = text[ref.start():m.end()]
@@ -129,8 +136,9 @@ def check_exceptions(units, structural, edges, handled, unhandled):
         holder = o if method == EXCEPT_LIST else s  # evidence nằm trong text của o ở quy tắc 2, của s ở quy tắc 1
         if not evidence or evidence not in units[holder].get("text", ""):
             errors.append(f"{s} -> {o}: evidence {evidence!r} không nằm trong text của {holder}")
-        if method == NOT_APPLY and not kind_of(evidence).endswith(NOT_APPLY_KIND):
-            errors.append(f"{s} -> {o}: evidence quy tắc 1 phải kết thúc bằng {NOT_APPLY_KIND!r}: {evidence!r}")
+        if method == NOT_APPLY and not kind_of(evidence).endswith(NOT_APPLY_KINDS):
+            errors.append(f"{s} -> {o}: evidence quy tắc 1 phải kết thúc bằng một trong "
+                          f"{NOT_APPLY_KINDS!r}: {evidence!r}")
         if method == EXCEPT_LIST:
             if (o, s) not in contains:
                 errors.append(f"{s} không phải con trực tiếp của {o} theo contains")

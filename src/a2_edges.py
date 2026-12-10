@@ -6,7 +6,7 @@ lỗi hiện ra ở đây thay vì bị che, vì cha được suy từ chuỗi m
 Chạy: python -I src/a2_edges.py <file md nguồn>          (bắt buộc truyền path, không có mặc định)
       python -I src/a2_edges.py <file md nguồn> --refs   (Bước 2: chỉ in dẫn chiếu và bảng hình dạng, không ghi file)
       python -I src/a2_edges.py <file md nguồn> --refers-to   (A2b: ghi a2_refs_<stem>.jsonl và docs/bao_cao_chay/a2/a2_unresolved_<stem>.txt)
-      python -I src/a2_edges.py <file md nguồn> --triggers   (A3 bước 1: chỉ in cụm trừ / ngoại trừ / không áp dụng, không ghi file)
+      python -I src/a2_edges.py <file md nguồn> --triggers   (A3 bước 1: chỉ in cụm kích hoạt ngoại lệ, không ghi file)
 """
 import argparse
 import collections
@@ -21,8 +21,27 @@ ROOT = Path(__file__).resolve().parent.parent
 PROCESSED_DIR = ROOT / "data" / "processed"  # mỗi bước ghi vào thư mục con riêng: a1/, a2/, ..., a8/
 
 # Loại của cha mà mỗi loại con phải có. Nguồn là thuộc tính type của A1, độc lập với chuỗi mã.
-PARENT_TYPE = {"khoan": "dieu", "diem": "khoan"}
-CHUONG = "chuong"  # Điều có thuộc tính chuong (mã Chương, review F-09) thì cha của nó là Chương đó, không suy từ mã
+PARENT_TYPE = {"khoan": "dieu", "diem": "khoan",
+               # English statutory hierarchy: Section > Subsection > Paragraph > Clause > Subparagraph
+               "subsection": "section", "paragraph": "subsection", "clause": "paragraph", "subparagraph": "clause"}
+CHUONG = "chuong"
+# Section (Anh) đóng vai trò gốc tương tự Chương: không có cha.
+ROOT_TYPES = {CHUONG, "section"}  # Điều có thuộc tính chuong (mã Chương, review F-09) thì cha của nó là Chương đó, không suy từ mã
+EN_LABEL_LEVEL = {"section": 10, "subsection": 11, "paragraph": 12, "clause": 13, "subparagraph": 14}
+EN_LABELS = {
+    "section": "section", "sections": "section",
+    "subsection": "subsection", "subsections": "subsection",
+    "paragraph": "paragraph", "paragraphs": "paragraph",
+    "clause": "clause", "clauses": "clause",
+    "subparagraph": "subparagraph", "subparagraphs": "subparagraph",
+}
+EN_ARG_RE = r"(?:this|\(\d+\)(?:\([a-z]\))?|\([a-z]\)|\([A-Z]\)|\([ivxlcdm]+\)|\d+)"
+EN_ARG_LIST_RE = rf"{EN_ARG_RE}(?:[ ]*,[ ]*{EN_ARG_RE})*(?:(?:,[ ]*|[ ]+)(?:and|or)[ ]+{EN_ARG_RE})?"
+EN_ITEM = rf"(?<!\w)(sections?|subsections?|paragraphs?|clauses?|subparagraphs?)[ ]+({EN_ARG_LIST_RE})(?!\w)"
+EN_ITEM_RE = re.compile(EN_ITEM, re.I)
+EN_CHAIN_RE = re.compile(rf"{EN_ITEM}(?:[ ]+of[ ]+{EN_ITEM})*", re.I)
+EN_ARG_VALUE_RE = re.compile(EN_ARG_RE)
+EN_ROMAN_RE = re.compile(r"^(?=.+$)m{0,4}(cm|cd|d?c{0,3})(xc|xl|l?x{0,3})(ix|iv|v?i{0,3})$", re.I)
 
 # Thuộc tính của đơn vị mà hàm nạp giữ lại (text, chuong có thể vắng); heading, version không dùng ở A2a.
 REQUIRED_ATTRS = ("type", "number", "source_line")
@@ -79,7 +98,7 @@ def build_edges(units):
     """
     edges = []
     for code, u in units.items():
-        parent = u.get(CHUONG) if u["type"] == "dieu" else None if u["type"] == CHUONG else parent_of(code)
+        parent = u.get(CHUONG) if u["type"] == "dieu" else None if u["type"] in ROOT_TYPES else parent_of(code)
         if parent is None:
             continue
         edges.append((parent, "contains", code))
@@ -110,14 +129,14 @@ def check_edges(units, edges):
         errors.append(f"contains và part_of không đối xứng: chỉ có contains {sorted(set(contains) - set(part_of))}, "
                       f"chỉ có part_of {sorted(set(part_of) - set(contains))}")
 
-    # Khoản/Điểm có đúng một cha; Điều có một cha nếu văn bản có Chương, không có nếu không; Chương không có cha
+    # Khoản/Điểm có đúng một cha; Điều có một cha nếu văn bản có Chương, không có nếu không; Chương/Section là gốc
     has_chuong = any(u["type"] == CHUONG for u in units.values())
     n_parents = collections.Counter(o for _, o in contains)
     for code, u in units.items():
-        want = int(has_chuong) if u["type"] == "dieu" else 0 if u["type"] == CHUONG else 1
+        want = 0 if u["type"] in ROOT_TYPES else int(has_chuong) if u["type"] == "dieu" else 1
         if n_parents[code] != want:
             errors.append(f"{code} (type {u['type']}) có {n_parents[code]} cha, mong đợi {want}")
-    n_children = sum(1 for u in units.values() if u["type"] != CHUONG and (u["type"] != "dieu" or has_chuong))
+    n_children = sum(1 for u in units.values() if u["type"] not in ROOT_TYPES and (u["type"] != "dieu" or has_chuong))
     if len(contains) != n_children:
         errors.append(f"số contains = {len(contains)}, số đơn vị type khác dieu = {n_children}")
     return errors
@@ -204,7 +223,21 @@ def shape_of(phrase):
         arg = m.group(2)
         kind = "N" if arg[0].isdigit() else "này" if arg.casefold() == "này" else "X"
         return f"{m.group(1)} {kind}"
-    return ITEM_RE.sub(norm, phrase)
+    phrase = ITEM_RE.sub(norm, phrase)
+
+    def norm_english(match):
+        markers = []
+        for value in EN_ARG_VALUE_RE.findall(match.group(2)):
+            if re.fullmatch(r"\(\d+\)\([a-z]\)", value, re.I):
+                markers.append("(N)(X)")
+            elif value.startswith("("):
+                inner = value[1:-1]
+                markers.append("(N)" if inner.isdigit() else "(X)")
+            else:
+                markers.append("N")
+        return match.group(1) + " " + ", ".join(markers)
+
+    return EN_ITEM_RE.sub(norm_english, phrase)
 
 
 def find_refs(units):
@@ -217,16 +250,33 @@ def find_refs(units):
         text = u.get("text")
         if not text:
             continue
+        english_items = list(EN_ITEM_RE.finditer(text))
+        for left, right in zip(english_items, english_items[1:]):
+            connector = text[left.end():right.start()]
+            if re.fullmatch(r"[ ]*(?:[,;][ ]*|[ ]+(?:and|or)[ ]+)[ ]*", connector):
+                left_level = EN_LABEL_LEVEL[EN_LABELS[left.group(1).casefold()]]
+                right_level = EN_LABEL_LEVEL[EN_LABELS[right.group(1).casefold()]]
+                if left_level != right_level:
+                    raise ValueError(
+                        f"{code}: mixed-level English citation items need 'of' between levels: "
+                        f"{left.group(0)!r} {connector!r} {right.group(0)!r}"
+                    )
+        matches = sorted([*CHAIN_RE.finditer(text), *EN_CHAIN_RE.finditer(text)],
+                         key=lambda match: match.start())
         spans = []
-        for m in CHAIN_RE.finditer(text):
+        for m in matches:
+            if m.re is EN_CHAIN_RE and re.match(r"\([A-Za-z0-9]+\)", text[m.end():]):
+                raise ValueError(f"{code}: unparseable English citation suffix after {m.group(0)!r}")
             spans.append(m.span())
             context = text[max(0, m.start() - CONTEXT_CHARS):m.end() + CONTEXT_CHARS]
             refs.append(Ref(code, m.group(0), shape_of(m.group(0)), context, m.end()))
-        for m in KEYWORD_RE.finditer(text):
+        keyword_matches = [(m, m.group(0)) for m in KEYWORD_RE.finditer(text)]
+        keyword_matches.extend((m, m.group(1)) for m in EN_ITEM_RE.finditer(text))
+        for m, keyword in keyword_matches:
             total += 1
             if not any(a <= m.start() < b for a, b in spans):
                 after = re.match(r"[ ]*(\w+)", text[m.end():])
-                excluded.append(Excluded(code, m.group(0), after.group(1) if after else ""))
+                excluded.append(Excluded(code, keyword, after.group(1) if after else ""))
     return refs, excluded, total
 
 
@@ -265,6 +315,7 @@ def run_refs(src):
 
 LEVEL = {"điều": 0, "khoản": 1, "điểm": 2}  # cấp của từ khoá: Điều > khoản > điểm
 LEVEL_TYPE = ("dieu", "khoan", "diem")      # thuộc tính type của A1 theo cấp
+EN_LEVEL_TYPE = ("section", "subsection", "paragraph", "clause", "subparagraph")
 
 
 def refs_path(src):
@@ -282,11 +333,33 @@ def code_segment(level, arg):
         return f"D{arg}"
     if level == 1:
         return f"K{arg}"
-    return arg.replace("đ", "dd")
+    if level == 2:
+        return arg.replace("đ", "dd")
+    if level == 10:
+        return f"S{arg}"
+    if level == 11:
+        return f"SS{arg}"
+    if level == 12:
+        return f"P{arg}"
+    if level == 13:
+        return f"C{arg}"
+    if level == 14:
+        return f"SP{arg}"
+    raise ValueError(f"cấp dẫn chiếu không hỗ trợ: {level}")
 
 
 def enclosing_unit(source, level, units):
     """Tổ tiên (không tính chính source) có type đúng cấp level, đi ngược theo mã. Không có thì báo lỗi."""
+    if level >= 10:
+        want = EN_LEVEL_TYPE[level - 10]
+        code = source
+        while code is not None:
+            if code not in units:
+                raise ValueError(f"{source}: tổ tiên {code} không có trong tập đơn vị")
+            if units[code]["type"] == want:
+                return code
+            code = parent_of(code)
+        raise ValueError(f"{source}: không có tổ tiên type {want}")
     code = parent_of(source)
     while code is not None:
         if code not in units:
@@ -301,6 +374,39 @@ def _citation_items(phrase):
     """Trích (level, arg) của một cụm dẫn chiếu, mở rộng danh sách liệt kê
     'điểm a, b, c, đ và g' / 'khoản 1, 2, 3 và 4' / 'điều 35, 36 và 37' thành từng mục riêng
     để group_targets sinh đủ các đích."""
+    english = list(EN_ITEM_RE.finditer(phrase))
+    if english:
+        items = []
+        for match in english:
+            label = EN_LABELS[match.group(1).casefold()]
+            level = EN_LABEL_LEVEL[label]
+            values = EN_ARG_VALUE_RE.findall(match.group(2))
+            for raw in values:
+                if label == "subsection":
+                    compound = re.fullmatch(r"\((\d+)\)(?:\(([a-z])\))?", raw, re.I)
+                    if not compound:
+                        raise ValueError(f"unparseable English citation item {match.group(0)!r}")
+                    if compound.group(2):
+                        items.append((EN_LABEL_LEVEL["paragraph"], compound.group(2).lower()))
+                    items.append((level, compound.group(1)))
+                    continue
+                value = raw[1:-1] if raw.startswith("(") else raw
+                if value.casefold() == "this":
+                    items.append((level, "this"))
+                    continue
+                if label == "section":
+                    valid = value.isdigit() and not raw.startswith("(")
+                elif label == "paragraph":
+                    valid = len(value) == 1 and value.isalpha() and value.islower() and raw.startswith("(")
+                elif label == "clause":
+                    valid = bool(EN_ROMAN_RE.fullmatch(value)) and raw.startswith("(")
+                else:
+                    valid = len(value) == 1 and value.isalpha() and value.isupper() and raw.startswith("(")
+                if not valid:
+                    raise ValueError(f"unparseable English citation item {match.group(0)!r}")
+                items.append((level, value if label == "subparagraph" else value.lower()))
+        return items
+
     items = []
     for m in ITEM_RE.finditer(phrase):
         kw = m.group(1).casefold()
@@ -343,9 +449,10 @@ def group_targets(source, phrase, units):
     if levels != list(range(levels[0], levels[0] - len(levels), -1)):
         raise bad(f"cấp các mục không giảm liên tiếp {levels}")
     anchor = runs[-1]  # nhóm cấp cao nhất, đứng cuối
-    this = [arg.casefold() == "này" for _, arg in items]
+    is_english = levels[0] >= 10
+    this = [arg.casefold() in ("này", "this") for _, arg in items]
     if any(this[:-1]) or (this[-1] and len(anchor) > 1):
-        raise bad("'này' chỉ được là mục đứng cuối và đứng riêng")
+        raise bad("'này'/'this' chỉ được là mục đứng cuối và đứng riêng")
     if any(len(run) > 1 for run in runs[1:]):
         raise bad("mục cấp trên có nhiều hơn một mục")
 
@@ -355,16 +462,27 @@ def group_targets(source, phrase, units):
         prefixes = [enclosing_unit(source, levels[-1], units)]
     elif levels[-1] == 0:
         prefixes = [f"{source.split('.')[0]}.{code_segment(0, arg)}" for _, arg in anchor]
+    elif is_english and levels[-1] == 10:
+        if len(anchor) > 1 and len(runs) > 1:
+            raise bad("nhiều Section không được dùng chung làm cha của một cụm con")
+        prefixes = [f"{source.split('.')[0]}.{code_segment(10, arg)}" for _, arg in anchor]
+    elif is_english and levels[-1] > 10:
+        parent = enclosing_unit(source, levels[-1] - 1, units)
+        prefixes = [f"{parent}.{code_segment(levels[-1], arg)}" for _, arg in anchor]
     else:
-        raise bad("cụm kết thúc bằng khoản/điểm có số, không có Điều")
+        raise bad("cụm kết thúc bằng cấp thấp hơn Điều/Section, không có cấp cao nhất")
     for run in reversed(runs[:-1]):  # từ cấp cao xuống cấp thấp
         prefixes = [f"{p}.{code_segment(level, arg)}" for p in prefixes for level, arg in run]
     return prefixes
 
 
 def dieu_of(code):
-    """Mã Điều chứa một mã: hai đoạn đầu (BLDS2015.D616.K1.a -> BLDS2015.D616)."""
-    return ".".join(code.split(".")[:2])
+    """Đơn vị gốc chứa mã, tức Điều tiếng Việt hoặc Section tiếng Anh."""
+    parts = code.split(".")
+    for i, part in enumerate(parts[1:], 1):
+        if re.fullmatch(r"D\d+[a-z]?", part) or re.fullmatch(r"S\d+", part):
+            return ".".join(parts[:i + 1])
+    return ""
 
 
 # Đuôi ngay sau một cụm (review F-01, F-02). Văn bản đang xử lý là Bộ luật: "Bộ luật này" là chính nó (CHAIN_RE đã nuốt
@@ -377,6 +495,7 @@ TAIL_DOC_RE = re.compile(rf"[ ]+(?:của[ ]+)?({DOC_KINDS}(?!\w)(?:(?![ ]+(?:và
 TAIL_OF_RE = re.compile(r"[ ]+của(?!\w)", re.I)
 TAIL_RANGE_RE = re.compile(r"[ ]+đến[ ]+(?:điều|khoản|điểm)(?!\w)", re.I)
 TAIL_BARE_RE = re.compile(r"(?:,[ ]*|[ ]+(?:và|hoặc)[ ]+)\d+(?!\w)")
+EN_TAIL_SELF_RE = re.compile(r"[ ]+of[ ]+this[ ]+(?:Act|Law|Code)(?!\w)", re.I)
 
 
 def tail_of(ref, units):
@@ -385,6 +504,8 @@ def tail_of(ref, units):
         return ValueError(f"{ref.unit}: {why}: {ref.phrase!r}")
 
     tail = units[ref.unit]["text"][ref.end:]
+    if EN_TAIL_SELF_RE.match(tail):
+        return None
     if TAIL_RANGE_RE.match(tail):
         raise bad("khoảng 'từ … đến …' chưa có quy tắc")
     if TAIL_BARE_RE.match(tail):
@@ -404,7 +525,8 @@ def tail_of(ref, units):
 
 def uncovered(units):
     """Từ khoá điều/khoản/điểm kèm số mà không thuộc cụm nào ('Điều 5a', 'khoản 2a', số trần sau cụm): [Excluded]."""
-    return [e for e in find_refs(units)[1] if e.after[:1].isdigit()]
+    return [e for e in find_refs(units)[1]
+            if e.after[:1].isdigit() or e.keyword.casefold() in EN_LABELS]
 
 
 def build_refs(units, allow_uncovered=False):
@@ -504,18 +626,21 @@ def run_refers_to(src):
     print("đã ghi", unresolved_path(src))
 
 
-# ---- A3 bước 1: liệt kê cụm "trừ" / "ngoại trừ" / "không áp dụng", chưa tạo cạnh ----
+# ---- A3 bước 1: liệt kê cụm kích hoạt ngoại lệ, chưa tạo cạnh ----
 
 # Ranh giới từ ở hai đầu nên "trừng", "trừu" không khớp. Quét từ trái sang phải nên "ngoại trừ" khớp từ chữ "ngoại" và
-# thành một cụm, không đếm thêm "trừ" bên trong. Chỉ nối bằng dấu cách (không \s) nên cụm không vắt qua dòng mới.
-TRIGGER_RE = re.compile(r"(?<!\w)(?:ngoại[ ]+trừ|trừ|không[ ]+áp[ ]+dụng)(?!\w)", re.I)
+# thành một cụm, không đếm thêm "trừ" bên trong. English trigger shape is deliberately limited to the exact phrase
+# "shall not apply"; only spaces are allowed inside phrases, so matches never cross a line break.
+TRIGGER_RE = re.compile(
+    r"(?<!\w)(?:ngoại[ ]+trừ|trừ|không[ ]+áp[ ]+dụng|shall[ ]+not[ ]+apply)(?!\w)", re.I
+)
 AFTER_WORDS = 6  # số từ lấy sau cụm; "từ" là chuỗi chữ \w+ (bỏ dấu câu), nên "trường hợp" tính 2 từ
 
 
 class Trigger(NamedTuple):
     unit: str     # mã đơn vị chứa cụm
     phrase: str   # cụm nguyên văn
-    kind: str     # "trừ", "ngoại trừ" hoặc "không áp dụng" (viết thường, một dấu cách)
+    kind: str     # trigger normalized to lowercase with single spaces
     after: str    # tối đa AFTER_WORDS từ đứng sau cụm, dừng ở hết đoạn, nguyên chữ hoa/thường
     context: str  # CONTEXT_CHARS ký tự mỗi bên của cụm
 

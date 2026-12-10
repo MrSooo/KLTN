@@ -78,7 +78,7 @@ def arm2_cot_single_pass(question: str, facts: list[str], depth: int) -> dict:
 
 
 def _feedback_arm(question, facts, depth, eta, units, edges_rows, rules,
-                  exceptions, goals) -> dict:
+                  exceptions, goals, feedback_mode, alphas) -> dict:
     """Run one eta-iteration verifier-guided refinement arm (arms 3 and 4)."""
     result = feedback.repair(
         question,
@@ -90,6 +90,8 @@ def _feedback_arm(question, facts, depth, eta, units, edges_rows, rules,
         edges_rows=edges_rows,
         depth=depth,
         eta=eta,
+        feedback_mode=feedback_mode,
+        alphas=alphas,
     )
     return {
         "verdict": result["verdict"],
@@ -108,14 +110,14 @@ def arm3_binary_feedback(question, facts, depth, eta, units, edges_rows, rules,
                          exceptions, goals) -> dict:
     """Arm 3: iterative refinement with binary verifier feedback (eta=2)."""
     return _feedback_arm(question, facts, depth, eta, units, edges_rows, rules,
-                         exceptions, goals)
+                         exceptions, goals, "binary", (0.5, 0.3, 0.2))
 
 
 def arm4_detailed_feedback(question, facts, depth, eta, units, edges_rows, rules,
                            exceptions, goals) -> dict:
     """Arm 4: iterative refinement with detailed symbolic feedback (eta=2)."""
     return _feedback_arm(question, facts, depth, eta, units, edges_rows, rules,
-                         exceptions, goals)
+                         exceptions, goals, "detailed", (0.5, 0.3, 0.2))
 
 
 def _checkpoint(results, out_json):
@@ -149,6 +151,7 @@ def run_ablation(eval_path: str, src_path: str, out_json: str, out_md: str):
             "timestamp": time.strftime("%Y-%m-%d %H:%M:%S"),
             "llm_enabled": llm.enabled(),
             "llm_model": llm._env("LLM_MODEL"),
+            "feedback_prompt_version": feedback.PROMPT_VERSION,
         },
         "arms": {
             "arm1_direct_llm": [],

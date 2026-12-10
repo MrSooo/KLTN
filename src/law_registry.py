@@ -38,6 +38,11 @@ LAWS = {
     # No article list pinned yet: ingest permissively; counts get backfilled once the corpus lands.
     "lld2019": Law("lld2019", "LLD2019", "Bộ luật Lao động số 45/2019/QH14",
                    so_hieu="45/2019/QH14", ngay_ban_hanh="2019-11-20", hieu_luc="2021-01-01"),
+    # English statute: prefix "ENG2024", used for the English evaluation corpus.
+    "en_statute": Law("en_statute", "ENG2024", "English Statute (Evaluation)",
+                      articles={"en_statute": list(range(1, 6))},
+                      expected={"en_statute": {"units": None, "dieu": None, "graph": None}},
+                      so_hieu=None, ngay_ban_hanh=None, hieu_luc="2025-01-01"),
 }
 
 

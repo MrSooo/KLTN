@@ -1,0 +1,63 @@
+{
+  "branch": "feat/english-eval",
+  "statute": "en_statute",
+  "source_file": "/mnt/e/KLTN/data/raw/en_statute.md",
+  "units": 34,
+  "edges": 67,
+  "structural_edges": 58,
+  "refers_to_edges": 9,
+  "exceptions": 6,
+  "rules": 0,
+  "scan": {
+    "total_errors": 0,
+    "families": {},
+    "zero_errors": true,
+    "sample": []
+  },
+  "gold_cases": {
+    "total": 28,
+    "schema_complete": false,
+    "schema_problems": [
+      "en_d1_001: thiếu trường {'note', 'facts', 'pair_id', 'anchor', 'question'}",
+      "en_d1_002: thiếu trường {'note', 'facts', 'pair_id', 'anchor', 'question'}",
+      "en_d1_003: thiếu trường {'note', 'facts', 'pair_id', 'anchor', 'question'}",
+      "en_d1_004: thiếu trường {'note', 'facts', 'pair_id', 'anchor', 'question'}",
+      "en_d2_001: thiếu trường {'note', 'facts', 'pair_id', 'anchor', 'question'}",
+      "en_d2_002: thiếu trường {'note', 'facts', 'pair_id', 'anchor', 'question'}",
+      "en_d2_003: thiếu trường {'note', 'facts', 'pair_id', 'anchor', 'question'}",
+      "en_d3_001: thiếu trường {'note', 'facts', 'pair_id', 'anchor', 'question'}",
+      "en_d3_002: thiếu trường {'note', 'facts', 'pair_id', 'anchor', 'question'}",
+      "en_d3_003: thiếu trường {'note', 'facts', 'pair_id', 'anchor', 'question'}",
+      "en_d1_005: thiếu trường {'note', 'facts', 'pair_id', 'anchor', 'question'}",
+      "en_d2_004: thiếu trường {'note', 'facts', 'pair_id', 'anchor', 'question'}",
+      "en_d2_005: thiếu trường {'note', 'facts', 'pair_id', 'anchor', 'question'}",
+      "en_d1_006: thiếu trường {'note', 'facts', 'pair_id', 'anchor', 'question'}",
+      "en_d2_006: thiếu trường {'note', 'facts', 'pair_id', 'anchor', 'question'}",
+      "en_d1_007: thiếu trường {'note', 'facts', 'pair_id', 'anchor', 'question'}",
+      "en_d2_007: thiếu trường {'note', 'facts', 'pair_id', 'anchor', 'question'}",
+      "en_d2_008: thiếu trường {'note', 'facts', 'pair_id', 'anchor', 'question'}",
+      "en_d1_008: thiếu trường {'note', 'facts', 'pair_id', 'anchor', 'question'}",
+      "en_d1_009: thiếu trường {'note', 'facts', 'pair_id', 'anchor', 'question'}",
+      "en_d2_009: thiếu trường {'note', 'facts', 'pair_id', 'anchor', 'question'}",
+      "en_cf_001: thiếu trường {'note', 'facts', 'pair_id', 'anchor', 'question'}",
+      "en_cf_002: thiếu trường {'note', 'facts', 'pair_id', 'anchor', 'question'}",
+      "en_ins_001: thiếu trường {'note', 'facts', 'pair_id', 'anchor', 'question'}",
+      "en_ins_002: thiếu trường {'note', 'facts', 'pair_id', 'anchor', 'question'}",
+      "en_quar_001: thiếu trường {'note', 'facts', 'pair_id', 'anchor', 'question'}",
+      "en_quar_002: thiếu trường {'note', 'facts', 'pair_id', 'anchor', 'question'}",
+      "en_quar_003: thiếu trường {'note', 'facts', 'pair_id', 'anchor', 'question'}"
+    ],
+    "verdict_distribution": {
+      "Concluded": 21,
+      "Refuted": 2,
+      "Insufficient Basis": 2,
+      "Quarantined/Out-of-Scope": 3
+    },
+    "depth_distribution": {
+      "1": 15,
+      "2": 9,
+      "3": 3
+    },
+    "all_verdicts_present": true
+  }
+}

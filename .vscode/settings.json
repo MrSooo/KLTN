@@ -4,5 +4,36 @@
         "**/data/**",
         "**/results/**",
         "**/.venv/**"
-    ]
+    ],
+
+    "latex-workshop.latex.rootFile": "paper/iea_aie2027.tex",
+    "latex-workshop.latex.build.defaultRecipe": "pdflatex",
+    "latex-workshop.latex.recipes": [
+        {
+            "name": "pdflatex",
+            "tools": ["pdflatex", "pdflatex"]
+        }
+    ],
+    "latex-workshop.latex.tools": [
+        {
+            "name": "pdflatex",
+            "command": "pdflatex",
+            "args": [
+                "-synctex=1",
+                "-interaction=nonstopmode",
+                "-file-line-error",
+                "-recorder",
+                "%DOC%"
+            ]
+        }
+    ],
+
+    "latex-workshop.latex.clean.command": "powershell",
+    "latex-workshop.latex.clean.args": [
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "../.vscode/clean-latex.ps1"
+    ],
+    "latex-workshop.latex.clean.method": "insideOut"
 }

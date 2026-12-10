@@ -19,6 +19,8 @@ import llm  # noqa: E402
 import symbolic_legal_verifier as verifier  # noqa: E402
 import cot_rule_extractor as cot  # noqa: E402
 
+PROMPT_VERSION = "feedback-2"
+
 
 def format_feedback(feedback_items) -> str:
     """Render Detailed Feedback items as a compact, re-injectable text block."""
@@ -30,7 +32,8 @@ def format_feedback(feedback_items) -> str:
 
 
 def repair(question, goal, facts=(), rules=(), exceptions=(),
-           units=(), edges_rows=(), depth=2, eta=2, temperature=0.0):
+           units=(), edges_rows=(), depth=2, eta=2, temperature=0.0,
+           feedback_mode="detailed", alphas=(0.5, 0.3, 0.2)):
     """Run the eta-iteration symbolic feedback loop.
 
     Returns a dict:
@@ -41,10 +44,13 @@ def repair(question, goal, facts=(), rules=(), exceptions=(),
         raise ValueError("depth must be in {1,2,3}")
     if eta not in (1, 2, 3):
         raise ValueError("eta must be in {1,2,3}")
+    if feedback_mode not in ("binary", "detailed"):
+        raise ValueError("feedback_mode must be 'binary' or 'detailed'")
 
     if not llm.enabled():
         return {"best_reward": 0.0, "steps": [], "verdict": "",
-                "iterations": 0, "history": [], "note": "LLM disabled"}
+                "iterations": 0, "history": [], "note": "LLM disabled",
+                "prompt_version": PROMPT_VERSION}
 
     goals = goal
     prompt_base = cot.chain_prompt(question, depth, facts)
@@ -60,7 +66,7 @@ def repair(question, goal, facts=(), rules=(), exceptions=(),
         steps, verdict, problems = cot.parse_chain(raw, source=question[:60])
 
         errors = verifier.scan_errors(units, edges_rows, rules, exceptions)
-        reward = verifier.reward_sym(steps, goals, facts, rules, exceptions)
+        reward = verifier.reward_sym(steps, goals, facts, rules, exceptions, alphas=alphas)
         fb = verifier.detailed_feedback(steps, goals, facts, rules, exceptions, errors)
         history.append({"iteration": it, "reward": reward,
                         "feedback": [f._asdict() if hasattr(f, "_asdict") else f for f in fb]})
@@ -69,10 +75,16 @@ def repair(question, goal, facts=(), rules=(), exceptions=(),
             best_reward, best_steps, best_verdict = reward, steps, verdict
         if reward >= 1.0 or not fb:
             break
-        fb_text = format_feedback(fb)
+        fb_text = (
+            "The verifier rejected the previous reasoning chain. Revise it and return "
+            "a valid chain, or abstain with the appropriate verdict."
+            if feedback_mode == "binary"
+            else format_feedback(fb)
+        )
 
     return {"best_reward": best_reward, "steps": best_steps, "verdict": best_verdict,
-            "iterations": len(history), "history": history}
+            "iterations": len(history), "history": history,
+            "prompt_version": PROMPT_VERSION}
 
 
 def run(argv=None):

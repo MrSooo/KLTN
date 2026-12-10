@@ -196,7 +196,7 @@ The zero-shot baseline (Config B 55.4%, 31/56) is permanently archived at `resul
 - `data/labor/concept_book.json` - Predicate definitions and statute anchors
 
 ### Results
-- `results/eval_luatvietnam_e2e_run.json` - Machine-readable evaluation results (v2 refined)
+- `results/eval_luatvietnam_e2e_run.json` - Machine-readable evaluation results (v3 refined)
 - `results/eval_luatvietnam_e2e_run.md` - Human-readable evaluation report
 - `results/eval_luatvietnam_e2e_v1_baseline.json` - Archived zero-shot baseline (v1, 55.4%) for thesis ablation
 
